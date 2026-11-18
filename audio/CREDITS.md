@@ -1,0 +1,11 @@
+# Audio sources (all free for commercial use, no attribution required)
+- Narration: Google Gemini TTS (voice "Puck").
+- Music: "Creepy Ambient Loop" (creepyloop-v2) by epb9000, CC0, opengameart.org/content/creepy-ambient-loop
+- Music: "Echoes of the Past" by isaiah658, CC0, opengameart.org/content/echoes-of-the-past
+- Foley: Kenney "Impact Sounds" and "RPG Audio" packs, CC0, kenney.nl
+- Ambience: "Douzen kids on playground.ogg", public domain, Wikimedia Commons
+- Stingers, drones, booms, risers: synthesized in audio/mix.py
+- Birds: "Ambient Bird Sounds" by isaiah658, CC0, opengameart.org/content/ambient-bird-sounds
+- Crickets: "Crickets Ambient Noise (loopable)", CC0, opengameart.org/content/crickets-ambient-noise-loopable
+- Heartbeat: "Heartbeat sounds", CC0, opengameart.org/content/heartbeat-sounds
+- Dog bark: "Dog barking (mono)", dual-licensed OGA-BY 3.0 / CC0 (used under CC0), opengameart.org/content/dog-barking-mono

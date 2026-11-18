@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/examples/jsm/":"/node_modules/three/examples/jsm/"}}</script></head>
+<body><canvas id="c"></canvas><script type="module">
+import { createFilm } from '/src/engine/film.js';
+const TL = await (await fetch('/timeline.json')).json();
+const q = new URLSearchParams(location.search); const W = +(q.get('w') || 360), H = W * 16 / 9;
+const film = createFilm(document.getElementById('c'), TL, { width: W, height: H });
+window.shots = film.shots.map(s => [s.t0, s.t1]); window.TL = TL;
+window.frame = (f) => { film.render(f); return document.getElementById('c').toDataURL('image/jpeg', .85); };
+window.ready = true;
+</script></body></html>

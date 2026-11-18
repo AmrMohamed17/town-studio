@@ -1,0 +1,10 @@
+node_modules/
+out/
+audio/seg/
+audio/batch/
+audio/vo2_raw.wav
+audio/mix_raw.wav
+audio/narr_*.wav
+audio/narr2_*.wav
+audio/j_*.mp3
+*.log
