@@ -255,10 +255,21 @@
   }
  ],
  "styles": {
-  "A": "teenage boy telling a crazy story to his friends, fast, punchy, excited, dramatic emphasis on key words, about 190 words per minute, no breaths between sentences, keeps the energy up to the last word, amazed and funny",
-  "B": "teenage boy telling a crazy story to his friends, fast, punchy, excited, dramatic emphasis on key words, about 190 words per minute, no breaths between sentences, keeps the energy up to the last word, playful, a little embarrassed",
-  "C": "teenage boy telling a crazy story to his friends, fast, punchy, excited, dramatic emphasis on key words, about 190 words per minute, no breaths between sentences, keeps the energy up to the last word, tense, urgent",
-  "D": "teenage boy telling a crazy story to his friends, fast, punchy, excited, dramatic emphasis on key words, about 190 words per minute, no breaths between sentences, keeps the energy up to the last word, shocked, emotional but still fast",
-  "E": "teenage boy telling a crazy story to his friends, fast, punchy, excited, dramatic emphasis on key words, about 190 words per minute, no breaths between sentences, keeps the energy up to the last word, heroic, warm, proud at the end"
+  "A": "teenage boy telling a crazy story to his friends, bright high-energy voice, fast and punchy, about 190 words per minute, no breaths between sentences, loud and clear the whole time, never whisper, never lower the pitch, keeps the excitement up to the last word, amazed and funny",
+  "B": "teenage boy telling a crazy story to his friends, bright high-energy voice, fast and punchy, about 190 words per minute, no breaths between sentences, loud and clear the whole time, never whisper, never lower the pitch, keeps the excitement up to the last word, playful and cheeky",
+  "C": "teenage boy telling a crazy story to his friends, bright high-energy voice, fast and punchy, about 190 words per minute, no breaths between sentences, loud and clear the whole time, never whisper, never lower the pitch, keeps the excitement up to the last word, urgent and excited like a sports commentator, loud",
+  "D": "teenage boy telling a crazy story to his friends, bright high-energy voice, fast and punchy, about 190 words per minute, no breaths between sentences, loud and clear the whole time, never whisper, never lower the pitch, keeps the excitement up to the last word, amazed and emotional but still loud and fast",
+  "E": "teenage boy telling a crazy story to his friends, bright high-energy voice, fast and punchy, about 190 words per minute, no breaths between sentences, loud and clear the whole time, never whisper, never lower the pitch, keeps the excitement up to the last word, triumphant and happy, loud and fast to the very end"
+ },
+ "build": {
+  "gap": 0.11,
+  "act_gap": 0.2,
+  "cap": 0.14,
+  "thr": -32,
+  "holds": {
+   "28": 0.5,
+   "29": 0.42,
+   "38": 0.35
+  }
  }
 }

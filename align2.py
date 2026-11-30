@@ -6,7 +6,16 @@ N=json.load(open('narration2.json')); a,sr=sf.read(src); a=a.astype(np.float32)
 m=WhisperModel('small.en',device='cpu',compute_type='int8',cpu_threads=4)
 segs,_=m.transcribe(resample_poly(a,16000,sr).astype(np.float32),word_timestamps=True,vad_filter=False,beam_size=5,condition_on_previous_text=False)
 norm=lambda w: re.sub(r"[^a-z0-9']",'',w.lower())
-W=[(norm(w.word),w.start,w.end) for s in segs for w in s.words if norm(w.word)]
+ONES='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(); TENS='_ _ twenty thirty forty fifty sixty seventy eighty ninety'.split()
+def spell(n):  # digits from Whisper -> words as written in the script (hyphens removed by norm)
+    if n<20: return ONES[n]
+    if n<100: return TENS[n//10]+(ONES[n%10] if n%10 else '')
+    if n<1000: return ONES[n//100]+'hundred'+(spell(n%100) if n%100 else '')
+    return spell(n//1000)+'thousand'+(spell(n%1000) if n%1000 else '')
+def normw(w):
+    x=norm(w); d=re.sub(r'[^0-9]','',x)
+    return spell(int(d))+re.sub(r'[0-9]','',x) if d and len(d)<7 else x
+W=[(normw(w.word),w.start,w.end) for s in segs for w in s.words if norm(w.word)]
 exp=[]
 for b in N['beats']:
     for w in re.sub(r'<[^>]*>','',b['text']).split():

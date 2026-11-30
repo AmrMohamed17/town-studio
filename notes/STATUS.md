@@ -41,7 +41,14 @@ Python deps: faster-whisper, numpy, scipy, soundfile. TTS + analysis need a Gemi
   - new captions.
 - All 86 shots are built on a placeholder timeline.
 - Still weak, to revisit after the voice: the firemen shrink, Milo shrinking (7 ft to 4 ft), the purse interior, and the chest shots (Milo's face never in frame).
-- Next: voice (energetic style, Achird vs Puck audition), the real timeline, the sound upgrades and mix, then the preview render and evaluation.
+- Voice done (2026-11-30):
+  - Achird beat Puck: pitch 186-204 vs 170 Hz in act A, and less harsh highs (8 kHz+ -18 vs -11 dB).
+  - With "tense / shocked" styles, both voices dropped pitch and got creaky in acts C-D. The new styles (bright, loud, "never whisper, never lower the pitch", "like a sports commentator") fixed it: take a2 has 0% creak in A-D.
+  - Act E was recorded alone (take e2, 198 Hz) and spliced in at the D/E pause. Source files are in episodes/ep02/audio.
+  - Build: gap .11, act gap .20, holds {28:.5, 29:.42, 38:.35}, cap .14, threshold -32 dB, tempo 1.12. Result: 118.2 s, 4.05 words/s, sentence-gap median ~.17 s, last quarter 1.03× the first, twist at 70%.
+  - Whisper check: 96% match; the differences are digits and "sorries" heard as "saris". The Gemini listening pass was rate-limited, so the user is asked to listen.
+  - The free tier allows 10 TTS requests per day; this episode used 6-7.
+- Next: sound upgrades and mix, then the preview render and evaluation.
 
 ## Next steps (episode 2; the user starts it)
 1. Engine upgrades from playbook section 5: framing presets, rule badge, pose library, overlays, inserts and signs, crowds, grading and particles, captions.

@@ -1,296 +1,275 @@
 {
+ "title": "Sorry Shrinks",
  "beats": [
   {
-   "i": 0,
+   "role": "hook",
    "sec": "A",
-   "text": "In this town, your shadow grows every time you lie."
+   "text": "In this town, every time you say sorry, you shrink one inch.",
+   "i": 0
   },
   {
-   "i": 1,
+   "role": "mechanic",
    "sec": "A",
-   "text": "Just a little."
+   "text": "You see, the inches never come back. Hit zero, and you vanish.",
+   "i": 1
   },
   {
-   "i": 2,
+   "role": "mechanic",
    "sec": "A",
-   "text": "A small lie adds an inch."
+   "text": "So nobody says sorry. Ever.",
+   "i": 2
   },
   {
-   "i": 3,
+   "role": "example",
    "sec": "A",
-   "text": "A big one adds a whole step."
+   "text": "Mayor Grubb has never said sorry. He's the tallest, rudest man in town.",
+   "i": 3
   },
   {
-   "i": 4,
+   "role": "example",
    "sec": "A",
-   "text": "My teacher's shadow reaches the back of the classroom."
+   "text": "Mr. Pike said sorry to his wife for forty years. She carries him in her purse.",
+   "i": 4
   },
   {
-   "i": 5,
+   "role": "example",
    "sec": "A",
-   "text": "She says she loves her job."
+   "text": "And burglars? They say sorry seventy times and walk in under the door.",
+   "i": 5
   },
   {
-   "i": 6,
-   "sec": "A",
-   "text": "The mayor's shadow covers three whole streets."
-  },
-  {
-   "i": 7,
-   "sec": "A",
-   "text": ""
-  },
-  {
-   "i": 8,
-   "sec": "A",
-   "text": ""
-  },
-  {
-   "i": 9,
-   "sec": "A",
-   "text": ""
-  },
-  {
-   "i": 10,
-   "sec": "A",
-   "text": ""
-  },
-  {
-   "i": 11,
-   "sec": "A",
-   "text": ""
-  },
-  {
-   "i": 12,
-   "sec": "A",
-   "text": "Never step into a shadow that's longer than a house."
-  },
-  {
-   "i": 13,
-   "sec": "A",
-   "text": "Old Mr. Grey did."
-  },
-  {
-   "i": 14,
-   "sec": "A",
-   "text": "He walked right into the mayor's shadow, looking for his dog."
-  },
-  {
-   "i": 15,
-   "sec": "A",
-   "text": ""
-  },
-  {
-   "i": 16,
-   "sec": "A",
-   "text": "And the next morning, the mayor's shadow was a little bit longer."
-  },
-  {
-   "i": 17,
+   "role": "difference",
    "sec": "B",
-   "text": "But here's my problem."
+   "text": "But me? I used to say sorry for everything.",
+   "i": 6
   },
   {
-   "i": 18,
+   "role": "difference",
    "sec": "B",
-   "text": "I don't have a shadow."
+   "text": "Sorry to doors. Sorry to the rain. I once said sorry to a sandwich.",
+   "i": 7
   },
   {
-   "i": 19,
+   "role": "difference",
    "sec": "B",
-   "text": "At all."
+   "text": "Forty-seven sorries later, I'm three inches tall. Three more, and I'm gone.",
+   "i": 8
   },
   {
-   "i": 20,
+   "role": "life",
    "sec": "B",
-   "text": "Not at noon. Not at sunset."
+   "text": "Kids call me Pocket. My big brother started it. I ride to school in his shirt pocket.",
+   "i": 9
   },
   {
-   "i": 21,
+   "role": "life",
    "sec": "B",
-   "text": "Not even under the streetlights."
+   "text": "Milo is seventeen and seven feet tall.",
+   "i": 10
   },
   {
-   "i": 22,
+   "role": "plant",
    "sec": "B",
-   "text": "Mom says it means I'm the most honest kid in town."
+   "text": "And Milo has never said sorry. Not once.",
+   "i": 11
   },
   {
-   "i": 23,
+   "role": "plant",
    "sec": "B",
-   "text": "Her shadow grew an inch when she said it."
+   "text": "Not when he sat on me at the parade. Not when he ate my birthday cake. Twice. He says sorry is for small people.",
+   "i": 12
   },
   {
-   "i": 24,
+   "role": "plant",
    "sec": "B",
-   "text": "I even tried lying."
+   "text": "Being tiny is good for one thing.",
+   "i": 13
   },
   {
-   "i": 25,
+   "role": "plant",
    "sec": "B",
-   "text": "I told my teacher my dog ate my homework."
+   "text": "I crawl through keyholes when people get locked out. One coin a door.",
+   "i": 14
   },
   {
-   "i": 26,
-   "sec": "B",
-   "text": "<short pause> I don't have a dog."
-  },
-  {
-   "i": 27,
-   "sec": "B",
-   "text": "Nothing happened."
-  },
-  {
-   "i": 28,
-   "sec": "B",
-   "text": "The other kids won't stand next to me."
-  },
-  {
-   "i": 29,
-   "sec": "B",
-   "text": "Dogs bark at the ground where my shadow should be."
-  },
-  {
-   "i": 30,
+   "role": "inciting",
    "sec": "C",
-   "text": "And every night, at exactly nine o'clock,"
+   "text": "Until one Saturday, Milo got locked in the bank vault.",
+   "i": 15
   },
   {
-   "i": 31,
+   "role": "escalation",
    "sec": "C",
-   "text": "something knocks under my bed."
+   "text": "The door slammed, and the time lock wouldn't open until Monday.",
+   "i": 16
   },
   {
-   "i": 32,
+   "role": "escalation",
    "sec": "C",
-   "text": "Three times."
+   "text": "And the vault only had twenty minutes of air.",
+   "i": 17
   },
   {
-   "i": 33,
+   "role": "escalation",
    "sec": "C",
-   "text": "For three years, I pretended I couldn't hear it."
+   "text": "The whole town ran to the bank. The only way in was a one-inch keyhole.",
+   "i": 18
   },
   {
-   "i": 34,
+   "role": "escalation",
    "sec": "C",
-   "text": "Last night, I finally looked."
+   "text": "We all yelled, Milo, just say sorry! He wouldn't. Not once.",
+   "i": 19
   },
   {
-   "i": 35,
+   "role": "escalation",
    "sec": "C",
-   "text": "There was a boy under there."
+   "text": "Mayor Grubb wouldn't say one either. So the firemen did. Ten sorries. Forty. Seventy.",
+   "i": 20
   },
   {
-   "i": 36,
+   "role": "escalation",
    "sec": "C",
-   "text": "Same hair. Same hoodie. Same face."
+   "text": "They got stuck in the keyhole like corks.",
+   "i": 21
   },
   {
-   "i": 37,
+   "role": "escalation",
    "sec": "C",
-   "text": "But he was flat."
+   "text": "Fifteen minutes left. Everyone turned and looked at me.",
+   "i": 22
   },
   {
-   "i": 38,
+   "role": "escalation",
    "sec": "C",
-   "text": "Thin as paper. Stuck to the floor."
+   "text": "Two sorries would make me one inch. Three would make me nothing.",
+   "i": 23
   },
   {
-   "i": 39,
+   "role": "escalation",
    "sec": "C",
-   "text": "And he whispered,"
+   "text": "So I said it. Sorry. Two inches. Sorry. One. And I crawled in.",
+   "i": 24
   },
   {
-   "i": 40,
+   "role": "escalation",
    "sec": "C",
-   "text": "I told one lie too many."
+   "text": "Milo was on the floor, breathing fast. Ten minutes left.",
+   "i": 25
   },
   {
-   "i": 41,
-   "sec": "C",
-   "text": "So you stood up."
-  },
-  {
-   "i": 42,
-   "sec": "C",
-   "text": "And I didn't."
-  },
-  {
-   "i": 43,
+   "role": "question",
    "sec": "D",
-   "text": "That's when I remembered."
+   "text": "Say it, I begged. He shook his head.",
+   "i": 26
   },
   {
-   "i": 44,
+   "role": "question",
    "sec": "D",
-   "text": "I don't have a shadow..."
+   "text": "Why would my brother rather run out of air than say one word?",
+   "i": 27
   },
   {
-   "i": 45,
+   "role": "question",
    "sec": "D",
-   "text": "because I am one."
+   "text": "He said, If I shrink, whose pocket do you ride in?",
+   "i": 28
   },
   {
-   "i": 46,
+   "role": "twist",
    "sec": "D",
-   "text": "He's the real boy."
+   "text": "That's when I realized. He stayed big on purpose. For me.",
+   "i": 29
   },
   {
-   "i": 47,
+   "role": "explain",
    "sec": "D",
-   "text": "I'm just the lie that learned to walk."
+   "text": "Sorry is for small people. Small people need someone big.",
+   "i": 30
   },
   {
-   "i": 48,
+   "role": "explain",
    "sec": "D",
-   "text": "I've worn his face for three years."
+   "text": "At the parade, he wasn't sitting on me. He was hiding me.",
+   "i": 31
   },
   {
-   "i": 49,
+   "role": "explain",
    "sec": "D",
-   "text": "I eat his breakfast. I hug his mom."
+   "text": "And that's why he named me Pocket. So everyone knew I was his.",
+   "i": 32
   },
   {
-   "i": 50,
-   "sec": "D",
-   "text": "And nobody has noticed."
-  },
-  {
-   "i": 51,
+   "role": "climax",
    "sec": "E",
-   "text": "So here's the thing."
+   "text": "Five minutes of air. I said, No air, no pocket. I'll carry you.",
+   "i": 33
   },
   {
-   "i": 52,
+   "role": "climax",
    "sec": "E",
-   "text": "You've been listening to me this whole time."
+   "text": "So he said it. Seventeen years of sorry. Sorry for the cake. Both times. Sorry to the sandwich.",
+   "i": 34
   },
   {
-   "i": 53,
+   "role": "climax",
    "sec": "E",
-   "text": "And you believed every word."
+   "text": "Sorry. Sorry. Sorry. Eighty-three times.",
+   "i": 35
   },
   {
-   "i": 54,
+   "role": "climax",
    "sec": "E",
-   "text": "Now look at the floor behind you."
+   "text": "Seven feet. Four feet. One foot. Two minutes of air.",
+   "i": 36
   },
   {
-   "i": 55,
+   "role": "climax",
    "sec": "E",
-   "text": "How long is yours?"
+   "text": "One inch. My size. Too weak to crawl.",
+   "i": 37
   },
   {
-   "i": 56,
+   "role": "climax",
    "sec": "E",
-   "text": "And are you sure... it's still lying down?"
+   "text": "So I carried him out on my back. His breath was warm on my neck.",
+   "i": 38
+  },
+  {
+   "role": "ending",
+   "sec": "E",
+   "text": "Now Mom carries us both in her purse. Like Mr. Pike.",
+   "i": 39
+  },
+  {
+   "role": "ending",
+   "sec": "E",
+   "text": "Milo hasn't said sorry since. Not once.",
+   "i": 40
+  },
+  {
+   "role": "ending",
+   "sec": "E",
+   "text": "He's one inch tall. Still the biggest guy in town.",
+   "i": 41
   }
  ],
  "styles": {
-  "A": "teenage boy telling a creepy story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses",
-  "B": "uneasy and confiding, fast-paced, minimal pauses",
-  "C": "quiet and tense, close to the mic, fast-paced, keeps moving, minimal pauses",
-  "D": "quiet, cold realization, fast-paced, keeps moving",
-  "E": "calm and sinister, speaking directly to the listener, steady brisk pace"
+  "A": "teenage boy telling a crazy story to his friends, bright high-energy voice, fast and punchy, about 190 words per minute, no breaths between sentences, loud and clear the whole time, never whisper, never lower the pitch, keeps the excitement up to the last word, amazed and funny",
+  "B": "teenage boy telling a crazy story to his friends, bright high-energy voice, fast and punchy, about 190 words per minute, no breaths between sentences, loud and clear the whole time, never whisper, never lower the pitch, keeps the excitement up to the last word, playful and cheeky",
+  "C": "teenage boy telling a crazy story to his friends, bright high-energy voice, fast and punchy, about 190 words per minute, no breaths between sentences, loud and clear the whole time, never whisper, never lower the pitch, keeps the excitement up to the last word, urgent and excited like a sports commentator, loud",
+  "D": "teenage boy telling a crazy story to his friends, bright high-energy voice, fast and punchy, about 190 words per minute, no breaths between sentences, loud and clear the whole time, never whisper, never lower the pitch, keeps the excitement up to the last word, amazed and emotional but still loud and fast",
+  "E": "teenage boy telling a crazy story to his friends, bright high-energy voice, fast and punchy, about 190 words per minute, no breaths between sentences, loud and clear the whole time, never whisper, never lower the pitch, keeps the excitement up to the last word, triumphant and happy, loud and fast to the very end"
+ },
+ "build": {
+  "gap": 0.11,
+  "act_gap": 0.2,
+  "cap": 0.14,
+  "thr": -32,
+  "holds": {
+   "28": 0.5,
+   "29": 0.42,
+   "38": 0.35
+  }
  }
 }

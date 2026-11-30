@@ -38,12 +38,14 @@ Every style starts from the energetic base prompt in playbook section 2 and adds
 
 ## 3. Voice
 1. Run `python tts2.py <key> audio/narr2_X.wav`, then `python align2.py audio/narr2_X.wav X`. Re-take if the median syll/s inside sentences is under 6.2, if any act's F0 is outside ±10% of act A, or if Whisper drops words.
-   - Audition the Achird voice against Puck once and note the result in STATUS.
+   - Voice: Achird (it beat Puck in the episode 2 audition), passed as the 4th argument to `tts2.py <key> <out> "" Achird`. `ACTS=E` re-records only some acts; splice them only at an act-change pause, and only if the pitch matches within 10%.
+   - Measure each take with `tools/eval/f0_acts.py <wav> <tag>` (pitch, voicing and creak per act) and `tools/eval/sound_bright2.py <wav>` (band shares).
+   - Styles that say tense, cold, shocked or quiet make the voice drop and creak. Use bright, loud, "never whisper, never lower the pitch", "like a sports commentator".
 2. In `build_vo2.py`:
    - `GAP` default .13; act changes .24; at most 2 deliberate holds of .65-.85, both in the last 25%;
    - `CAP` .14; silence threshold -32 dB;
    - no `SLOW`; `lead` 0; end at the last word + .25 s.
-3. Run `python build_vo2.py X 1.10`, then `python level_vo.py` (every line within ±3 dB on 1-4 kHz, no high shelf), then `cp timeline.json src/timeline.json`.
+3. Put the build settings in `narration2.json` under `build` (episode 2: `{gap: .11, act_gap: .2, cap: .14, thr: -32, holds: {beat: s}}`). Run `python build_vo2.py X 1.12`, then `python level_vo.py` (every line within ±3 dB on 1-4 kHz, no high shelf), then copy `timeline.json` to `src/episodes/epNN/timeline.json`; episode 1 used `src/timeline.json`.
 4. Target: 4.0-4.5 words/s, sentence gap median 0.16-0.26 s, last quarter ≥0.9× the first.
 
 Never time-stretch acts separately or cut inside words.

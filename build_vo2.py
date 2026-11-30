@@ -3,7 +3,7 @@ TAG=sys.argv[1] if len(sys.argv)>1 else 'c'; TEMPO=float(sys.argv[2]) if len(sys
 N=json.load(open('narration2.json')); A=json.load(open(f'audio/align2_{TAG}.json'))
 a,sr=sf.read(f'audio/narr2_{TAG}.wav'); a=a.astype(np.float64)
 exp,T=A['exp'],A['T']
-hop=int(sr*.005); n=len(a)//hop; env=np.sqrt(np.mean(a[:n*hop].reshape(n,hop)**2,1)+1e-12); thr=env.max()*10**(-38/20); loud=env>thr
+hop=int(sr*.005); n=len(a)//hop; env=np.sqrt(np.mean(a[:n*hop].reshape(n,hop)**2,1)+1e-12); thr=env.max()*10**((N.get('build') or {}).get('thr',-38)/20); loud=env>thr
 def quiet_span(t0,t1):
     # largest silent run inside [t0,t1] (seconds) -> (s,e)
     i0,i1=int(t0/.005),int(t1/.005); best=None; j=i0
@@ -17,9 +17,16 @@ def quiet_span(t0,t1):
     return (best[0]*.005,best[1]*.005) if best else ((t0+t1)/2,(t0+t1)/2)
 beats=[b for b in N['beats']]; idx={b['i']:[k for k,e in enumerate(exp) if e[1]==b['i']] for b in beats}
 live=[b['i'] for b in beats if idx[b['i']]]
-GAP={i:.24 for i in live}
-GAP.update({43:.25,44:.42,46:.26,47:.24,48:.26,49:.38,1:.2,3:.4,5:.4,6:.38,12:.42,13:.3,14:.36,39:.5,32:1.0,16:.55,29:.6,42:.6,50:.5,25:.42,44:.5,45:.7,53:.95,46:.3,48:.3,49:.45,51:.26,52:.3,0:.26,55:.42,56:1.0,47:.28,43:.3,54:.3})
-CAP=.26
+BC=N.get('build')  # episode 2 on: {"gap": default, "act_gap": at act changes, "holds": {beat: seconds}, "cap": max pause inside a beat, "thr": silence dB}
+if BC:
+    GAP={i:BC.get('gap',.13) for i in live}
+    for a_,b_ in zip(beats,beats[1:]):
+        if a_['sec']!=b_['sec']: GAP[a_['i']]=BC.get('act_gap',.24)
+    GAP.update({int(k):v for k,v in BC.get('holds',{}).items()}); CAP=BC.get('cap',.14)
+else:
+    GAP={i:.24 for i in live}
+    GAP.update({43:.25,44:.42,46:.26,47:.24,48:.26,49:.38,1:.2,3:.4,5:.4,6:.38,12:.42,13:.3,14:.36,39:.5,32:1.0,16:.55,29:.6,42:.6,50:.5,25:.42,44:.5,45:.7,53:.95,46:.3,48:.3,49:.45,51:.26,52:.3,0:.26,55:.42,56:1.0,47:.28,43:.3,54:.3})
+    CAP=.26
 # cut points between consecutive live beats: middle silent run between last word end and next first word start
 cuts=[]  # (beat, silence_start, silence_end)
 for a_,b_ in zip(live,live[1:]):
@@ -27,7 +34,7 @@ for a_,b_ in zip(live,live[1:]):
 # build segments: [start of speech of beat] .. [silence start before next]
 pieces=[]; tmap=[]  # tmap: (src_start, src_end, out_start)
 out=[]; t_out=0.0; fade=int(.025*sr)
-first=T[idx[live[0]][0]][0]; src0=max(0,quiet_span(max(0,first-.4),first)[1]-.03)
+first=T[idx[live[0]][0]][0]; src0=max(0,first-.01) if BC else max(0,quiet_span(max(0,first-.4),first)[1]-.03)
 bounds=[(src0, None)]
 seg_start=src0
 for (bi,qs,qe),nb in zip(cuts,live[1:]):
@@ -45,7 +52,7 @@ def cap_internal(x0,x1):
             j=k
         else: j+=1
     parts.append((cur,x1)); return parts
-SLOW={43:.85,39:.88}
+SLOW={int(k):v for k,v in BC.get('slow',{}).items()} if BC else {43:.85,39:.88}
 import tempfile,os
 def stretch(seg,f):
     d=tempfile.mkdtemp(); i=os.path.join(d,'i.wav'); o=os.path.join(d,'o.wav'); sf.write(i,seg,sr); subprocess.run(['ffmpeg','-y','-v','error','-i',i,'-af',f'atempo={f}',o],check=True); y,_=sf.read(o); return y
@@ -63,10 +70,10 @@ def src2out(t):
     # in a removed silence: snap to nearest piece boundary
     best=min(tmap,key=lambda m: min(abs(t-m[0]),abs(t-m[1]))); return best[2] if abs(t-best[0])<abs(t-best[1]) else best[2]+(best[1]-best[0])*best[3]
 vo=np.concatenate(out); 
-lead=.05; vo=np.concatenate([np.zeros(int(lead*sr)),vo])
+lead=0 if BC else .05; vo=np.concatenate([np.zeros(int(lead*sr)),vo])
 sf.write('audio/vo2_raw.wav',vo,sr)
 subprocess.run(['ffmpeg','-y','-v','error','-i','audio/vo2_raw.wav','-af',(f'atempo={TEMPO},' if TEMPO!=1 else '')+'aresample=48000','-ac','1','audio/vo.wav'],check=True)
-total=len(sf.read('audio/vo.wav')[0])/48000+.6
+total=len(sf.read('audio/vo.wav')[0])/48000+(.25 if BC else .6)
 conv=lambda t:(src2out(t)+lead)/TEMPO
 res=[]
 for b in beats:
@@ -94,4 +101,4 @@ nw=sum(len(b['words']) for b in res); print('total',round(total,2),'words',nw,'w
 D=total; q=[0]*4
 for b in res:
     for w in b['words']: q[min(3,int(w[1]/D*4))]+=1
-print('wps by quarter',[round(x/(D/4),2) for x in q]); print('key beats',[(i,res[i]['start']) for i in (17,30,43,45,50,54,56)])
+print('wps by quarter',[round(x/(D/4),2) for x in q]); print('key beats',[(b['i'],b.get('role'),b['start']) for b,r in zip(res,beats) if r.get('role') in ('inciting','question','twist','climax')][:12] if BC else [(i,res[i]['start']) for i in (17,30,43,45,50,54,56)])
