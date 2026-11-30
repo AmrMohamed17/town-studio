@@ -11,3 +11,4 @@ audio/j_*.mp3
 shadow-town-backup.tar.gz
 shadow_town_ep1_final.mp4
 .venv/
+__pycache__/
