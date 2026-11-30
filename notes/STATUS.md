@@ -1,5 +1,12 @@
 # Shadow Town pipeline: status (2026-11-18)
 
+## Episode log
+| # | Title | Length | Score | Notes |
+|---|---|---|---|---|
+| 1 | Shadow Town ("your shadow grows every time you lie") | 1:33 | 84.4% (round 7; pacing 90, story 89, sound 87, captions 91, characters 80, animation 77, environment 71) | Uploaded-ready. Final tweaks after round 7 not re-scored. Voice never checked by a human or AI end to end. |
+
+Episode 1 source files currently sit at the repo root (narration2.json, timeline.json, audio/narr2_c.wav, audio/vo.wav, public/mix.wav). Before starting episode 2, copy them into `episodes/ep01/`.
+
 ## Delivered
 - Episode 1 "Shadow Town": out/shadow_town_final_v8_1080x1920.mp4 (1:33, 1080x1920, -14.3 LUFS). Evaluator score 84.4% vs the viral references (pacing 90).
 
@@ -11,7 +18,7 @@
 Python deps: faster-whisper, numpy, scipy, soundfile. TTS + analysis need a Gemini API key (not stored here).
 
 ## Decisions from the user
-- Storage: new private GitHub repo (still to be created and attached).
+- Storage: private GitHub repo AmrMohamed17/town-studio (created and pushed).
 - Quality bar: each video >= 85% and higher than the previous one.
 - Cadence: the user starts each video.
 - Visuals: allowed to switch to free CC0 Roblox-style 3D asset packs.
@@ -19,5 +26,4 @@ Python deps: faster-whisper, numpy, scipy, soundfile. TTS + analysis need a Gemi
 
 ## Next steps
 - User sends 10 more viral references (500K+ views).
-- Create and attach the private repo, push this project.
 - Run the 4 analyst subagents, distil a playbook, search CC0 asset packs.

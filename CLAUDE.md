@@ -4,9 +4,23 @@ Vertical (1080x1920) blocky-3D story videos for YouTube and Facebook, made in co
 Three.js scenes rendered by Remotion, Gemini TTS narration, CC0 music and foley.
 Current status, decisions and history: `notes/STATUS.md`. Scoring rubric: `notes/RUBRIC.md`.
 
+## Skills in this repo (`.claude/skills/`)
+- `town-episode`: make one new episode end to end (story formula, script, voice, shots, sound, render, save). Start here for any new video.
+- `town-evaluate`: score a draft against the reference reels with an evaluator subagent (rubric, measurement tools, prompt templates, history).
+- `town-references`: analyse new viral reels with four analyst subagents (animation, pacing, sound, script) into `notes/playbook.md`.
+- `remotion-*`: Remotion's official agent skills (vendored from remotion-dev/remotion `packages/skills`, v4.0.543). Remotion is free for individuals and companies of up to 3 people; larger companies need a license (`remotion-license`).
+
+Other skill repos that were read for ideas but are not used by this pipeline (install only if switching approach): heygen-com/hyperframes (HTML-to-video), Tejashmakwana/motionmaxxing (motion-graphics craft rules), MegaTroll222/VOX-COLLAGE-BROLL (collage B-roll via image/video generation).
+
+## Tools
+- `tools/setup.sh` one-time setup; `tools/sheet.cjs` / `tools/frames.cjs` fast frame checks; `tools/serve.cjs` static server for them.
+- `tools/refs/`: `download.sh` (yt-dlp), `transcribe.py` (Whisper word timings), `analyze_video.py` (Gemini video breakdown) with `reference_prompt.txt`.
+- `tools/eval/`: `measure.py` (loudness, cuts, black frames, line levels, bass masking, caption timing, pauses), `rhythm.py` (narration rhythm vs references), `listen.py` (Gemini listening review).
+- Reference data from the first batch (t1-t7): `notes/refs/` (index with links and likes, transcripts, word timings, two full analyses).
+
 ## Setup (fresh machine)
-- `npm install` (Remotion 4, three, @react-three/fiber, @fontsource/poppins).
-- Python 3 venv with `faster-whisper numpy scipy soundfile` for alignment and mixing.
+- `bash tools/setup.sh`, or manually: `npm install` (Remotion 4, three, @react-three/fiber, @fontsource/poppins).
+- Python 3 venv (`.venv/`) with `faster-whisper numpy scipy soundfile yt-dlp` for alignment, mixing and reference downloads. Run the Python scripts with `.venv/bin/python`.
 - Headless Chromium with SwiftShader WebGL (Playwright's bundled Chromium works). `remotion.config.ts` sets the `swangle` GL renderer.
 - A Gemini API key is needed for TTS (`gemini-3.8-flash-tts`, voice "Puck") and for video analysis. Never commit it; keep it outside the repo and pass the file path to the scripts.
 
