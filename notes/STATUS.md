@@ -29,6 +29,20 @@ Python deps: faster-whisper, numpy, scipy, soundfile. TTS + analysis need a Gemi
 - The four analysts (script, pacing, animation, sound) are done. Their reports are in `notes/refs/batch02/reports/`, merged into `notes/playbook.md`.
 - agent-reach was reviewed and not installed: it is read-only, needs the user's own Instagram/Facebook login, and doesn't download video.
 
+## Episode 2 progress
+- Script v3 approved by the user (evaluator 85.3% on v2, estimated 88.5% for v3).
+- Engine upgrades done:
+  - framing presets and the two-shot helper;
+  - shrinking characters (scale) and anchors;
+  - lit faces and blob shadows;
+  - instanced crowds, particles and props;
+  - the overlay layer (bubbles, pop-ups, AIR timer, counters, height tags, titles);
+  - grading and flash;
+  - new captions.
+- All 86 shots are built on a placeholder timeline.
+- Still weak, to revisit after the voice: the firemen shrink, Milo shrinking (7 ft to 4 ft), the purse interior, and the chest shots (Milo's face never in frame).
+- Next: voice (energetic style, Achird vs Puck audition), the real timeline, the sound upgrades and mix, then the preview render and evaluation.
+
 ## Next steps (episode 2; the user starts it)
 1. Engine upgrades from playbook section 5: framing presets, rule badge, pose library, overlays, inserts and signs, crowds, grading and particles, captions.
 2. Audio upgrades: the voice EQ chain, ducking, a pulsed tonal CC0 track, foley on spoken words, fewer booms; then an Achird vs Puck audition.

@@ -49,33 +49,50 @@ Every style starts from the energetic base prompt in playbook section 2 and adds
 Never time-stretch acts separately or cut inside words.
 
 ## 4. Picture
-Follow `notes/playbook.md` section 3.
+Episodes from ep02 on live in `src/episodes/epNN/`:
+- `film.js` holds the cast, shots and overlays; `sets.js` holds the sets.
+- They are built on the shared engine (below). Episode 1 still uses `src/engine/film.js`.
+- `src/Root.tsx` registers the current episode as `Film`/`FilmSmall`, and older ones under their own ids (`Ep01`).
 
-**Shots** live in `src/engine/film.js`, one `S(beatFrom, beatTo, fracFrom, fracTo, set, mode, fn)` per shot.
-- `F(center, w, h, yaw, pitch, k, opts)` frames a box. Mid-line cuts snap to word gaps.
-- Mean shot 1.1-1.5 s, with 1-2 holds of 3-5 s (plant, reveal) and 0.7-0.9 s cuts in the climax.
+Until the voice exists, build a placeholder timeline: `python3 tools/fake_timeline.py episodes/epNN/narration2.json src/episodes/epNN/timeline.json`. Shots are keyed to beat and word indices, so they follow the real timeline automatically later.
 
-**Characters** come from `makeBlocky(spec)` in `src/engine/blocky.js`.
-- Faces: neutral, smile, happy, sad, worried, scared, shock, smirk, closed, angry, creepy, talk, blank, dead, shadow, shadowsmile.
-- Options: talking, idle, walk, sit, lie, shadowLen, shadowForm.
-- Reuse the cast. Each episode gets one new hero with a signature item, and the rule is drawn on his body.
+Shared engine:
+- **`src/engine/core.js`:** renderer, bloom, the grade pass and white flash.
+  - `S(b0, b1, f0, f1, set, mode, fn, meta)` adds a shot. A fraction may be `{w: i}`, which cuts in the gap before word i. `meta` can hold `{subject, grade, flash: [t, dur]}`.
+  - `FR(feet, height, preset, camYaw, k, o)` frames one character. Presets: ECU, CU, MCU, MS, FULL, WIDE. Options: `low`/`high`, `side`, `zoom`, `push`.
+  - `TWO(p1, h1, p2, h2, k, o)` frames a two-shot. Use it whenever two subjects share a shot: the 9:16 frame is very narrow.
+  - `F` and `C` give raw camera control.
+  - `wt(b, w)` returns word times; `spk(T)` tells you whether someone is speaking.
+  - **Camera convention:** camYaw/yaw is the direction from the subject to the camera. A character with yaw Y faces (sin Y, cos Y), so a frontal shot uses camYaw = Y.
+- **`blocky.js`:**
+  - State: `scale` (shrinking), `lie` (1 on the back, -1 face down), `sit`, `walk`.
+  - Anchors: `anchor('head'|'face'|'pocket'|'chest'|'back'|'handL'|'handR')`. `A.name(state)` poses the character immediately, so anchors read the current frame.
+  - Spec options: `litFace` (faces lit by the scene), `blob` (contact shadow), `pocket`, letter on the top, hats (`beanie`, `helmet`).
+  - New faces: cry, grin, laugh, determined, beg, yell, gasp.
+- **`crowd.js`:** instanced crowds of 10-150 people. Modes: idle, cheer, walk, yell, point; options `stroll`, `walkDir`, `look`.
+  - People near the camera (`clear`) and inside `avoid` circles are hidden automatically.
+  - Update crowds after the camera is set (see the ep02 `crowd()` helper).
+- **`fx.js`:** particles: confetti, rain, dust, sparkle, puff.
+- **`props.js`:** storefront, bank facade, vault door with keyhole and time-lock dial, ruler, coin, cake, sandwich, purse, detail patches (fine ground texture for macro shots). Also `INCH` and `hIn(inches)`.
+- **`src/Overlays.tsx`:** bubble, pop, timer, counter, tag (height tags, i.e. the rule drawn on the body) and title. Driven by the `overlays` list the episode returns; anchors come from `render()`.
+- **Captions (`src/Episode.tsx`):** original case, 92 px; numbers are red and the episode's keywords get their own colours.
 
-**Sets** are in `src/engine/world.js`: town (gold/noon/morning/dusk/night), classroom, kitchen, bedroom, underbed, viewer room.
+Lessons:
+- Tiny-scale shots need ground-relative camera heights (built into FR/TWO).
+- Keep point lights out of macro shots; they blow out.
+- Use metalness ≤ .35, since there is no environment map.
 
-**Must-haves:**
-- the subject at ≥45% of frame height in ≥65% of shots;
+Rules from the playbook:
+- subject at ≥45% of frame height in ≥65% of shots;
 - body motion in ≥60% of shots;
 - an expression change on every cut;
 - ≥4 readable texts;
-- 2 crowd shots of ≥30 characters;
-- speech bubbles and pop-ups;
+- 2 crowd shots;
+- bubbles and pop-ups;
 - a grade per act;
-- dark areas under half the frame;
-- a white flash only on the reveal.
+- a flash only on the reveal word.
 
-The engine work still missing is listed in playbook section 5.
-
-**Check fast:** `node tools/sheet.cjs 0.5 0 99` (writes `out/sheet_0_0.5.jpg`) and `node tools/frames.cjs 12.3,40.1`. Look at every sheet before any render.
+**Check fast:** `node tools/sheet.cjs 0.5 0 99` (prints the subject-size check), `node tools/frames.cjs 12.3,40.1 300`, and `EP=ep01` for episode 1. For overlays, run `npx remotion still src/index.ts FilmSmall out/s.png --frame=N`.
 
 ## 5. Sound
 Run `python audio/mix.py`, then `audio/norm.sh audio/mix_raw.wav public/mix.wav`. Follow playbook section 4; the code changes are in `sound.md`, section "Episode 1 fixes".

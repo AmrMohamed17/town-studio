@@ -9,7 +9,7 @@ export function B(parent, w, h, d, m, x = 0, y = 0, z = 0, o = {}) {
   const g = o.r ? new RoundedBoxGeometry(w, h, d, 2, o.r) : new THREE.BoxGeometry(w, h, d); const mesh = new THREE.Mesh(g, typeof m === 'string' ? mat(m, o.m || {}) : m);
   mesh.position.set(x, y, z); if (o.rot) mesh.rotation.set(...o.rot); mesh.castShadow = o.cast !== false; mesh.receiveShadow = true; parent.add(mesh); return mesh;
 }
-function noise(base, vary, n, seed, extra) { return (g, w, h) => { const r = rng(seed); g.fillStyle = base; g.fillRect(0, 0, w, h); const c = new THREE.Color(base), hs = {}; c.getHSL(hs); for (let i = 0; i < n; i++) { g.fillStyle = '#' + new THREE.Color().setHSL(hs.h, hs.s, Math.max(0, Math.min(1, hs.l + (r() - .5) * vary))).getHexString(); g.globalAlpha = .5; g.fillRect(r() * w, r() * h, 2 + r() * 5, 2 + r() * 5); } g.globalAlpha = 1; if (extra) extra(g, w, h, r); }; }
+export function noise(base, vary, n, seed, extra) { return (g, w, h) => { const r = rng(seed); g.fillStyle = base; g.fillRect(0, 0, w, h); const c = new THREE.Color(base), hs = {}; c.getHSL(hs); for (let i = 0; i < n; i++) { g.fillStyle = '#' + new THREE.Color().setHSL(hs.h, hs.s, Math.max(0, Math.min(1, hs.l + (r() - .5) * vary))).getHexString(); g.globalAlpha = .5; g.fillRect(r() * w, r() * h, 2 + r() * 5, 2 + r() * 5); } g.globalAlpha = 1; if (extra) extra(g, w, h, r); }; }
 export function glow(parent, color, size, x, y, z, op = .9) {
   const t = glow.tex || (glow.tex = ctex(128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.25, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }));
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, color, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); s.scale.setScalar(size); s.position.set(x, y, z); parent.add(s); return s;
@@ -67,7 +67,7 @@ function lamp(parent, x, z, side, lampMat, glows) {
   const pool = new THREE.Mesh(new THREE.CircleGeometry(3.2, 24), new THREE.MeshBasicMaterial({ map: glow.tex, color: '#ffcf8a', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); pool.rotation.x = -Math.PI / 2; pool.position.set(side * .8, .03, 0); g.add(pool); glows.push(pool); pool.userData.pool = true;
 }
 
-export function makeTown() {
+export function makeTown(opts = {}) {
   const scene = new THREE.Scene(); scene.fog = new THREE.Fog('#f1cfa0', 40, 190);
   const skyMat = new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false, toneMapped: false }); const skyM = new THREE.Mesh(new THREE.SphereGeometry(300, 32, 20), skyMat); scene.add(skyM);
   const skyTexs = {}; for (const k of Object.keys(SKIES)) skyTexs[k] = skyTex(k);
@@ -120,10 +120,10 @@ export function makeTown() {
   const sign = new THREE.Group(); sign.position.set(-5.4, 0, -34); sign.rotation.y = .5; scene.add(sign);
   for (const s of [-1, 1]) B(sign, .16, 2.6, .16, '#5a4028', s * 1.25, 1.3, 0);
   B(sign, 3.1, 1.75, .12, '#7a5433', 0, 2.1, 0);
-  textPlane(sign, [['TOWN RULE', 'bold 54px Georgia, serif', '#ffe9b0'], ['NEVER STEP INTO', 'bold 36px Georgia, serif'], ['A SHADOW LONGER', 'bold 36px Georgia, serif'], ['THAN A HOUSE', 'bold 36px Georgia, serif']], { w: 2.95, h: 1.6, bg: '#7a5433', fg: '#f6ecd2', border: '#4a3018' }, 0, 2.1, .07);
+  textPlane(sign, opts.rule || [['TOWN RULE', 'bold 54px Georgia, serif', '#ffe9b0'], ['NEVER STEP INTO', 'bold 36px Georgia, serif'], ['A SHADOW LONGER', 'bold 36px Georgia, serif'], ['THAN A HOUSE', 'bold 36px Georgia, serif']], { w: 2.95, h: 1.6, bg: '#7a5433', fg: '#f6ecd2', border: '#4a3018' }, 0, 2.1, .07);
   // welcome sign at the south
   const ws = new THREE.Group(); ws.position.set(6.2, 0, 14); ws.rotation.y = -.35; scene.add(ws); for (const s of [-1, 1]) B(ws, .14, 2.2, .14, '#5a4028', s * 1.2, 1.1, 0); B(ws, 3.0, 1.2, .1, '#2f5a46', 0, 1.9, 0);
-  textPlane(ws, [['WELCOME TO', 'bold 40px Georgia, serif', '#d9efe0'], ['HONEST HOLLOW', 'bold 60px Georgia, serif']], { w: 2.85, h: 1.08, bg: '#2f5a46', fg: '#ffffff', border: '#d9efe0' }, 0, 1.9, .06);
+  textPlane(ws, opts.welcome || [['WELCOME TO', 'bold 40px Georgia, serif', '#d9efe0'], ['HONEST HOLLOW', 'bold 60px Georgia, serif']], { w: 2.85, h: 1.08, bg: '#2f5a46', fg: '#ffffff', border: '#d9efe0' }, 0, 1.9, .06);
   // the mayor's giant shadow (flat shape running down the main street, widening)
   const ms = new THREE.Shape(); ms.moveTo(1.3, 0); ms.lineTo(2.2, 18); ms.lineTo(3.2, 34); ms.lineTo(5.8, 38); ms.lineTo(6.2, 46); ms.lineTo(9.2, 50); ms.lineTo(9.6, 58); ms.lineTo(6.4, 60); ms.lineTo(6.0, 70); ms.lineTo(2.2, 73); ms.lineTo(2.2, 75); ms.lineTo(4.6, 79); ms.lineTo(4.8, 87); ms.lineTo(7.0, 89); ms.lineTo(7.0, 91); ms.lineTo(4.2, 92); ms.lineTo(4.2, 104); ms.lineTo(-4.2, 104); ms.lineTo(-4.2, 92); ms.lineTo(-7.0, 91); ms.lineTo(-7.0, 89); ms.lineTo(-4.8, 87); ms.lineTo(-4.6, 79); ms.lineTo(-2.2, 75); ms.lineTo(-2.2, 73); ms.lineTo(-6.0, 70); ms.lineTo(-6.4, 60); ms.lineTo(-9.6, 58); ms.lineTo(-9.2, 50); ms.lineTo(-6.2, 46); ms.lineTo(-5.8, 38); ms.lineTo(-3.2, 34); ms.lineTo(-2.2, 18); ms.lineTo(-1.3, 0); ms.closePath();
   const msg = new THREE.ShapeGeometry(ms); msg.rotateX(Math.PI / 2); // points +z
@@ -149,7 +149,7 @@ export function makeTown() {
 }
 
 // ---------- interiors ----------
-function room(w, h, d, floorTex, wall, ceil = '#efe9dc') {
+export function room(w, h, d, floorTex, wall, ceil = '#efe9dc') {
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#0b0b10');
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ map: floorTex, roughness: .8 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; scene.add(fl);
   const wm = new THREE.MeshStandardMaterial({ color: wall, roughness: .95, map: room.plaster || (room.plaster = ctex(256, 256, noise('#ffffff', .07, 6000, 33), [3, 2])) });
@@ -158,9 +158,9 @@ function room(w, h, d, floorTex, wall, ceil = '#efe9dc') {
   for (const [x, z, ww, dd] of [[0, -d / 2 + .12, w, .06], [0, d / 2 - .12, w, .06], [-w / 2 + .12, 0, .06, d], [w / 2 - .12, 0, .06, d]]) B(scene, ww, .22, dd, '#f4efe4', x, .11, z, { cast: false });
   return scene;
 }
-const woodFloor = (base = '#b98a5a', rep = [3, 3]) => ctex(512, 512, noise(base, .06, 2500, 12, (g, w, h, r) => { g.strokeStyle = 'rgba(0,0,0,.22)'; g.lineWidth = 3; for (let x = 0; x <= w; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); for (let k = 0; k < 3; k++) { const y = r() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 64, y); g.stroke(); } } }), rep);
-function windowLight(scene, x, y, z, rotY, w, h, color = '#fff3d0', op = 1) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color, toneMapped: false, transparent: op < 1, opacity: op })); m.position.set(x, y, z); m.rotation.y = rotY; scene.add(m); B(scene, .08, h, .08, '#f4efe4', x, y, z, { rot: [0, rotY, 0], cast: false }); const bar = B(scene, w, .08, .08, '#f4efe4', x, y, z, { rot: [0, rotY, 0], cast: false }); return m; }
-function floorPatch(scene, x, z, w, d, color = '#ffe9b8', op = .28, rot = 0) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: op, depthWrite: false, blending: THREE.AdditiveBlending })); m.rotation.set(-Math.PI / 2, 0, rot); m.position.set(x, .02, z); scene.add(m); return m; }
+export const woodFloor = (base = '#b98a5a', rep = [3, 3]) => ctex(512, 512, noise(base, .06, 2500, 12, (g, w, h, r) => { g.strokeStyle = 'rgba(0,0,0,.22)'; g.lineWidth = 3; for (let x = 0; x <= w; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); for (let k = 0; k < 3; k++) { const y = r() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 64, y); g.stroke(); } } }), rep);
+export function windowLight(scene, x, y, z, rotY, w, h, color = '#fff3d0', op = 1) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color, toneMapped: false, transparent: op < 1, opacity: op })); m.position.set(x, y, z); m.rotation.y = rotY; scene.add(m); B(scene, .08, h, .08, '#f4efe4', x, y, z, { rot: [0, rotY, 0], cast: false }); const bar = B(scene, w, .08, .08, '#f4efe4', x, y, z, { rot: [0, rotY, 0], cast: false }); return m; }
+export function floorPatch(scene, x, z, w, d, color = '#ffe9b8', op = .28, rot = 0) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: op, depthWrite: false, blending: THREE.AdditiveBlending })); m.rotation.set(-Math.PI / 2, 0, rot); m.position.set(x, .02, z); scene.add(m); return m; }
 function flatShadow(scene, shape, op = .6) { const g = new THREE.ShapeGeometry(shape); g.rotateX(Math.PI / 2); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#0a0c1a', transparent: true, opacity: op, depthWrite: false, side: THREE.DoubleSide })); m.position.y = .03; m.renderOrder = 2; scene.add(m); return m; }
 
 export function makeClassroom() {
