@@ -1,0 +1,21 @@
+{
+"r01":{"likes":821185,"phases":[["R",0],["X",11.5],["P",20.1],["M",44.2],["T",83.4],["E",86.6],["C",105.3]],"reveal":84.5,"hook2":7.6,"ending":"inversion: whole town walks on hands (rule flipped)"},
+"r02":{"likes":211100,"phases":[["R",0],["X",18.8],["P",40.1],["M",54.1],["T",88.3],["E",130.9],["C",145.2]],"reveal":119.7,"hook2":16.2,"ending":"CTA question to viewer"},
+"r03":{"likes":2888000,"phases":[["R",0],["P",9.0],["X",14.5],["M",43.6],["T",53.0],["E",57.6],["M2",64.5],["C",78.1]],"reveal":53.0,"hook2":4.1,"ending":"callback of line 1 ('while you were out partying, by the way')"},
+"r04":{"likes":766739,"phases":[["R",0],["X",7.1],["P",15.8],["M",20.9],["T",39.4],["E",49.0],["C",55.0]],"reveal":42.3,"hook2":3.1,"ending":"rule line repeated as payoff + final image"},
+"r05":{"likes":162529,"phases":[["R",0],["P",9.4],["M",21.3],["T",108.2],["E",124.6],["C",137.0]],"reveal":121.1,"hook2":3.5,"ending":"second gag (toes)"},
+"r06":{"likes":707903,"phases":[["R",0],["X",19.7],["P",34.5],["M",47.4],["T",80.8],["E",91.8],["C",117.8]],"reveal":80.8,"hook2":7.4,"ending":"4th wall: 'two minutes are up and you're still here. Go ahead, swipe.'"},
+"r07":{"likes":281114,"phases":[["R",0],["P",7.3],["X",21.7],["M",54.1],["T",108.4],["T2",147.1],["E",149.5],["C",155.6]],"reveal":147.1,"hook2":1.7,"ending":"sting: monster uses my voice on the radio"},
+"r08":{"likes":198438,"phases":[["R",0],["X",4.4],["P",12.3],["M",19.3],["T",57.7],["C",76.0]],"reveal":68.0,"hook2":4.4,"ending":"ominous look, no line"},
+"r09":{"likes":537749,"phases":[["R",0],["X",4.5],["P",11.5],["M",46.4],["T",77.9],["E",90.6],["T2",104.1],["C",121.3]],"reveal":81.2,"hook2":4.5,"ending":"moral line reframes rule"},
+"r10":{"likes":642568,"phases":[["R",0],["P",18.7],["M",37.4],["T",101.5],["E",104.5],["C",106.7]],"reveal":102.4,"hook2":6.4,"ending":"rule broken by everyone (step up)"},
+"r11":{"likes":659539,"phases":[["R",0],["P",16.5],["M",30.7],["T",44.1]],"reveal":48.0,"hook2":13.8,"ending":"ends on reveal line 'It was him.'"},
+"r12":{"likes":1180715,"phases":[["R",0],["X",3.0],["P",12.6],["M",33.3],["T",102.3],["E",119.2],["C",133.0]],"reveal":102.3,"hook2":3.0,"ending":"final line reframes the key word ('Mine')"},
+"t1":{"likes":114159,"phases":[["R",0],["X",7.0],["P",13.8],["M",36.4],["T",62.1],["C",69.1]],"reveal":62.1,"hook2":13.8,"ending":"4th wall + rule repeated as loop"},
+"t2":{"likes":193093,"phases":[["R",0],["X",6.3],["P",16.1],["M",38.5],["T",61.5],["C",68.4]],"reveal":61.5,"hook2":10.5,"ending":"4th wall: don't swipe"},
+"t4":{"likes":427961,"phases":[["R",0],["P",16.4],["M",30.6],["T",100.3],["C",110.5]],"reveal":101.9,"hook2":4.4,"ending":"cliffhanger / part 2 setup"},
+"t5":{"likes":121345,"phases":[["R",0],["P",4.6],["X",13.7],["M",42.6],["T",102.5],["C",116.8]],"reveal":106.3,"hook2":22.0,"ending":"quiet callback (name on wall, hall light)"},
+"t6":{"likes":634296,"phases":[["R",0],["X",8.1],["P",14.7],["M",23.4],["T",112.6],["E",118.7],["C",137.6]],"reveal":118.7,"hook2":14.7,"ending":"final clue explained (beeping = heart monitor)"},
+"t7":{"likes":1115377,"phases":[["R",0],["X",9.9],["P",24.2],["M",62.4],["T",105.5],["E",112.7]],"reveal":109.2,"hook2":13.8,"ending":"ends on twist explanation"},
+"ep1":{"likes":null,"phases":[["R",0],["X",3.9],["P",23.5],["M",44.2],["T",65.3],["E",70.6],["C",80.9]],"reveal":66.9,"hook2":14.2,"ending":"4th wall: look at your shadow"}
+}
