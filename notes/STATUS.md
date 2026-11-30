@@ -18,6 +18,8 @@ Episode 1 source files are archived in `episodes/ep01/` (narration2.json, timeli
 Python deps: faster-whisper, numpy, scipy, soundfile. TTS + analysis need a Gemini API key (not stored here).
 
 ## Decisions from the user
+- No music in the videos (user, 2026-11-30): sound design is the voice, foley and ambience only.
+- Voice must sound natural, not fast: no speed-up (tempo 1.0), natural pauses; a longer episode (about 2:20-2:30) is fine.
 - Storage: private GitHub repo AmrMohamed17/town-studio (created and pushed).
 - Quality bar: each video >= 85% and higher than the previous one.
 - Cadence: the user starts each video.
@@ -48,7 +50,8 @@ Python deps: faster-whisper, numpy, scipy, soundfile. TTS + analysis need a Gemi
   - Build: gap .11, act gap .20, holds {28:.5, 29:.42, 38:.35}, cap .14, threshold -32 dB, tempo 1.12. Result: 118.2 s, 4.05 words/s, sentence-gap median ~.17 s, last quarter 1.03× the first, twist at 70%.
   - Whisper check: 96% match; the differences are digits and "sorries" heard as "saris". The Gemini listening pass was rate-limited, so the user is asked to listen.
   - The free tier allows 10 TTS requests per day; this episode used 6-7.
-- Next: sound upgrades and mix, then the preview render and evaluation.
+- The user rejected the fast voice (sped up 12%, pauses about 0.17 s): "very fast, not natural". A re-record is planned with calm conversational styles (about 150 words per minute) and natural pauses (gap .28, act gap .45, tempo 1.0); the build settings are in narration2.json.
+- Next: re-record (after the daily TTS reset), then the sound design without music, then the preview render and evaluation.
 
 ## Next steps (episode 2; the user starts it)
 1. Engine upgrades from playbook section 5: framing presets, rule badge, pose library, overlays, inserts and signs, crowds, grading and particles, captions.
