@@ -9,3 +9,9 @@
 - Crickets: "Crickets Ambient Noise (loopable)", CC0, opengameart.org/content/crickets-ambient-noise-loopable
 - Heartbeat: "Heartbeat sounds", CC0, opengameart.org/content/heartbeat-sounds
 - Dog bark: "Dog barking (mono)", dual-licensed OGA-BY 3.0 / CC0 (used under CC0), opengameart.org/content/dog-barking-mono
+
+## Episode 2 "Sorry Shrinks"
+- Narration: Google Gemini TTS (voice "Achird").
+- No music (user decision).
+- Foley: the Kenney packs above (footsteps, cloth, creaks, impacts, doors); dog bark, heartbeat and birds from the OpenGameArt CC0 sources above; crowd and cheering built from the public-domain playground recording above.
+- Synthesized in audio/mix_ep02.py: shrink "bwoop", poof, vault slam, clunks, ticks, munches, pops, cork, breaths, scrapes, sparkles, rain, room tone and hum.
