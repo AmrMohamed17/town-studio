@@ -2,7 +2,7 @@
 
 Vertical (1080x1920) blocky-3D story videos for YouTube and Facebook, made in code:
 Three.js scenes rendered by Remotion, Gemini TTS narration, CC0 music and foley.
-Current status, decisions and history: `notes/STATUS.md`. Scoring rubric: `notes/RUBRIC.md`.
+Current status, decisions and history: `notes/STATUS.md`. Scoring rubric: `notes/RUBRIC.md`. Rules with numbers from 18 viral references: `notes/playbook.md` (read before writing any episode).
 
 ## Skills in this repo (`.claude/skills/`)
 - `town-episode`: make one new episode end to end (story formula, script, voice, shots, sound, render, save). Start here for any new video.
@@ -16,7 +16,7 @@ Other skill repos that were read for ideas but are not used by this pipeline (in
 - `tools/setup.sh` one-time setup; `tools/sheet.cjs` / `tools/frames.cjs` fast frame checks; `tools/serve.cjs` static server for them.
 - `tools/refs/`: `download.sh` (yt-dlp), `transcribe.py` (Whisper word timings), `analyze_video.py` (Gemini video breakdown) with `reference_prompt.txt`.
 - `tools/eval/`: `measure.py` (loudness, cuts, black frames, line levels, bass masking, caption timing, pauses), `rhythm.py` (narration rhythm vs references), `listen.py` (Gemini listening review).
-- Reference data from the first batch (t1-t7): `notes/refs/` (index with links and likes, transcripts, word timings, two full analyses).
+- Reference data: `notes/refs/` (batch 1, t1-t7) and `notes/refs/batch02/` (r01-r12: index, transcripts, word timings, four analyst reports in `reports/`). `tools/eval/cuts.py` detects cuts in dark scenes; `tools/eval/sound_*.py` measure band shares, pauses and opening hits.
 
 ## Setup (fresh machine)
 - `bash tools/setup.sh`, or manually: `npm install` (Remotion 4, three, @react-three/fiber, @fontsource/poppins).
@@ -26,7 +26,7 @@ Other skill repos that were read for ideas but are not used by this pipeline (in
 
 ## Pipeline for one episode
 1. Script: `narration2.json` (beats with act letters A-E and per-act style prompts). Keep one idea per beat.
-2. Voice: `python tts2.py <keyfile> audio/narr2_X.wav` (one natural take of the whole script), `python align2.py audio/narr2_X.wav X`, then `python build_vo2.py X 1.07` (cuts only inside real silences, sets explicit pauses, writes `timeline.json`), then `python level_vo.py`, then `cp timeline.json src/timeline.json`.
+2. Voice: `python tts2.py <keyfile> audio/narr2_X.wav` (one natural take of the whole script), `python align2.py audio/narr2_X.wav X`, then `python build_vo2.py X 1.10` (cuts only inside real silences, sets explicit pauses, writes `timeline.json`), then `python level_vo.py`, then `cp timeline.json src/timeline.json`.
 3. Picture: shots live in `src/engine/film.js` (one `S(beatFrom, beatTo, fracFrom, fracTo, set, mode, fn)` per shot), characters in `src/engine/blocky.js`, sets in `src/engine/world.js`. Check every shot fast with `node tools/sheet.cjs 0.5 0 99` (writes `out/sheet_0_0.5.jpg`) or specific times with `node tools/frames.cjs t1,t2,...`.
 4. Sound: `python audio/mix.py`, then `audio/norm.sh audio/mix_raw.wav public/mix.wav` (-14 LUFS, -1.5 dBTP). Every sound source must be CC0/public domain and listed in `audio/CREDITS.md`.
 5. Render: preview `npx remotion render src/index.ts FilmSmall out/draft.mp4 --props='{"audio":"mix.wav"}'` (about 9 min); final composition `Film` at `--crf=18` (about 30 min).
@@ -37,3 +37,9 @@ Other skill repos that were read for ideas but are not used by this pipeline (in
 - Level-match every line on the 1-4 kHz band; duck all sound effects under the voice; keep booms off spoken words.
 - Caption word starts must follow the real voice onset; snap mid-line cuts to gaps between words.
 - Big flat shadow shapes can read as black frames; keep dark areas under about half the frame.
+
+## Lessons learned (reference batch 2; details in `notes/playbook.md`)
+- Tight gaps win: a sentence-gap median of 0.16-0.26 s is the strongest pacing predictor of likes (rho -0.61). Keep the energy and speed flat to the end, and never use whispered acts.
+- The protagonist must act in the climax, the twist must reuse the rule's own wording, and the ending must resolve, never threaten the viewer.
+- Frame characters big (≥45% of frame height), draw the rule on the body, and move bodies in most shots.
+- Keep the mix lean in the low end (rho -0.79) with a flat loudness range. Use a pulsed tonal music bed, literal foley, and few booms.

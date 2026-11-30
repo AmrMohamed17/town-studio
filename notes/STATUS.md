@@ -5,7 +5,7 @@
 |---|---|---|---|---|
 | 1 | Shadow Town ("your shadow grows every time you lie") | 1:33 | 84.4% (round 7; pacing 90, story 89, sound 87, captions 91, characters 80, animation 77, environment 71) | Uploaded-ready. Final tweaks after round 7 not re-scored. Voice never checked by a human or AI end to end. |
 
-Episode 1 source files currently sit at the repo root (narration2.json, timeline.json, audio/narr2_c.wav, audio/vo.wav, public/mix.wav). Before starting episode 2, copy them into `episodes/ep01/`.
+Episode 1 source files are archived in `episodes/ep01/` (narration2.json, timeline.json, audio/narr2_c.wav, align2_c.json, vo.wav, mix.wav); the same files still sit at the repo root until episode 2 replaces them.
 
 ## Delivered
 - Episode 1 "Shadow Town": out/shadow_town_final_v8_1080x1920.mp4 (1:33, 1080x1920, -14.3 LUFS). Evaluator score 84.4% vs the viral references (pacing 90).
@@ -24,6 +24,13 @@ Python deps: faster-whisper, numpy, scipy, soundfile. TTS + analysis need a Gemi
 - Visuals: allowed to switch to free CC0 Roblox-style 3D asset packs.
 - Process: 4 analyst subagents (animation, pacing, sound, script with hook and twist) on 10 more viral references, then evaluate each new video until it passes. Spend tokens freely on the first videos, then cut usage once the process is learned.
 
-## Next steps
-- User sends 10 more viral references (500K+ views).
-- Run the 4 analyst subagents, distil a playbook, search CC0 asset packs.
+## Reference batch 2 (done)
+- 13 Instagram reels were sent; 12 were downloaded. r13 is restricted-audience and could not be downloaded.
+- The four analysts (script, pacing, animation, sound) are done. Their reports are in `notes/refs/batch02/reports/`, merged into `notes/playbook.md`.
+- agent-reach was reviewed and not installed: it is read-only, needs the user's own Instagram/Facebook login, and doesn't download video.
+
+## Next steps (episode 2; the user starts it)
+1. Engine upgrades from playbook section 5: framing presets, rule badge, pose library, overlays, inserts and signs, crowds, grading and particles, captions.
+2. Audio upgrades: the voice EQ chain, ducking, a pulsed tonal CC0 track, foley on spoken words, fewer booms; then an Achird vs Puck audition.
+3. Script from the playbook template. Candidate premises: Joke quakes, One undo, Rain houses.
+4. Bar: ≥85% and >84.4%.

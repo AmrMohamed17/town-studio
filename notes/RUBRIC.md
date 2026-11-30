@@ -8,8 +8,8 @@ specific timestamps / frames, and every point lost must come with a specific, ac
 |---|----------|--------|-----------------|
 | 1 | Hook (first 3 s) | 12 | Does line 1 state a strange town rule immediately? Does the first image grab attention? |
 | 2 | Story & twist | 18 | Clear rule, escalating mystery, planted clues, a twist that recontextualises earlier details, strong last line / loop |
-| 3 | Pacing & editing | 12 | Shot length vs references (refs: avg 0.7-3.9 s, median ~1.5-2 s), cut on clauses, no dead frames, slowdowns at the twist |
-| 4 | Narration & sound | 14 | Voice quality/energy, words per second (refs 3.3-4.3), music bed, SFX on actions, stingers, silence, mix balance, loudness |
+| 3 | Pacing & editing | 12 | Shot length vs references (refs: mean 1.1-1.5 s, 1-2 holds of 3-5 s), cuts in word gaps, sentence gaps 0.16-0.26 s, no dead frames, a hold at the reveal |
+| 4 | Narration & sound | 14 | Voice quality/energy, words per second (refs 4.0-4.5 in top reels), energy flat to the end, music bed, SFX on actions, stingers, silence, mix balance, loudness |
 | 5 | Captions | 6 | Single-word pop captions, bold white with black outline, ~70-80% down the frame, synced to speech |
 | 6 | Character design & consistency | 12 | Blocky Roblox-like look, readable expressive faces, same character recognisable across shots |
 | 7 | Animation & camera | 12 | Character motion (walk, gestures, expressions), camera moves, framing in 9:16, variety of angles |
