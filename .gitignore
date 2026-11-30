@@ -5,7 +5,7 @@ audio/batch/
 audio/vo2_raw.wav
 audio/mix_raw.wav
 audio/narr_*.wav
-audio/narr2_*.wav
+audio/narr2_[abd].wav
 audio/j_*.mp3
 *.log
 shadow-town-backup.tar.gz
