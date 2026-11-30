@@ -34,7 +34,7 @@
   {
    "role": "example",
    "sec": "A",
-   "text": "And burglars? They say sorry fifty times and walk in under the door.",
+   "text": "And burglars? They say sorry seventy times and walk in under the door.",
    "i": 5
   },
   {
@@ -58,7 +58,7 @@
   {
    "role": "life",
    "sec": "B",
-   "text": "Kids call me Pocket, because I ride to school in my big brother's shirt pocket.",
+   "text": "Kids call me Pocket. My big brother started it. I ride to school in his shirt pocket.",
    "i": 9
   },
   {
@@ -70,13 +70,13 @@
   {
    "role": "plant",
    "sec": "B",
-   "text": "And Milo has never said sorry. Not once. He says sorry is for small people.",
+   "text": "And Milo has never said sorry. Not once.",
    "i": 11
   },
   {
    "role": "plant",
    "sec": "B",
-   "text": "Not when he sat on me at the parade. Not when he ate my birthday cake. Twice.",
+   "text": "Not when he sat on me at the parade. Not when he ate my birthday cake. Twice. He says sorry is for small people.",
    "i": 12
   },
   {
@@ -112,7 +112,7 @@
   {
    "role": "escalation",
    "sec": "C",
-   "text": "The whole town ran to the bank. The only way in was the keyhole.",
+   "text": "The whole town ran to the bank. The only way in was a one-inch keyhole.",
    "i": 18
   },
   {
@@ -124,7 +124,7 @@
   {
    "role": "escalation",
    "sec": "C",
-   "text": "Mayor Grubb wouldn't say one either. So the firemen did. Ten sorries. Thirty. Fifty.",
+   "text": "Mayor Grubb wouldn't say one either. So the firemen did. Ten sorries. Forty. Seventy.",
    "i": 20
   },
   {
@@ -184,7 +184,7 @@
   {
    "role": "explain",
    "sec": "D",
-   "text": "That's why I rode in his pocket. Nobody steps on a pocket.",
+   "text": "Sorry is for small people. Small people need someone big.",
    "i": 30
   },
   {
@@ -202,13 +202,13 @@
   {
    "role": "climax",
    "sec": "E",
-   "text": "Five minutes of air. Then I'll carry you, I said.",
+   "text": "Five minutes of air. I said, No air, no pocket. I'll carry you.",
    "i": 33
   },
   {
    "role": "climax",
    "sec": "E",
-   "text": "So he said it. Seventeen years of sorry. Sorry for sitting on you. Sorry for the cake. Both times.",
+   "text": "So he said it. Seventeen years of sorry. Sorry for the cake. Both times. Sorry to the sandwich.",
    "i": 34
   },
   {
@@ -226,7 +226,7 @@
   {
    "role": "climax",
    "sec": "E",
-   "text": "One inch. The same size as me. Too weak to crawl.",
+   "text": "One inch. My size. Too weak to crawl.",
    "i": 37
   },
   {
@@ -244,7 +244,7 @@
   {
    "role": "ending",
    "sec": "E",
-   "text": "Milo still never says sorry. Not once.",
+   "text": "Milo hasn't said sorry since. Not once.",
    "i": 40
   },
   {

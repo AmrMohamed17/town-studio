@@ -27,3 +27,20 @@ Calibration with the same rubric: r01 95.0, r04 89.8, r12 88.9, t1 57.6, ep01 "S
 - New last line: "Still the biggest guy in town."
 
 The reviser estimated v2 at about 88% (biased, since it wrote the revision); round 2 has a fresh evaluator.
+
+## Round 2: v2 (`narration_v2.json`), fresh evaluator, 85.3%, PASS (just)
+Scores: Hook 91, Examples 88, Protagonist 86, Escalation 84, Twist 80, Climax 86, Ending 87, Language 88, Logic 76.
+
+**Fixes applied for v3 (`narration2.json`):**
+- A one-inch keyhole.
+- Firemen and burglars at seventy sorries.
+- "Sorry is for small people. Small people need someone big." as the recast.
+- "No air, no pocket."
+- "Sorry to the sandwich" as a payoff.
+- "My big brother started it" for the nickname.
+- "Milo hasn't said sorry since."
+- Reordered the plant lines.
+
+Estimated 88.5%, with no category under 85.
+
+Remaining weakness: the protective-brother twist is easier to guess than r01/r04's rule-wording twists.

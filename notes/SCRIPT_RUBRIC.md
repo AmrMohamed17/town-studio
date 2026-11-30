@@ -19,3 +19,11 @@ Pass: ≥85 overall, above the previous episode's script score, and no category 
 ## Calibration history
 | Script | Overall | Notes |
 |---|---|---|
+| r01 (821K) | 95.0 | anchor |
+| r04 (767K) | 89.8 | anchor |
+| r12 (1.18M) | 88.9 | anchor |
+| t1 (114K) | 57.6 | anchor (weak) |
+| ep01 Shadow Town | 49.0 | no loved one, no clock, no climax, threat ending |
+| ep02 Sorry Shrinks v1 | 77.9 | twist guessable at the vault slam |
+| ep02 Sorry Shrinks v2 | 85.3 | Milo refuses; hidden-motive twist |
+| ep02 Sorry Shrinks v3 | ~88.5 (est.) | logic and consistency polish |

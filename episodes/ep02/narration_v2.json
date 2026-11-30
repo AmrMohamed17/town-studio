@@ -1,0 +1,264 @@
+{
+ "title": "Sorry Shrinks",
+ "beats": [
+  {
+   "role": "hook",
+   "sec": "A",
+   "text": "In this town, every time you say sorry, you shrink one inch.",
+   "i": 0
+  },
+  {
+   "role": "mechanic",
+   "sec": "A",
+   "text": "You see, the inches never come back. Hit zero, and you vanish.",
+   "i": 1
+  },
+  {
+   "role": "mechanic",
+   "sec": "A",
+   "text": "So nobody says sorry. Ever.",
+   "i": 2
+  },
+  {
+   "role": "example",
+   "sec": "A",
+   "text": "Mayor Grubb has never said sorry. He's the tallest, rudest man in town.",
+   "i": 3
+  },
+  {
+   "role": "example",
+   "sec": "A",
+   "text": "Mr. Pike said sorry to his wife for forty years. She carries him in her purse.",
+   "i": 4
+  },
+  {
+   "role": "example",
+   "sec": "A",
+   "text": "And burglars? They say sorry fifty times and walk in under the door.",
+   "i": 5
+  },
+  {
+   "role": "difference",
+   "sec": "B",
+   "text": "But me? I used to say sorry for everything.",
+   "i": 6
+  },
+  {
+   "role": "difference",
+   "sec": "B",
+   "text": "Sorry to doors. Sorry to the rain. I once said sorry to a sandwich.",
+   "i": 7
+  },
+  {
+   "role": "difference",
+   "sec": "B",
+   "text": "Forty-seven sorries later, I'm three inches tall. Three more, and I'm gone.",
+   "i": 8
+  },
+  {
+   "role": "life",
+   "sec": "B",
+   "text": "Kids call me Pocket, because I ride to school in my big brother's shirt pocket.",
+   "i": 9
+  },
+  {
+   "role": "life",
+   "sec": "B",
+   "text": "Milo is seventeen and seven feet tall.",
+   "i": 10
+  },
+  {
+   "role": "plant",
+   "sec": "B",
+   "text": "And Milo has never said sorry. Not once. He says sorry is for small people.",
+   "i": 11
+  },
+  {
+   "role": "plant",
+   "sec": "B",
+   "text": "Not when he sat on me at the parade. Not when he ate my birthday cake. Twice.",
+   "i": 12
+  },
+  {
+   "role": "plant",
+   "sec": "B",
+   "text": "Being tiny is good for one thing.",
+   "i": 13
+  },
+  {
+   "role": "plant",
+   "sec": "B",
+   "text": "I crawl through keyholes when people get locked out. One coin a door.",
+   "i": 14
+  },
+  {
+   "role": "inciting",
+   "sec": "C",
+   "text": "Until one Saturday, Milo got locked in the bank vault.",
+   "i": 15
+  },
+  {
+   "role": "escalation",
+   "sec": "C",
+   "text": "The door slammed, and the time lock wouldn't open until Monday.",
+   "i": 16
+  },
+  {
+   "role": "escalation",
+   "sec": "C",
+   "text": "And the vault only had twenty minutes of air.",
+   "i": 17
+  },
+  {
+   "role": "escalation",
+   "sec": "C",
+   "text": "The whole town ran to the bank. The only way in was the keyhole.",
+   "i": 18
+  },
+  {
+   "role": "escalation",
+   "sec": "C",
+   "text": "We all yelled, Milo, just say sorry! He wouldn't. Not once.",
+   "i": 19
+  },
+  {
+   "role": "escalation",
+   "sec": "C",
+   "text": "Mayor Grubb wouldn't say one either. So the firemen did. Ten sorries. Thirty. Fifty.",
+   "i": 20
+  },
+  {
+   "role": "escalation",
+   "sec": "C",
+   "text": "They got stuck in the keyhole like corks.",
+   "i": 21
+  },
+  {
+   "role": "escalation",
+   "sec": "C",
+   "text": "Fifteen minutes left. Everyone turned and looked at me.",
+   "i": 22
+  },
+  {
+   "role": "escalation",
+   "sec": "C",
+   "text": "Two sorries would make me one inch. Three would make me nothing.",
+   "i": 23
+  },
+  {
+   "role": "escalation",
+   "sec": "C",
+   "text": "So I said it. Sorry. Two inches. Sorry. One. And I crawled in.",
+   "i": 24
+  },
+  {
+   "role": "escalation",
+   "sec": "C",
+   "text": "Milo was on the floor, breathing fast. Ten minutes left.",
+   "i": 25
+  },
+  {
+   "role": "question",
+   "sec": "D",
+   "text": "Say it, I begged. He shook his head.",
+   "i": 26
+  },
+  {
+   "role": "question",
+   "sec": "D",
+   "text": "Why would my brother rather run out of air than say one word?",
+   "i": 27
+  },
+  {
+   "role": "question",
+   "sec": "D",
+   "text": "He said, If I shrink, whose pocket do you ride in?",
+   "i": 28
+  },
+  {
+   "role": "twist",
+   "sec": "D",
+   "text": "That's when I realized. He stayed big on purpose. For me.",
+   "i": 29
+  },
+  {
+   "role": "explain",
+   "sec": "D",
+   "text": "That's why I rode in his pocket. Nobody steps on a pocket.",
+   "i": 30
+  },
+  {
+   "role": "explain",
+   "sec": "D",
+   "text": "At the parade, he wasn't sitting on me. He was hiding me.",
+   "i": 31
+  },
+  {
+   "role": "explain",
+   "sec": "D",
+   "text": "And that's why he named me Pocket. So everyone knew I was his.",
+   "i": 32
+  },
+  {
+   "role": "climax",
+   "sec": "E",
+   "text": "Five minutes of air. Then I'll carry you, I said.",
+   "i": 33
+  },
+  {
+   "role": "climax",
+   "sec": "E",
+   "text": "So he said it. Seventeen years of sorry. Sorry for sitting on you. Sorry for the cake. Both times.",
+   "i": 34
+  },
+  {
+   "role": "climax",
+   "sec": "E",
+   "text": "Sorry. Sorry. Sorry. Eighty-three times.",
+   "i": 35
+  },
+  {
+   "role": "climax",
+   "sec": "E",
+   "text": "Seven feet. Four feet. One foot. Two minutes of air.",
+   "i": 36
+  },
+  {
+   "role": "climax",
+   "sec": "E",
+   "text": "One inch. The same size as me. Too weak to crawl.",
+   "i": 37
+  },
+  {
+   "role": "climax",
+   "sec": "E",
+   "text": "So I carried him out on my back. His breath was warm on my neck.",
+   "i": 38
+  },
+  {
+   "role": "ending",
+   "sec": "E",
+   "text": "Now Mom carries us both in her purse. Like Mr. Pike.",
+   "i": 39
+  },
+  {
+   "role": "ending",
+   "sec": "E",
+   "text": "Milo still never says sorry. Not once.",
+   "i": 40
+  },
+  {
+   "role": "ending",
+   "sec": "E",
+   "text": "He's one inch tall. Still the biggest guy in town.",
+   "i": 41
+  }
+ ],
+ "styles": {
+  "A": "teenage boy telling a crazy story to his friends, fast, punchy, excited, dramatic emphasis on key words, about 190 words per minute, no breaths between sentences, keeps the energy up to the last word, amazed and funny",
+  "B": "teenage boy telling a crazy story to his friends, fast, punchy, excited, dramatic emphasis on key words, about 190 words per minute, no breaths between sentences, keeps the energy up to the last word, playful, a little embarrassed",
+  "C": "teenage boy telling a crazy story to his friends, fast, punchy, excited, dramatic emphasis on key words, about 190 words per minute, no breaths between sentences, keeps the energy up to the last word, tense, urgent",
+  "D": "teenage boy telling a crazy story to his friends, fast, punchy, excited, dramatic emphasis on key words, about 190 words per minute, no breaths between sentences, keeps the energy up to the last word, shocked, emotional but still fast",
+  "E": "teenage boy telling a crazy story to his friends, fast, punchy, excited, dramatic emphasis on key words, about 190 words per minute, no breaths between sentences, keeps the energy up to the last word, heroic, warm, proud at the end"
+ }
+}
