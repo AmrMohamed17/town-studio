@@ -422,7 +422,7 @@ export function createFilm(canvas, TL, opts = {}) {
     A.mom({ x: momAt.x, y: .01, z: momAt.z + 1.2, yaw: .2, t: T, expr: 'smile', armR: [-.35, .25], ...sh() });
     const p1 = purseOnArm('mpurse', 'mom', T);
     A.me({ x: p1.x - .06, y: p1.y + .04, z: p1.z, yaw: .4, t: T, scale: .36, expr: 'smile', headYaw: .4 }); A.milo({ x: p1.x + .06, y: p1.y + .04, z: p1.z, yaw: .1, t: T, scale: .081, expr: k > .5 ? 'smirk' : 'smile', armL: [-1.25, -.75], armR: [-1.25, -.75] });
-    F([p1.x + .02, p1.y + .1, p1.z], .3, .34, .25, .15, k, { push: .16 });
+    F([p1.x, p1.y + .06, p1.z], .3, .34, .25, 1.0, k, { push: .16 });  // from above, into the open purse
   });
   S(27, 28, { w: 7 }, 1, 'town', 'gold', ({ k, T }) => {
     A.mom({ x: momAt.x, y: .01, z: momAt.z + 1.2, yaw: .2, t: T, expr: 'happy', armR: [-1.55, .05], headPitch: .4, ...sh() });
