@@ -1,0 +1,213 @@
+{
+ "title": "One Undo (episode 3)",
+ "styles": {
+  "A": "teenage boy telling a funny story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses",
+  "B": "amused and a little embarrassed, fast-paced, minimal pauses",
+  "C": "tense and worried, close to the mic, fast-paced, keeps moving, minimal pauses",
+  "D": "emotional realization, voice full of feeling, fast-paced, keeps moving",
+  "E": "warm and proud, smiling, fast-paced, energetic, minimal pauses"
+ },
+ "build": {
+  "gap": 0.24,
+  "act_gap": 0.55,
+  "cap": 0.26,
+  "thr": -38,
+  "holds": {
+   "22": 0.6
+  }
+ },
+ "beats": [
+  {
+   "i": 0,
+   "sec": "A",
+   "role": "hook",
+   "text": "In this town, every wrist has one undo button."
+  },
+  {
+   "i": 1,
+   "sec": "A",
+   "role": "mechanic",
+   "text": "You see, press it, and the last ten seconds rewind. But it only works once."
+  },
+  {
+   "i": 2,
+   "sec": "A",
+   "role": "example",
+   "text": "Mr. Lopez used his when a car almost hit him."
+  },
+  {
+   "i": 3,
+   "sec": "A",
+   "role": "example",
+   "text": "My uncle used his on a bad haircut. He still cries about it."
+  },
+  {
+   "i": 4,
+   "sec": "A",
+   "role": "example",
+   "text": "Nobody wastes theirs on something small."
+  },
+  {
+   "i": 5,
+   "sec": "B",
+   "role": "difference",
+   "text": "But my dad? His button has been gray for nine years."
+  },
+  {
+   "i": 6,
+   "sec": "B",
+   "role": "plant",
+   "text": "When people ask what he used it on, he just smiles and says, something small."
+  },
+  {
+   "i": 7,
+   "sec": "B",
+   "role": "life",
+   "text": "So the whole town calls him Mr. Small. They call me Mini Small."
+  },
+  {
+   "i": 8,
+   "sec": "B",
+   "role": "life",
+   "text": "My button still glows bright blue. I'm saving it for something big."
+  },
+  {
+   "i": 9,
+   "sec": "B",
+   "role": "plant",
+   "text": "Dad's only weird about pools. He makes me wear floaties. I'm twelve."
+  },
+  {
+   "i": 10,
+   "sec": "C",
+   "role": "inciting",
+   "text": "Until one Saturday, a storm knocked our TV antenna loose."
+  },
+  {
+   "i": 11,
+   "sec": "C",
+   "role": "escalation",
+   "text": "Dad climbed the ladder to fix it, and I held the bottom."
+  },
+  {
+   "i": 12,
+   "sec": "C",
+   "role": "escalation",
+   "text": "The ladder started shaking. Dad yelled, don't let go!"
+  },
+  {
+   "i": 13,
+   "sec": "C",
+   "role": "escalation",
+   "text": "Then lightning hit the tree behind me, and I let go."
+  },
+  {
+   "i": 14,
+   "sec": "C",
+   "role": "escalation",
+   "text": "The ladder fell. Dad grabbed the edge of the roof, hanging by his fingers."
+  },
+  {
+   "i": 15,
+   "sec": "C",
+   "role": "escalation",
+   "text": "My button started blinking. Ten."
+  },
+  {
+   "i": 16,
+   "sec": "C",
+   "role": "escalation",
+   "text": "The neighbors ran out. Nobody pressed theirs. Not for Mr. Small. Nine. Eight."
+  },
+  {
+   "i": 17,
+   "sec": "C",
+   "role": "escalation",
+   "text": "The gutter started to bend. Seven."
+  },
+  {
+   "i": 18,
+   "sec": "C",
+   "role": "escalation",
+   "text": "It was my only undo. Six."
+  },
+  {
+   "i": 19,
+   "sec": "C",
+   "role": "question",
+   "text": "Why waste mine, like he wasted his? Five."
+  },
+  {
+   "i": 20,
+   "sec": "D",
+   "role": "escalation",
+   "text": "Then Dad looked down at me and yelled, don't! Save it! Four."
+  },
+  {
+   "i": 21,
+   "sec": "D",
+   "role": "twist",
+   "text": "I already used mine on you. Three."
+  },
+  {
+   "i": 22,
+   "sec": "D",
+   "role": "twist",
+   "text": "The day you fell in the pool. Two."
+  },
+  {
+   "i": 23,
+   "sec": "D",
+   "role": "twist",
+   "text": "That's when I realized. I was the something small."
+  },
+  {
+   "i": 24,
+   "sec": "D",
+   "role": "explain",
+   "text": "That's why the floaties. That's why he smiled when they laughed. That's why he never told me."
+  },
+  {
+   "i": 25,
+   "sec": "E",
+   "role": "climax",
+   "text": "One. I pressed my button."
+  },
+  {
+   "i": 26,
+   "sec": "E",
+   "role": "climax",
+   "text": "The rain flew back up. The ladder stood back up."
+  },
+  {
+   "i": 27,
+   "sec": "E",
+   "role": "climax",
+   "text": "The wind was shaking it again, and Dad yelled, don't let go!"
+  },
+  {
+   "i": 28,
+   "sec": "E",
+   "role": "climax",
+   "text": "This time, I didn't."
+  },
+  {
+   "i": 29,
+   "sec": "E",
+   "role": "climax",
+   "text": "I held on until Dad climbed down and hugged me."
+  },
+  {
+   "i": 30,
+   "sec": "E",
+   "role": "ending",
+   "text": "Now both our buttons are gray. The town still calls us the Smalls. We don't mind."
+  },
+  {
+   "i": 31,
+   "sec": "E",
+   "role": "ending",
+   "text": "In this town, everyone gets one undo. We used ours on each other."
+  }
+ ]
+}
