@@ -13,8 +13,11 @@ const matCache = new Map();
 export function mat(color, o = {}) {
   const k = color + JSON.stringify(o); if (!matCache.has(k)) matCache.set(k, new THREE.MeshStandardMaterial({ color, roughness: .82, metalness: 0, ...o })); return matCache.get(k);
 }
+// Look 2 (episode 3 on): set BLOCKY.round > 1 before building characters for the soft, well-rounded blocks of the top reels
+export const BLOCKY = { round: 1 };
 function box(w, h, d, m, parent, x = 0, y = 0, z = 0, r = .035) {
-  const g = r > 0 ? new RoundedBoxGeometry(w, h, d, 3, r) : new THREE.BoxGeometry(w, h, d);
+  if (BLOCKY.round !== 1 && r > 0) r = Math.min(r * BLOCKY.round, Math.min(w, h, d) * .24);
+  const g = r > 0 ? new RoundedBoxGeometry(w, h, d, BLOCKY.round > 1 ? 4 : 3, r) : new THREE.BoxGeometry(w, h, d);
   const mesh = new THREE.Mesh(g, m); mesh.position.set(x, y, z); mesh.castShadow = false; mesh.receiveShadow = true; if (parent) parent.add(mesh); return mesh;
 }
 
@@ -139,7 +142,7 @@ export function makeBlocky(spec) {
   const skinM = mat(S.skin), pantsM = mat(S.pants), shoeM = mat(S.shoes), topM = mat(S.top);
   const hips = new THREE.Group(); hips.position.y = U * 2; body.add(hips);
   const tmats = [topM, topM, topM, topM, new THREE.MeshStandardMaterial({ map: torsoTex(S.topKind, S.top, S.topOpts), roughness: .85 }), topM];
-  const torso = new THREE.Mesh(new RoundedBoxGeometry(U * 2, U * 2, U, 3, .05), tmats); torso.position.y = U; torso.receiveShadow = true;
+  const torso = new THREE.Mesh(new RoundedBoxGeometry(U * 2, U * 2, U, BLOCKY.round > 1 ? 4 : 3, Math.min(.05 * BLOCKY.round, U * .24)), tmats); torso.position.y = U; torso.receiveShadow = true;
   const spine = new THREE.Group(); hips.add(spine); spine.add(torso);
   if (S.belly) { const b = box(U * 2.1, U * 1.5, U * 1.5, topM, spine, 0, U * .85, U * .2, .16); }
   if (S.topKind === 'hoodie') box(U * 1.5, U * .55, U * .45, topM, spine, 0, U * 2.0, -U * .42, .1);
@@ -151,10 +154,12 @@ export function makeBlocky(spec) {
     const sh = new THREE.Group(); sh.position.set(sx * U * 1.5, U * 1.86, 0); spine.add(sh);
     box(U * .96, U * 1.3, U * .96, topM, sh, 0, -U * .52, 0); box(U * .9, U * .62, U * .9, S.shortSleeve ? skinM : topM, sh, 0, -U * 1.42, 0);
     box(U * .88, U * .34, U * .88, skinM, sh, 0, -U * 1.86, 0, .05);
+    if (S.cuff) box(U * .98, U * .2, U * .98, mat(S.cuff), sh, 0, -U * 1.62, 0, .04);  // a coloured cuff at the end of the sleeve (look 2)
     const grip = new THREE.Group(); grip.position.set(0, -U * 2.05, U * .2); sh.add(grip);
     arms[k] = { sh, grip, sx };
     const hip = new THREE.Group(); hip.position.set(sx * U * .5, 0, 0); hips.add(hip);
     box(U * .96, U * 1.6, U * .96, S.skirt && !S.pantsUnder ? skinM : pantsM, hip, 0, -U * .8, 0); box(U * 1.0, U * .42, U * 1.12, shoeM, hip, 0, -U * 1.79, U * .06, .04);
+    if (S.hem) box(U * 1.0, U * .2, U * 1.0, mat(S.hem), hip, 0, -U * 1.48, 0, .04);  // a coloured trouser hem above the shoe (look 2)
     legs[k] = hip;
   }
   // optional undo button on the left forearm (episode 3): spec.button = colour; state.button = colour per frame, state.buttonGlow = 0..1

@@ -25,7 +25,33 @@ const Caption: React.FC<{ words: [string, number, number][]; keywords: Record<st
   );
 };
 
-export const makeEpisode = (createFilm: any, TL: any, keywords: Record<string, string> = {}, opts: { ep1Captions?: boolean } = {}) => {
+// Look 2 captions (episode 3 on, after reference reel r13): UPPERCASE, 2-3 words at a time, the key word in yellow.
+// A chunk ends at punctuation or after 3 words; the yellow word is the chunk's last word that is not a filler word.
+if (typeof document !== 'undefined' && !(window as any).__poppins9) { (window as any).__poppins9 = 1; const h = delayRender('font9'); const ff = new FontFace('PoppinsBlack', `url(${staticFile('poppins-900.woff2')})`, { weight: '900' }); ff.load().then(() => { (document as any).fonts.add(ff); continueRender(h); }).catch(() => continueRender(h)); }
+const FILLER = new Set('a an the and or but so of to in on at by for with as is was are were be been it its it\'s i i\'m me my we our you your he his she her they them their this that these those just not no do did don\'t didn\'t has have had will would can could from up out than then when what who why how all one'.split(' '));
+const chunkWords = (words: [string, number, number][]) => {
+  const out: { w: [string, number, number][]; key: number }[] = []; let cur: [string, number, number][] = [];
+  const flush = () => { if (!cur.length) return; let key = -1; for (let i = cur.length - 1; i >= 0; i--) { const k = cur[i][0].toLowerCase().replace(/[^a-z0-9']/g, ''); if (k && !FILLER.has(k)) { key = i; break; } } out.push({ w: cur, key }); cur = []; };
+  for (const w of words) { cur.push(w); if (/[.,!?;:]$/.test(w[0]) || cur.length >= 3) flush(); }
+  flush(); return out;
+};
+const Caption2: React.FC<{ words: [string, number, number][] }> = ({ words }) => {
+  const frame = useCurrentFrame(); const { fps, width } = useVideoConfig(); const t = frame / fps;
+  const chunks = React.useMemo(() => chunkWords(words), [words]);
+  let ci = -1; for (let i = 0; i < chunks.length; i++) if (t >= chunks[i].w[0][1] - .05) ci = i;
+  if (ci < 0) return null; const c = chunks[ci], next = chunks[ci + 1];
+  const end = Math.min(c.w[c.w.length - 1][2] + .4, next ? next.w[0][1] - .05 : c.w[c.w.length - 1][2] + .6); if (t > end) return null;
+  const age = (t - (c.w[0][1] - .05)) * fps; const scale = interpolate(age, [0, 2, 4], [.85, 1.06, 1], { extrapolateRight: 'clamp' }); const s = width / 1080;
+  return (
+    <AbsoluteFill style={{ justifyContent: 'flex-start', alignItems: 'center' }}>
+      <div style={{ position: 'absolute', top: '58%', width: '86%', textAlign: 'center', fontFamily: 'PoppinsBlack', fontWeight: 900, fontSize: 78 * s, lineHeight: 1.05, letterSpacing: 1 * s, transform: `scale(${scale})`, WebkitTextStroke: `${12 * s}px #000`, paintOrder: 'stroke fill', textShadow: `0 ${5 * s}px ${10 * s}px rgba(0,0,0,.5)` }}>
+        {c.w.map((w, i) => <span key={i} style={{ color: i === c.key ? '#ffd84a' : '#ffffff' }}>{w[0].replace(/[.,!?;:"…]/g, '').toUpperCase()}{i < c.w.length - 1 ? ' ' : ''}</span>)}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const makeEpisode = (createFilm: any, TL: any, keywords: Record<string, string> = {}, opts: { ep1Captions?: boolean; look2Captions?: boolean } = {}) => {
   const WORDS: [string, number, number][] = TL.beats.flatMap((b: any) => b.words);
   const Comp: React.FC = () => {
     const frame = useCurrentFrame(); const { width, height, fps } = useVideoConfig();
@@ -39,7 +65,7 @@ export const makeEpisode = (createFilm: any, TL: any, keywords: Record<string, s
       <AbsoluteFill style={{ backgroundColor: '#000' }}>
         <canvas ref={ref} width={width} height={height} style={{ width: '100%', height: '100%' }} />
         {film.current ? <Overlays list={film.current.overlays || []} T={frame / fps} anchors={res.anchors || {}} width={width} height={height} /> : null}
-        {props.noCaptions ? null : <Caption words={WORDS} keywords={keywords} ep1={opts.ep1Captions} />}
+        {props.noCaptions ? null : opts.look2Captions ? <Caption2 words={WORDS} /> : <Caption words={WORDS} keywords={keywords} ep1={opts.ep1Captions} />}
         {props.audio ? <Audio src={staticFile(props.audio)} /> : null}
       </AbsoluteFill>
     );

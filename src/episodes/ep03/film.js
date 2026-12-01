@@ -8,7 +8,8 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
-import { makeBlocky, mat } from '../../engine/blocky.js';
+import { makeBlocky, mat, BLOCKY } from '../../engine/blocky.js';
+import { makeLook2 } from '../../engine/look2.js';
 import { makeTown, glow } from '../../engine/world.js';
 import { makeHome, makeLadder, makeCar, makeRain, makeBolt } from './sets.js';
 
@@ -27,19 +28,18 @@ const GradeShader = {
       x = mix(vec3(l), x, saturation) * tint; vec2 d = vUv - .5; x *= 1. - vignette * smoothstep(.25, .75, length(d * vec2(1., 1.4)));
       gl_FragColor = vec4(clamp(x, 0., 1.), c.a); }`,
 };
-const GRADES = {  // [contrast, saturation, vignette, tint]
-  day: [1.16, 1.14, .2, [1, 1, 1]], storm: [1.2, .92, .3, [.94, .98, 1.06]], flash: [1.08, 1.0, .25, [1.08, 1.0, .86]],
+const GRADES = {  // [contrast, saturation, vignette, tint] -- look 2: soft and pastel like the reference, a stronger vignette
+  day: [1.07, 1.06, .3, [1, 1, 1]], storm: [1.12, .9, .36, [.94, .98, 1.06]], flash: [1.04, 1.0, .32, [1.08, 1.0, .86]],
 };
 
 export function createFilm(canvas, TL, opts = {}) {
   const W = opts.width || 1080, H = opts.height || 1920;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.1; renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.outputColorSpace = THREE.SRGBColorSpace;
   const cam = new THREE.PerspectiveCamera(35, W / H, .05, 700);
-  const composer = new EffectComposer(renderer); const rpass = new RenderPass(new THREE.Scene(), cam); composer.addPass(rpass);
-  const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), .35, .55, .82); composer.addPass(bloom); composer.addPass(new OutputPass());
-  const grade = new ShaderPass(GradeShader); composer.addPass(grade); composer.setPixelRatio(1); composer.setSize(W, H);
+  // look 2 (the user's reference reel r13): soft environment light, soft shadows, ambient occlusion, depth of field, AgX
+  const LV = (typeof window !== 'undefined' && window.LOOKV) || {};  // test variants from the debug page
+  const L = makeLook2(renderer, cam, W, H, { exposure: LV.exp ?? 1.15, envIntensity: .5, toneMapping: LV.tm === 'agx' ? THREE.AgXToneMapping : LV.tm === 'aces' ? THREE.ACESFilmicToneMapping : THREE.NeutralToneMapping, ao: LV.ao ?? .7 }); const bloom = L.bloom, grade = L.grade;
 
   // ---------- sets ----------
   const town = makeTown({
@@ -47,6 +47,13 @@ export function createFilm(canvas, TL, opts = {}) {
     welcome: [['WELCOME TO', 'bold 40px Georgia, serif', '#d9efe0'], ['REWIND', 'bold 66px Georgia, serif']],
   });
   const home = makeHome(town.scene);
+  const HEMI = town.scene.children.find(o => o.isHemisphereLight);
+  // look 2 sky backgrounds: soft screen-space gradients (top -> horizon), pale and clean like the reference
+  const grad = (top, mid, bot) => { const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'); const lg = g.createLinearGradient(0, 0, 0, 256); lg.addColorStop(0, top); lg.addColorStop(.55, mid); lg.addColorStop(1, bot); g.fillStyle = lg; g.fillRect(0, 0, 4, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+  const SKYG = { gold: grad('#8fbde8', '#cfe0ee', '#ffe3c2'), morning: grad('#a9d2f2', '#dcecf6', '#fff1dc'), dusk: grad('#2e2c4e', '#5c4a6e', '#b57a78') };
+  // look 2: the sky as a flat background (the ambient-occlusion pass darkened the sky dome and clouds into brown smudges)
+  const SKY = town.scene.children.find(o => o.isMesh && o.geometry.type === 'SphereGeometry' && o.material.side === THREE.BackSide); const CLOUDS = town.scene.children.find(o => o.isGroup && o.children.length && o.children.every(c => c.isSprite));
+  { const sc = town.sun.shadow.camera; sc.left = -22; sc.right = 22; sc.top = 22; sc.bottom = -22; sc.updateProjectionMatrix(); }  // the box follows the camera: smaller = crisper shadows
   const black = new THREE.Scene(); black.background = new THREE.Color('#000');
   const SCN = { town: town.scene, black };
   const ladder = makeLadder(); town.scene.add(ladder);
@@ -60,19 +67,20 @@ export function createFilm(canvas, TL, opts = {}) {
 
   // ---------- cast (episode 1 sizes: kids .6-.66, adults .8-.86) ----------
   const BLUE = '#35b8ff', GRAY = '#8a9099';
+  BLOCKY.round = 2.6;  // look 2: well-rounded blocks
   const cast = {
-    me: makeBlocky({ skin: '#f2c9a0', hair: 'messy', hairColor: '#6a4428', top: '#e8452f', topKind: 'hoodie', pants: '#2f3550', shoes: '#f1efe9', height: .64, seed: 1, face: { freckles: 1 }, button: BLUE, floaties: 1 }),
-    dad: makeBlocky({ skin: '#e8b890', hair: 'short', hairColor: '#4a3020', top: '#3a6fb0', topKind: 'coat', pants: '#3a3a44', shoes: '#3a2a20', height: .86, seed: 2, face: { mustache: '#4a3020' }, button: GRAY }),
-    woman: makeBlocky({ skin: '#e9b98f', hair: 'long', hairColor: '#a8482c', top: '#4f9a8a', topKind: 'cardigan', pants: '#3a3a44', shoes: '#22222a', height: .82, seed: 7, skirt: '#2f4a5a', pantsUnder: 1, face: { lashes: 1 }, button: BLUE }),
-    man: makeBlocky({ skin: '#d9a57a', hair: 'short', hairColor: '#3a2a20', top: '#c8a04a', topKind: 'coat', pants: '#3a4a3a', shoes: '#3a2a20', height: .86, seed: 8, button: BLUE }),
-    lady: makeBlocky({ skin: '#f0c8a8', hair: 'bob', hairColor: '#2c2320', top: '#d86a9a', topKind: 'cardigan', pants: '#4a5a7a', shoes: '#f1efe9', height: .8, seed: 20, face: { lashes: 1, blush: 1 }, button: BLUE }),
-    guy: makeBlocky({ skin: '#c98d62', hair: 'cap', hairColor: '#e8843a', top: '#6ab0d8', topKind: 'tee', pants: '#2f3550', shoes: '#f1efe9', height: .84, seed: 21, shortSleeve: 1, button: BLUE }),
-    grey: makeBlocky({ skin: '#e8c4a4', hair: 'old', hairColor: '#d9d9d9', top: '#8a6a4a', topKind: 'coat', topOpts: { scarf: '#b8463a' }, pants: '#4a4a52', shoes: '#3a2a20', height: .8, seed: 6, face: { wrinkles: 1, glasses: 1, brow: '#d9d9d9' }, button: BLUE }),
-    lopez: makeBlocky({ skin: '#c98d62', hair: 'short', hairColor: '#1c1a1a', top: '#f2c230', topKind: 'coat', pants: '#3a3a44', shoes: '#22222a', height: .86, seed: 11, face: { mustache: '#1c1a1a' }, button: BLUE }),
-    uncle: makeBlocky({ skin: '#f0c0a0', hair: 'bob', hairColor: '#ffd23a', top: '#8a5a9a', topKind: 'tee', pants: '#3a4a3a', shoes: '#22222a', height: .86, seed: 12, face: { mustache: '#8a5a2a' }, button: GRAY }),
-    kidA: makeBlocky({ skin: '#f2d2b0', hair: 'pigtails', hairColor: '#e8c65a', top: '#ff8a9a', topKind: 'tee', pants: '#8a5a9a', shoes: '#f1efe9', height: .6, seed: 22, skirt: '#8a5a9a', shortSleeve: 1, face: { lashes: 1 }, button: BLUE }),
-    kidB: makeBlocky({ skin: '#c98d62', hair: 'short', hairColor: '#1c1a1a', top: '#2fae6a', topKind: 'tee', topOpts: { stripe: '#f3f0e6' }, pants: '#3a3a44', shoes: '#f1efe9', height: .6, seed: 23, shortSleeve: 1, button: BLUE }),
-    kidC: makeBlocky({ skin: '#e9b98f', hair: 'cap', hairColor: '#3f6fa8', top: '#f2c230', topKind: 'hoodie', pants: '#6a6a72', shoes: '#22222a', height: .62, seed: 24, button: BLUE }),
+    me: makeBlocky({ skin: '#f2c9a0', hair: 'messy', hairColor: '#6a4428', top: '#e8452f', topKind: 'hoodie', pants: '#2f3550', shoes: '#f1efe9', height: .64, seed: 1, face: { freckles: 1 }, button: BLUE, floaties: 1, cuff: '#b8302a', hem: '#1f2440' }),
+    dad: makeBlocky({ skin: '#e8b890', hair: 'short', hairColor: '#4a3020', top: '#3a6fb0', topKind: 'coat', pants: '#3a3a44', shoes: '#3a2a20', height: .86, seed: 2, face: { mustache: '#4a3020' }, button: GRAY, cuff: '#2a5288', hem: '#2a2a34' }),
+    woman: makeBlocky({ skin: '#e9b98f', hair: 'long', hairColor: '#a8482c', top: '#4f9a8a', topKind: 'cardigan', pants: '#3a3a44', shoes: '#22222a', height: .82, seed: 7, skirt: '#2f4a5a', pantsUnder: 1, face: { lashes: 1 }, button: BLUE, cuff: '#3a7a6a' }),
+    man: makeBlocky({ skin: '#d9a57a', hair: 'short', hairColor: '#3a2a20', top: '#c8a04a', topKind: 'coat', pants: '#3a4a3a', shoes: '#3a2a20', height: .86, seed: 8, button: BLUE, cuff: '#a8823a', hem: '#2a3a2a' }),
+    lady: makeBlocky({ skin: '#f0c8a8', hair: 'bob', hairColor: '#2c2320', top: '#d86a9a', topKind: 'cardigan', pants: '#4a5a7a', shoes: '#f1efe9', height: .8, seed: 20, face: { lashes: 1, blush: 1 }, button: BLUE, cuff: '#b84a7a', hem: '#3a4a6a' }),
+    guy: makeBlocky({ skin: '#c98d62', hair: 'cap', hairColor: '#e8843a', top: '#6ab0d8', topKind: 'tee', pants: '#2f3550', shoes: '#f1efe9', height: .84, seed: 21, shortSleeve: 1, button: BLUE, cuff: '#4a90b8', hem: '#1f2540' }),
+    grey: makeBlocky({ skin: '#e8c4a4', hair: 'old', hairColor: '#d9d9d9', top: '#8a6a4a', topKind: 'coat', topOpts: { scarf: '#b8463a' }, pants: '#4a4a52', shoes: '#3a2a20', height: .8, seed: 6, face: { wrinkles: 1, glasses: 1, brow: '#d9d9d9' }, button: BLUE, cuff: '#6a4a30', hem: '#3a3a42' }),
+    lopez: makeBlocky({ skin: '#c98d62', hair: 'short', hairColor: '#1c1a1a', top: '#f2c230', topKind: 'coat', pants: '#3a3a44', shoes: '#22222a', height: .86, seed: 11, face: { mustache: '#1c1a1a' }, button: BLUE, cuff: '#d0a020', hem: '#2a2a34' }),
+    uncle: makeBlocky({ skin: '#f0c0a0', hair: 'bob', hairColor: '#ffd23a', top: '#8a5a9a', topKind: 'tee', pants: '#3a4a3a', shoes: '#22222a', height: .86, seed: 12, face: { mustache: '#8a5a2a' }, button: GRAY, cuff: '#6a3a7a', hem: '#2a3a2a' }),
+    kidA: makeBlocky({ skin: '#f2d2b0', hair: 'pigtails', hairColor: '#e8c65a', top: '#ff8a9a', topKind: 'tee', pants: '#8a5a9a', shoes: '#f1efe9', height: .6, seed: 22, skirt: '#8a5a9a', shortSleeve: 1, face: { lashes: 1 }, button: BLUE, cuff: '#e86a7a', hem: '#6a3a7a' }),
+    kidB: makeBlocky({ skin: '#c98d62', hair: 'short', hairColor: '#1c1a1a', top: '#2fae6a', topKind: 'tee', topOpts: { stripe: '#f3f0e6' }, pants: '#3a3a44', shoes: '#f1efe9', height: .6, seed: 23, shortSleeve: 1, button: BLUE, cuff: '#1f8a4a', hem: '#2a2a34' }),
+    kidC: makeBlocky({ skin: '#e9b98f', hair: 'cap', hairColor: '#3f6fa8', top: '#f2c230', topKind: 'hoodie', pants: '#6a6a72', shoes: '#22222a', height: .62, seed: 24, button: BLUE, cuff: '#d0a020', hem: '#4a4a52' }),
   };
   // full-screen wash in front of the camera: white lightning flash, blue rewind tint, warm flashback tint
   const wash = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false })); wash.renderOrder = 99;
@@ -93,7 +101,7 @@ export function createFilm(canvas, TL, opts = {}) {
   const at = (b0, f, a, z) => (typeof f === 'object' ? (f.w <= 0 ? a - .03 : (BE[b0].words[f.w - 1][2] + BE[b0].words[f.w][1]) / 2 - .02) : f === 0 ? a - .03 : f === 1 ? z - .03 : lerp(a, z, f));
   const S = (b0, b1, f0, f1, set, mode, fn, meta = {}) => { const a = bt(b0), z = bt(b1); shots.push({ t0: at(b0, f0, a, z), t1: at(b0, f1, a, z), set, mode, fn, allow: meta.allow || [], look: meta.look || (mode === 'dusk' ? 'storm' : 'day') }); };
   const state = {}; const A = {}; for (const k of Object.keys(cast)) A[k] = (st) => { state[k] = st; cast[k].apply(st); return cast[k]; };
-  const ASP = W / H; let CT = 0; const FOC = new THREE.Vector3();  // FOC: what the camera looks at (the sun's shadow box follows it)
+  const ASP = W / H; let CT = 0; const FOC = new THREE.Vector3(); let FD = 5;  // FD: camera-to-subject distance (depth of field focus)  // FOC: what the camera looks at (the sun's shadow box follows it)
   const F = (c, w, h, yaw, pitch, k, o = {}) => {
     const fov = o.fov || 40, th = Math.tan(fov * PI / 360), tw = th * ASP; const e = ease(k);
     let dist = Math.max(w / (2 * tw), h / (2 * th)) * (o.pad || 1.06) * (1 - (o.push ?? .08) * e);
@@ -101,9 +109,9 @@ export function createFilm(canvas, TL, opts = {}) {
     cam.position.set(c[0] + Math.sin(y) * Math.cos(p) * dist, Math.max(.12, c[1] + Math.sin(p) * dist), c[2] + Math.cos(y) * Math.cos(p) * dist);
     if (!o.still) { const D = dist * .012; cam.position.x += Math.sin(CT * .9 + 1) * D; cam.position.y += Math.sin(CT * .73 + 2) * D * .7; }
     if (o.shake) { cam.position.x += Math.sin(CT * 31) * .014 * o.shake; cam.position.y += Math.sin(CT * 37 + 1) * .014 * o.shake; }
-    cam.up.set(0, 1, 0); cam.lookAt(c[0], c[1], c[2]); cam.fov = fov; cam.updateProjectionMatrix(); FOC.set(c[0], 0, c[2]);
+    cam.up.set(0, 1, 0); cam.lookAt(c[0], c[1], c[2]); cam.fov = fov; cam.updateProjectionMatrix(); FOC.set(c[0], 0, c[2]); FD = cam.position.distanceTo(new THREE.Vector3(c[0], c[1], c[2]));
   };
-  const C = (p0, l0, p1, l1, k, fov = 40) => { const e = ease(k); cam.position.set(lerp(p0[0], p1[0], e), lerp(p0[1], p1[1], e), lerp(p0[2], p1[2], e)); cam.up.set(0, 1, 0); const lx = lerp(l0[0], l1[0], e), ly = lerp(l0[1], l1[1], e), lz = lerp(l0[2], l1[2], e); cam.lookAt(lx, ly, lz); cam.fov = fov; cam.updateProjectionMatrix(); FOC.set(lx, 0, lz); };
+  const C = (p0, l0, p1, l1, k, fov = 40) => { const e = ease(k); cam.position.set(lerp(p0[0], p1[0], e), lerp(p0[1], p1[1], e), lerp(p0[2], p1[2], e)); cam.up.set(0, 1, 0); const lx = lerp(l0[0], l1[0], e), ly = lerp(l0[1], l1[1], e), lz = lerp(l0[2], l1[2], e); cam.lookAt(lx, ly, lz); cam.fov = fov; cam.updateProjectionMatrix(); FOC.set(lx, 0, lz); FD = cam.position.distanceTo(new THREE.Vector3(lx, ly, lz)); };
   const put = (name, x, y, z) => { const o = extras[name]; o.visible = true; o.position.set(x, y, z); return o; };
   const gripOf = (who, side = 'R') => { const v = new THREE.Vector3(); cast[who].arms[side].grip.getWorldPosition(v); return v; };
   // rewind: the story clock runs forward until kp, then backwards (speed x) -- the undo
@@ -114,7 +122,7 @@ export function createFilm(canvas, TL, opts = {}) {
   const SIDE = 4.4, Y0 = .05;
   // poses
   const PRESS = { armL: [-1.45, -.45], armR: [-1.35, -.75] };       // right hand on the left wrist
-  const SHOW = { armL: [-1.15, -.4] };                               // left arm forward at chest height, the wrist band in view, the face free
+  const SHOW = { armL: [-.95, .28] };                                  // left arm forward at chest height, the wrist band in view, the face free
   const POINT = { armR: [-1.6, .1] }, CROSS = { armL: [-1.25, -.75], armR: [-1.25, -.75] }, HANG = { armL: [-3.05, .08], armR: [-3.05, .08] };
   const laugh = (T, x = 0) => ({ expr: 'laugh', armR: [-1.6 + Math.sin(T * 9 + x) * .15, .1], lean: .08 + Math.abs(Math.sin(T * 7 + x)) * .08 });
 
@@ -134,13 +142,13 @@ export function createFilm(canvas, TL, opts = {}) {
   // ===== A =====
   // 0 "In this town, every wrist has one undo button."
   S(0, 1, 0, { w: 3 }, 'town', 'gold', ({ k, T }) => {
-    F([SIDE - .3, 1.0, -9.6], 3.6, 3.6, -.45, .2, k, { push: .12 });
+    C([10, 15, 2], [1.5, 0, -12], [8.5, 12.5, -.5], [1.5, 0, -13], k, 50);  // high over the rooftops, like the reference's opening
     A.woman({ x: SIDE, y: Y0, z: -8.0 - k * .9, yaw: PI, walk: 1, t: T, buttonGlow: 1.4 }); A.man({ x: SIDE + .9, y: Y0, z: -11.4 + k * .9, yaw: 0, walk: 1, t: T, buttonGlow: 1.4 });
     A.lady({ x: SIDE - 1.7, y: .01, z: -12.2 + k * 1.2, yaw: 0, walk: 1, t: T, buttonGlow: 1.4 }); A.kidA({ x: SIDE - .9, y: .01, z: -7.2, yaw: -.4, t: T, expr: 'happy', ...SHOW, buttonGlow: 1.6 });
   });
   S(0, 1, { w: 3 }, 1, 'town', 'gold', ({ k, T }) => {
     A.woman({ x: SIDE, y: Y0, z: -9.0, yaw: -.6, t: T, expr: 'smile', ...SHOW, headPitch: .35, buttonGlow: 1.6 });
-    const b = cast.woman.anchor('handL'); F([b.x, b.y + .12, b.z], 1.0, 1.1, -.35, .02, k, { push: .12 });  // her raised wrist and her face
+    const f = cast.woman.anchor('face'); F([f.x, f.y - .3, f.z], 1.35, 1.25, -.45, 0, k, { push: .1 });  // eye level, waist up: her face and the band
   });
   // 1 "You see, press it, and the last ten seconds rewind. But it only works once."
   const k1 = { x: SIDE - .5, z: -11.5 }, tPress1 = wt(1, 2);
@@ -149,50 +157,50 @@ export function createFilm(canvas, TL, opts = {}) {
     const drop = clamp((sT - (a + .25)) / .35), back = rewinding(k, kp);
     A.kidA({ x: k1.x, y: Y0, z: k1.z, yaw: .5, t: T, expr: back ? 'shock' : drop > .9 ? 'sad' : 'happy', ...(T > tPress1 - .05 ? PRESS : { armR: [-1.1, .15] }), buttonGlow: back ? 2 : 1.3 });
     const h = gripOf('kidA'); put('cone', lerp(h.x, h.x + .25, drop), lerp(h.y + .08, .12, drop * drop), lerp(h.z, h.z + .1, drop)).rotation.z = drop * 1.4;
-    F([k1.x + .1, .75, k1.z], 1.7, 1.75, .5, .1, k, { push: .1 }); blueWash(back);
+    F([k1.x + .1, .78, k1.z], 1.35, 1.6, .5, .04, k, { push: .1 }); blueWash(back);  // the kid's eye level
   });
   S(1, 2, { w: 10 }, 1, 'town', 'gold', ({ k, T }) => {
     A.kidA({ x: k1.x, y: Y0, z: k1.z, yaw: .5, t: T, expr: 'worried', ...SHOW, armR: [-1.1, .15], headPitch: .4, button: GRAY });
     const h = gripOf('kidA'); put('cone', h.x, h.y + .08, h.z);
-    const b = cast.kidA.anchor('handL'); F([b.x, b.y + .05, b.z], .85, .95, .45, .05, k, { push: .12 });
+    const f = cast.kidA.anchor('face'); F([f.x, f.y - .25, f.z], 1.0, 1.0, .5, 0, k, { push: .12 });
   });
   // 2 "Mr. Lopez used his when a car almost hit him."
   const tPress2 = wt(2, 7) - .1;
   S(2, 3, 0, 1, 'town', 'gold', ({ k, T, d }) => {
     const a = BE[2].start, kp = clamp((tPress2 - a) / d), st = rw(k, kp, 1.4), back = rewinding(k, kp);
-    const step = clamp(st / .45); A.lopez({ x: lerp(SIDE - .2, 2.4, ease(step)), y: lerp(Y0, .01, step), z: -16, yaw: -PI / 2, walk: step < 1 && step > 0 ? 1 : 0, t: T, expr: st > .5 ? 'shock' : 'neutral', ...(T > tPress2 ? PRESS : {}), button: T > tPress2 + .5 ? GRAY : BLUE, buttonGlow: back ? 2 : 1.3 });
-    const c = put('car', 1.7, 0, lerp(-31, -19.2, ease(st / kp || 0)));  // stops just short of him: 'almost hit' c.rotation.y = 0;
-    F([2.4, 1.2, -17.5], 7.0, 3.8, -PI / 2 + .35, .12, k, { push: .06 }); blueWash(back);
+    const step = clamp(st / .45); A.lopez({ x: lerp(SIDE - .2, 2.4, ease(step)), y: lerp(Y0, .01, step), z: -11.5, yaw: -PI / 2, walk: step < 1 && step > 0 ? 1 : 0, t: T, expr: st > .5 ? 'shock' : 'neutral', ...(T > tPress2 ? PRESS : {}), button: T > tPress2 + .5 ? GRAY : BLUE, buttonGlow: back ? 2 : 1.3 });
+    const c = put('car', 1.7, 0, lerp(-27, -14.7, ease(st / kp || 0)));  // stops just short of him: 'almost hit' c.rotation.y = 0;
+    C([6.0, 1.75, -7.7], [2.2, .9, -14.5], [5.8, 1.7, -8.1], [2.2, .9, -14.5], k, 46);  // between two street lamps (z -5.7 and -17.2) blueWash(back);  // behind him on the sidewalk, the car coming at us
   });
   // 3 "My uncle used his on a bad haircut. He still cries about it."
   S(3, 4, 0, 1, 'town', 'gold', ({ k, T }) => {
     const late = T > wt(3, 8);
     A.uncle({ x: -SIDE, y: Y0, z: -20, yaw: .45, t: T, expr: late ? 'cry' : 'sad', ...SHOW, headPitch: late ? -.1 : .3, button: GRAY });
     A.guy({ x: -SIDE - 1.1, y: Y0, z: -21.4 + k * .9, yaw: 0, walk: 1, t: T, expr: 'smirk', headYaw: -.5 });
-    F([-SIDE + .1, 1.3, -20], 1.5, 1.7, .45, .05, k, { push: .14 });
+    const f = cast.uncle.anchor('face'); F([f.x, f.y - .32, f.z], 1.3, 1.3, .45, 0, k, { push: .12 });  // eye level, waist up
   });
   // 4 "Nobody wastes theirs on something small."
   S(4, 5, 0, 1, 'town', 'gold', ({ k, T }) => {
     A.kidB({ x: SIDE - .4, y: Y0, z: -24, yaw: .3, t: T, expr: 'sad', ...SHOW, headPitch: .4, headYaw: Math.sin(T * 6) * .3 }); put('cone2', SIDE - .1, .06, -23.6).rotation.z = 1.5;
-    A.lady({ x: SIDE + .7, y: Y0, z: -25.5 + k * 1.2, yaw: 0, walk: 1, t: T }); A.grey({ x: SIDE - 1.6, y: .01, z: -22.2 - k, yaw: PI, walk: .6, t: T });
-    F([SIDE - .3, .8, -24], 2.2, 2.0, .35, .12, k, { push: .12 });
+    A.lady({ x: SIDE + 1.05, y: Y0, z: -25.5 + k * 1.2, yaw: 0, walk: 1, t: T }); A.grey({ x: SIDE - 1.6, y: .01, z: -22.2 - k, yaw: PI, walk: .6, t: T });
+    F([SIDE - .3, .8, -24], 1.7, 1.75, .35, .06, k, { push: .12 });
   });
   // ===== B (the yard, a sunny day) =====
   const DAD0 = { x: -7.4, z: 44.4 };
   S(5, 6, 0, { w: 3 }, 'town', 'gold', ({ k, T }) => {
     A.dad({ x: DAD0.x, z: DAD0.z, yaw: PI / 2 + .2, t: T, expr: 'happy', armR: [-2.7 + Math.sin(T * 8) * .25, .4] });
-    F([-8.2, 2.0, 45.0], 5.2, 4.6, PI / 2 + .3, .1, k, { push: .1 });  // Dad in front of the house
+    F([-7.7, 1.55, 44.7], 3.0, 3.2, PI / 2 + .3, .04, k, { push: .1 });  // Dad in front of the house, eye level
   });
   S(5, 6, { w: 3 }, 1, 'town', 'gold', ({ k, T }) => {
     A.dad({ x: DAD0.x, z: DAD0.z, yaw: PI / 2 + .2, t: T, expr: 'smile', ...SHOW, headPitch: .35, button: GRAY });
-    const b = cast.dad.anchor('handL'); F([b.x, b.y + .15, b.z], 1.15, 1.25, PI / 2 + .35, .03, k, { push: .12 });
+    const f = cast.dad.anchor('face'); F([f.x, f.y - .32, f.z], 1.3, 1.3, PI / 2 + .3, 0, k, { push: .12 });
   });
   // 6 "When people ask what he used it on, he just smiles and says, something small."
   S(6, 7, 0, 1, 'town', 'gold', ({ k, T }) => {
     const late = T > wt(6, 8);
     A.man({ x: -4.5, y: Y0, z: 45.9, yaw: -PI / 2 - .25, t: T, expr: 'talk', talking: !late && spk(T), ...POINT });
     A.dad({ x: -6.0, z: 45.2, yaw: PI / 2 + .3, t: T, expr: late ? 'smile' : 'neutral', talking: late && spk(T), armR: late ? [-1.5, .35] : null, armL: [-.3, .1] });
-    F([-5.3, 1.25, 45.5], 2.5, 2.3, PI + .25, .06, k, { push: .1 });  // side two-shot from the street
+    F([-5.25, 1.45, 45.55], 2.3, 1.9, PI + .25, 0, k, { push: .1 });  // side two-shot at eye level
   });
   // 7 "So the whole town calls him Mr. Small. They call me Mini Small."
   S(7, 8, 0, { w: 8 }, 'town', 'gold', ({ k, T }) => {
@@ -271,7 +279,7 @@ export function createFilm(canvas, TL, opts = {}) {
     F([GUT.x + .25, 2.7, GUT.z], 1.8, 2.3, PI / 2 + .4, -.18, k, { push: .1 });  // from below: hanging by his fingers
   });
   // 15 "My button started blinking. Ten."
-  const MEY = { x: -7.0, z: 47.65 };  // where I stand under Dad (clear of the fallen ladder)
+  const MEY = { x: -7.0, z: 47.8 };  // where I stand under Dad (clear of the fallen ladder)
   S(15, 16, 0, 1, 'town', 'dusk', ({ k, T }) => { storm(T); ladderAt(-1.47); hangDad(T);
     A.me({ x: MEY.x, z: MEY.z, yaw: PI / 2 + .3, t: T, expr: 'scared', ...SHOW, headPitch: .4, buttonGlow: blink(T), noBlink: 1 });
     const b = cast.me.anchor('handL'); F([b.x, b.y + .08, b.z], .85, .95, PI / 2 + .45, .03, k, { push: .14 });
@@ -412,7 +420,10 @@ export function createFilm(canvas, TL, opts = {}) {
     for (const k of Object.keys(state)) delete state[k];
     for (const o of Object.values(extras)) o.visible = false;
     town.mayorShadow.visible = false; town.key.intensity = 0; home.bend.rotation.x = 0; home.ant.rotation.z = 0; RAIN = 0;
-    const m = town.setMode(s.mode, [0, 0, -20]); renderer.toneMappingExposure = 1.1 * m.exp;
+    const m = town.setMode(s.mode, [0, 0, -20]); renderer.toneMappingExposure = (LV.exp ?? 1.05) * m.exp;
+    // look 2: the environment light now does the soft fill, so the town's own hemisphere light is turned down (it made everything milky)
+    HEMI.intensity = m.hemi[2] * (LV.hemi ?? .5); town.sun.intensity = m.sun[1] * (LV.sun ?? 1.0);
+    if (SKY) SKY.visible = false; if (CLOUDS) CLOUDS.visible = false; town.scene.background = SKYG[s.mode] || SKYG.gold;
     for (const c of Object.values(cast)) c.faceDim = s.mode === 'dusk' ? .62 : 1;  // the storm is dark: unlit faces must follow
     washOp = 0; CT = T; const t = T - s.t0, d = s.t1 - s.t0; s.fn({ t, d, k: clamp(t / d), T });
     // the sun and its shadow box follow what the camera looks at (episode 1 only lit the middle of Main Street)
@@ -423,9 +434,10 @@ export function createFilm(canvas, TL, opts = {}) {
     const MOTE = { gold: ['#ffe2a8', .06, .7], morning: ['#fff6e0', .05, .55], dusk: ['#cfe0ff', .03, .25] }[s.mode];
     if (washOp > 0) { if (wash.parent !== scene) scene.add(wash); wash.visible = true; wash.material.color.set(washCol); wash.material.opacity = washOp; const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion); wash.position.copy(cam.position).addScaledVector(fwd, Math.max(.06, cam.near * 1.5)); wash.quaternion.copy(cam.quaternion); } else wash.visible = false;
     if (MOTE) updateMotes(T, scene, ...MOTE); else motes.visible = false;
-    const BL = s.mode === 'dusk' ? [.32, .45, 1.3] : [.22, .45, 1.05];  // storm threshold above face whites and windows: only the wrist bands glow bloom.strength = BL[0]; bloom.radius = BL[1]; bloom.threshold = BL[2];
-    const G = GRADES[s.look] || GRADES.day; grade.uniforms.contrast.value = G[0]; grade.uniforms.saturation.value = G[1]; grade.uniforms.vignette.value = G[2]; grade.uniforms.tint.value.set(...G[3]);
-    rpass.scene = scene; composer.render();
+    const BL = s.mode === 'dusk' ? [.3, .45, 1.3] : [.15, .45, 1.1]; bloom.strength = BL[0]; bloom.radius = BL[1]; bloom.threshold = BL[2];  // only the wrist bands glow
+    const G = GRADES[s.look] || GRADES.day; L.gradeSet(G[0], G[1], G[2], G[3]);
+    if (typeof window !== 'undefined' && window.NO_DRAW) return { shot: shots.indexOf(s), anchors: {} };  // tools/overlap.cjs only needs positions
+    L.setScene(scene, (s.mode === 'dusk' ? .5 : 1) * (LV.env ?? .5)); L.focus(FD, FD > 12 ? .0006 : .0018); L.render();
     return { shot: shots.indexOf(s), anchors: {} };
   };
   // for tools/overlap.cjs: every body that must not pass through another (the cast and the ladder)

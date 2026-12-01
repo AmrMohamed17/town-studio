@@ -9,6 +9,7 @@ const { chromium } = require('playwright'); const serve = require('./serve.cjs')
   const root = path.resolve(__dirname, '..'); const { server, port } = await serve(root);
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const p = await b.newPage(); p.on('pageerror', e => console.log('[err]', e.message));
+  await p.addInitScript(() => { window.NO_DRAW = true; });  // films that support it skip drawing: only positions are needed
   await p.goto(`http://127.0.0.1:${port}/debug.html?w=60&ep=${ep}`); await p.waitForFunction('window.ready', null, { timeout: 120000 });
   const res = await p.evaluate(async ({ step, tol }) => {
     const THREE = await import('three'); const film = window.film, fps = window.TL.fps, out = [];

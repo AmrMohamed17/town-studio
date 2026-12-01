@@ -21,7 +21,7 @@ const KEYWORDS02: Record<string, string> = { sorry: '#ffd23a', sorries: '#ffd23a
 const Ep02v1 = makeEpisode(createEp02, TL2, KEYWORDS02);  // first ep02 build (rejected by the user, kept for reference)
 const Ep02b = makeEpisode(createEp02b, TL2b, {}, { ep1Captions: true });  // second build (ElevenLabs voice, macro framing; rejected)
 const Ep02 = makeEpisode(createEp02c, TL2c, {}, { ep1Captions: true });
-const Ep03 = makeEpisode(createEp03, TL3, {}, { ep1Captions: true });  // episode 3, One Undo (current)  // ep02 on the episode 1 recipe (Gemini Puck, ep1 music and SFX, ep1 framing)
+const Ep03 = makeEpisode(createEp03, TL3, {}, { look2Captions: true });  // episode 3, One Undo (current)  // ep02 on the episode 1 recipe (Gemini Puck, ep1 music and SFX, ep1 framing)
 const d = (tl: any) => Math.ceil(tl.duration * 30);
 export const Root: React.FC = () => (
   <>

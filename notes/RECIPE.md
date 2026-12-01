@@ -298,6 +298,64 @@ node tools/overlap.cjs ep03 0.1 0.02
 3. `tools/overlap.cjs`: no overlaps.
 4. Frames of any shot you changed.
 
+## 3c. Look 2: the soft studio look of the top reels (from episode 3; the user's reference reel r13)
+
+The analysis is in `notes/refs/r13_look.md`. Episode 3 is the template; copy these pieces into every new episode.
+
+**1. Renderer:** `makeLook2(renderer, cam, W, H, { exposure, envIntensity, toneMapping, ao })` from `src/engine/look2.js`.
+
+The passes, in order:
+
+| Pass | Settings | What it gives |
+|---|---|---|
+| RenderPass | | the scene |
+| GTAO | radius .45, blend .7 | soft contact shading |
+| Bokeh | focus set per frame, aperture .0018 for close shots, .0006 past 12 m | the subject sharp, the background soft |
+| Bloom | .15 / .45 / 1.1 by day; .3 / .45 / 1.3 in the storm | a mild glow |
+| OutputPass | | |
+| Grade | contrast 1.07, saturation 1.06, vignette .3 | |
+
+- **Environment light:** a RoomEnvironment through PMREM becomes `scene.environment`: intensity .5 by day, .25 in the storm.
+- **Shadows:** VSM, radius 7, map 2048, shadow box ±22 m following the camera.
+- **Tone mapping:** Neutral. AgX and ACES were tested and looked grey and washed out.
+- **Per shot:** `L.setScene(scene, env)`, `L.focus(FD)` (FD is the camera-to-subject distance, which `F()` and `C()` now record), `L.gradeSet(...)`, then `L.render()`.
+
+**2. Old lights turned down.** The town's hemisphere light runs at 0.5× its old value, because the environment light now does the fill. At full strength everything went milky.
+
+**3. Sky.** Draw the sky as a flat screen-space gradient (`scene.background`), and hide the sky dome and the cloud sprites. The ambient-occlusion pass turned the dome and clouds into brown smudges. Gradients:
+- day `#8fbde8` → `#cfe0ee` → `#ffe3c2`;
+- morning `#a9d2f2` → `#dcecf6` → `#fff1dc`;
+- storm `#2e2c4e` → `#5c4a6e` → `#b57a78`.
+
+**4. Characters:**
+- Set `BLOCKY.round = 2.6` before building the cast: rounded blocks, capped at 24% of the smallest side.
+- Give every character `cuff` (a slightly darker or contrasting colour) and `hem`.
+- Faces stay unlit drawn faces; in dark scenes use `faceDim` (section 3b).
+
+**5. Framing (like the reference):**
+- Mostly medium shots at eye level: centre on `cast.X.anchor('face')` minus .3 m, w about 1.3, pitch 0.
+- Two-shots at eye level: w about 2.3.
+- One high establishing shot over the rooftops to open a place, e.g. `C([10,15,2], [1.5,0,-12], …, 50)`.
+- Wide shots only for action that needs the space (the car, the ladder falling).
+- Check what is between the camera and the subject: street lamps stand at x ±3.9, z = 17.3, 5.8, -5.7, -17.2, -28.7; benches, mailboxes, trees.
+
+**6. Poses:** show a wrist with `SHOW = { armL: [-.95, .28] }` (forward and down, slightly out). A horizontal "wing" arm and an arm across the face both looked wrong.
+
+**7. Captions:**
+- `makeEpisode(createFilm, TL, {}, { look2Captions: true })`.
+- UPPERCASE, Poppins 900 at 78 px (1080 wide), a 12 px black outline, top at 58%.
+- Chunks break at punctuation or after 3 words.
+- The yellow word (`#ffd84a`) is the chunk's last word that is not a filler word.
+
+**8. Speed:**
+- Look 2 costs about 3× per frame on the cloud machine.
+- `tools/overlap.cjs` sets `window.NO_DRAW`, so the film returns before drawing. The full check takes about 5 s instead of 10+ minutes; keep that early return in new films.
+
+**9. Test new looks side by side before committing to one.**
+- The film reads `window.LOOKV` (tone mapping, exposure, hemi, env, sun, ao).
+- A small Playwright script renders the same frames with each variant and stacks them; use `node tools/look_variants.cjs ep03 '[{"tm":"neutral"},{"tm":"agx"}]' 4.0,8.4`.
+- Pick the variant by eye.
+
 ## 4. Sound: episode 1's mix recipe
 
 Copy the previous episode's mix script (`audio/mix_ep02c.py`, itself built from episode 1's `audio/mix.py`) to `audio/mix_epNN.py` and rewrite only the cue sheet. First export the shot list:
