@@ -1,5 +1,5 @@
 # Episode 2 mix on the episode 1 recipe (audio/mix.py): same instruments, levels, ducking and twist drop; cues for this story.
-# usage: python audio/mix_ep02c.py -> audio/mix_raw.wav ; then audio/norm.sh audio/mix_raw.wav public/ep02c_mix.wav
+# usage: python audio/mix_ep02c.py -> audio/mix_raw.wav  (NOMUSIC=1 leaves the music out) ; then audio/norm.sh audio/mix_raw.wav public/ep02c_mix.wav
 import json,numpy as np,soundfile as sf
 from scipy.signal import fftconvolve,butter,sosfilt
 SR=48000; TL=json.load(open('timeline.json')); D=TL['duration']; N=int(D*SR); B=[b['start'] for b in TL['beats']]+[D]
@@ -52,6 +52,8 @@ w1=np.clip((int((tX+1)*SR)-np.arange(N))/xf,0,1); w2=1-w1
 music=A1*w1[:,None]+A2*w2[:,None]
 music/=np.sqrt(np.mean(music**2))+1e-9; music*=10**(-13.8/20)
 tw=wt(19,5); d=np.ones(N); j0=int((tw-.15)*SR); j1=int((tw+1.6)*SR); d[j0:j1]=.15; d[j1:j1+int(1.2*SR)]=np.linspace(.15,1,int(1.2*SR)); music*=d[:,None]
+import os
+if os.environ.get('NOMUSIC'): music[:]=0  # voice and sound effects only (user request 2026-12-01)
 sfx=np.zeros((N,2))
 def whoosh(dur=.45,f0=300,f1=2500): n=int(dur*SR); x=rs.randn(n); tt=np.arange(n)/SR; c=f0+(f1-f0)*np.sin(np.pi*tt/dur)**2; ph=np.cumsum(c)/SR; y=bp(x,200,5000)*(.5+.5*np.sin(2*np.pi*ph*.02)); return y*np.sin(np.pi*tt/dur)**2
 def stretch(dur=.9,up=True): n=int(dur*SR); tt=np.arange(n)/SR; fr=np.linspace(70,140,n) if up else np.linspace(140,60,n); x=np.sin(2*np.pi*np.cumsum(fr)/SR)*(1+.5*np.sin(2*np.pi*23*tt)); cr=bp(rs.randn(n),800,2400)*(np.sin(2*np.pi*31*tt)>.7)*.25; return (x*.8+cr)*np.sin(np.pi*tt/dur)**1.5

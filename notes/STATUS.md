@@ -76,6 +76,8 @@ Python deps: faster-whisper, numpy, scipy, soundfile. TTS + analysis need a Gemi
 
 - 2026-12-01: the user accepted version c for delivery ("There are still problems with animation, but it's good for now. Make it 1080p"). Final: out/sorry_shrinks_ep02_1080x1920.mp4 (composition Film, crf 18, audio public/ep02c_mix.wav). Animation quality is the open problem to work on next; ask the user which moments still look wrong.
 
+- 2026-12-01: the user asked to remove the background music and keep the sound effects. Delivered out/sorry_shrinks_ep02_1080x1920_nomusic.mp4: the 1080p picture with the NOMUSIC=1 mix (public/ep02c_mix_nomusic.wav, -14.0 LUFS) swapped in, video stream copied.
+
 ## Next steps (episode 2; the user starts it)
 1. Engine upgrades from playbook section 5: framing presets, rule badge, pose library, overlays, inserts and signs, crowds, grading and particles, captions.
 2. Audio upgrades: the voice EQ chain, ducking, a pulsed tonal CC0 track, foley on spoken words, fewer booms; then an Achird vs Puck audition.
