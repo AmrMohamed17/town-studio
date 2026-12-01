@@ -1,5 +1,5 @@
 {
- "title": "Sorry Shrinks (90 s)",
+ "title": "Sorry Shrinks (episode 1 recipe: Gemini Puck)",
  "beats": [
   {
    "i": 0,
@@ -35,8 +35,7 @@
    "i": 5,
    "sec": "B",
    "role": "difference",
-   "text": "Sorry to doors. I once said sorry to a sandwich.",
-   "tts": "Sorry to doors. [sheepish] I once said sorry to a sandwich."
+   "text": "Sorry to doors. I once said sorry to a sandwich."
   },
   {
    "i": 6,
@@ -60,15 +59,13 @@
    "i": 9,
    "sec": "B",
    "role": "plant",
-   "text": "He ate my birthday cake. Twice. He says sorry is for small people.",
-   "tts": "He ate my birthday cake. [annoyed] Twice. He says sorry is for small people."
+   "text": "He ate my birthday cake. Twice. He says sorry is for small people."
   },
   {
    "i": 10,
    "sec": "C",
    "role": "inciting",
-   "text": "Until one Saturday, Milo got locked in the bank vault.",
-   "tts": "[serious] Until one Saturday, Milo got locked in the bank vault."
+   "text": "Until one Saturday, Milo got locked in the bank vault."
   },
   {
    "i": 11,
@@ -86,8 +83,7 @@
    "i": 13,
    "sec": "C",
    "role": "escalation",
-   "text": "We all yelled, Milo, just say sorry! He wouldn't. Not once.",
-   "tts": "We all yelled, [shouting] Milo, just say sorry! [normal] He wouldn't. Not once."
+   "text": "We all yelled, Milo, just say sorry! He wouldn't. Not once."
   },
   {
    "i": 14,
@@ -99,8 +95,7 @@
    "i": 15,
    "sec": "C",
    "role": "escalation",
-   "text": "Everyone looked at me. Two more sorries would make me one inch. Three, nothing.",
-   "tts": "[nervous] Everyone looked at me. Two more sorries would make me one inch. Three, nothing."
+   "text": "Everyone looked at me. Two more sorries would make me one inch. Three, nothing."
   },
   {
    "i": 16,
@@ -112,43 +107,37 @@
    "i": 17,
    "sec": "D",
    "role": "question",
-   "text": "Say it, I begged. He shook his head.",
-   "tts": "[pleading] Say it, I begged. He shook his head."
+   "text": "Say it, I begged. He shook his head."
   },
   {
    "i": 18,
    "sec": "D",
    "role": "question",
-   "text": "He said, If I shrink, whose pocket do you ride in?",
-   "tts": "He said, [softly] If I shrink, whose pocket do you ride in?"
+   "text": "He said, If I shrink, whose pocket do you ride in?"
   },
   {
    "i": 19,
    "sec": "D",
    "role": "twist",
-   "text": "That's when I realized. He stayed big on purpose. For me.",
-   "tts": "[quietly] That's when I realized. [emotional] He stayed big on purpose... [voice breaking] for me!"
+   "text": "That's when I realized. He stayed big on purpose. For me."
   },
   {
    "i": 20,
    "sec": "D",
    "role": "explain",
-   "text": "Sorry is for small people. And small people need someone big.",
-   "tts": "[emotional] Sorry is for small people. And small people need someone big."
+   "text": "Sorry is for small people. And small people need someone big."
   },
   {
    "i": 21,
    "sec": "E",
    "role": "climax",
-   "text": "I said, No air, no pocket. I'll carry you.",
-   "tts": "[determined] I said, No air, no pocket. I'll carry you."
+   "text": "I said, No air, no pocket. I'll carry you."
   },
   {
    "i": 22,
    "sec": "E",
    "role": "climax",
-   "text": "So he said it. Sorry for the cake. Both times. Sorry to the sandwich.",
-   "tts": "[emotional] So he said it. Sorry for the cake. Both times. [laughs softly] Sorry to the sandwich."
+   "text": "So he said it. Sorry for the cake. Both times. Sorry to the sandwich."
   },
   {
    "i": 23,
@@ -178,37 +167,23 @@
    "i": 27,
    "sec": "E",
    "role": "ending",
-   "text": "Milo hasn't said sorry since. Not once. He's one inch tall. Still the biggest guy in town.",
-   "tts": "Milo hasn't said sorry since. Not once. He's one inch tall. [proudly] Still the biggest guy in town."
+   "text": "Milo hasn't said sorry since. Not once. He's one inch tall. Still the biggest guy in town."
   }
  ],
  "styles": {
-  "A": "teenage boy telling a story to a friend, natural conversational pace, relaxed and clear, about 165 words per minute, keeps the story moving, short natural pauses between sentences, never rushed, full clear voice, never whisper or croak, amused",
-  "B": "teenage boy telling a story to a friend, natural conversational pace, relaxed and clear, about 165 words per minute, keeps the story moving, short natural pauses between sentences, never rushed, full clear voice, never whisper or croak, playful and a little embarrassed",
-  "C": "teenage boy telling a story to a friend, natural conversational pace, relaxed and clear, about 165 words per minute, keeps the story moving, short natural pauses between sentences, never rushed, full clear voice, never whisper or croak, worried but steady",
-  "D": "teenage boy telling a story to a friend, natural conversational pace, relaxed and clear, about 165 words per minute, keeps the story moving, short natural pauses between sentences, never rushed, full clear voice, never whisper or croak, sincere and emotional",
-  "E": "teenage boy telling a story to a friend, natural conversational pace, relaxed and clear, about 165 words per minute, keeps the story moving, short natural pauses between sentences, never rushed, full clear voice, never whisper or croak, warm and proud at the end"
- },
- "elevenlabs": {
-  "voice": "Chris (iP95p4xoKVk53GoZ742B)",
-  "model": "eleven_v3",
-  "voice_settings": {
-   "stability": 0.5,
-   "similarity_boost": 0.75
-  }
+  "A": "teenage boy telling a funny story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses",
+  "B": "amused and a little embarrassed, fast-paced, minimal pauses",
+  "C": "tense and worried, close to the mic, fast-paced, keeps moving, minimal pauses",
+  "D": "emotional realization, voice full of feeling, fast-paced, keeps moving",
+  "E": "warm and proud, smiling, fast-paced, energetic, minimal pauses"
  },
  "build": {
-  "natural": true,
-  "min_gap": 0.12,
-  "max_gap": 0.17,
-  "act_gap": 0.32,
-  "cap": 0.16,
-  "thr": -24,
-  "end_pad": 0.1,
+  "gap": 0.24,
+  "act_gap": 0.55,
+  "cap": 0.26,
+  "thr": -38,
   "holds": {
-   "18": 0.55,
-   "19": 0.65,
-   "25": 0.45
+   "18": 0.6
   }
  }
 }

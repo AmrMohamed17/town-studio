@@ -111,4 +111,4 @@ nw=sum(len(b['words']) for b in res); print('total',round(total,2),'words',nw,'w
 D=total; q=[0]*4
 for b in res:
     for w in b['words']: q[min(3,int(w[1]/D*4))]+=1
-print('wps by quarter',[round(x/(D/4),2) for x in q]); print('key beats',[(b['i'],b.get('role'),b['start']) for b,r in zip(res,beats) if r.get('role') in ('inciting','question','twist','climax')][:12] if BC else [(i,res[i]['start']) for i in (17,30,43,45,50,54,56)])
+print('wps by quarter',[round(x/(D/4),2) for x in q]); print('key beats',[(b['i'],b.get('role'),b['start']) for b,r in zip(res,beats) if r.get('role') in ('inciting','question','twist','climax')][:12] if BC else [(i,res[i]['start']) for i in (17,30,43,45,50,54,56) if i<len(res)])

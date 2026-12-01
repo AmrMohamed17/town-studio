@@ -1,0 +1,189 @@
+{
+ "title": "Sorry Shrinks (episode 1 recipe: Gemini Puck)",
+ "beats": [
+  {
+   "i": 0,
+   "sec": "A",
+   "role": "hook",
+   "text": "In this town, every time you say sorry, you shrink one inch."
+  },
+  {
+   "i": 1,
+   "sec": "A",
+   "role": "mechanic",
+   "text": "You see, the inches never come back. Hit zero, and you vanish."
+  },
+  {
+   "i": 2,
+   "sec": "A",
+   "role": "mechanic",
+   "text": "So nobody says sorry. Ever."
+  },
+  {
+   "i": 3,
+   "sec": "A",
+   "role": "example",
+   "text": "Mr. Pike said sorry to his wife for forty years. She carries him in her purse."
+  },
+  {
+   "i": 4,
+   "sec": "B",
+   "role": "difference",
+   "text": "But me? I used to say sorry for everything."
+  },
+  {
+   "i": 5,
+   "sec": "B",
+   "role": "difference",
+   "text": "Sorry to doors. I once said sorry to a sandwich."
+  },
+  {
+   "i": 6,
+   "sec": "B",
+   "role": "difference",
+   "text": "Forty-seven sorries later, I'm three inches tall. Three more, and I'm gone."
+  },
+  {
+   "i": 7,
+   "sec": "B",
+   "role": "life",
+   "text": "Kids call me Pocket, because I ride in my big brother's shirt pocket."
+  },
+  {
+   "i": 8,
+   "sec": "B",
+   "role": "life",
+   "text": "Milo is seven feet tall. He has never said sorry. Not once."
+  },
+  {
+   "i": 9,
+   "sec": "B",
+   "role": "plant",
+   "text": "He ate my birthday cake. Twice. He says sorry is for small people."
+  },
+  {
+   "i": 10,
+   "sec": "C",
+   "role": "inciting",
+   "text": "Until one Saturday, Milo got locked in the bank vault."
+  },
+  {
+   "i": 11,
+   "sec": "C",
+   "role": "escalation",
+   "text": "The lock wouldn't open until Monday. Twenty minutes of air."
+  },
+  {
+   "i": 12,
+   "sec": "C",
+   "role": "escalation",
+   "text": "The only way in was a one-inch keyhole."
+  },
+  {
+   "i": 13,
+   "sec": "C",
+   "role": "escalation",
+   "text": "We all yelled, Milo, just say sorry! He wouldn't. Not once."
+  },
+  {
+   "i": 14,
+   "sec": "C",
+   "role": "escalation",
+   "text": "The firemen tried. Ten sorries. Forty. Seventy. They got stuck like corks."
+  },
+  {
+   "i": 15,
+   "sec": "C",
+   "role": "escalation",
+   "text": "Everyone looked at me. Two more sorries would make me one inch. Three, nothing."
+  },
+  {
+   "i": 16,
+   "sec": "C",
+   "role": "escalation",
+   "text": "So I said it. Sorry. Two inches. Sorry. One. And I crawled in."
+  },
+  {
+   "i": 17,
+   "sec": "D",
+   "role": "question",
+   "text": "Say it, I begged. He shook his head."
+  },
+  {
+   "i": 18,
+   "sec": "D",
+   "role": "question",
+   "text": "He said, If I shrink, whose pocket do you ride in?"
+  },
+  {
+   "i": 19,
+   "sec": "D",
+   "role": "twist",
+   "text": "That's when I realized. He stayed big on purpose. For me."
+  },
+  {
+   "i": 20,
+   "sec": "D",
+   "role": "explain",
+   "text": "Sorry is for small people. And small people need someone big."
+  },
+  {
+   "i": 21,
+   "sec": "E",
+   "role": "climax",
+   "text": "I said, No air, no pocket. I'll carry you."
+  },
+  {
+   "i": 22,
+   "sec": "E",
+   "role": "climax",
+   "text": "So he said it. Sorry for the cake. Both times. Sorry to the sandwich."
+  },
+  {
+   "i": 23,
+   "sec": "E",
+   "role": "climax",
+   "text": "Sorry. Sorry. Sorry. Eighty-three times."
+  },
+  {
+   "i": 24,
+   "sec": "E",
+   "role": "climax",
+   "text": "Seven feet. Four feet. One foot. One inch. My size."
+  },
+  {
+   "i": 25,
+   "sec": "E",
+   "role": "climax",
+   "text": "So I carried him out on my back."
+  },
+  {
+   "i": 26,
+   "sec": "E",
+   "role": "ending",
+   "text": "Now Mom carries us both in her purse. Like Mr. Pike."
+  },
+  {
+   "i": 27,
+   "sec": "E",
+   "role": "ending",
+   "text": "Milo hasn't said sorry since. Not once. He's one inch tall. Still the biggest guy in town."
+  }
+ ],
+ "styles": {
+  "A": "teenage boy telling a funny story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses",
+  "B": "amused and a little embarrassed, fast-paced, minimal pauses",
+  "C": "tense and worried, close to the mic, fast-paced, keeps moving, minimal pauses",
+  "D": "emotional realization, voice full of feeling, fast-paced, keeps moving",
+  "E": "warm and proud, smiling, fast-paced, energetic, minimal pauses"
+ },
+ "build": {
+  "gap": 0.24,
+  "act_gap": 0.55,
+  "cap": 0.26,
+  "thr": -38,
+  "holds": {
+   "18": 0.6
+  }
+ }
+}

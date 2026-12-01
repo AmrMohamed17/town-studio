@@ -15,3 +15,9 @@
 - No music (user decision).
 - Foley: the Kenney packs above (footsteps, cloth, creaks, impacts, doors); dog bark, heartbeat and birds from the OpenGameArt CC0 sources above; crowd and cheering built from the public-domain playground recording above.
 - Synthesized in audio/mix_ep02.py: shrink "bwoop", poof, vault slam, clunks, ticks, munches, pops, cork, breaths, scrapes, sparkles, rain, room tone and hum.
+
+## Episode 2 "Sorry Shrinks", version c (episode 1 recipe, 2026-12-01)
+- Narration: Google Gemini TTS (voice "Puck"), as in episode 1.
+- Music: "Echoes of the Past" by isaiah658 (CC0, as in episode 1) for acts A-B; "Emotional Piano" (solo version) by Centurion_of_war, CC0, opengameart.org/content/emotional-piano-0, for acts C-E.
+- Foley and ambience: the episode 1 sources above (Kenney packs, OpenGameArt dog bark, heartbeat and birds, Wikimedia playground recording).
+- Synthesized in audio/mix_ep02c.py (episode 1's instruments from audio/mix.py): shrink sounds, poof, slam, ticks, risers, chimes, whooshes.
