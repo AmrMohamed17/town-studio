@@ -145,7 +145,7 @@ export function makeBlocky(spec) {
   if (S.topKind === 'hoodie') box(U * 1.5, U * .55, U * .45, topM, spine, 0, U * 2.0, -U * .42, .1);
   if (S.skirt) { box(U * 2.2, U * .9, U * 1.25, mat(S.skirt), hips, 0, -U * .3, 0, .06); }
   if (S.backpack) box(U * 1.5, U * 1.5, U * .55, mat(S.backpack), spine, 0, U * 1.0, -U * .78, .08);
-  if (S.pocket) { box(U * .62, U * .55, U * .14, mat(S.pocket), spine, U * .5, U * 1.38, U * .52, .03); box(U * .66, U * .1, U * .16, mat(S.pocketTrim || '#f6f1e6'), spine, U * .5, U * 1.66, U * .53, .02); }
+  if (S.pocket) { const ps = S.pocketSize || 1; box(U * .62 * ps, U * .55 * ps, U * .14 * ps, mat(S.pocket), spine, U * .5, U * (1.66 - .28 * ps), U * (.5 + .07 * ps), .03); box(U * .66 * ps, U * .1, U * .16 * ps, mat(S.pocketTrim || '#f6f1e6'), spine, U * .5, U * 1.66, U * (.5 + .08 * ps), .02); }
   const arms = {}, legs = {};
   for (const [k, sx] of [['L', 1], ['R', -1]]) {
     const sh = new THREE.Group(); sh.position.set(sx * U * 1.5, U * 1.86, 0); spine.add(sh);

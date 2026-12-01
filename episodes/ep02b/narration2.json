@@ -1,0 +1,214 @@
+{
+ "title": "Sorry Shrinks (90 s)",
+ "beats": [
+  {
+   "i": 0,
+   "sec": "A",
+   "role": "hook",
+   "text": "In this town, every time you say sorry, you shrink one inch."
+  },
+  {
+   "i": 1,
+   "sec": "A",
+   "role": "mechanic",
+   "text": "You see, the inches never come back. Hit zero, and you vanish."
+  },
+  {
+   "i": 2,
+   "sec": "A",
+   "role": "mechanic",
+   "text": "So nobody says sorry. Ever."
+  },
+  {
+   "i": 3,
+   "sec": "A",
+   "role": "example",
+   "text": "Mr. Pike said sorry to his wife for forty years. She carries him in her purse."
+  },
+  {
+   "i": 4,
+   "sec": "B",
+   "role": "difference",
+   "text": "But me? I used to say sorry for everything."
+  },
+  {
+   "i": 5,
+   "sec": "B",
+   "role": "difference",
+   "text": "Sorry to doors. I once said sorry to a sandwich.",
+   "tts": "Sorry to doors. [sheepish] I once said sorry to a sandwich."
+  },
+  {
+   "i": 6,
+   "sec": "B",
+   "role": "difference",
+   "text": "Forty-seven sorries later, I'm three inches tall. Three more, and I'm gone."
+  },
+  {
+   "i": 7,
+   "sec": "B",
+   "role": "life",
+   "text": "Kids call me Pocket, because I ride in my big brother's shirt pocket."
+  },
+  {
+   "i": 8,
+   "sec": "B",
+   "role": "life",
+   "text": "Milo is seven feet tall. He has never said sorry. Not once."
+  },
+  {
+   "i": 9,
+   "sec": "B",
+   "role": "plant",
+   "text": "He ate my birthday cake. Twice. He says sorry is for small people.",
+   "tts": "He ate my birthday cake. [annoyed] Twice. He says sorry is for small people."
+  },
+  {
+   "i": 10,
+   "sec": "C",
+   "role": "inciting",
+   "text": "Until one Saturday, Milo got locked in the bank vault.",
+   "tts": "[serious] Until one Saturday, Milo got locked in the bank vault."
+  },
+  {
+   "i": 11,
+   "sec": "C",
+   "role": "escalation",
+   "text": "The lock wouldn't open until Monday. Twenty minutes of air."
+  },
+  {
+   "i": 12,
+   "sec": "C",
+   "role": "escalation",
+   "text": "The only way in was a one-inch keyhole."
+  },
+  {
+   "i": 13,
+   "sec": "C",
+   "role": "escalation",
+   "text": "We all yelled, Milo, just say sorry! He wouldn't. Not once.",
+   "tts": "We all yelled, [shouting] Milo, just say sorry! [normal] He wouldn't. Not once."
+  },
+  {
+   "i": 14,
+   "sec": "C",
+   "role": "escalation",
+   "text": "The firemen tried. Ten sorries. Forty. Seventy. They got stuck like corks."
+  },
+  {
+   "i": 15,
+   "sec": "C",
+   "role": "escalation",
+   "text": "Everyone looked at me. Two more sorries would make me one inch. Three, nothing.",
+   "tts": "[nervous] Everyone looked at me. Two more sorries would make me one inch. Three, nothing."
+  },
+  {
+   "i": 16,
+   "sec": "C",
+   "role": "escalation",
+   "text": "So I said it. Sorry. Two inches. Sorry. One. And I crawled in."
+  },
+  {
+   "i": 17,
+   "sec": "D",
+   "role": "question",
+   "text": "Say it, I begged. He shook his head.",
+   "tts": "[pleading] Say it, I begged. He shook his head."
+  },
+  {
+   "i": 18,
+   "sec": "D",
+   "role": "question",
+   "text": "He said, If I shrink, whose pocket do you ride in?",
+   "tts": "He said, [softly] If I shrink, whose pocket do you ride in?"
+  },
+  {
+   "i": 19,
+   "sec": "D",
+   "role": "twist",
+   "text": "That's when I realized. He stayed big on purpose. For me.",
+   "tts": "[quietly] That's when I realized. [emotional] He stayed big on purpose... [voice breaking] for me!"
+  },
+  {
+   "i": 20,
+   "sec": "D",
+   "role": "explain",
+   "text": "Sorry is for small people. And small people need someone big.",
+   "tts": "[emotional] Sorry is for small people. And small people need someone big."
+  },
+  {
+   "i": 21,
+   "sec": "E",
+   "role": "climax",
+   "text": "I said, No air, no pocket. I'll carry you.",
+   "tts": "[determined] I said, No air, no pocket. I'll carry you."
+  },
+  {
+   "i": 22,
+   "sec": "E",
+   "role": "climax",
+   "text": "So he said it. Sorry for the cake. Both times. Sorry to the sandwich.",
+   "tts": "[emotional] So he said it. Sorry for the cake. Both times. [laughs softly] Sorry to the sandwich."
+  },
+  {
+   "i": 23,
+   "sec": "E",
+   "role": "climax",
+   "text": "Sorry. Sorry. Sorry. Eighty-three times."
+  },
+  {
+   "i": 24,
+   "sec": "E",
+   "role": "climax",
+   "text": "Seven feet. Four feet. One foot. One inch. My size."
+  },
+  {
+   "i": 25,
+   "sec": "E",
+   "role": "climax",
+   "text": "So I carried him out on my back."
+  },
+  {
+   "i": 26,
+   "sec": "E",
+   "role": "ending",
+   "text": "Now Mom carries us both in her purse. Like Mr. Pike."
+  },
+  {
+   "i": 27,
+   "sec": "E",
+   "role": "ending",
+   "text": "Milo hasn't said sorry since. Not once. He's one inch tall. Still the biggest guy in town.",
+   "tts": "Milo hasn't said sorry since. Not once. He's one inch tall. [proudly] Still the biggest guy in town."
+  }
+ ],
+ "styles": {
+  "A": "teenage boy telling a story to a friend, natural conversational pace, relaxed and clear, about 165 words per minute, keeps the story moving, short natural pauses between sentences, never rushed, full clear voice, never whisper or croak, amused",
+  "B": "teenage boy telling a story to a friend, natural conversational pace, relaxed and clear, about 165 words per minute, keeps the story moving, short natural pauses between sentences, never rushed, full clear voice, never whisper or croak, playful and a little embarrassed",
+  "C": "teenage boy telling a story to a friend, natural conversational pace, relaxed and clear, about 165 words per minute, keeps the story moving, short natural pauses between sentences, never rushed, full clear voice, never whisper or croak, worried but steady",
+  "D": "teenage boy telling a story to a friend, natural conversational pace, relaxed and clear, about 165 words per minute, keeps the story moving, short natural pauses between sentences, never rushed, full clear voice, never whisper or croak, sincere and emotional",
+  "E": "teenage boy telling a story to a friend, natural conversational pace, relaxed and clear, about 165 words per minute, keeps the story moving, short natural pauses between sentences, never rushed, full clear voice, never whisper or croak, warm and proud at the end"
+ },
+ "elevenlabs": {
+  "voice": "Chris (iP95p4xoKVk53GoZ742B)",
+  "model": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75
+  }
+ },
+ "build": {
+  "natural": true,
+  "min_gap": 0.12,
+  "max_gap": 0.17,
+  "act_gap": 0.32,
+  "cap": 0.16,
+  "thr": -24,
+  "end_pad": 0.1,
+  "holds": {
+   "18": 0.55,
+   "19": 0.65,
+   "25": 0.45
+  }
+ }
+}
