@@ -74,6 +74,8 @@ Python deps: faster-whisper, numpy, scipy, soundfile. TTS + analysis need a Gemi
   - sound: `audio/mix_ep02c.py` copies `audio/mix.py`'s instruments, levels and ducking; shrink sound = episode 1's growth sound falling; -14.1 LUFS;
   - picture: 55 shots in episode 1's grammar (wide first, whole bodies, few close-ups); hero .3 (knee height), one inch = .12; keyhole 1.8x; hinged vault door; lobby rope removed.
 
+- 2026-12-01: the user accepted version c for delivery ("There are still problems with animation, but it's good for now. Make it 1080p"). Final: out/sorry_shrinks_ep02_1080x1920.mp4 (composition Film, crf 18, audio public/ep02c_mix.wav). Animation quality is the open problem to work on next; ask the user which moments still look wrong.
+
 ## Next steps (episode 2; the user starts it)
 1. Engine upgrades from playbook section 5: framing presets, rule badge, pose library, overlays, inserts and signs, crowds, grading and particles, captions.
 2. Audio upgrades: the voice EQ chain, ducking, a pulsed tonal CC0 track, foley on spoken words, fewer booms; then an Achird vs Puck audition.
