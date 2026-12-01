@@ -29,6 +29,8 @@ The user prefers **clarifying questions before acting**: ask with concrete optio
 - The free tier allows about 10 TTS requests a day.
 
 ## 1. Story
+Read `scripts/HOW_TO_WRITE.md` first. It has the 12-beat template sized for our voice (about 300 words for 90-95 s) and examples from the 18 viral scripts in `scripts/viral/`.
+
 Follow `notes/playbook.md` section 1 and the beat template in `notes/refs/batch02/reports/script.md`:
 - an "In this town, ..." hook by 3.5 s;
 - stakes by 8 s;

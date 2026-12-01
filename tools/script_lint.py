@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Lint a narration script (narration2.json format) against notes/playbook.md section 1.
 
-usage: python3 tools/script_lint.py <narration.json> [words_per_second=4.2]
+usage: python3 tools/script_lint.py <narration.json> [words_per_second=3.25]
+(3.25 words/s = Gemini Puck at tempo 1.07 with .24 s pauses, the pace the user approved; the references run 4.0-4.5)
 Beats: {i, sec, role, text, payoff_of?}. Positions are estimated from cumulative word counts.
 """
 import json, re, sys, statistics as st
@@ -21,7 +22,7 @@ def syl(w):
 def words(t): return re.findall(r"[A-Za-z0-9][A-Za-z0-9'\-]*", t)
 
 def main():
-    path = sys.argv[1]; wps = float(sys.argv[2]) if len(sys.argv) > 2 else 4.2
+    path = sys.argv[1]; wps = float(sys.argv[2]) if len(sys.argv) > 2 else 3.25
     N = json.load(open(path)); beats = N['beats']
     allw = [w for b in beats for w in words(b['text'])]
     total = len(allw); dur = total / wps
@@ -46,8 +47,8 @@ def main():
     first = words(sents[0]); last = words(sents[-1])
     hook_t = len(first) / wps
     checks = [
-        ('words 420-480', 420 <= total <= 480, total),
-        ('est. duration 100-115 s', 100 <= dur <= 115, f'{dur:.0f} s'),
+        ('words 280-330 (about 90-100 s)', 280 <= total <= 330, total),
+        ('est. duration 85-102 s', 85 <= dur <= 102, f'{dur:.0f} s'),
         ('hook 8-14 words', 8 <= len(first) <= 14, len(first)),
         ('hook done by 3.5 s', hook_t <= 3.5, f'{hook_t:.1f} s'),
         ('problem (difference) <= 15%', pos.get('difference', 99) <= 15, f"{pos.get('difference', -1):.0f}%"),

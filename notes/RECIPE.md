@@ -36,6 +36,8 @@ This installs ffmpeg, the npm packages, `.venv` (faster-whisper, numpy, scipy, s
 
 ## 1. Script
 
+The full guide is `scripts/HOW_TO_WRITE.md`; the viral reference scripts are in `scripts/viral/`.
+
 Story rules come from `notes/playbook.md` and the `town-episode` skill:
 - an "In this town..." hook;
 - 3 examples, then "But me...";
