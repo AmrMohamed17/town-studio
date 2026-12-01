@@ -65,7 +65,7 @@ Steps (RECIPE section 2 has the full commands):
 Do not speed up past 1.07. Do not time-stretch per act.
 
 ## 4. Picture
-Copy `src/episodes/ep02c/film.js`. It holds episode 1's renderer and look, plus helpers:
+Copy `src/episodes/ep03/film.js` (RECIPE section 3b: contrast grade, faces dimmed in the dark, the sun following the camera, rewind helpers, the overlap allow-list). It holds episode 1's renderer and look, plus helpers:
 - `S`, `F`, `C`, `wt`, `spk`, `put`;
 - `inPocket`, `meV` (palm staging), `purseOn`, `crowdAt`;
 - the hinged vault door.
@@ -84,11 +84,12 @@ Replace the cast and shots, then register the episode in `src/Root.tsx` as `Film
 
 **Before rendering:**
 - Print the word table and key every cut to a verified word index.
-- Run the glitch checklist: contact sheets at 0.08, 0.5 and 0.92 of every shot (`EP=epNN node tools/sheet.cjs <pos> 0 120`), and look at every tile. Watch for lamp posts, ropes, walls, the camera inside geometry, hidden hands and passers-by in front of the subject.
+- Run the glitch checklist: contact sheets at 0.08, 0.5 and 0.92 of every shot (`EP=epNN node tools/sheet.cjs <pos> 0 120`), and look at every tile. Watch for lamp posts, trees, ropes, walls, the camera inside geometry, faces turned away or covered by an arm, hidden hands and passers-by in front of the subject.
+- Run `node tools/overlap.cjs epNN 0.1 0.02` until it says "no overlaps" (the user saw people pass through each other and a dog inside a man's leg). Declare intended contact per shot with `{ allow: [[a, b]] }`.
 
 ## 5. Sound
 1. `node tools/shots_json.cjs epNN`.
-2. Copy `audio/mix_ep02c.py` to `audio/mix_epNN.py` and rewrite only the cue sheet: shrink and growth stretches on words, a few booms in pauses, ticks, risers before the twist, chimes, the heartbeat in danger, footsteps on walking shots, ambience by set.
+2. Copy `audio/mix_ep03.py` (the latest) to `audio/mix_epNN.py` and rewrite only the cue sheet: shrink and growth stretches on words, a few booms in pauses, ticks, risers before the twist, chimes, the heartbeat in danger, footsteps on walking shots, ambience by set.
 3. `NOMUSIC=1 .venv/bin/python audio/mix_epNN.py`, then `bash audio/norm.sh audio/mix_raw.wav public/epNN_mix.wav`.
 
 Do not touch the voice chain, ducking or levels; they are episode 1's.

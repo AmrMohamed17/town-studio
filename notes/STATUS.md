@@ -7,6 +7,7 @@ How to make an episode: `notes/RECIPE.md`. Publishing: `notes/PUBLISHING.md`.
 |---|---|---|---|---|
 | 1 | Shadow Town ("your shadow grows every time you lie") | 1:33 | Evaluator 84.4% (pacing 90, story 89, sound 87, captions 91, characters 80, animation 77, environment 71) | Gemini Puck, music box + creepy loop, foley. |
 | 2 | Sorry Shrinks ("every sorry shrinks you one inch") | 1:36 | Accepted by the user: "There are still problems with animation, but it's good for now." Not scored. | Third build (version c) on episode 1's recipe. Delivered without music, at the user's request. |
+| 3 | One Undo ("every wrist has one undo button") | 1:34 | Script predicted 89% (rubric); in progress | Gemini Puck, first take (99.4% coverage); clean-animation pass: contrast grade, overlap checker (RECIPE 3b). |
 
 ## Delivered files (in `out/`, not committed; rebuild with the recipe)
 - Episode 1: `out/shadow_town_final_v8_1080x1920.mp4` (-14.3 LUFS).
@@ -78,6 +79,11 @@ All sources are in `episodes/ep02c/`.
 - **Assets:** CC0 asset packs allowed. Listening tools must be local or free (paid OpenRouter listening was declined).
 - **Tokens:** spend freely on early episodes, economise later.
 - **Publishing:** worldwide audience, all four platforms, 17:00 UTC (details in PUBLISHING.md).
+
+## Episode 3 notes (2026-12-01)
+- The user picked "One Undo" from 3 premises and approved the script after a virality comparison (episode 2 script 85.6%, episode 3 89.1%; whole video about 79% vs 81%).
+- The user's animation notes after episode 2: better colour contrast; people walked through each other; a dog was half inside a man's leg. Fixes are in RECIPE section 3b (grade pass, `tools/overlap.cjs`, faces dimmed in the dark, the sun following the camera).
+- Length: "not strictly 90 secs, as long as the script is good". Episode 3 is 94.2 s, 333 words.
 
 ## Open issues and next steps
 1. **Animation quality** is the main open problem. Before episode 3, ask the user which episode 2 moments still look wrong, and fix the engine or staging.

@@ -157,6 +157,10 @@ export function makeBlocky(spec) {
     box(U * .96, U * 1.6, U * .96, S.skirt && !S.pantsUnder ? skinM : pantsM, hip, 0, -U * .8, 0); box(U * 1.0, U * .42, U * 1.12, shoeM, hip, 0, -U * 1.79, U * .06, .04);
     legs[k] = hip;
   }
+  // optional undo button on the left forearm (episode 3): spec.button = colour; state.button = colour per frame, state.buttonGlow = 0..1
+  let btn = null; if (S.button) { btn = new THREE.Mesh(new THREE.BoxGeometry(U * 1.0, U * .26, U * 1.0), new THREE.MeshBasicMaterial({ color: S.button, toneMapped: false })); btn.position.set(0, -U * 1.5, 0); arms.L.sh.add(btn); }  // a glowing band round the wrist: visible from every side
+  // optional floaties on both upper arms (episode 3): state.floaties = true
+  const floats = []; if (S.floaties) for (const k of ['L', 'R']) { const f = new THREE.Mesh(new RoundedBoxGeometry(U * 1.25, U * .55, U * 1.25, 2, .08), mat('#ff8a2a', { roughness: .4 })); f.position.set(0, -U * .55, 0); f.visible = false; arms[k].sh.add(f); floats.push(f); }
   const neck = new THREE.Group(); neck.position.y = U * 2; spine.add(neck);
   const HW = .58, HH = .54; const head = new THREE.Group(); head.position.y = HH / 2 + .02; neck.add(head);
   const skull = box(HW, HH, HW, skinM, head, 0, 0, 0, .13);
@@ -200,6 +204,9 @@ export function makeBlocky(spec) {
     if (st.talking && sf <= .5 && Math.sin(t * 21 + sd) > -.1) fe = st.talkExpr || 'talk';
     const ft = faceTex(fe, S.face); if (faceMat.map !== ft) { faceMat.map = ft; if (S.litFace) faceMat.emissiveMap = ft; faceMat.needsUpdate = true; }
     faceMat.opacity = st.faceOpacity ?? 1;
+    faceMat.color.setScalar(st.faceDim ?? C.faceDim ?? 1);  // unlit faces: dim them in dark scenes so the eyes don't look like they glow
+    if (btn) { const bc = new THREE.Color(st.button || S.button); btn.material.color.copy(bc).multiplyScalar(st.buttonGlow ?? 1); btn.visible = st.buttonOff !== true; }
+    for (const f of floats) f.visible = !!st.floaties;
     for (const o of ownList) { o.m.color.copy(o.c).lerp(black, sf); if (o.hasMap) o.m.color.lerp(black, sf); }
     // fake shadow
     const sl = st.shadowLen ?? 0;

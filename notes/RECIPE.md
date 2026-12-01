@@ -87,6 +87,8 @@ python tts2.py - audio/narr2_X.wav
 
 This is model `gemini-3.8-flash-tts`, voice `Puck`, 24 kHz mono.
 
+The take **must** be named `audio/narr2_<tag>.wav`. `build_vo2.py <tag>` reads that name and `audio/align2_<tag>.json`. Episode 3's first build failed silently because the take was named `narr3_a.wav`, and the old timeline was copied by mistake. After every build, check that the printed `total` and the timeline's duration are the new ones.
+
 **3. Align** with Whisper word times:
 
 ```bash
@@ -145,7 +147,7 @@ Episode 2 result:
 
 ## 3. Picture: episode 1's engine and shot grammar
 
-**Template:** copy `src/episodes/ep02c/film.js` (episode 1's renderer setup plus the ep02c helpers) into `src/episodes/epNN/film.js`, then replace the cast and the shot table.
+**Template:** copy `src/episodes/ep03/film.js` (section 3b; episode 2's `ep02c/film.js` before it) (episode 1's renderer setup plus the ep02c helpers) into `src/episodes/epNN/film.js`, then replace the cast and the shot table.
 
 Register the episode in `src/Root.tsx` as `Film`/`FilmSmall`, and keep older episodes under their own ids (`Ep02bSmall`, `Ep01`, ...).
 
@@ -223,6 +225,78 @@ EP=epNN node tools/frames.cjs t1,t2,t3 300
 ```
 
 That writes `out/fr_sheet.jpg`.
+
+## 3b. Clean animation (from episode 3; the user asked for better contrast and no bodies passing through each other)
+
+Episode 3 (`src/episodes/ep03/film.js`) is the template from now on. It keeps everything in section 3 and adds the following.
+
+**1. Colour contrast: a final grade pass.** A `ShaderPass` comes after `OutputPass`, in display space:
+- contrast around mid-grey, then saturation, a vignette and a tint;
+- per look, in `GRADES`, as [contrast, saturation, vignette, tint]:
+  - day `[1.16, 1.14, .2, [1,1,1]]`;
+  - storm `[1.2, .92, .3, [.94,.98,1.06]]`;
+  - flashback `[1.08, 1.0, .25, [1.08,1.0,.86]]`.
+- A shot picks its look with `S(..., fn, { look })`. The default is `storm` for mode `dusk`, otherwise `day`.
+- Give each character a colour that differs from the set behind it: no green on the lawn, no blue in front of the blue house.
+
+**2. Dark scenes:**
+- **Faces:** unlit cartoon faces stay full white and look like glowing eyes in the dark. Dim them with the blocky property `faceDim` (.62 in the storm). The render loop sets `c.faceDim` per shot mode.
+- **Bloom:** in the storm the threshold is 1.3, so only the deliberately bright things glow (wrist bands at `buttonGlow` 2+). Windows stay at emissive .45.
+- **Rain:** draw it around the midpoint between the camera and what it looks at, not on the lens (otherwise wide shots haze over). 700 streaks, colour `#a9b8cf`, opacity .3.
+- **Fog:** storm fog near 70, far 220. Closer fog washes the frame out.
+
+**3. Lighting everywhere.** `makeTown`'s sun shadow box is only 84 m wide and was fixed at the middle of Main Street. `F()` and `C()` now record what the camera looks at (`FOC`), and the render loop moves the sun and its target there every frame. Without this, a set away from the centre (episode 3's house at z 45) has no shadows.
+
+**4. No bodies passing through each other.** Run the overlap checker after every change to positions or poses:
+
+```bash
+node tools/overlap.cjs ep03 0.1 0.02
+```
+
+- **What it does:** for every shot it renders a frame every 0.1 s and tests every box of every body (each character, the ladder, the car) against every other body. It reports any overlap deeper than 2 cm as shot, time, pair and depth. Exit code 1 means something was found.
+- **The film must return `bodies()`:** the visible bodies by name (see the end of `ep03/film.js`).
+- **Intended contact is declared per shot:** `S(..., fn, { allow: [['dad', 'me'], ['dad', 'ladder']] })`. Use it for hugs, holding a child, standing on or gripping a ladder, and high fives. Everything else must reach "no overlaps" before rendering.
+- **What it found in episode 3**, and the fixes:
+
+  | Overlap | Fix |
+  |---|---|
+  | The car drove 34 cm into Mr. Lopez | Stop it short |
+  | Dad stepped onto the ladder through me | Move my spot |
+  | The falling ladder clipped Dad hanging beside it | Move the ladder 0.75 m to one side |
+  | Running neighbours' swinging arms | More space between runners |
+  | Two people walking side by side at 0.85 m | Use about 1.1 m |
+  | Someone standing on the fallen ladder | Move them |
+
+- **When it flags something odd, look at the parts.** Use `node tools/overlap_debug.cjs ep03 47.57 grey lady`: it prints the bodies' positions at that time, then the boxes that intersect. Episode 3's "13 cm between people 1.5 m apart" turned out to be running arms reaching forward.
+
+**5. The rule visible in every shot.** Blocky `spec.button` adds a glowing band round the left wrist, visible from every side; a small box only showed from one angle.
+- State `button` sets the colour (blue `#35b8ff`, used gray `#8a9099`) and `buttonGlow` the brightness (above 1 makes it bloom). `blink(T)` makes it blink.
+- `spec.floaties` adds arm floaties, shown with state `floaties: true`.
+
+**6. Poses and cameras that went wrong, and the fixes:**
+- **Raising a wrist "to show it"** (`armL [-1.75, …]`) covers the face. Use `SHOW = { armL: [-1.15, -.4] }` (chest height).
+- **Faces need the camera in front of them.** Work it out before writing the shot: a character with yaw Y faces (sin Y, cos Y), and the camera direction must be within about 45° of that.
+  - Someone working on a ladder faces the wall. For dialogue, turn them (`dadTurn`, one hand on the ladder) or hang them by one hand turned out from the wall (`hang1`). Never place the camera between a character and a wall less than 3 m behind them.
+  - Someone holding a ladder faces the ladder. The camera goes three-quarters in front, on the open side.
+- **Trees, lamp posts and walls:** the yard tree blocked four shots. Stage street scenes in open stretches, and check every tile at three positions per shot (section 3).
+- **When a position moves**, re-aim every camera that framed it. Use the named spot (`ME_L`, `MEY`), not copied numbers.
+- **A pull-back must stay on our side of the street:** episode 3's first version ended inside the neighbour's lawn.
+
+**7. Undo / rewind.**
+- `rw(k, kp, speed)` maps the shot clock so that the story runs forward until `kp`, then backwards. `rewinding(k, kp)` is true while it runs back.
+- `blueWash(true)` tints the frame blue meanwhile.
+- In the mix, `rewindfx(dur)` (a tape-rewind sweep) and `click()` go on the press, and `makeRain` takes direction +1 so the rain flies back up.
+
+**8. Sets built for the action.** The town's houses are random, so build the house the story needs, with known sizes (`src/episodes/ep03/sets.js`):
+- an eave gutter with a bendable piece, an antenna and an above-ground pool;
+- a ladder group that leans, shakes and falls about its base;
+- `homeW()` converts house-local coordinates to world.
+
+**Order of checks before every render:**
+1. The word table.
+2. Contact sheets at 0.08, 0.5 and 0.92.
+3. `tools/overlap.cjs`: no overlaps.
+4. Frames of any shot you changed.
 
 ## 4. Sound: episode 1's mix recipe
 

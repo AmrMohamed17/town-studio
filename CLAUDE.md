@@ -30,6 +30,7 @@ Three.js scenes rendered by Remotion, Gemini TTS narration (voice Puck), and CC0
   - `tools/sheet.cjs` (one frame per shot at a given position): `EP=epNN node tools/sheet.cjs 0.5 0 120`.
   - `tools/frames.cjs` (chosen times): `EP=epNN node tools/frames.cjs t1,t2 300`.
   - `tools/shots_json.cjs epNN`: the shot list the mixer reads.
+  - `tools/overlap.cjs epNN`: finds bodies passing through each other (every shot, every 0.1 s); it must report "no overlaps" before any render.
 - **Voice:**
   - `tts2.py` (Gemini TTS; `-` = proxy-injected key);
   - `align2.py` (Whisper word times);
@@ -37,7 +38,7 @@ Three.js scenes rendered by Remotion, Gemini TTS narration (voice Puck), and CC0
   - `build_vo2.py` (pauses and tempo);
   - `level_vo.py` (line levels).
 - **Sound:**
-  - `audio/mix.py` (episode 1) and `audio/mix_ep02c.py` (episode 2, the current template; `NOMUSIC=1` leaves the music out);
+  - `audio/mix.py` (episode 1), `audio/mix_ep02c.py` (episode 2) and `audio/mix_ep03.py` (episode 3, the current template; `NOMUSIC=1` leaves the music out);
   - `audio/norm.sh` (-14 LUFS, -1.5 dBTP).
 - **Measurement:**
   - `tools/eval/`: `measure.py`, `sound_bright2.py` (band balance), `f0_acts.py`, `rhythm.py`, `cuts.py`.
@@ -48,7 +49,8 @@ Three.js scenes rendered by Remotion, Gemini TTS narration (voice Puck), and CC0
 | # | Title | Code | Sources |
 |---|---|---|---|
 | 1 | Shadow Town | `src/engine/film.js`, composition `Ep01` | `episodes/ep01/` |
-| 2 | Sorry Shrinks (version c, delivered) | `src/episodes/ep02c/film.js`, compositions `Film`/`FilmSmall` | `episodes/ep02c/` (narration, takes, alignment, timeline, shots, mixes) |
+| 2 | Sorry Shrinks (version c, delivered) | `src/episodes/ep02c/film.js`, compositions `Ep02`/`Ep02Small` | `episodes/ep02c/` (narration, takes, alignment, timeline, shots, mixes) |
+| 3 | One Undo | `src/episodes/ep03/film.js` and `sets.js`, compositions `Film`/`FilmSmall` | `episodes/ep03/` |
 
 Rejected builds are kept for reference only: `src/episodes/ep02/` (`Ep02v1Small`) and `src/episodes/ep02b/` (`Ep02bSmall`). Only `ep02b/sets.js` (lobby, vault, school) is reused.
 
@@ -71,7 +73,8 @@ Rejected builds are kept for reference only: `src/episodes/ep02/` (`Ep02v1Small`
 - **Picture:**
   - Episode 1's grammar: about one shot per sentence, wide first, whole bodies with the set, few close-ups, no macro shots, no overlays.
   - Tiny characters next to normal-sized things; the hero .3, one inch .12.
-  - Check every shot at its start, middle and end for glitches (RECIPE section 3).
+  - Check every shot at its start, middle and end for glitches (RECIPE section 3), and run `tools/overlap.cjs` (RECIPE section 3b).
+  - Contrast: the grade pass in `ep03/film.js`; in dark scenes dim the unlit faces (`faceDim`) or the eyes look like they glow.
   - Captions follow the real voice onset; cut in the gaps between words.
   - Keep big dark areas under half the frame.
 - **Story** (playbook):
