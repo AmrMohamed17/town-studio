@@ -63,61 +63,66 @@ def bedseg(t0, t1, x, g):
     if n <= 0: return
     y = np.tile(x, n // len(x) + 1)[:n] * g; k = min(fade, n // 2); y[:k] *= np.linspace(0, 1, k); y[-k:] *= np.linspace(1, 0, k)
     BED[i0:i1, 0] += y; BED[i0:i1, 1] += np.roll(y, 240)
-L60 = 60 * SR; birdsL = np.tile(BIRDS, L60 // len(BIRDS) + 1)[:L60]; kidsL = murmur(L60); roomL = room(L60); cheerL = cheer(L60); rainL = rain(L60)
-humL = (np.sin(2 * np.pi * 120 * np.arange(L60) / SR) * .02 + room(L60, 300, .05)); lockL = bp(rs.randn(L60), 150, 900) * .04; muffL = lp(cheerL, 600) * .5
+L60 = 60 * SR
+def norm_rms(x, db=-28.0):  # every bed loop at a fixed level so gaps never fall into dead air
+    r = np.sqrt(np.mean(x ** 2)) + 1e-12; return x * (10 ** (db / 20) / r)
+birdsL = norm_rms(np.tile(BIRDS, L60 // len(BIRDS) + 1)[:L60]); kidsL = norm_rms(murmur(L60)); roomL = norm_rms(room(L60, 500)); cheerL = norm_rms(cheer(L60))
+rainL = norm_rms(rain(L60)); ventL = norm_rms(bp(rs.randn(L60), 300, 2500)); humL = norm_rms(np.sin(2 * np.pi * 120 * np.arange(L60) / SR) * .3 + room(L60, 300))
+lockL = norm_rms(bp(rs.randn(L60), 150, 900)); muffL = norm_rms(lp(cheer(L60), 600))
 parade_beats = {12, 30, 31, 39, 41}
-for s in SH:
-    t0, t1, st, b0 = max(0, s['t0']), s['t1'], s['set'], s['b0']
-    if st == 'town':
-        if b0 in parade_beats: bedseg(t0, t1, cheerL, .16 if not s['flashback'] else .09)
-        else: bedseg(t0, t1, birdsL, .22); bedseg(t0, t1, kidsL, .05)
-        if s['mode'] == 'morning': bedseg(t0, t1, rainL, .5)
-    elif st == 'school': bedseg(t0, t1, kidsL, .14); bedseg(t0, t1, roomL, .6)
-    elif st == 'lobby': bedseg(t0, t1, roomL, .7); bedseg(t0, t1, kidsL, .07)
-    elif st == 'vault': bedseg(t0, t1, humL, .9)
-    elif st == 'lock': bedseg(t0, t1, lockL, 1.0)
-    elif st == 'home': bedseg(t0, t1, roomL, .5)
-    elif st == 'purse': bedseg(t0, t1, muffL, .5)
-
+# a location key per shot; consecutive shots with the same key share one continuous loop (no restart on every cut)
+def key(s):
+    st, b0 = s['set'], s['b0']
+    if st == 'town': return 'parade' if b0 in parade_beats else ('rain' if s['mode'] == 'morning' else 'street')
+    return st
+BEDS = {'street': [(birdsL, 1.0), (kidsL, .35)], 'parade': [(cheerL, 1.2)], 'rain': [(rainL, 1.0), (birdsL, .3)], 'school': [(kidsL, .9), (roomL, .5)],
+        'lobby': [(roomL, .8), (kidsL, .4)], 'vault': [(humL, .7), (ventL, .6)], 'lock': [(lockL, 1.0)], 'home': [(roomL, .9)], 'purse': [(muffL, .9)]}
+runs = []
+for s_ in SH:
+    k_ = key(s_); t0, t1 = max(0, s_['t0']), s_['t1']
+    if runs and runs[-1][0] == k_ and abs(runs[-1][2] - t0) < .1: runs[-1][2] = t1
+    else: runs.append([k_, t0, t1, s_['flashback']])
+for k_, t0, t1, fb in runs:
+    for x, g in BEDS[k_]: bedseg(t0, t1 if t1 < D - .05 else D, np.roll(x, int(t0 * SR) % len(x)), g * (.6 if fb else 1.0))
 # ---------- cues (literal foley on the spoken nouns and verbs) ----------
 place(whoosh(.5), 0.0, .5); place(thud(60, .6), 0.02, .35)                       # open hot
-place(pick(CLOTH), wt(0, 6) - .45, .5); place(thud(110, .25), wt(0, 6) - .42, .25)  # bump
-place(shrink(), wt(0, 8), .55)                                                     # "shrink"
-place(poof(), wt(1, 10) - .05, .6)                                                 # "vanish"
+place(pick(CLOTH), wt(0, 7) - .45, .5); place(thud(110, .25), wt(0, 7) - .42, .25)  # bump
+place(shrink(), wt(0, 9), .55)                                                     # "shrink"
+place(poof(), wt(1, 11) - .05, .6)                                                 # "vanish"
 place(pick(CLOTH), wt(2, 0), .4); place(thud(120, .2), wt(2, 0) + .05, .2)
 place(DOG[:int(.9 * SR)], wt(2, 4) + .1, .45)                                      # dog yelp
 steps(wt(3, 0), wt(3, 6), FS_CON, .55, .5)                                          # mayor's heavy steps
-place(pick(CLOTH), wt(3, 8) - .1, .5); place(thud(90, .35), wt(3, 8), .3)           # push
-place(clunk(), wt(4, 9) + .1, .3)                                                   # purse clasp
-for i in range(9): place(shrink(1500 - i * 60, 420, .14), wt(5, 3) + i * (wt(5, 7) - wt(5, 3)) / 9, .32)  # 70 sorries
-steps(wt(5, 7), wt(6, 0), FS_CON, .12, .08)                                         # tiny burglar steps
+place(pick(CLOTH), wt(3, 9) - .1, .5); place(thud(90, .35), wt(3, 9), .3)           # push
+place(clunk(), wt(4, 15) + .1, .3)                                                   # purse clasp
+for i in range(9): place(shrink(1500 - i * 60, 420, .14), wt(5, 4) + i * (wt(5, 8) - wt(5, 4)) / 9, .32)  # 70 sorries
+steps(wt(5, 8), wt(6, 0), FS_CON, .12, .08)                                         # tiny burglar steps
 steps(wt(6, 2), wt(7, 0), [lp(x, 1500) for x in FS_CON], .5, .45, .3)                                      # giant passing
 place(pick(KN_M), wt(7, 0) + .15, .45)                                              # bump into door
-place(munch(), wt(7, 12) + .05, .2)                                                 # sandwich
+place(munch(), wt(7, 13) + .05, .2)                                                 # sandwich
 for i in range(7): place(tick(), wt(8, 0) + i * .07, .35)                           # counter 40 -> 47
 steps(wt(9, 4), wt(11, 0), FS_WOOD, .55, .45)                                       # Milo's big steps
 place(thud(80, .4), wt(10, 0) + (wt(11, 0) - wt(10, 0)) * .55, .3)                  # ducks under the door frame
 place(pick(CLOTH), wt(11, 2) + .1, .5); place(thud(90, .4), wt(11, 2) + .3, .4)     # bump, kid falls
-place(pick(CLOTH), wt(12, 5), .5); place(thud(70, .3), wt(12, 5), .25)              # sat on
-for k in range(3): place(munch(), wt(12, 11) + k * .16, .3)                         # cake
-for k in range(3): place(munch(), wt(12, 14) + k * .14, .3)                         # twice
+place(pick(CLOTH), wt(12, 3), .5); place(thud(70, .3), wt(12, 3), .25)              # sat on
+for k in range(3): place(munch(), wt(12, 15) + k * .16, .3)                         # cake
+for k in range(3): place(munch(), wt(12, 16) + k * .14, .3)                         # twice
 place(sparkle(), wt(13, 4), .5)
 place(scrape(.7), wt(14, 1), .5); place(pick(CREAK), wt(14, 3), .2)                 # crawl through a keyhole
 place(pick(PLATE), wt(14, 9), .5)                                                   # coin
 steps(wt(15, 0), wt(15, 4), FS_CON, .3, .12)
-place(metal_slam(), wt(15, 8) - .1, .7)                                             # vault slams (boom 1)
-place(pick(CREAK), wt(16, 0), .35); place(clunk(), wt(16, 3), .5)
+place(metal_slam(), wt(15, 9) - .1, .7)                                             # vault slams (boom 1)
+place(pick(CREAK), wt(16, 0), .35); place(clunk(), wt(16, 2), .5)
 for i in range(6): place(tick(), wt(16, 6) + i * .5, .4)                            # time lock
 for i in range(8): place(pick(PLATE), wt(17, 0) + i * .28, .25); place(thud(150, .2), wt(17, 0) + i * .28, .2)  # pounding
 for i in range(28): place(pick(FS_CON), wt(18, 0) + i * .13, .25, rs.uniform(-.4, .4))  # the town runs
-place(whoosh(.35, 800, 5000), wt(18, 6) - .1, .35)
-place(lp(cheer(int(1.6 * SR)), 2500), wt(19, 2) - .1, .5)                           # "just say sorry!"
-for t in (wt(20, 7), wt(20, 9), wt(20, 10)): place(shrink(1300, 360, .22), t, .5); place(shrink(1500, 500, .18), t + .08, .3)
+place(whoosh(.35, 800, 5000), wt(18, 7) - .1, .35)
+place(lp(cheer(int(1.6 * SR)), 2500), wt(19, 3) - .1, .5)                           # "just say sorry!"
+for t in (wt(20, 10), wt(20, 12), wt(20, 13)): place(shrink(1300, 360, .22), t, .5); place(shrink(1500, 500, .18), t + .08, .3)
 place(cork(), wt(21, 2), .6); steps(wt(21, 3), wt(22, 0), PLATE, .12, .12)          # stuck like corks, kicking
 place(lp(cheer(int(1.2 * SR)), 1200), wt(22, 3), .25)                               # everyone turns
 for t in (wt(24, 4), wt(24, 7)): place(shrink(1200, 300, .26), t, .6)               # my two sorries
 place(scrape(.9), wt(24, 10), .5)
-for t in np.arange(wt(25, 0), wt(25, 6), .42): place(breath(.32), t, .45)           # breathing fast
+for t in np.arange(wt(25, 0), wt(25, 7), .42): place(breath(.32), t, .45)           # breathing fast
 # the clock: ticks while air runs out (every second, faster near the end), not under the flashback
 def tick_span(t0, t1, every):
     for t in np.arange(t0, t1, every): place(tick(), t, .18)
@@ -154,9 +159,9 @@ vf = follow(vo, .05, .3); act = np.clip((vf - .01) / .03, 0, 1)
 duck_bed = 1 - .3 * act; duck_sfx = 1 - .5 * act                      # beds 3 dB, foley 6 dB under speech
 gate = np.ones(N); t29 = wt(29, 5); i0, i1 = int((t29 - .02) * SR), int((t29 + .7) * SR); gate[i0:i1] = 0; r = int(.4 * SR); gate[i1:i1 + r] = np.linspace(0, 1, r)  # hard stop on the twist word
 BG_EQ = [(40, -30), (80, -12), (150, -6), (250, -4), (400, 0)]; BED = eq(BED, BG_EQ); S = eq(S, BG_EQ)
-out = np.stack([vo, vo], 1) + BED * (duck_bed * gate)[:, None] * .55 + S * duck_sfx[:, None] * .6
+out = np.stack([vo, vo], 1) + BED * (duck_bed * gate)[:, None] + S * duck_sfx[:, None] * .6
 import os
 if os.environ.get('STEMS'):
-    for nm, x in (('vo', np.stack([vo, vo], 1)), ('bed', BED * .55), ('sfx', S * .6)): sf.write(f'audio/stem_{nm}.wav', x.astype(np.float32), SR, subtype='FLOAT')
+    for nm, x in (('vo', np.stack([vo, vo], 1)), ('bed', BED), ('sfx', S * .6)): sf.write(f'audio/stem_{nm}.wav', x.astype(np.float32), SR, subtype='FLOAT')
 out /= np.abs(out).max() / .9
 sf.write('audio/mix_raw.wav', out.astype(np.float32), SR, subtype='FLOAT'); print('mix', round(D, 2), 's')

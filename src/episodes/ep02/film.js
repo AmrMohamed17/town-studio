@@ -4,7 +4,7 @@ import { createCore, clamp, lerp, ease, eout, snapK, face } from '../../engine/c
 import { makeBlocky, makeDog, mat } from '../../engine/blocky.js';
 import { makeCrowd, rectPlace } from '../../engine/crowd.js';
 import { makeParticles } from '../../engine/fx.js';
-import { purse, cake, INCH, hIn } from '../../engine/props.js';
+import { purse, cake, ruler, INCH, hIn } from '../../engine/props.js';
 import { buildSets } from './sets.js';
 
 const PI = Math.PI;
@@ -16,6 +16,7 @@ export function createFilm(canvas, TL, opts = {}) {
   const { S, F, C, FR, TWO, A, wt, cutAt, cam, renderer, bloom } = X;
   const SET = buildSets();
   const { town, ts } = SET;
+  const Sx = () => {}; // a shot replaced in review round 1 (kept for reference, not rendered)
 
   // ---------- cast ----------
   const kid = (o) => ({ height: hIn(50), blob: 1, litFace: 1, ...o });
@@ -94,15 +95,15 @@ export function createFilm(canvas, TL, opts = {}) {
   // A character with yaw Y faces (sin Y, cos Y); a frontal shot uses camYaw = Y (plus a small offset).
   // ================= ACT A: the rule =================
   // 0 "In this town, every time you say sorry, you shrink one inch."
-  const w0sorry = atT(0, 6), w0shrink = atT(0, 8);
-  S(0, 1, 0, { w: 6 }, 'town', 'noon', ({ k, T }) => {
+  const w0sorry = atT(0, 7), w0shrink = atT(0, 9);
+  Sx(0, 1, 0, { w: 7 }, 'town', 'noon', ({ k, T }) => {
     const bump = clamp((T - (w0sorry - .45)) / .2);
     A.woman({ x: 4.0, y: .05, z: -4.4 - k * .5, yaw: PI, walk: 1 - bump, t: T, expr: bump > .5 ? 'gasp' : 'smile', lean: bump * -.1 });
     A.man({ x: 4.15, y: .05, z: -6.0 + k * .5, yaw: 0, walk: 1 - bump, t: T, expr: bump > .5 ? 'angry' : 'neutral' });
     TWO([4.0, .05, -4.4 - k * .5], hh('woman'), [4.15, .05, -6.0 + k * .5], hh('man'), k, { push: .14, low: .15, fov: 40, turn: -.25 });
     crowd(crowdTown, T, { stroll: 1, y: .05, avoid: [[4.1, -5.2, 1.6]], clear: 1.8 });
   });
-  S(0, 1, { w: 6 }, { w: 8 }, 'town', 'noon', ({ k, T }) => {
+  S(0, 1, { w: 7 }, { w: 9 }, 'town', 'noon', ({ k, T }) => {
     const sh = shrinkAt(T, w0shrink, 1, .965);
     A.woman({ x: 4.0, y: .05, z: -4.9, yaw: PI + .3, t: T, expr: T < w0shrink ? 'talk' : 'shock', talking: T < w0shrink - .1, ...POSE.beg, ...sh });
     A.man({ x: 4.7, y: .05, z: -5.7, yaw: -.5, t: T, expr: 'angry', ...POSE.cross });
@@ -114,7 +115,7 @@ export function createFilm(canvas, TL, opts = {}) {
     const n = [Math.sin(.5) * .1, 0, Math.cos(.5) * .1]; F([-5.4 + n[0], 2.1, -34 + n[2]], 3.3, 2.2, .5, .04, k, { push: .18, fov: 34 });
     crowd(crowdTown, T, { stroll: 1, y: .05 });
   });
-  const w1vanish = atT(1, 10) - .05;
+  const w1vanish = atT(1, 11) - .05;
   S(1, 2, { w: 7 }, 1, 'town', 'noon', ({ k, T }) => {
     const gone = T > w1vanish + .05;
     A.tiny({ x: -4.6, y: .052, z: -6.0, yaw: .4, t: T, expr: T < w1vanish ? 'worried' : 'shock', visible: !gone, ...POSE.bow, talking: T < w1vanish - .1, ...shrinkAt(T, w1vanish - .2, 1, .2, .25) });
@@ -125,7 +126,7 @@ export function createFilm(canvas, TL, opts = {}) {
   S(2, 3, 0, { w: 4 }, 'town', 'noon', ({ k, T }) => {
     A.man({ x: -4.6, y: .05, z: -11.2, yaw: PI / 2, t: T, expr: 'angry', ...POSE.cross, headYaw: -.2 });
     A.woman({ x: -3.8, y: .05, z: -11.2, yaw: -PI / 2, t: T, expr: 'angry', ...POSE.fists, lean: .1 });
-    TWO([-4.6, .05, -11.2], hh('man'), [-3.8, .05, -11.2], hh('woman'), k, { push: .14, fov: 38, turn: .15 });
+    TWO([-4.6, .05, -11.2], hh('man'), [-3.8, .05, -11.2], hh('woman'), k, { push: .1, fov: 38, turn: .15, margin: 1.55 });
     crowd(crowdTown, T, { stroll: 1, y: .05, expr: 'angry', avoid: [[-4.2, -11.2, 1.6]], clear: 1.8 });
   });
   S(2, 3, { w: 4 }, 1, 'town', 'noon', ({ k, T }) => {
@@ -155,7 +156,7 @@ export function createFilm(canvas, TL, opts = {}) {
     A.pike({ x: hand.x, y: hand.y + .02, z: hand.z, yaw: pikeYaw + PI - .6, t: T, expr: 'talk', talking: X.spk(T), ...POSE.bow });
     FR([4.4, .05, -13], hh('mrsPike'), 'MCU', pikeYaw + .55, k, { push: .14, side: .12, fov: 36, dy: -.06 });
   }, { subject: 'mrsPike' });
-  S(4, 5, { w: 9 }, 1, 'town', 'noon', ({ k, T }) => {
+  S(4, 5, { w: 10 }, 1, 'town', 'noon', ({ k, T }) => {
     A.mrsPike({ x: 4.4, y: .05, z: -13, yaw: pikeYaw, t: T, expr: 'happy', armR: [-.35, .25] });
     const hand = cast.mrsPike.anchor('handR'); use(ts, pikePurse.group); pikePurse.group.position.set(hand.x, hand.y - .24, hand.z); pikePurse.group.rotation.y = pikeYaw + PI / 2;
     const pp = pikePurse.group.position;
@@ -163,13 +164,13 @@ export function createFilm(canvas, TL, opts = {}) {
     F([pp.x, pp.y + .12, pp.z], .34, .4, pikeYaw + .3, .7, k, { push: .16, fov: 34 });
   }, { subject: 'pike' });
   // 5 "And burglars? They say sorry seventy times and walk in under the door."
-  const w5say = atT(5, 3), w5walk = atT(5, 7);
+  const w5say = atT(5, 3), w5walk = atT(5, 8);
   S(5, 6, 0, { w: 3 }, 'town', 'noon', ({ k, T }) => {
     const sc = lerp(1, 2 / 70, ease((T - w5say) / (w5walk - w5say - .1)));
     A.burglar({ x: -7.35, y: .121, z: -12.25, yaw: -PI / 2 + .35, t: T, expr: 'smirk', talking: X.spk(T), scale: sc, ...(T > w5say ? POSE.bow : {}) });
     FR([-7.6, .121, -12.2], hh('burglar'), 'FULL', -PI / 2 + 1.25, k, { push: .08, zoom: 1.3, fov: 40, dy: -.1 });
   }, { subject: 'burglar' });
-  S(5, 6, { w: 7 }, 1, 'town', 'noon', ({ k, T }) => {
+  S(5, 6, { w: 8 }, 1, 'town', 'noon', ({ k, T }) => {
     const x = lerp(-7.45, -8.3, ease(k));
     A.burglar({ x, y: .121, z: -12.15, yaw: -PI / 2, walk: 1, t: T, expr: 'smirk', scale: 2 / 70 });
     FR([x, .121, -12.15], hh('burglar', 2 / 70), 'WIDE', -PI / 2 + 1.3, k, { push: .1, fov: 40, zoom: 1.4 });
@@ -183,7 +184,6 @@ export function createFilm(canvas, TL, opts = {}) {
     crowd(crowdTown, T, { stroll: 1, y: .05 });
   }, { subject: 'me' });
   S(6, 7, { w: 2 }, 1, 'town', 'noon', ({ k, T }) => {
-    A.man({ x: -4.3, y: .052, z: -6.2 - k * .4, yaw: PI, walk: 1, t: T });
     A.me({ x: -4.62, y: .052, z: -6.62, yaw: .9, t: T, expr: 'worried', ...POSE.bow, talking: X.spk(T) });
     FR([-4.62, .052, -6.62], ME, 'FULL', .7, k, { push: .12, low: .2, zoom: 1.6, side: -.15, fov: 40 });
   }, { subject: 'me' });
@@ -221,13 +221,13 @@ export function createFilm(canvas, TL, opts = {}) {
   });
   const miloWalk = (T, z0, z1, k, o = {}) => ({ x: 0, z: lerp(z0, z1, k), yaw: PI, walk: 1, t: T, phase: T * 6.4, expr: 'neutral', ...o });
   const inPocket = (T, o = {}) => { const p = cast.milo.anchor('pocket'); return { x: p.x, y: p.y - ME * .55, z: p.z - .02, yaw: cast.milo.root.rotation.y, t: T, idle: 0, ...o }; };
-  S(9, 10, { w: 4 }, { w: 8 }, 'school', null, ({ k, T }) => {
+  S(9, 10, { w: 4 }, { w: 9 }, 'school', null, ({ k, T }) => {
     A.milo(miloWalk(T, 6, 4.5, k, { expr: 'smirk' }));
     A.me(inPocket(T, { expr: 'smile' }));
     FR([0, 0, lerp(6, 4.5, k)], MILO, 'MS', PI + .35, k, { push: .1, low: .25, fov: 40 });
     crowd(crowdSchool, T, { expr: 'smile' });
   }, { subject: 'milo' });
-  S(9, 10, { w: 8 }, 1, 'school', null, ({ k, T }) => {
+  S(9, 10, { w: 9 }, 1, 'school', null, ({ k, T }) => {
     A.milo(miloWalk(T, 4.5, 3.2, k, { expr: 'neutral' }));
     A.me(inPocket(T, { expr: 'happy', armL: [-1.2, .2], armR: [-1.2, .2] }));
     const p = cast.milo.anchor('pocket'); F([p.x, p.y, p.z], .3, .3, PI + .25, .05, k, { push: .14, fov: 34 });
@@ -239,34 +239,34 @@ export function createFilm(canvas, TL, opts = {}) {
     FR([0, 0, -4.6], MILO, 'FULL', PI, k, { push: .1, low: .9, zoom: 1.15, fov: 48 });
   }, { subject: 'milo' });
   // 11 "And Milo has never said sorry. Not once."
-  S(11, 12, 0, { w: 5 }, 'school', null, ({ k, T }) => {
+  S(11, 12, 0, { w: 6 }, 'school', null, ({ k, T }) => {
     const bump = clamp((T - (atT(11, 2) + .1)) / .2);
     A.milo({ x: .3, z: lerp(1.4, .6, k), yaw: PI, walk: 1, t: T, phase: T * 6.4, expr: 'neutral' });
     A.k3({ x: -.3 - bump * .25, z: -.15, yaw: 0, t: T, expr: bump > .3 ? 'shock' : 'neutral', lie: bump * .9 });
     FR([0, 0, .4], MILO, 'FULL', PI - .8, k, { push: .1, zoom: 1.25, fov: 40 });
   });
-  S(11, 12, { w: 5 }, 1, 'school', null, ({ k, T }) => {
+  S(11, 12, { w: 6 }, 1, 'school', null, ({ k, T }) => {
     A.milo({ x: .3, z: .4, yaw: PI + .5, t: T, expr: 'smirk', headYaw: -.3 });
     FR([.3, 0, .4], MILO, 'CU', PI + .2, k, { push: .14, low: .3, fov: 34 });
   }, { subject: 'milo' });
   // 12 "Not when he sat on me at the parade. Not when he ate my birthday cake. Twice. He says sorry is for small people."
   const parade = (T, o = {}) => { use(ts, SET.bunting); crowd(crowdParade, T, { y: .05, mode: 'cheer', wave: .6, ...o }); crowd(crowdBand, T, { stroll: 1, loop: 18, speed: 1.0, y: .01, mode: 'walk', ...(o.band || {}) }); P(confetti, ts, { center: [-1, 0, -21], size: 9, height: 5, scale: 1.2 }); };
   const miloCurb = (T, o = {}) => ({ x: -3.8, y: -.28, z: -22, yaw: PI / 2, sit: 1, t: T, ...o });
-  S(12, 13, 0, { w: 8 }, 'town', 'gold', ({ k, T }) => {
+  S(12, 13, 0, { w: 9 }, 'town', 'gold', ({ k, T }) => {
     A.milo(miloCurb(T, { expr: 'happy', armL: [-.4, .3], armR: [-2.6 + Math.sin(T * 8) * .3, .4] }));
     const kick = Math.sin(T * 14) * .5;
     A.me({ x: -3.62, y: .15, z: -21.95, yaw: PI / 2, lie: 1, t: T, legL: kick, legR: -kick, expr: 'shock' });
     F([-3.55, .55, -22], 1.6, 1.5, PI / 2 + .35, .08, k, { push: .1, fov: 40 });
     parade(T, { avoid: [[-3.8, -22, 1.2]] });
   });
-  S(12, 13, { w: 8 }, { w: 14 }, 'home', null, ({ k, T }) => {
-    const tw = atT(12, 14) - .05, second = T > tw;
+  S(12, 13, { w: 9 }, { w: 16 }, 'home', null, ({ k, T }) => {
+    const tw = atT(12, 16) - .05, second = T > tw;
     cake2.group.visible = second; SET.homeCake.group.visible = !second;
     A.milo({ x: 1.45, z: 2.15, yaw: PI, t: T, expr: 'grin', armR: [-1.6 + Math.sin(T * 10) * .2, -.1], armL: [-1.2, .1], lean: .25 });
     A.me({ x: 2.25, y: 1.06, z: 1.25, yaw: -1.9, t: T, expr: second ? 'angry' : 'shock', ...(second ? POSE.facepalm : POSE.head) });
     F([1.85, 1.4, 1.65], 1.1, 1.5, PI + .45, .12, k, { push: .12, fov: 36 });
   });
-  S(12, 13, { w: 15 }, 1, 'home', null, ({ k, T }) => {
+  S(12, 13, { w: 17 }, 1, 'home', null, ({ k, T }) => {
     A.milo({ x: 1.45, z: 2.15, yaw: PI - .3, t: T, expr: 'smirk', talking: X.spk(T), ...POSE.cross });
     FR([1.45, 0, 2.15], MILO, 'MCU', PI - .3, k, { push: .14, fov: 34, side: -.08 });
   }, { subject: 'milo' });
@@ -280,7 +280,7 @@ export function createFilm(canvas, TL, opts = {}) {
   S(14, 15, 0, { w: 8 }, 'lobby', null, ({ k, T }) => {
     const h = kh(); const z = lerp(h.z + ME * 1.4, h.z + ME * .25, ease(k));
     A.me({ x: h.x, z, yaw: PI, t: T, ...crawl(T), y: h.y - .012 + ME * .2 });
-    F([h.x, h.y, h.z + .04], .1, .12, -.6, .12, k, { push: .14, fov: 36 });
+    F([h.x, h.y, h.z + .04], .17, .2, -.6, .12, k, { push: .14, fov: 36 });
   }, { subject: 'me' });
   S(14, 15, { w: 8 }, 1, 'town', 'noon', ({ k, T }) => {
     const sag = .3 + Math.sin(T * 5) * .05;
@@ -291,11 +291,11 @@ export function createFilm(canvas, TL, opts = {}) {
 
   // ================= ACT C: the vault =================
   // 15 "Until one Saturday, Milo got locked in the bank vault."
-  S(15, 16, 0, { w: 4 }, 'town', 'gold', ({ k, T }) => {
+  S(15, 16, 0, { w: 3 }, 'town', 'gold', ({ k, T }) => {
     F([14.5, 5, -66], 14, 11, -PI / 2 + .25, .12, k, { push: .14, fov: 42 });
   });
-  S(15, 16, { w: 4 }, 1, 'lobby', null, ({ k, T }) => {
-    const sw = clamp((T - (atT(15, 8) - .2)) / .25);
+  S(15, 16, { w: 3 }, 1, 'lobby', null, ({ k, T }) => {
+    const sw = clamp((T - (atT(15, 9) - .2)) / .25);
     F([0, 1.6, -5.6], 4.2, 4.4, 0, .04, k, { push: .1, shake: sw > 0 && sw < 1 ? 2.5 : 0, fov: 40 });
     SET.vd.wheel.rotation.z = sw * 2;
   });
@@ -315,7 +315,7 @@ export function createFilm(canvas, TL, opts = {}) {
     F([7, 1.2, -60], 10, 8, -1.2, .2, k, { push: .1, fov: 44 });
     crowd(crowdPlaza, T, { walkDir: 2.27, speed: 3.2, loop: 14, mode: 'walk', expr: 'shock' });
   });
-  S(18, 19, { w: 6 }, 1, 'lobby', null, ({ k, T }) => { const h = kh(); F([h.x, h.y, h.z], .07, .09, 0, 0, k, { push: .3, fov: 32 }); });
+  S(18, 19, { w: 7 }, 1, 'lobby', null, ({ k, T }) => { const h = kh(); F([h.x, h.y, h.z], .22, .26, .15, .05, k, { push: .35, fov: 32 }); });
   // 19 "We all yelled, Milo, just say sorry! He wouldn't. Not once."
   S(19, 20, 0, { w: 3 }, 'lobby', null, ({ k, T }) => {
     F([0, 1.8, -3.0], 8, 6, PI + .25, .18, k, { push: .1, fov: 44 });
@@ -326,14 +326,14 @@ export function createFilm(canvas, TL, opts = {}) {
     FR([-.2, 0, 1.5], MILO, 'MCU', PI + .2, k, { push: .14, fov: 36, low: .2 });
   }, { subject: 'milo', grade: { sat: .9 } });
   // 20 "Mayor Grubb wouldn't say one either. So the firemen did. Ten sorries. Forty. Seventy."
-  S(20, 21, 0, { w: 5 }, 'lobby', null, ({ k, T }) => {
+  S(20, 21, 0, { w: 6 }, 'lobby', null, ({ k, T }) => {
     A.mayor({ x: -2.6, z: -2.4, yaw: .4, t: T, expr: 'smirk', armL: [-.95, -.7], armR: [-.95, -.7], headYaw: .1, headPitch: .15 });
     FR([-2.6, 0, -2.4], hh('mayor'), 'MS', .45, k, { push: .14, low: .2, fov: 38 });
     crowd(crowdLobby, T, { look: [0, -5.7], avoid: [[-2.6, -2.4, 2.0]], clear: 2.2 });
   }, { subject: 'mayor' });
-  const fireTimes = [atT(20, 7), atT(20, 9), atT(20, 10)];
+  const fireTimes = [atT(20, 10), atT(20, 12), atT(20, 13)];
   const fireScale = (T) => { const s = [1, 1 - 10 / 72, 1 - 40 / 72, 2 / 72]; let v = 1; fireTimes.forEach((t, i) => { const kk = eout(clamp((T - t + .05) / .3)); v = lerp(v, s[i + 1], kk); }); return v; };
-  S(20, 21, { w: 9 }, 1, 'lobby', null, ({ k, T }) => {
+  S(20, 21, { w: 10 }, 1, 'lobby', null, ({ k, T }) => {
     const sc = fireScale(T);
     A.fire1({ x: .55, z: -4.7, yaw: .35, t: T, expr: 'determined', talking: X.spk(T), scale: sc, ...POSE.beg });
     A.fire2({ x: 1.35, z: -4.65, yaw: -.15, t: T, expr: 'worried', talking: X.spk(T), scale: Math.min(1, sc * 1.05), ...POSE.beg });
@@ -368,29 +368,29 @@ export function createFilm(canvas, TL, opts = {}) {
   // 24 "So I said it. Sorry. Two inches. Sorry. One. And I crawled in."
   const sorry24 = [atT(24, 4), atT(24, 7)];
   const meScale24 = (T) => shrinkSteps(T, sorry24, 1, 1 / 3);
-  S(24, 25, 0, { w: 7 }, 'lobby', null, ({ k, T }) => {
+  Sx(24, 25, 0, { w: 7 }, 'lobby', null, ({ k, T }) => {
     A.me({ x: .9, y: .004, z: -4.0, yaw: .1, t: T, expr: T < sorry24[0] ? 'determined' : 'talk', talking: X.spk(T), ...meScale24(T) });
     FR([.9, .004, -4.0], ME, 'FULL', .1, k, { push: .14, low: .25, fov: 38, zoom: 1.2 });
   }, { subject: 'me' });
-  S(24, 25, { w: 7 }, { w: 9 }, 'lobby', null, ({ k, T }) => {
+  Sx(24, 25, { w: 7 }, { w: 9 }, 'lobby', null, ({ k, T }) => {
     A.me({ x: .9, y: .004, z: -4.0, yaw: -.4, t: T, expr: 'determined', talking: X.spk(T), ...meScale24(T) });
     FR([.9, .004, -4.0], ME * .66, 'FULL', -.4, k, { push: .14, low: .3, fov: 38, zoom: 1.3 });
   }, { subject: 'me' });
   S(24, 25, { w: 9 }, 1, 'lobby', null, ({ k, T }) => {
     const h = kh(); const m = hh('me', 1 / 3); const z = lerp(h.z + m * 1.6, h.z + m * .1, ease(k));
     A.me({ x: h.x, z, yaw: PI, t: T, scale: 1 / 3, ...crawl(T), y: h.y - .009 + m * .2 });
-    F([h.x, h.y, h.z + .02], .06, .07, -.5, .1, k, { push: .16, fov: 34 });
+    F([h.x, h.y, h.z + .02], .12, .14, -.5, .1, k, { push: .16, fov: 34 });
   }, { subject: 'me' });
   // 25 "Milo was on the floor, breathing fast. Ten minutes left."
   // Milo lies on his back along +x (feet at x=-1.1, head toward +x), face up.
   const miloLying = (T, o = {}) => ({ x: -1.1, z: 1.0, yaw: -PI / 2, lie: 1, t: T, expr: 'worried', sy: 1 + Math.sin(T * 10) * .012, ...o });
   const faceShot = (k, o = {}) => { const f = cast.milo.anchor('face'); F([f.x, f.y, f.z], .55, .5, -PI / 2 + (o.yaw || 0), o.pitch ?? 1.05, k, { push: .12, fov: 34, minY: .25, ...o }); };
-  S(25, 26, 0, { w: 6 }, 'vault', null, ({ k, T }) => {
+  S(25, 26, 0, { w: 7 }, 'vault', null, ({ k, T }) => {
     A.milo(miloLying(T));
     F([0, .25, 1.0], 2.6, 1.6, .35, .6, k, { push: .14, fov: 40 });
     P(dust, SET.vault, { center: [0, 0, 1], size: 3, height: 2.2, scale: .25, opacity: .4 });
   }, { subject: 'milo' });
-  S(25, 26, { w: 6 }, 1, 'vault', null, ({ k, T }) => {
+  S(25, 26, { w: 7 }, 1, 'vault', null, ({ k, T }) => {
     const kh2 = SET.khIn; A.me({ x: kh2.x, y: kh2.y - .01, z: kh2.z - .02, yaw: PI, t: T, scale: 1 / 3, expr: 'determined', ...POSE.fists });
     F([kh2.x, kh2.y + .01, kh2.z - .02], .06, .08, PI + .35, .05, k, { push: .16, fov: 34 });
   }, { subject: 'me' });
@@ -422,7 +422,7 @@ export function createFilm(canvas, TL, opts = {}) {
     A.milo(miloLying(T, { expr: 'smile' })); A.me(onChest(T, { expr: 'gasp', noBlink: 1 }));
     chestShot(k, { w: .035, yaw: .45, push: .22 });
   }, { subject: 'me' });
-  S(29, 30, { w: 4 }, 1, 'vault', null, ({ k, T }) => {
+  Sx(29, 30, { w: 4 }, 1, 'vault', null, ({ k, T }) => {
     A.milo(miloLying(T, { expr: 'smile', noBlink: 1 })); A.me(onChest(T, { expr: 'cry', noBlink: 1, yaw: PI / 2 }));
     const f = cast.milo.anchor('face'); key(SET.vaultKey, f.x - .4, f.y + .9, f.z + .3, .9);
     faceShot(k, { push: .26, yaw: .1, pitch: 1.0 });
@@ -441,12 +441,12 @@ export function createFilm(canvas, TL, opts = {}) {
     parade(T, { avoid: [[-4.4, -18, 1.4]] });
   }, { grade: FLASHBACK });
   // 31 "At the parade, he wasn't sitting on me. He was hiding me."
-  S(31, 32, 0, { w: 6 }, 'town', 'gold', ({ k, T }) => {
+  S(31, 32, 0, { w: 8 }, 'town', 'gold', ({ k, T }) => {
     A.milo(miloCurb(T, { expr: 'determined', armL: [-.6, -.2], armR: [-1.0, -.4], lean: .15 }));
     C([-3.3, .1, -20.6], [-1.2, .35, -22.4], [-3.3, .1, -20.75], [-1.2, .35, -22.4], k, 50);
     parade(T, { band: { clear: .6 } });
   }, { grade: FLASHBACK });
-  S(31, 32, { w: 6 }, 1, 'town', 'gold', ({ k, T }) => {
+  S(31, 32, { w: 8 }, 1, 'town', 'gold', ({ k, T }) => {
     A.milo(miloCurb(T, { expr: 'determined', armL: [-.9, -.1], armR: [-1.2, .35], lean: .2 }));
     A.me({ x: -3.6, y: .14, z: -21.55, yaw: PI / 2 - .3, t: T, expr: 'smile', headPitch: -.4 });
     FR([-3.6, .14, -21.55], ME, 'FULL', PI / 2 + .1, k, { push: .14, low: .2, zoom: 3.0, fov: 44 });
@@ -503,7 +503,7 @@ export function createFilm(canvas, TL, opts = {}) {
   const meFloor = (T, o = {}) => ({ x: .5, y: .003, z: 1.66, yaw: PI, t: T, scale: 1 / 3, expr: 'gasp', ...o });
   const miloFloor = (T, o = {}) => ({ x: .5, y: .003, z: 1.6, yaw: 0, t: T, scale: miloScale(T), expr: 'worried', ...o });
   [[0, 2, .9], [2, 4, -.7], [4, 6, .5], [6, 99, -.2]].forEach(([w0, w1, cy], i) => {
-    S(36, 37, w0 === 0 ? 0 : { w: w0 }, w1 === 99 ? 1 : { w: w1 }, 'vault', null, ({ k, T }) => {
+    Sx(36, 37, w0 === 0 ? 0 : { w: w0 }, w1 === 99 ? 1 : { w: w1 }, 'vault', null, ({ k, T }) => {
       const sc = miloScale(T); A.milo(miloFloor(T, { expr: i < 3 ? 'shock' : 'worried' })); A.me(meFloor(T));
       const h = Math.max(hh('milo', sc), hh('me', 1 / 3));
       TWO([.5, .003, 1.6], hh('milo', sc), [.5, .003, 1.66], hh('me', 1 / 3), k, { push: .14, low: .25, fov: 40, turn: cy * .5, flip: i % 2 });
@@ -521,12 +521,13 @@ export function createFilm(canvas, TL, opts = {}) {
     TWO([.5, .003, 1.6], hh('milo', 1 / 84), [.5, .003, 1.63], hh('me', 1 / 3), k, { push: .14, fov: 36, high: .25, turn: -.4, flip: 1 });
   });
   // 38 "So I carried him out on my back. His breath was warm on my neck."
-  const piggy = (T, me, o = {}) => { A.me({ ...me, ...POSE.carry, ...o }); const b = cast.me.anchor('back'); A.milo({ x: b.x, y: b.y - .002, z: b.z, yaw: me.yaw, lie: -.85, t: T, scale: 1 / 84, expr: 'closed', armL: [-2.2, -.4], armR: [-2.2, -.4] }); };
-  S(38, 39, 0, { w: 7 }, 'vault', null, ({ k, T }) => {
+  const onBack = (T, yaw, o = {}) => { const b = cast.me.anchor('back'), H = hh('milo', 1 / 84); return { x: b.x - Math.sin(yaw) * H * .05, y: b.y - H * .62, z: b.z - Math.cos(yaw) * H * .05, yaw, lean: .55, t: T, scale: 1 / 84, expr: 'closed', armL: [-1.7, -.5], armR: [-1.7, -.5], legL: -.9, legR: -.9, ...o }; };
+  const piggy = (T, me, o = {}) => { A.me({ ...me, ...POSE.carry, ...o }); A.milo(onBack(T, me.yaw)); };
+  Sx(38, 39, 0, { w: 8 }, 'vault', null, ({ k, T }) => {
     piggy(T, meFloor(T, { expr: 'determined', yaw: .1, z: 1.7 + k * .03, walk: .6, phase: T * 8 }));
     FR([.5, .003, 1.71], hh('me', 1 / 3), 'FULL', .7, k, { push: .14, low: .3, fov: 38, zoom: 1.3 });
   }, { subject: 'me' });
-  S(38, 39, { w: 7 }, { w: 11 }, 'lock', null, ({ k, T }) => {
+  Sx(38, 39, { w: 8 }, { w: 11 }, 'lock', null, ({ k, T }) => {
     const z = lerp(-.03, -.07, k);
     piggy(T, { x: 0, y: .002, z, yaw: PI, t: T, scale: 1 / 3, expr: 'cry', walk: .7, phase: T * 7 });
     const p = cast.me.anchor('head'); SET.lockCam.position.set(p.x, p.y + .006, p.z - .02);
@@ -536,20 +537,20 @@ export function createFilm(canvas, TL, opts = {}) {
   // ================= ending =================
   // 39 "Now Mom carries us both in her purse. Like Mr. Pike."
   const momAt = (T, o = {}) => ({ x: -1.4, y: .01, z: -16, yaw: .3, t: T, expr: 'happy', armR: [-.55, .25], ...o });
-  S(39, 40, 0, { w: 7 }, 'town', 'gold', ({ k, T }) => {
+  S(39, 40, 0, { w: 8 }, 'town', 'gold', ({ k, T }) => {
     A.mom(momAt(T, { z: -16 + k * 1.2, walk: 1, phase: T * 6.5 }));
     const h = cast.mom.anchor('handR'); use(ts, momPurse.group); momPurse.group.position.set(h.x, h.y - .24, h.z + .02); momPurse.group.rotation.y = .3;
     FR([-1.4, .01, -16 + k * 1.2], hh('mom'), 'FULL', .3, k, { push: .1, fov: 42, low: .25, zoom: 1.4 });
     parade(T, { mode: 'cheer', wave: .9, avoid: [[-1.4, -15.5, 1.5]], band: { visible: false } });
   }, { subject: 'mom' });
-  S(39, 40, { w: 7 }, 1, 'purse', null, ({ k, T }) => {
+  Sx(39, 40, { w: 8 }, 1, 'purse', null, ({ k, T }) => {
     const y = SET.P.innerY;
     A.me({ x: -.04, y, z: .0, yaw: .2, t: T, scale: 1 / 3, expr: 'happy', ...POSE.wave }); A.milo({ x: -.015, y, z: .005, yaw: -.1, t: T, scale: 1 / 84, expr: 'grin' });
     A.pike({ x: .06, y, z: -.01, yaw: -.4, t: T, expr: 'smile', ...POSE.wave, armR: [-2.8 + Math.sin(T * 9) * .3, .5] });
     F([-.025, y + .015, .003], .1, .09, .15, 1.0, k, { push: .14, fov: 32 });
   });
   // 40 "Milo hasn't said sorry since. Not once."
-  S(40, 41, 0, { w: 4 }, 'purse', null, ({ k, T }) => {
+  Sx(40, 41, 0, { w: 5 }, 'purse', null, ({ k, T }) => {
     const y = SET.P.innerY;
     A.me({ x: -.04, y, z: .0, yaw: .5, t: T, scale: 1 / 3, expr: 'smile', headYaw: .4 }); A.milo({ x: -.015, y, z: .005, yaw: -.2, t: T, scale: 1 / 84, expr: k > .5 ? 'smirk' : 'smile', ...POSE.cross });
     FR([-.015, y, .005], hh('milo', 1 / 84), 'MCU', -.1, k, { push: .2, fov: 32, low: .15 });
@@ -562,7 +563,7 @@ export function createFilm(canvas, TL, opts = {}) {
     F([h.x, h.y + .03, h.z], .12, .14, .35, .3, k, { push: .16, fov: 36 });
     parade(T, { mode: 'cheer', wave: .95, band: { visible: false } });
   }, { subject: 'milo' });
-  S(41, 42, { w: 4 }, 1, 'town', 'gold', ({ k, T }) => {
+  Sx(41, 42, { w: 4 }, 1, 'town', 'gold', ({ k, T }) => {
     A.mom(momAt(T, { z: -14.8, armR: [-2.2, .1], expr: 'happy', headPitch: -.3 }));
     const h = cast.mom.anchor('handR');
     A.milo({ x: h.x, y: h.y + .01, z: h.z + .01, yaw: .3, t: T, scale: 1 / 84, expr: 'grin', ...POSE.cheer }); A.me({ x: h.x + .02, y: h.y + .01, z: h.z, yaw: .1, t: T, scale: 1 / 3, expr: 'laugh', ...POSE.wave });
@@ -571,7 +572,7 @@ export function createFilm(canvas, TL, opts = {}) {
   }, { subject: 'milo' });
 
   // ---------- extra cuts added for the 2:32 timeline (mean shot 1.1-1.5 s) ----------
-  S(0, 1, { w: 8 }, 1, 'town', 'noon', ({ k, T }) => {
+  Sx(0, 1, { w: 9 }, 1, 'town', 'noon', ({ k, T }) => {
     const sh = shrinkAt(T, w0shrink, 1, .965);
     A.woman({ x: 4.0, y: .05, z: -4.9, yaw: PI + .3, t: T, expr: 'shock', ...POSE.head, ...sh }); A.man({ x: 4.7, y: .05, z: -5.7, yaw: -.5, t: T, expr: 'smirk', ...POSE.cross });
     FR([4.0, .05, -4.9], hh('woman'), 'FULL', PI + .5, k, { push: .14, low: .5, fov: 42 });
@@ -581,13 +582,13 @@ export function createFilm(canvas, TL, opts = {}) {
     A.mayor({ x: 0, y: .01, z: -16.6, yaw: 0, t: T, expr: 'smirk', headPitch: .2, ...POSE.cross });
     FR([0, .01, -16.6], hh('mayor'), 'MCU', .15, k, { push: .16, low: .6, fov: 38 });
   }, { subject: 'mayor' });
-  S(4, 5, { w: 5 }, { w: 9 }, 'town', 'noon', ({ k, T }) => {
+  S(4, 5, { w: 5 }, { w: 10 }, 'town', 'noon', ({ k, T }) => {
     A.mrsPike({ x: 4.4, y: .05, z: -13, yaw: pikeYaw, t: T, expr: 'smile', armR: [-1.35, -.15], headPitch: .25 });
     const hand = cast.mrsPike.anchor('handR');
     A.pike({ x: hand.x, y: hand.y + .02, z: hand.z, yaw: pikeYaw + .9, t: T, expr: 'talk', talking: X.spk(T), ...POSE.bow });
     FR([hand.x, hand.y + .02, hand.z], hh('pike'), 'FULL', pikeYaw + .9, k, { push: .16, fov: 38, zoom: 1.2 });
   }, { subject: 'pike' });
-  S(5, 6, { w: 3 }, { w: 7 }, 'town', 'noon', ({ k, T }) => {
+  S(5, 6, { w: 3 }, { w: 8 }, 'town', 'noon', ({ k, T }) => {
     const sc = lerp(1, 2 / 70, ease((T - w5say) / (w5walk - w5say - .1)));
     A.burglar({ x: -7.35, y: .121, z: -12.25, yaw: -PI / 2 + .9, t: T, expr: 'grin', talking: X.spk(T), scale: sc, ...POSE.bow });
     FR([-7.35, .121, -12.25], hh('burglar', sc), 'FULL', -PI / 2 + .9, k, { push: .1, fov: 40, zoom: 1.15, low: .2 });
@@ -600,12 +601,12 @@ export function createFilm(canvas, TL, opts = {}) {
     A.k1({ x: -.9, z: 2.0, yaw: .3, t: T, expr: 'laugh', ...POSE.point, armR: [-1.6, .25] }); A.k3({ x: 1.1, z: 2.1, yaw: -.4, t: T, expr: 'laugh', armL: [-1.0, -.3], armR: [-1.0, -.3], lean: .3 });
     FR([-.9, 0, 2.0], hh('k1'), 'MCU', .4, k, { push: .16, fov: 36 });
   }, { subject: 'k1' });
-  S(12, 13, { w: 14 }, { w: 15 }, 'home', null, ({ k, T }) => {
+  S(12, 13, { w: 16 }, { w: 17 }, 'home', null, ({ k, T }) => {
     cake2.group.visible = true; SET.homeCake.group.visible = false;
     A.me({ x: 2.25, y: 1.06, z: 1.25, yaw: -1.9, t: T, expr: 'angry', ...POSE.facepalm });
     FR([2.25, 1.06, 1.25], ME, 'MCU', -1.9, k, { push: .2, fov: 34 });
   }, { subject: 'me' });
-  S(18, 19, { w: 3 }, { w: 6 }, 'town', 'gold', ({ k, T }) => {
+  S(18, 19, { w: 3 }, { w: 7 }, 'town', 'gold', ({ k, T }) => {
     F([13.2, 1.6, -66], 7, 6, -PI / 2 - .45, .1, k, { push: .14, fov: 44 });
     crowd(crowdPlaza, T, { walkDir: 2.27, speed: 3.2, loop: 14, mode: 'walk', expr: 'shock' });
   });
@@ -614,7 +615,7 @@ export function createFilm(canvas, TL, opts = {}) {
     FR([-1.2, 0, -2.6], hh('mom'), 'MCU', PI - .5, k, { push: .16, fov: 36 });
     crowd(crowdLobby, T, { mode: 'yell', expr: 'yell', look: [0, -5.7], avoid: [[-1.2, -2.6, 1.6]], clear: 2 });
   }, { subject: 'mom' });
-  S(20, 21, { w: 5 }, { w: 7 }, 'lobby', null, ({ k, T }) => {
+  S(20, 21, { w: 6 }, { w: 10 }, 'lobby', null, ({ k, T }) => {
     A.fire1({ x: .55, z: -4.7, yaw: .35, t: T, expr: 'determined', t: T, ...POSE.fists }); A.fire2({ x: 1.35, z: -4.65, yaw: -.15, t: T, expr: 'worried' });
     TWO([.55, 0, -4.7], hh('fire1'), [1.35, 0, -4.65], hh('fire2'), k, { push: .12, fov: 40, low: .3, flip: 1, turn: .2 });
     crowd(crowdLobby, T, { look: [.9, -4.6], avoid: [[.95, -4.65, 1.8]], clear: 2 });
@@ -633,10 +634,81 @@ export function createFilm(canvas, TL, opts = {}) {
     const p = cast.me.anchor('head'); SET.lockCam.position.set(p.x + .01, p.y + .006, p.z - .02);
     F([p.x, p.y - .002, p.z], .016, .019, PI - .7, .05, k, { push: .14, fov: 38 });
   }, { subject: 'me' });
-  S(40, 41, { w: 4 }, 1, 'purse', null, ({ k, T }) => {
+  S(40, 41, { w: 5 }, 1, 'purse', null, ({ k, T }) => {
     const y = SET.P.innerY;
     A.me({ x: -.04, y, z: .0, yaw: .5, t: T, scale: 1 / 3, expr: 'laugh' }); A.milo({ x: -.015, y, z: .005, yaw: -.2, t: T, scale: 1 / 84, expr: 'smirk', ...POSE.cross });
     FR([-.015, y, .005], hh('milo', 1 / 84), 'CU', -.2, k, { push: .22, fov: 32 });
+  }, { subject: 'milo' });
+
+  // ---------- review round 1: visible shrinks, hook, twist, carry, ending ----------
+  const lobbyRuler = ruler(SET.lobby, 4, { x: 1.0, z: -4.04, rot: .1 });
+  S(0, 1, 0, { w: 7 }, 'town', 'noon', ({ k, T }) => {  // frame 0: a busy street living the rule
+    const bump = clamp((T - (w0sorry - .45)) / .2);
+    A.woman({ x: 4.0, y: .05, z: -4.4 - k * .5, yaw: PI, walk: 1 - bump, t: T, expr: bump > .5 ? 'gasp' : 'smile', lean: bump * -.1 });
+    A.man({ x: 4.15, y: .05, z: -6.0 + k * .5, yaw: 0, walk: 1 - bump, t: T, expr: bump > .5 ? 'angry' : 'neutral' });
+    C([.6, 1.5, 3.2], [3.3, .9, -6.2], [.9, 1.4, 2.4], [3.5, .9, -5.6], k, 46);
+    crowd(crowdTown, T, { stroll: 1, y: .05, avoid: [[4.1, -5.2, 1.2], [1.3, 1.6, 2.2], [2.2, -1.2, 1.6]], clear: 3.2 });
+  });
+  S(0, 1, { w: 9 }, 1, 'town', 'noon', ({ k, T }) => {  // locked camera: the shrink is visible
+    const sh = shrinkAt(T, w0shrink, 1, .9, .3);
+    A.woman({ x: 4.0, y: .05, z: -4.9, yaw: PI + .3, t: T, expr: 'shock', ...POSE.head, ...sh }); A.man({ x: 4.7, y: .05, z: -5.7, yaw: -.5, t: T, expr: 'smirk', ...POSE.cross });
+    FR([4.0, .05, -4.9], hh('woman'), 'FULL', PI + .5, 0, { push: 0, still: 1, low: .3, fov: 42, zoom: 1.08 });
+    crowd(crowdTown, T, { stroll: 1, y: .05, expr: 'shock', avoid: [[4.1, -5.2, 1.6]], clear: 1.8 });
+  }, { subject: 'woman' });
+  S(24, 25, 0, { w: 9 }, 'lobby', null, ({ k, T }) => {  // locked: 3 -> 2 -> 1 inch next to a ruler
+    A.me({ x: .9, y: .004, z: -4.0, yaw: .15, t: T, expr: T < sorry24[0] ? 'determined' : T < sorry24[1] + .3 ? 'talk' : 'scared', talking: X.spk(T), ...meScale24(T) });
+    TWO([.9, .004, -4.0], ME, [1.0, .004, -4.04], 4 * INCH, 0, { push: 0, still: 1, low: .15, fov: 38, margin: 1.3 });
+  }, { subject: 'me' });
+  S(29, 30, { w: 4 }, { w: 9 }, 'vault', null, ({ k, T }) => {  // "He stayed big on purpose": the hero breaks
+    A.milo(miloLying(T, { expr: 'smile' })); A.me(onChest(T, { expr: 'cry', noBlink: 1 }));
+    chestShot(k, { w: .032, yaw: .3, push: .25 });
+  }, { flash: [w29stayed, .12], subject: 'me', grade: { sat: 1.0, tint: [1.08, 1.0, .9] } });
+  S(29, 30, { w: 9 }, 1, 'vault', null, ({ k, T }) => {  // "For me.": fast push on Milo, eyes close, tear
+    A.milo(miloLying(T, { expr: k > .35 ? 'cry' : 'smile', noBlink: 1 })); key(SET.vaultKey, 0, 1.4, 1.4, .9);
+    faceShot(eout(k * 1.4), { push: .4, yaw: .1, pitch: 1.0 });
+  }, { grade: { sat: 1.0, tint: [1.08, 1.0, .9] } });
+  S(36, 37, 0, { w: 6 }, 'vault', null, ({ k, T }) => {  // locked wide: Milo 7 ft -> 1 ft, head in frame the whole time
+    A.milo(miloFloor(T, { expr: 'shock', x: .45, z: 1.55, yaw: .3 })); A.me(meFloor(T, { x: .62, z: 1.72, yaw: PI + .4, expr: 'gasp' }));
+    F([.5, 1.16, 1.6], 1.4, 2.45, PI / 2 + .25, .03, 0, { push: 0, still: 1, fov: 40 });
+    P(sparkle, SET.vault, { center: [.45, 0, 1.55], size: 1.2, height: 2.2, scale: .08 });
+  }, { subject: 'milo' });
+  S(36, 37, { w: 6 }, 1, 'vault', null, ({ k, T }) => {
+    A.milo(miloFloor(T, { expr: 'worried', x: .45, z: 1.55, yaw: .3 })); A.me(meFloor(T, { x: .49, z: 1.6, yaw: PI + .3, expr: 'gasp' }));
+    TWO([.45, .003, 1.55], hh('milo', miloScale(T)), [.49, .003, 1.6], hh('me', 1 / 3), k, { push: .14, low: .25, fov: 40 });
+  }, { subject: 'me' });
+  S(38, 39, 0, { w: 8 }, 'vault', null, ({ k, T }) => {  // carry: both faces visible, walking to the door
+    const me = meFloor(T, { expr: 'determined', yaw: .1, z: 1.7 + k * .06, walk: .6, phase: T * 8 });
+    A.me({ ...me, ...POSE.carry }); A.milo(onBack(T, me.yaw, { expr: 'smile' }));
+    FR([.5, .003, 1.73], hh('me', 1 / 3) * 1.25, 'FULL', .55, k, { push: .14, low: .2, fov: 38 });
+  }, { subject: 'me' });
+  S(38, 39, { w: 8 }, { w: 11 }, 'lobby', null, ({ k, T }) => {  // out through the keyhole into the light, the town waiting
+    const h = kh(); const m = hh('me', 1 / 3); const z = lerp(h.z - m * .3, h.z + m * 1.2, ease(k));
+    const me = { x: h.x, y: h.y - .009, z, yaw: 0, t: T, scale: 1 / 3, expr: 'smile', walk: .7, phase: T * 7 };
+    A.me({ ...me, ...POSE.carry }); A.milo(onBack(T, 0));
+    key(SET.lobbyKey, h.x, h.y + .02, h.z - .05, .25);
+    F([h.x, h.y + .01, h.z + m], .09, .1, .35, .12, k, { push: .14, fov: 40 });
+    crowd(crowdRing, T, { expr: 'happy', mode: 'cheer', clear: 0 });
+  }, { subject: 'me' });
+  SET.P.group.traverse(o => { if (o.isMesh && o.geometry.type === 'TorusGeometry') o.visible = false; });  // no handle inside the purse set
+  const purseShot = (k, T, w = .13, o = {}) => { const y = SET.P.innerY; F([-.015, y + .02, 0], w, w * 1.1, PI / 2, .85, k, { push: .16, fov: 40, ...o }); };  // camera along the purse's long axis
+  S(39, 40, { w: 8 }, 1, 'purse', null, ({ k, T }) => {
+    const y = SET.P.innerY;
+    A.me({ x: -.01, y, z: .018, yaw: PI / 2, t: T, scale: 1 / 3, expr: 'happy', headPitch: -.4, ...POSE.wave }); A.milo({ x: -.01, y, z: -.008, yaw: PI / 2, t: T, scale: 1 / 84, expr: 'grin', headPitch: -.4, ...POSE.cheer });
+    A.pike({ x: -.07, y, z: .0, yaw: PI / 2, t: T, expr: 'smile', headPitch: -.3, ...POSE.wave, armR: [-2.8 + Math.sin(T * 9) * .3, .5] });
+    purseShot(k, T, .16);
+  });
+  S(40, 41, 0, { w: 5 }, 'purse', null, ({ k, T }) => {
+    const y = SET.P.innerY;
+    A.me({ x: -.01, y, z: .018, yaw: PI / 2 - .5, t: T, scale: 1 / 3, expr: 'smile', headYaw: -.5 }); A.milo({ x: -.01, y, z: -.008, yaw: PI / 2, t: T, scale: 1 / 84, expr: 'smirk', headPitch: -.4, ...POSE.cross });
+    FR([-.01, y, -.008], hh('milo', 1 / 84), 'FULL', PI / 2, k, { push: .2, fov: 36, low: .1, zoom: 1.3 });
+  }, { subject: 'milo' });
+  S(41, 42, { w: 4 }, 1, 'town', 'gold', ({ k, T }) => {  // tiny Milo on Mom's palm, her face behind for scale
+    A.mom(momAt(T, { z: -14.8, armR: [-1.55, .05], expr: 'happy', headPitch: .45 }));
+    const h = cast.mom.anchor('handR'), f = cast.mom.anchor('face');
+    A.milo({ x: h.x, y: h.y + .01, z: h.z + .01, yaw: .3, t: T, scale: 1 / 84, expr: 'grin', ...POSE.cheer }); A.me({ x: h.x + .02, y: h.y + .01, z: h.z, yaw: .1, t: T, scale: 1 / 3, expr: 'laugh', ...POSE.wave });
+    const d = [Math.sin(-.45), Math.cos(-.45)], look = [lerp(h.x, f.x, .15), lerp(h.y + .05, f.y, .15), lerp(h.z, f.z, .15)];  // front-left of Mom, below her palm, looking up: boys on the palm, her smile behind
+    C([h.x + d[0] * .34, h.y - .07, h.z + d[1] * .34], look, [h.x + d[0] * .29, h.y - .06, h.z + d[1] * .29], look, k, 42);
+    parade(T, { mode: 'cheer', wave: 1, clear: 3.5, band: { visible: false } });
   }, { subject: 'milo' });
   X.finalize();
 
@@ -654,31 +726,31 @@ export function createFilm(canvas, TL, opts = {}) {
   sayBubble(4, 2, 4, 'pike', 'Sorry, dear.', { size: 46 });
   O.push({ type: 'counter', t0: wt(5, 2), t1: wt(5, 7) + .3, label: 'SORRIES', keys: [[wt(5, 3), 0], [wt(5, 7) - .1, 70]] });
   O.push({ type: 'tag', t0: wt(6, 0), t1: wt(7, 0), who: 'me', text: 'ME · 3 IN' });
-  sayBubble(6, 4, 4, 'me', 'Sorry!', { size: 46 });
-  sayBubble(7, 0, 0, 'me', 'Sorry!', { size: 46 }); sayBubble(7, 3, 3, 'me', 'Sorry!', { size: 46 }); sayBubble(7, 9, 9, 'me', 'Sorry!', { size: 46 });
+  sayBubble(6, 6, 6, 'me', 'Sorry!', { size: 46 });
+  sayBubble(7, 0, 0, 'me', 'Sorry!', { size: 46 }); sayBubble(7, 3, 3, 'me', 'Sorry!', { size: 46 }); sayBubble(7, 10, 10, 'me', 'Sorry!', { size: 46 });
   O.push({ type: 'counter', t0: wt(8, 0), t1: wt(8, 7), label: 'SORRIES', keys: [[wt(8, 0), 40], [wt(8, 1), 47]] });
   O.push({ type: 'pop', t: wt(8, 7), text: '3 MORE = GONE', pos: [.5, .3], size: 64, color: '#ff5d5d', dur: 1.4, rot: 0 });
   sayBubble(9, 0, 3, 'k1', 'POCKET!', { size: 54 });
   O.push({ type: 'tag', t0: wt(10, 0), t1: wt(11, 0), who: 'milo', text: 'MILO · 7 FT' });
-  sayBubble(12, 16, 21, 'milo', 'Sorry is for\nsmall people.', { size: 48 });
+  sayBubble(12, 17, 23, 'milo', 'Sorry is for\nsmall people.', { size: 48 });
   O.push({ type: 'pop', t: wt(14, 9), text: '+1 COIN', who: 'me', size: 64, dx: .1 });
   O.push({ type: 'title', t0: wt(15, 0), t1: wt(15, 2, true) + .2, text: 'SATURDAY', size: 110, y: .14 });
-  const air = [[wt(17, 0), 1200], [wt(22, 0), 900], [wt(25, 6), 600], [wt(33, 0), 300], [wt(36, 6), 120], [wt(39, 0) - .3, 100]];
+  const air = [[wt(17, 0), 1200], [wt(22, 0), 900], [wt(25, 7), 600], [wt(33, 0), 300], [wt(36, 6), 120], [wt(39, 0) - .3, 100]];
   O.push({ type: 'timer', t0: wt(17, 3), t1: wt(30, 0) - .05, label: 'AIR', keys: air });
   O.push({ type: 'timer', t0: wt(33, 0), t1: wt(39, 0) - .05, label: 'AIR', keys: air });
-  O.push({ type: 'tag', t0: wt(18, 6), t1: wt(19, 0), pos: [.5, .36], text: '1 INCH' });
-  sayBubble(19, 2, 5, null, 'MILO, JUST\nSAY SORRY!', { pos: [.5, .3], size: 58 });
+  O.push({ type: 'tag', t0: wt(18, 7), t1: wt(19, 0), pos: [.5, .36], text: '1 INCH' });
+  sayBubble(19, 3, 6, null, 'MILO, JUST\nSAY SORRY!', { pos: [.5, .3], size: 58 });
   sayBubble(20, 0, 4, 'mayor', 'Never.', { size: 54 });
-  O.push({ type: 'counter', t0: wt(20, 5), t1: wt(21, 0), label: 'SORRIES', keys: [[wt(20, 7), 0], [wt(20, 7) + .3, 10], [wt(20, 9), 10], [wt(20, 9) + .3, 40], [wt(20, 10), 40], [wt(20, 10) + .3, 70]] });
+  O.push({ type: 'counter', t0: wt(20, 6), t1: wt(21, 0), label: 'SORRIES', keys: [[wt(20, 10), 0], [wt(20, 10) + .3, 10], [wt(20, 12), 10], [wt(20, 12) + .3, 40], [wt(20, 13), 40], [wt(20, 13) + .3, 70]] });
   O.push({ type: 'pop', t: wt(21, 2), text: 'STUCK!', pos: [.5, .3], size: 96, color: '#ffffff' });
   O.push({ type: 'tag', t0: wt(23, 0), t1: wt(24, 0), who: 'me', text: '3 IN' });
   O.push({ type: 'pop', t: sorry24[0] + .05, text: '-1 INCH', who: 'me', size: 64, dx: .14 });
   O.push({ type: 'pop', t: sorry24[1] + .05, text: '-1 INCH', who: 'me', size: 64, dx: .14 });
   O.push({ type: 'tag', t0: wt(24, 5), t1: wt(24, 9), who: 'me', text: (T) => (T < sorry24[1] + .1 ? '2 IN' : '1 IN'), color: '#ff8a5a' });
   sayBubble(26, 0, 1, 'me', 'Say it!', { size: 56 });
-  sayBubble(28, 2, 9, 'milo', 'If I shrink, whose\npocket do you ride in?', { size: 44, pos: [.5, .22] });
+  sayBubble(28, 2, 10, 'milo', 'If I shrink, whose\npocket do you ride in?', { size: 44, pos: [.5, .22] });
   sayBubble(30, 0, 4, 'milo', 'Sorry is for\nsmall people.', { size: 48 });
-  sayBubble(33, 6, 11, 'me', "No air, no pocket.\nI'll carry you.", { size: 46, pos: [.5, .24] });
+  sayBubble(33, 6, 12, 'me', "No air, no pocket.\nI'll carry you.", { size: 46, pos: [.5, .24] });
   sayBubble(34, 8, 13, 'milo', 'Sorry for the cake.\nBoth times.', { size: 46, pos: [.5, .22] });
   sayBubble(34, 14, 17, 'milo', 'Sorry to the\nsandwich.', { size: 46, pos: [.5, .22] });
   O.push({ type: 'counter', t0: wt(34, 4), t1: wt(36, 0), label: 'SORRIES', y: .17, keys: [[wt(34, 4), 0], [wt(34, 17), 6], [wt(35, 3), 60], [wt(35, 4) + .4, 83]] });

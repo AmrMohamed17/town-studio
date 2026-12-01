@@ -277,16 +277,17 @@
  },
  "build": {
   "natural": true,
-  "min_gap": 0.1,
+  "min_gap": 0.14,
   "max_gap": 0.3,
-  "act_gap": 0.35,
-  "cap": 0.28,
+  "act_gap": 0.42,
+  "cap": 0.2,
   "thr": -24,
   "holds": {
    "28": 0.7,
    "29": 0.8,
    "38": 0.6
-  }
+  },
+  "end_pad": 0.1
  },
  "elevenlabs": {
   "voice": "Chris (iP95p4xoKVk53GoZ742B)",

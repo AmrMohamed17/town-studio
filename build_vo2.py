@@ -83,7 +83,7 @@ vo=np.concatenate(out);
 lead=0 if BC else .05; vo=np.concatenate([np.zeros(int(lead*sr)),vo])
 sf.write('audio/vo2_raw.wav',vo,sr)
 subprocess.run(['ffmpeg','-y','-v','error','-i','audio/vo2_raw.wav','-af',(f'atempo={TEMPO},' if TEMPO!=1 else '')+'aresample=48000','-ac','1','audio/vo.wav'],check=True)
-total=len(sf.read('audio/vo.wav')[0])/48000+(.25 if BC else .6)
+total=len(sf.read('audio/vo.wav')[0])/48000+((BC.get('end_pad',.25)) if BC else .6)
 conv=lambda t:(src2out(t)+lead)/TEMPO
 res=[]
 for b in beats:
