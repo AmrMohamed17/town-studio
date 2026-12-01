@@ -57,6 +57,15 @@ Python deps: faster-whisper, numpy, scipy, soundfile. TTS + analysis need a Gemi
   - The mix was rebuilt on the new voice, with the EQ retuned for Chris.
 - Listening skills installed: sound-ear (vendored, MIT; two compatibility fixes in bin/clap_label.py for newer transformers) and audio-listening (fetched by setup.sh, not committed: no licence file). OpenRouter listening was declined because it isn't free.
 - Next: the user listens to the voice and mix; then shot timing fixes on the new timeline, the preview render and evaluation.
+- 2026-12-01: the user rejected preview 4 (engine-v2 ep02) as "completely broken" and asked for a from-scratch rebuild in episode 1's style. Answers:
+  - cartoon scale, no overlays, episode 1 captions;
+  - a 30-second test first. The user approved the test, then asked for about 90 s and light background music.
+- Episode 2 rebuild (`src/episodes/ep02b/`; compositions Film and FilmSmall; the old version is kept as Ep02v1Small):
+  - script cut to 28 beats and 307 words, approved ("Yes, record it");
+  - ElevenLabs Chris take s2, built with `build_vo2.py s2 1.03`: 92.8 s, 3.31 words/s;
+  - music synthesized by `audio/music_ep02b.py` (pizzicato, a hush on "stayed", a bell at the end), mixed 18 dB under the voice by `audio/mix_voice_music.py`;
+  - no sound effects (user decision).
+  - Visual rules that worked: hand-placed cameras F() and unlit cartoon faces; the one-inch hero stands on Milo's palm in the vault, so tiny and giant share a frame; frame one-inch characters at about 0.25 m wide.
 
 ## Next steps (episode 2; the user starts it)
 1. Engine upgrades from playbook section 5: framing presets, rule badge, pose library, overlays, inserts and signs, crowds, grading and particles, captions.
