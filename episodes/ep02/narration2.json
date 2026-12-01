@@ -278,7 +278,7 @@
  "build": {
   "natural": true,
   "min_gap": 0.14,
-  "max_gap": 0.3,
+  "max_gap": 0.2,
   "act_gap": 0.42,
   "cap": 0.2,
   "thr": -24,

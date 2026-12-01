@@ -16,15 +16,16 @@ export const Overlays: React.FC<{ list: any[]; T: number; anchors: Record<string
   const counterOn = list.some(o => o.type === 'counter' && T >= o.t0 && T < o.t1);
   const reserve = counterOn ? (timerOn ? .22 : .135) : timerOn ? .135 : .035;
   const fit = (cx: number, bottom: number, w: number, h: number): [number, number] => {
-    const x = Math.min(width * .96 - w / 2, Math.max(width * .04 + w / 2, cx * width));
-    const b = Math.min(height * .62, Math.max(reserve * height + h, bottom * height));
+    const x = Math.min(width * .95 - w / 2, Math.max(width * .05 + w / 2, cx * width));
+    const b = Math.min(height * .62, Math.max(reserve * height + h * 1.15, bottom * height));  // 15% margin for the pop-in overshoot
     return [x / width, b / height]; };
   const where = (o: any): [number, number] | null => { if (o.pos) return o.pos; const a = anchors[o.who]; if (!a || !a[2]) return o.fallback || null; return [a[0], a[1]]; };
   list.forEach((o, i) => {
     if (o.type === 'bubble' && T >= o.t0 && T < o.t1) {
       const p = where(o); if (!p) return; const age = T - o.t0, out_ = o.t1 - T; const sc = pop(age) * (out_ < .08 ? out_ / .08 : 1);
       const side = o.side || (p[0] > .5 ? 'left' : 'right'); const fs = Math.max(o.size || 50, 54) * s; const lines = String(o.text).split('\n');
-      const bw = Math.min(600 * s, Math.max(...lines.map((l: string) => l.length)) * fs * .6 + 70 * s), bh = lines.length * fs * 1.12 + 50 * s;
+      const cpl = Math.max(4, Math.floor((600 * s - 70 * s) / (fs * .6))); const nl = lines.reduce((n: number, l: string) => n + Math.max(1, Math.ceil(l.length / cpl)), 0);  // wrapped line count
+      const bw = Math.min(600 * s, Math.max(...lines.map((l: string) => l.length)) * fs * .6 + 70 * s), bh = nl * fs * 1.12 + 60 * s;
       const [bx, by] = fit(p[0] + (side === 'left' ? -.08 : .08), p[1] - (o.lift ?? .07), bw, bh);
       out.push(<div key={i} style={{ position: 'absolute', left: `${bx * 100}%`, top: `${by * 100}%`, transform: `translate(-50%,-100%) scale(${sc})`, transformOrigin: side === 'left' ? '80% 120%' : '20% 120%', maxWidth: 600 * s }}>
         <div style={{ background: '#fff', border: `${6 * s}px solid #111`, borderRadius: 38 * s, padding: `${16 * s}px ${30 * s}px`, fontFamily: FONT, fontWeight: 800, fontSize: fs, color: o.color || '#111', lineHeight: 1.12, textAlign: 'center', boxShadow: `0 ${8 * s}px 0 rgba(0,0,0,.25)`, whiteSpace: 'pre-wrap' }}>{o.text}</div>

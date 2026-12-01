@@ -68,7 +68,7 @@ export function buildSets() {
   const khIn = new THREE.Vector3(.8, .87, 2.74);
   B(vault, .14, .2, .02, mat('#d9b65a', { metalness: .3, roughness: .4 }), khIn.x, khIn.y, khIn.z, { cast: false });
   const khDot = new THREE.Mesh(new THREE.CircleGeometry(.0085, 16), new THREE.MeshBasicMaterial({ color: '#fff6d8', toneMapped: false })); khDot.position.set(khIn.x, khIn.y + .006, khIn.z - .012); khDot.rotation.y = Math.PI; vault.add(khDot);
-  const beam = new THREE.Mesh(new THREE.ConeGeometry(.06, 2.6, 24, 1, true), new THREE.MeshBasicMaterial({ color: '#fff1c8', transparent: true, opacity: .045, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })); beam.position.set(khIn.x, khIn.y - .35, khIn.z - 1.25); beam.rotation.x = -Math.PI / 2 - .28; vault.add(beam);
+  const beam = new THREE.Mesh(new THREE.ConeGeometry(.06, 2.6, 24, 1, true), new THREE.MeshBasicMaterial({ color: '#fff1c8', transparent: true, opacity: .018, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })); beam.position.set(khIn.x, khIn.y - .35, khIn.z - 1.25); beam.rotation.x = -Math.PI / 2 - .28; vault.add(beam);
   glow(vault, '#fff1c8', .035, khIn.x, khIn.y + .006, khIn.z - .02, .7);
   const redLamp = new THREE.PointLight('#ff3a2a', 4, 7, 1.4); redLamp.position.set(-2.4, 2.8, -2.4); vault.add(redLamp); const redGlow = glow(vault, '#ff3a2a', .5, -2.4, 2.9, -2.6, .9); B(vault, .2, .12, .12, mat('#ff5a4a', { emissive: '#ff2a1a', emissiveIntensity: 2 }), -2.4, 2.9, -2.85);
   const vaultFill = new THREE.PointLight('#9fc8ff', 3, 8, 1.2); vaultFill.position.set(-1.6, 2.7, 2.2); vault.add(vaultFill);

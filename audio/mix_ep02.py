@@ -84,6 +84,10 @@ for s_ in SH:
     else: runs.append([k_, t0, t1, s_['flashback']])
 for k_, t0, t1, fb in runs:
     for x, g in BEDS[k_]: bedseg(t0, t1 if t1 < D - .05 else D, np.roll(x, int(t0 * SR) % len(x)), g * (.6 if fb else 1.0))
+# vault tension: the room tone rises +6 dB from "Ten minutes left" to the rescue (no music, so the bed carries the clock)
+_t = np.arange(N) / SR; _ramp = 1 + np.clip((_t - wt(25, 0)) / (wt(37, 0) - wt(25, 0)), 0, 1) * (10 ** (6 / 20) - 1)
+_ramp[_t > wt(38, 0)] = 1; _ramp[(_t > wt(30, 0) - .1) & (_t < wt(33, 0))] = 1
+BED *= _ramp[:, None]
 # ---------- cues (literal foley on the spoken nouns and verbs) ----------
 place(whoosh(.5), 0.0, .5); place(thud(60, .6), 0.02, .35)                       # open hot
 place(pick(CLOTH), wt(0, 7) - .45, .5); place(thud(110, .25), wt(0, 7) - .42, .25)  # bump
