@@ -67,6 +67,13 @@ Python deps: faster-whisper, numpy, scipy, soundfile. TTS + analysis need a Gemi
   - no sound effects (user decision).
   - Visual rules that worked: hand-placed cameras F() and unlit cartoon faces; the one-inch hero stands on Milo's palm in the vault, so tiny and giant share a frame; frame one-inch characters at about 0.25 m wide.
 
+- 2026-12-01 (later): the user rejected the ep02b preview ("the music is broken, the animation is also broken, I wanted it exactly like the first video"). Answers: music "same style, warmer track"; voice "exactly like episode 1" (Gemini Puck, tempo 1.07); SFX "yes, like episode 1"; everything broken in the picture (sizes, face close-ups, confusing cuts, glitches); sizes "change freely, without breaking anything".
+- Episode 2 version c (`src/episodes/ep02c/`, compositions Film/FilmSmall; ep02b kept as Ep02bSmall):
+  - voice: `tts2.py` Puck with episode 1-style act prompts; act E re-recorded brisker (`ACTS=E`) and spliced; `align2.py` (Whisper); `build_vo2.py p2 1.07` with episode 1's default pauses (gap .24, act gap .55, cap .26, hold .6 after beat 18): 95.6 s, pace flat 3.4 -> 3.1 words/s;
+  - music: episode 1's "Echoes of the Past" for acts A-B, CC0 "Emotional Piano" (solo) by Centurion_of_war for C-E, hard drop on "stayed";
+  - sound: `audio/mix_ep02c.py` copies `audio/mix.py`'s instruments, levels and ducking; shrink sound = episode 1's growth sound falling; -14.1 LUFS;
+  - picture: 55 shots in episode 1's grammar (wide first, whole bodies, few close-ups); hero .3 (knee height), one inch = .12; keyhole 1.8x; hinged vault door; lobby rope removed.
+
 ## Next steps (episode 2; the user starts it)
 1. Engine upgrades from playbook section 5: framing presets, rule badge, pose library, overlays, inserts and signs, crowds, grading and particles, captions.
 2. Audio upgrades: the voice EQ chain, ducking, a pulsed tonal CC0 track, foley on spoken words, fewer booms; then an Achird vs Puck audition.

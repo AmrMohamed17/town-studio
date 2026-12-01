@@ -50,7 +50,7 @@ export function createFilm(canvas, TL, opts = {}) {
   const hinge = new THREE.Group(); hinge.position.set(-1.55, 1.6, -5.72); lob.scene.add(hinge); hinge.add(lob.vd.group); lob.vd.group.position.set(1.55, 0, 0);
   { const kp = lob.scene.children.find(o => o.isGroup && Math.abs(o.position.x - .85) < .01 && Math.abs(o.position.z + 5.43) < .01); if (kp) { hinge.add(kp); kp.position.set(.85 + 1.55, .5 - 1.6, -5.43 + 5.72); kp.scale.setScalar(1.8); } }
   { const st = lob.scene.children.find(o => o.isMesh && Math.abs(o.position.x - .85) < .01 && Math.abs(o.position.z + 5.2) < .01); if (st) { st.scale.y = 1.27; st.position.y = .095; } }
-  const hole = new THREE.Mesh(new THREE.CircleGeometry(1.42, 40), new THREE.MeshBasicMaterial({ color: '#07080b' })); hole.position.set(0, 1.6, -5.97); lob.scene.add(hole);
+  const hole = new THREE.Mesh(new THREE.CircleGeometry(1.42, 40), new THREE.MeshBasicMaterial({ color: '#07080b' })); hole.position.set(0, 1.6, -5.8); lob.scene.add(hole);
   for (const o of [...lob.scene.children]) if (o.isMesh && (o.geometry.type === 'TubeGeometry' || (o.geometry.type === 'CylinderGeometry' && Math.abs(o.position.z + 3.2) < .01))) lob.scene.remove(o);
   const KH = { x: .85, slot: .19, z: -5.39 };  // keyhole slot bottom (on the step) and door surface
 
@@ -246,7 +246,7 @@ export function createFilm(canvas, TL, opts = {}) {
   });
   // ===== beat 10 "Until one Saturday, Milo got locked in the bank vault." =====
   S(10, 11, 0, { w: 3 }, 'town', 'gold', ({ k, T }) => { F([14.5, 5, -66], 14, 11, -PI / 2 + .25, .12, k, { push: .14, fov: 42 }); });
-  const tSlam = wt(10, 5) + .1;
+  const tSlam = BE[10].words[9][2] + .03;  // the door slams in the pause after 'vault', not on a word
   S(10, 11, { w: 3 }, 1, 'lobby', null, ({ k, T }) => {
     const sw = clamp((T - (tSlam - .3)) / .3); door(-1.9 * (1 - eout(sw)));
     const t0 = wt(10, 3) - .1, z = lerp(-4.9, -6.4, clamp((T - t0) / Math.max(.3, tSlam - .4 - t0)));
