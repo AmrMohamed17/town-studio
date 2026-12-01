@@ -12,3 +12,6 @@ shadow-town-backup.tar.gz
 shadow_town_ep1_final.mp4
 .venv/
 __pycache__/
+.claude/skills/audio-listening/
+.claude/skills/sound-ear/venv-audio/
+*.ear/

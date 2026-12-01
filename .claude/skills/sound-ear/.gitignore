@@ -1,0 +1,8 @@
+# local Python venv for offline engines (rebuild via setup.sh)
+venv-audio/
+# analysis/output folders produced next to media
+*.ear/
+# python + model caches
+__pycache__/
+*.pyc
+.cache/

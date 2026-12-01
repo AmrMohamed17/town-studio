@@ -47,7 +47,8 @@
    "role": "difference",
    "sec": "B",
    "text": "Sorry to doors. Sorry to the rain. I once said sorry to a sandwich.",
-   "i": 7
+   "i": 7,
+   "tts": "Sorry to doors. Sorry to the rain. [sheepish] I once said sorry to a sandwich."
   },
   {
    "role": "difference",
@@ -77,7 +78,8 @@
    "role": "plant",
    "sec": "B",
    "text": "Not when he sat on me at the parade. Not when he ate my birthday cake. Twice. He says sorry is for small people.",
-   "i": 12
+   "i": 12,
+   "tts": "Not when he sat on me at the parade. Not when he ate my birthday cake. [annoyed] Twice. He says sorry is for small people."
   },
   {
    "role": "plant",
@@ -95,7 +97,8 @@
    "role": "inciting",
    "sec": "C",
    "text": "Until one Saturday, Milo got locked in the bank vault.",
-   "i": 15
+   "i": 15,
+   "tts": "[serious] Until one Saturday, Milo got locked in the bank vault."
   },
   {
    "role": "escalation",
@@ -119,7 +122,8 @@
    "role": "escalation",
    "sec": "C",
    "text": "We all yelled, Milo, just say sorry! He wouldn't. Not once.",
-   "i": 19
+   "i": 19,
+   "tts": "We all yelled, [shouting] Milo, just say sorry! [normal] He wouldn't. Not once."
   },
   {
    "role": "escalation",
@@ -143,7 +147,8 @@
    "role": "escalation",
    "sec": "C",
    "text": "Two sorries would make me one inch. Three would make me nothing.",
-   "i": 23
+   "i": 23,
+   "tts": "[nervous] Two sorries would make me one inch. Three would make me nothing."
   },
   {
    "role": "escalation",
@@ -161,31 +166,36 @@
    "role": "question",
    "sec": "D",
    "text": "Say it, I begged. He shook his head.",
-   "i": 26
+   "i": 26,
+   "tts": "[pleading] Say it, I begged. He shook his head."
   },
   {
    "role": "question",
    "sec": "D",
    "text": "Why would my brother rather run out of air than say one word?",
-   "i": 27
+   "i": 27,
+   "tts": "[confused] Why would my brother rather run out of air than say one word?"
   },
   {
    "role": "question",
    "sec": "D",
    "text": "He said, If I shrink, whose pocket do you ride in?",
-   "i": 28
+   "i": 28,
+   "tts": "He said, [softly] If I shrink, whose pocket do you ride in?"
   },
   {
    "role": "twist",
    "sec": "D",
    "text": "That's when I realized. He stayed big on purpose. For me.",
-   "i": 29
+   "i": 29,
+   "tts": "[quietly] That's when I realized. [emotional] He stayed big on purpose... [voice breaking] for me!"
   },
   {
    "role": "explain",
    "sec": "D",
    "text": "Sorry is for small people. Small people need someone big.",
-   "i": 30
+   "i": 30,
+   "tts": "[emotional] Sorry is for small people. Small people need someone big."
   },
   {
    "role": "explain",
@@ -203,13 +213,15 @@
    "role": "climax",
    "sec": "E",
    "text": "Five minutes of air. I said, No air, no pocket. I'll carry you.",
-   "i": 33
+   "i": 33,
+   "tts": "[determined] Five minutes of air. I said, No air, no pocket. I'll carry you."
   },
   {
    "role": "climax",
    "sec": "E",
    "text": "So he said it. Seventeen years of sorry. Sorry for the cake. Both times. Sorry to the sandwich.",
-   "i": 34
+   "i": 34,
+   "tts": "[emotional] So he said it. Seventeen years of sorry. Sorry for the cake. Both times. [laughs softly] Sorry to the sandwich."
   },
   {
    "role": "climax",
@@ -233,7 +245,8 @@
    "role": "climax",
    "sec": "E",
    "text": "So I carried him out on my back. His breath was warm on my neck.",
-   "i": 38
+   "i": 38,
+   "tts": "So I carried him out on my back. [softly] His breath was warm on my neck."
   },
   {
    "role": "ending",
@@ -251,7 +264,8 @@
    "role": "ending",
    "sec": "E",
    "text": "He's one inch tall. Still the biggest guy in town.",
-   "i": 41
+   "i": 41,
+   "tts": "He's one inch tall. [proudly] Still the biggest guy in town."
   }
  ],
  "styles": {
@@ -262,15 +276,24 @@
   "E": "teenage boy telling a story to a friend, natural conversational pace, relaxed and clear, about 150 words per minute, short natural pauses between sentences, never rushed, full clear voice, never whisper or croak, warm and proud at the end"
  },
  "build": {
-  "gap": 0.28,
-  "act_gap": 0.45,
-  "cap": 0.4,
-  "thr": -32,
+  "natural": true,
+  "min_gap": 0.1,
+  "max_gap": 0.3,
+  "act_gap": 0.35,
+  "cap": 0.28,
+  "thr": -24,
   "holds": {
    "28": 0.7,
-   "29": 0.6,
-   "38": 0.5
-  },
-  "tempo": 1.0
+   "29": 0.8,
+   "38": 0.6
+  }
+ },
+ "elevenlabs": {
+  "voice": "Chris (iP95p4xoKVk53GoZ742B)",
+  "model": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75
+  }
  }
 }

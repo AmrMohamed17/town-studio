@@ -4,6 +4,11 @@ N=json.load(open('narration2.json')); A=json.load(open(f'audio/align2_{TAG}.json
 a,sr=sf.read(f'audio/narr2_{TAG}.wav'); a=a.astype(np.float64)
 exp,T=A['exp'],A['T']
 hop=int(sr*.005); n=len(a)//hop; env=np.sqrt(np.mean(a[:n*hop].reshape(n,hop)**2,1)+1e-12); thr=env.max()*10**((N.get('build') or {}).get('thr',-38)/20); loud=env>thr
+if N.get('build') and A.get('source'):  # exact word times (forced alignment): a pause is the time between words, breaths included
+    loud[:]=False
+if N.get('build'):  # never treat a word (plus a margin) as silence, whatever the threshold
+    for (w0,w1) in A['T']:
+        loud[max(0,int((w0-(.04 if A.get('source') else .09))/.005)):min(len(loud),int((min(w1,w0+.45 if not A.get('source') else w1)+.02)/.005))]=True
 def quiet_span(t0,t1):
     # largest silent run inside [t0,t1] (seconds) -> (s,e)
     i0,i1=int(t0/.005),int(t1/.005); best=None; j=i0
@@ -22,6 +27,11 @@ if BC:
     GAP={i:BC.get('gap',.13) for i in live}
     for a_,b_ in zip(beats,beats[1:]):
         if a_['sec']!=b_['sec']: GAP[a_['i']]=BC.get('act_gap',.24)
+    if BC.get('natural'):  # keep the take's own pause after each beat, clamped to [min_gap, max_gap]
+        for a_,b_ in zip(live,live[1:]):
+            e=T[idx[a_][-1]][1]; s=T[idx[b_][0]][0]; q0,q1=quiet_span(min(e,s)-.12,max(e,s)+.05)
+            lim=BC.get('act_gap',.45) if beats[a_]['sec']!=beats[b_]['sec'] else BC.get('max_gap',.6)
+            GAP[a_]=min(lim,max(BC.get('min_gap',.15),q1-q0-.06))
     GAP.update({int(k):v for k,v in BC.get('holds',{}).items()}); CAP=BC.get('cap',.14)
 else:
     GAP={i:.24 for i in live}

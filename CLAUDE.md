@@ -22,13 +22,15 @@ Other skill repos that were read for ideas but are not used by this pipeline (in
 - `bash tools/setup.sh`, or manually: `npm install` (Remotion 4, three, @react-three/fiber, @fontsource/poppins).
 - Python 3 venv (`.venv/`) with `faster-whisper numpy scipy soundfile yt-dlp` for alignment, mixing and reference downloads. Run the Python scripts with `.venv/bin/python`.
 - Headless Chromium with SwiftShader WebGL (Playwright's bundled Chromium works). `remotion.config.ts` sets the `swangle` GL renderer.
-- A Gemini API key is needed for TTS (`gemini-3.8-flash-tts`, voice "Puck") and for video analysis. Never commit it; keep it outside the repo and pass the file path to the scripts.
+- Voice: ElevenLabs (voice Chris, model eleven_v3) from episode 2. The key is a network secret injected by the proxy, never stored in the repo. Episode 1 used Gemini TTS (voice Puck); a Gemini key (outside the repo) is still used for video analysis.
+- No music in the videos (user decision); sound is the voice, foley and ambience.
+- Listening checks: skills `sound-ear` (spectrogram and offline CLAP sound map) and `audio-listening` (local pictures and loudness).
 
 ## Pipeline for one episode
 1. Script: `narration2.json` (beats with act letters A-E and per-act style prompts). Keep one idea per beat.
-2. Voice: `python tts2.py <keyfile> audio/narr2_X.wav` (one natural take of the whole script), `python align2.py audio/narr2_X.wav X`, then `python build_vo2.py X 1.10` (cuts only inside real silences, sets explicit pauses, writes `timeline.json`), then `python level_vo.py`, then `cp timeline.json src/timeline.json`.
+2. Voice: `python3 tts_el.py audio/narr2_X.wav` (one natural ElevenLabs take; `tts` fields carry emotion tags), `python tools/align_el.py audio/narr2_X.wav audio/narr2_X.wav.mp3 X` (exact word times), `python build_vo2.py X 1.0` (natural pauses, clamped, no speed-up), `python level_vo.py`, then copy timeline.json to `src/episodes/epNN/`. Details are in the town-episode skill, section 3.
 3. Picture: from episode 2 on, each episode has `src/episodes/epNN/film.js` (cast, shots, overlays) and `sets.js`, built on `src/engine/core.js` (framing presets FR/TWO, shot table, grade and flash), `blocky.js`, `crowd.js`, `fx.js`, `props.js` and `src/Overlays.tsx`. Episode 1 uses `src/engine/film.js`. Details are in the town-episode skill, section 4. Check every shot fast with `node tools/sheet.cjs 0.5 0 99` (writes `out/sheet_0_0.5.jpg`) or specific times with `node tools/frames.cjs t1,t2,...`.
-4. Sound: `python audio/mix.py`, then `audio/norm.sh audio/mix_raw.wav public/mix.wav` (-14 LUFS, -1.5 dBTP). Every sound source must be CC0/public domain and listed in `audio/CREDITS.md`.
+4. Sound: `python audio/mix_ep02.py` (episode 2 on, no music; episode 1 used `audio/mix.py`), then `audio/norm.sh audio/mix_raw.wav public/ep02_mix.wav` (-14 LUFS, -1.5 dBTP). Every sound source must be CC0/public domain and listed in `audio/CREDITS.md`.
 5. Render: preview `npx remotion render src/index.ts FilmSmall out/draft.mp4 --props='{"audio":"mix.wav"}'` (about 9 min); final composition `Film` at `--crf=18` (about 30 min).
 6. Evaluate against the reference reels with the rubric; each new episode must score at least 85% and higher than the previous episode before it is delivered.
 

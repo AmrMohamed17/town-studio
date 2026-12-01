@@ -51,7 +51,12 @@ Python deps: faster-whisper, numpy, scipy, soundfile. TTS + analysis need a Gemi
   - Whisper check: 96% match; the differences are digits and "sorries" heard as "saris". The Gemini listening pass was rate-limited, so the user is asked to listen.
   - The free tier allows 10 TTS requests per day; this episode used 6-7.
 - The user rejected the fast voice (sped up 12%, pauses about 0.17 s): "very fast, not natural". A re-record is planned with calm conversational styles (about 150 words per minute) and natural pauses (gap .28, act gap .45, tempo 1.0); the build settings are in narration2.json.
-- Next: re-record (after the daily TTS reset), then the sound design without music, then the preview render and evaluation.
+- 2026-12-01: switched to ElevenLabs.
+  - Auditions: Adam, Liam, Will and Chris. The user picked Chris with Liam's pacing and emotion on the twist, recorded on eleven_v3 with tags.
+  - Full take c3: 178 s raw, built to 152.2 s (3.15 words/s) with exact forced-alignment word times. 97% transcript match (the only miss is "sorries").
+  - The mix was rebuilt on the new voice, with the EQ retuned for Chris.
+- Listening skills installed: sound-ear (vendored, MIT; two compatibility fixes in bin/clap_label.py for newer transformers) and audio-listening (fetched by setup.sh, not committed: no licence file). OpenRouter listening was declined because it isn't free.
+- Next: the user listens to the voice and mix; then shot timing fixes on the new timeline, the preview render and evaluation.
 
 ## Next steps (episode 2; the user starts it)
 1. Engine upgrades from playbook section 5: framing presets, rule badge, pose library, overlays, inserts and signs, crowds, grading and particles, captions.

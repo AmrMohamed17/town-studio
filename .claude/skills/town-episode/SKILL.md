@@ -36,19 +36,24 @@ Write `narration2.json`:
 
 Every style starts from the energetic base prompt in playbook section 2 and adds one escalation word. Never use quiet, calm, cold, whisper or "close to the mic". Before any TTS request, lint the script against the playbook table.
 
-## 3. Voice
-1. Run `python tts2.py <key> audio/narr2_X.wav`, then `python align2.py audio/narr2_X.wav X`. Re-take if the median syll/s inside sentences is under 6.2, if any act's F0 is outside ±10% of act A, or if Whisper drops words.
-   - Voice: Achird (it beat Puck in the episode 2 audition), passed as the 4th argument to `tts2.py <key> <out> "" Achird`. `ACTS=E` re-records only some acts; splice them only at an act-change pause, and only if the pitch matches within 10%.
-   - Measure each take with `tools/eval/f0_acts.py <wav> <tag>` (pitch, voicing and creak per act) and `tools/eval/sound_bright2.py <wav>` (band shares).
-   - Styles that say tense, cold, shocked or quiet make the voice drop and creak. Use bright, loud, "never whisper, never lower the pitch", "like a sports commentator".
-2. In `build_vo2.py`:
-   - `GAP` default .13; act changes .24; at most 2 deliberate holds of .65-.85, both in the last 25%;
-   - `CAP` .14; silence threshold -32 dB;
-   - no `SLOW`; `lead` 0; end at the last word + .25 s.
-3. Put the build settings in `narration2.json` under `build` (episode 2: `{gap: .11, act_gap: .2, cap: .14, thr: -32, holds: {beat: s}}`). Run `python build_vo2.py X 1.12`, then `python level_vo.py` (every line within ±3 dB on 1-4 kHz, no high shelf), then copy `timeline.json` to `src/episodes/epNN/timeline.json`; episode 1 used `src/timeline.json`.
-4. Target: 4.0-4.5 words/s, sentence gap median 0.16-0.26 s, last quarter ≥0.9× the first.
+## 3. Voice (ElevenLabs from episode 2)
+The user chose ElevenLabs voice **Chris** (`iP95p4xoKVk53GoZ742B`) on model **eleven_v3**, with emotion tags. The user judged Gemini TTS "very fast, not natural".
 
-Never time-stretch acts separately or cut inside words.
+The API key is a network secret injected by the proxy for api.elevenlabs.io. It is never stored in the repo, and scripts send the placeholder `proxy-injected`. The account is pay-as-you-go with a 10,000-character limit; one full script costs about 2,700 characters, so audition with short passages first.
+
+1. **Tags:** in `narration2.json`, give key beats a `tts` field with v3 audio tags. Examples: `[emotional]`, `[voice breaking]`, `[softly]`, `[shouting]`, `[nervous]`, `[proudly]`, plus punctuation such as `...` for pauses. `text` stays the clean caption text. Avoid `[whispers]` (no whispered acts).
+2. **Record:** `python3 tts_el.py audio/narr2_X.wav`. It writes the wav and an `.mp3`.
+3. **Align:** `python tools/align_el.py audio/narr2_X.wav audio/narr2_X.wav.mp3 X` gives exact word times from ElevenLabs forced alignment. Whisper word times stretch across pauses and made the builder clip word onsets.
+4. **Build:** `python build_vo2.py X 1.0`, with no speed-up. `build.natural` keeps the take's own pauses, clamped:
+   - episode 2 settings: `min_gap .1, max_gap .3, act_gap .35, cap .28, thr -24, holds {28:.7, 29:.8, 38:.6}`;
+   - with exact word times, a pause is the time between words, breaths included.
+5. **Level:** run `python level_vo.py`, then copy `timeline.json` to `src/episodes/epNN/timeline.json`.
+6. **Check:**
+   - Transcribe the built `audio/vo.wav` and diff it against the script; anything under 96% means clipped words.
+   - Pitch per act: `tools/eval/f0_acts.py`.
+   - Spectrogram: `~/.claude/skills/sound-ear/bin/hear.sh see audio/vo.wav`; clicks show as full-height lines.
+
+Episode 2 result: 2:32, 3.15 words/s, sentence-gap median 0.34 s, the twist at 68%. The user wants natural pacing over the 2-minute target.
 
 ## 4. Picture
 Episodes from ep02 on live in `src/episodes/epNN/`:
@@ -96,14 +101,17 @@ Rules from the playbook:
 
 **Check fast:** `node tools/sheet.cjs 0.5 0 99` (prints the subject-size check), `node tools/frames.cjs 12.3,40.1 300`, and `EP=ep01` for episode 1. For overlays, run `npx remotion still src/index.ts FilmSmall out/s.png --frame=N`.
 
-## 5. Sound
-Run `python audio/mix.py`, then `audio/norm.sh audio/mix_raw.wav public/mix.wav`. Follow playbook section 4; the code changes are in `sound.md`, section "Episode 1 fixes".
-- Voice band shares on target; mix 60-250 Hz ≤-8 dB; LRA ≤2.5.
-- Voice 14±3 dB over the bed; music ducked only 1-3 dB.
-- 12-20 literal foley effects per minute on the spoken words; ≤8 booms per minute.
-- Pulsed tonal music at 95-130 BPM; 1-2 hard music stops on the twist; open hot; end ≤0.3 s after the last word; near mono.
-- Check with `.venv/bin/python tools/eval/sound_bright2.py public/mix.wav`.
-- Only CC0 or public-domain sources, each listed in `audio/CREDITS.md`.
+## 5. Sound (no music; user decision)
+`python audio/mix_ep02.py`, then `audio/norm.sh audio/mix_raw.wav public/ep02_mix.wav`. Copy the script for each new episode and rewrite its cue list.
+- **Beds** follow the shot list. Run `node tools/shots_json.cjs epNN` after every timeline change.
+- **Cues** are keyed to beat/word indices.
+- **EQ:** a zero-phase FFT EQ, with a voice curve tuned per voice. Simple filter-subtract shelves do not work.
+- **Targets:** band shares 60-250 Hz -9, 250 Hz-1 kHz -2, 1-4 kHz -6, 4-8 kHz -16, 8 kHz+ ≤-20 dB (`tools/eval/sound_bright2.py`); LRA ≤2.5; -14 LUFS.
+- **Listening checks** (skills `sound-ear` and `audio-listening`; local only, because the user declined paid OpenRouter listening):
+  - `hear.sh see <wav>`: spectrogram, waveform, loudness and silence report.
+  - `hear.sh map <wav> --engine clap`: offline sound labels. Run it on the effects and ambience stems (`STEMS=1 python audio/mix_ep02.py`, then cut a window and raise it 20 dB): labels on the full mix are confused by the voice. Episode 2 found synthesized rain reading as "applause" or "beep"; footsteps should read as "thump", shrinks as "boing".
+  - `python3 -I ~/.claude/skills/audio-listening/scripts/look_at_audio.py <files> --metrics-only` for a loudness comparison table.
+- Only CC0 or public-domain sources, listed in `audio/CREDITS.md`.
 
 ## 6. Check, render, evaluate
 1. `python tools/eval/measure.py out/draft.mp4 timeline.json audio/vo.wav` must show: -14 +-0.5 LUFS, no line > 4 dB from median, captions on the voice, sentence gaps median 0.16-0.26 s, no unintended black spans.

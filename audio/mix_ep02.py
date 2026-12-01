@@ -26,21 +26,21 @@ def shrink(f0=1400, f1=380, dur=.24):  # the signature "bwoop" of a sorry shrink
     x = np.sin(2 * np.pi * np.cumsum(fr) / SR) + .3 * np.sin(4 * np.pi * np.cumsum(fr) / SR)
     return x * env(n, .004, dur * .55) * .5
 def poof(dur=.5):
-    n = int(dur * SR); x = bp(rs.randn(n), 600, 6000) * env(n, .01, .12) * .7; c = shrink(2400, 900, .18); x[:len(c)] += c; return x
+    n = int(dur * SR); x = bp(rs.randn(n), 1500, 5000) * env(n, .02, .08) * .3; c = shrink(2400, 900, .18); x[:len(c)] += c; return x
 def whoosh(dur=.45, a=300, b=3500): n = int(dur * SR); t = np.arange(n) / SR; x = bp(rs.randn(n), a, b); return x * np.sin(np.pi * t / dur) ** 2 * .5
-def thud(f=70, dur=.5): n = int(dur * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * f * t) * np.exp(-t / .12) + lp(rs.randn(n), 500) * np.exp(-t / .03)) * .8
+def thud(f=70, dur=.5): n = int(dur * SR); t = np.arange(n) / SR; return lp(np.sin(2 * np.pi * (f * 1.6) * t) * np.exp(-t / .06) + lp(rs.randn(n), 350) * np.exp(-t / .015) * .5, 900) * .5
 def metal_slam(dur=1.8):
     n = int(dur * SR); t = np.arange(n) / SR; x = sum(np.sin(2 * np.pi * fr * t + rs.rand() * 6) * np.exp(-t / dd) for fr, dd in ((92, .5), (183, .35), (411, .25), (877, .15), (1530, .08))) / 3
     return np.tanh((x + lp(rs.randn(n), 900) * np.exp(-t / .05)) * 1.6) * .8
 def clunk(): n = int(.25 * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * 240 * t) * np.exp(-t / .03) + bp(rs.randn(n), 800, 4000) * np.exp(-t / .01)) * .6
-def tick(): n = int(.05 * SR); t = np.arange(n) / SR; return (bp(rs.randn(n), 3000, 8000) * np.exp(-t / .004) + np.sin(2 * np.pi * 2200 * t) * np.exp(-t / .006) * .5) * .5
+def tick(): n = int(.05 * SR); t = np.arange(n) / SR; return (bp(rs.randn(n), 1200, 3500) * np.exp(-t / .003) * .5 + np.sin(2 * np.pi * 1300 * t) * np.exp(-t / .008) * .6) * .4
 def munch(): n = int(.18 * SR); return bp(rs.randn(n), 900, 5000) * (rs.rand(n) > .6) * env(n, .003, .06) * .8
 def pop(): n = int(.12 * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * np.cumsum(500 + 1500 * t / .12) / SR) * np.exp(-t / .03) + bp(rs.randn(n), 1000, 6000) * np.exp(-t / .008)) * .5
 def cork(): n = int(.3 * SR); t = np.arange(n) / SR; return np.sin(2 * np.pi * np.cumsum(900 * np.exp(-t * 9) + 120) / SR) * np.exp(-t / .08) * .7
 def breath(dur=.5): n = int(dur * SR); t = np.arange(n) / SR; return bp(rs.randn(n), 400, 2500) * np.sin(np.pi * t / dur) ** 1.5 * .25
 def scrape(dur=.6): n = int(dur * SR); return bp(rs.randn(n), 2000, 7000) * (.5 + .5 * np.sin(np.arange(n) / SR * 2 * np.pi * 14)) * env(n, .02, dur * .5) * .25
 def sparkle(dur=.6): n = int(dur * SR); t = np.arange(n) / SR; return sum(np.sin(2 * np.pi * f * t) * np.exp(-((t - o) % .6) / .05) * (t > o) for f, o in ((2637, 0), (3136, .06), (3951, .12))) * .08
-def rain(n): return bp(rs.randn(n), 1500, 9000) * .18 + bp(rs.randn(n), 300, 1200) * .05
+def rain(n): return lp(hp(rs.randn(n), 500), 4500) * .07  # soft hiss; synthesized droplets read as beeps, plain loud noise as applause
 def room(n, f=500, g=.06): return lp(rs.randn(n), f) * g
 def murmur(n): x = bp(np.tile(KIDS, n // len(KIDS) + 1)[:n], 250, 1800); return x * .5
 def cheer(n):  # crowd cheering: layered kids recording, brighter, with swells
@@ -91,7 +91,7 @@ place(pick(CLOTH), wt(3, 8) - .1, .5); place(thud(90, .35), wt(3, 8), .3)       
 place(clunk(), wt(4, 9) + .1, .3)                                                   # purse clasp
 for i in range(9): place(shrink(1500 - i * 60, 420, .14), wt(5, 3) + i * (wt(5, 7) - wt(5, 3)) / 9, .32)  # 70 sorries
 steps(wt(5, 7), wt(6, 0), FS_CON, .12, .08)                                         # tiny burglar steps
-steps(wt(6, 2), wt(7, 0), FS_CON, .5, .45, .3)                                      # giant passing
+steps(wt(6, 2), wt(7, 0), [lp(x, 1500) for x in FS_CON], .5, .45, .3)                                      # giant passing
 place(pick(KN_M), wt(7, 0) + .15, .45)                                              # bump into door
 place(munch(), wt(7, 12) + .05, .2)                                                 # sandwich
 for i in range(7): place(tick(), wt(8, 0) + i * .07, .35)                           # counter 40 -> 47
@@ -143,7 +143,7 @@ vo, _ = sf.read('audio/vo.wav'); vo = vo[:N] if len(vo) >= N else np.pad(vo, (0,
 def eq(x, pts):  # zero-phase EQ: pts = [(Hz, dB), ...] interpolated on log frequency
     X = np.fft.rfft(x, axis=0); f = np.fft.rfftfreq(len(x), 1 / SR); lf = np.log10(np.maximum(f, 1)); P = np.array(pts, float)
     g = 10 ** (np.interp(lf, np.log10(P[:, 0]), P[:, 1]) / 20); return np.fft.irfft(X * (g[:, None] if X.ndim > 1 else g), n=len(x), axis=0)
-VOICE_EQ = [(40, -40), (90, -24), (130, -11), (200, -9), (300, -6), (500, -2), (900, 0), (1800, 2.5), (3500, 2.5), (4800, -2), (6500, -8), (9000, -11), (14000, -14)]
+VOICE_EQ = [(40, -36), (80, -18), (120, -6), (200, -3.5), (300, -2.5), (500, -1), (900, 0), (1800, 1), (3500, 1), (5000, 1), (7000, 0), (9000, 1), (14000, 2)]  # tuned for ElevenLabs 'Chris'
 vo = eq(vo, VOICE_EQ)
 def follow(x, att, rel):
     a = np.abs(x); hop = 240; n = len(a) // hop; e = a[:n * hop].reshape(n, hop).max(1); o = np.zeros(n); ka, kr = np.exp(-hop / SR / att), np.exp(-hop / SR / rel); v = 0
