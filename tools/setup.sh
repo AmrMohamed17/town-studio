@@ -4,9 +4,9 @@ set -e
 command -v ffmpeg >/dev/null || { echo "Installing ffmpeg"; apt-get update -qq && apt-get install -y -qq ffmpeg; }
 npm install --no-audit --no-fund
 python3 -m venv .venv
-.venv/bin/pip install -q faster-whisper numpy scipy soundfile yt-dlp
+.venv/bin/pip install -q faster-whisper numpy scipy soundfile librosa yt-dlp opencv-python-headless pillow
 node -e "require('playwright')" 2>/dev/null || npm install --no-save playwright
-echo "Setup done. Python tools: .venv/bin/python ...  Put the Gemini key in a file OUTSIDE the repo, e.g. ~/.gemini.key"
+echo "Setup done. Python tools: .venv/bin/python ...  Gemini key: ask the user via the secure credential form (host generativelanguage.googleapis.com, header x-goog-api-key), then: python tts2.py - out.wav. Read notes/RECIPE.md next."
 
 # listening skills: sound-ear is vendored in .claude/skills; audio-listening has no licence file, so fetch it here
 [ -d .claude/skills/audio-listening ] || git clone -q --depth 1 https://github.com/wolframs/claude-audio-listening-skill .claude/skills/audio-listening

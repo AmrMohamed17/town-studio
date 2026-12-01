@@ -1,0 +1,128 @@
+# Publishing: captions, settings, timing, bios and brand
+
+The user posts each episode on YouTube Shorts, TikTok, Instagram Reels and Facebook Reels. The audience is worldwide. The goal is monetisation; the Facebook content monetisation challenge ran 30 Nov - 30 Dec 2026.
+
+## When to post
+- **17:00 UTC**, Wednesday to Friday preferred. That is 12:00 New York, 09:00 Los Angeles, 17:00 London, 19:00 Cairo, 20:00 Riyadh.
+- Post on all platforms within a few minutes of each other, and keep the same time every day.
+- After 5-10 videos, switch to the time the analytics show:
+  - YouTube Studio → Analytics → Audience → "When your viewers are on YouTube";
+  - Facebook Professional dashboard.
+- Reply to comments in the first hour.
+
+## Captions
+Pattern: the rule in one line, the stakes, a teaser that doesn't reveal the twist, a question to the viewer, then 3-5 hashtags.
+- Never use #roblox: the videos aren't Roblox.
+- Don't stack hashtags.
+
+Episode 2 "Sorry Shrinks" (the delivered captions):
+
+**YouTube Shorts**
+- **Title** (the title matters more than the description): `Every Sorry Shrinks You One Inch… My Brother Never Said It`
+- **Description:**
+  ```
+  In this town, every time you say sorry, you shrink one inch. My big brother Milo is seven feet tall and has never said sorry. Not once. Then he got locked in the bank vault…
+
+  Would you say sorry if it cost you an inch? 👇
+
+  #shorts #animation #storytime #plottwist #brothers
+  ```
+
+**TikTok**
+```
+In this town, every sorry costs you one inch 😳 My brother never said it. Not once. Until the vault… 🏦
+
+Would you? 👇
+
+#storytime #animation #plottwist #brothers #fyp
+```
+
+**Instagram Reels**
+```
+Every sorry shrinks you one inch. My big brother never said it… and that was the whole point. 🥹
+
+Would you say sorry if it cost you an inch? 👇
+
+#reels #animation #storytime #plottwist #brothers
+```
+
+**Facebook Reels**
+```
+In this town, every time you say sorry, you shrink one inch. My big brother Milo has never said it. Not once. Then he got locked in the bank vault… 🏦
+
+Would you say sorry if it cost you an inch? 👇
+
+#animation #storytime #plottwist #reels
+```
+
+## Settings per platform
+
+**YouTube**
+- **Audience:** answer honestly. For teens and adults (as in the reference reels): "No, it's not made for kids". "Made for kids" turns comments off and lowers income, and a wrong label is penalised.
+- **Altered or synthetic content:** No. It's a clear cartoon, and the flag is for realistic footage.
+- **Category:** Film & Animation. **Language:** English.
+- **Comments:** on. **Remixing:** allowed.
+- **Visibility:** scheduled.
+- **Playlist:** add every episode to a "Town Rules" playlist.
+- **First comment:** pin your own comment with the question.
+
+**TikTok**
+- **AI-generated content:** on. The voice is AI, and unlabelled AI content may be hidden.
+- **Cover:** the rule-sign frame.
+- **Duet and Stitch:** on. **Upload HD:** on.
+- **Scheduling:** TikTok Studio on desktop schedules up to 10 days ahead.
+
+**Instagram**
+- **AI info label:** on. Meta requires it for realistic-sounding AI audio.
+- **Share to Facebook:** off. Post to Facebook natively instead.
+- **Upload at highest quality:** on.
+- **Cover:** the rule-sign frame.
+
+**Facebook**
+- Post as a Reel from the Page, not the personal profile.
+- **AI info label:** on. **Audience:** Public. **HD:** on.
+- Check that professional mode and monetisation are on for the Page.
+
+**Every platform:** post each video once.
+
+**Optional:** an `.srt` subtitle file built from `timeline.json` word times, for YouTube and Facebook.
+
+## Bios (no channel name, so a rename doesn't break them)
+
+**YouTube** (up to 1,000 characters):
+```
+Every town has a rule. Break it, and something strange happens.
+
+Here, your shadow grows when you lie. Saying sorry makes you shrink. Every story starts with one rule and ends with a twist you won't see coming.
+
+New town. New rule. New story every day.
+Watch to the end. The ending is never what you think.
+```
+
+**Facebook** (Intro, 101 characters max):
+```
+Every town has one strange rule. Break it, and you'll see why. New story every day. 🏘️
+```
+
+**TikTok** (80 characters max):
+```
+Every town has one strange rule. Break it, and you'll see why. 🏘️
+```
+
+Change "every day" to "every week" if not posting daily.
+
+## Brand files (`brand/`)
+- `moose_source.jpg`: the user's logo, exactly as given. **Never restyle it.** The user rejected a reworked sunset version as "very bad".
+- `moose_logo.svg`: a vector trace of the logo (`trace_logo.py`; flat polygons, ellipse eyes and nostrils, the eye highlights). It renders sharp at any size:
+
+  ```bash
+  node brand/render_svg.cjs <svg> <png> <w> [h]
+  ```
+
+- `youtube_profile_2048.png` / `youtube_profile.svg`: the profile picture, also for TikTok, Instagram and Facebook. White background, the logo centred, the farthest antler tip at 94% of the circle radius, so the circle crop cuts nothing.
+- `youtube_banner_2560x1440.png` (`banner.cjs`):
+  - white, the moose on the left;
+  - "Every town has / one strange rule." in Poppins 800 at 92 px, `#14282b` (the eye colour);
+  - "New story every day" in Poppins 500 at 44 px, `#ab7d4c` (the nose colour);
+  - all inside YouTube's safe area: the centre 1546x423, x 507-2053, y 508-931.
+- The user's direction for brand assets: minimal, the exact logo, white, dark text. TikTok has no banner, only the profile photo.

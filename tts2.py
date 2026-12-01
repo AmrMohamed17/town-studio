@@ -1,6 +1,7 @@
 import json,sys,base64,urllib.request
-# usage: python tts2.py <keyfile> <out.wav> [model] [voice]  (reads narration2.json in the current directory)
-key=open(sys.argv[1]).read().strip(); out=sys.argv[2]; model=sys.argv[3] if len(sys.argv)>3 and sys.argv[3] else 'gemini-3.8-flash-tts'; voice=sys.argv[4] if len(sys.argv)>4 else 'Puck'
+# usage: python tts2.py <keyfile|-> <out.wav> [model] [voice]  (reads narration2.json in the current directory)
+# keyfile '-' = the key is a network secret the proxy injects for generativelanguage.googleapis.com (header x-goog-api-key)
+key='proxy-injected' if sys.argv[1]=='-' else open(sys.argv[1]).read().strip(); out=sys.argv[2]; model=sys.argv[3] if len(sys.argv)>3 and sys.argv[3] else 'gemini-3.8-flash-tts'; voice=sys.argv[4] if len(sys.argv)>4 else 'Puck'
 N=json.load(open('narration2.json')); content=[]; cur=None
 import os
 ONLY=os.environ.get('ACTS')  # e.g. ACTS=E records only those acts

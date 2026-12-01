@@ -1,0 +1,351 @@
+# The approved recipe: how episodes 1 and 2 were made
+
+This is the way of working the user approved. Read it before any episode work, together with `notes/STATUS.md` (decisions and history) and `notes/playbook.md` (numbers from the viral references).
+
+**The one rule above all:** when the user says "like episode 1", reuse episode 1's actual files and settings from this repo: the engine, the voice script, the mix script and the music. Do not invent a new engine, a new voice provider or new music. Episode 2 was rejected twice for doing exactly that (see "Mistakes" at the end).
+
+The user's standing preference is to **ask clarifying questions before acting**. Use the question tool and give concrete options, each with a recommendation. When the user rejects something, ask which part is wrong before redoing it.
+
+---
+
+## 0. Setup (fresh session)
+
+```bash
+bash tools/setup.sh
+```
+
+This installs ffmpeg, the npm packages, `.venv` (faster-whisper, numpy, scipy, soundfile, librosa, yt-dlp, opencv, pillow), Playwright and the listening skills. Run Python tools with `.venv/bin/python`.
+
+**Gemini key (voice):** never in the repo, never in chat.
+- Preferred: ask for it with the secure credential form (`request_credential`):
+  - host `generativelanguage.googleapis.com`;
+  - header `x-goog-api-key`, with no prefix.
+  - Then run `python tts2.py - out.wav`. The `-` means the proxy injects the key.
+- Alternative: a key file outside the repo, `python tts2.py /path/to/gemini.key out.wav`.
+
+**Free-tier limit:** `gemini-3.8-flash-tts` allows about 10 requests per day. One full take is one request, so record each take once and keep it.
+
+**Rendering:**
+- Remotion uses headless Chromium with SwiftShader (`remotion.config.ts`).
+- Always pass `--timeout=300000 --concurrency=3`. The first load takes more than 30 s.
+- Render times on the cloud machine:
+  - FilmSmall (540x960): about 14 min;
+  - Film (1080x1920, crf 18): about 50-55 min.
+
+---
+
+## 1. Script
+
+Story rules come from `notes/playbook.md` and the `town-episode` skill:
+- an "In this town..." hook;
+- 3 examples, then "But me...";
+- a plant, the inciting event, a question;
+- the twist reusing the rule's own words;
+- the protagonist acting in the climax;
+- an ending that resolves the story.
+
+Episode 2 was 28 beats and 307 words, about 95 s (the user asked for "about 90 secs").
+
+`narration2.json` holds:
+- `beats`: `{i, sec (act A-E), text}`;
+- `styles`: one per act;
+- `build`: the pause settings (see section 2).
+
+Keep the approved file in `episodes/epNN/narration2.json`.
+
+## 2. Voice: Gemini TTS, voice Puck (exactly as episode 1)
+
+The user rejected the alternatives:
+- ElevenLabs (Chris);
+- Gemini Achird sped up 12%.
+
+They accepted Puck with episode 1's settings.
+
+**1. Styles, one per act, in episode 1's wording.** Episode 1 used:
+- A: "teenage boy telling a creepy story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses"
+- B: "uneasy and confiding, fast-paced, minimal pauses"
+- C: "quiet and tense, close to the mic, fast-paced, keeps moving, minimal pauses"
+- D: "quiet, cold realization, fast-paced, keeps moving"
+- E: "calm and sinister, speaking directly to the listener, steady brisk pace"
+
+Episode 2 used:
+- A: "teenage boy telling a funny story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses"
+- B: "amused and a little embarrassed, fast-paced, minimal pauses"
+- C: "tense and worried, close to the mic, fast-paced, keeps moving, minimal pauses"
+- D: "emotional realization, voice full of feeling, fast-paced, keeps moving"
+- E: "warm and proud, smiling, fast-paced, energetic, minimal pauses"
+
+Every act keeps "fast-paced" and "minimal pauses". The first episode 2 take had E as "warm and proud, smiling, steady brisk pace": it came out at half the syllable rate (2.5 words/s), so act E was re-recorded.
+
+**2. Record** one full take:
+
+```bash
+python tts2.py - audio/narr2_X.wav
+```
+
+This is model `gemini-3.8-flash-tts`, voice `Puck`, 24 kHz mono.
+
+**3. Align** with Whisper word times:
+
+```bash
+.venv/bin/python align2.py audio/narr2_X.wav X
+```
+
+It prints coverage (aim for ≥97%) and words/s per act. Check that no act is far slower than the others.
+
+**4. If one act is off**, re-record only that act and splice it into the pause before it:
+
+```bash
+ACTS=E python tts2.py - audio/narr2_XE.wav
+```
+```bash
+.venv/bin/python tools/splice_act.py audio/narr2_X.wav audio/align2_X.json audio/narr2_XE.wav E audio/narr2_X2.wav
+```
+```bash
+.venv/bin/python align2.py audio/narr2_X2.wav X2
+```
+
+**5. Build** at episode 1's tempo with episode 1's pauses:
+
+```bash
+.venv/bin/python build_vo2.py X2 1.07
+```
+
+The `build` block in `narration2.json`:
+
+```json
+{"gap": 0.24, "act_gap": 0.55, "cap": 0.26, "thr": -38, "holds": {"<question beat>": 0.6}}
+```
+
+- `gap .24`: the pause between sentences (episode 1's default);
+- `act_gap .55`: the pause at act changes;
+- `cap .26`: the maximum pause inside a sentence;
+- the hold sits before the twist.
+
+Never time-stretch per act and never slice word by word. Only pauses change, and tempo 1.07 applies to the whole take.
+
+Do not rely on the old no-`build` mode. It applies episode 1's per-beat-number pauses, which are wrong for any other script.
+
+**6. Level and save:**
+
+```bash
+.venv/bin/python level_vo.py
+```
+
+This matches every line on the 1-4 kHz band. Then copy the results into the episode folders:
+- `timeline.json` → `src/episodes/epNN/timeline.json` and `episodes/epNN/`;
+- the takes, the `align2_*.json` files and `audio/vo.wav` → `episodes/epNN/audio/`.
+
+Episode 2 result:
+- 95.6 s, 307 words;
+- 3.43 / 3.26 / 3.05 / 3.10 words/s by quarter (flat to the end);
+- all lines within 3 dB.
+
+## 3. Picture: episode 1's engine and shot grammar
+
+**Template:** copy `src/episodes/ep02c/film.js` (episode 1's renderer setup plus the ep02c helpers) into `src/episodes/epNN/film.js`, then replace the cast and the shot table.
+
+Register the episode in `src/Root.tsx` as `Film`/`FilmSmall`, and keep older episodes under their own ids (`Ep02bSmall`, `Ep01`, ...).
+
+Leave these as episode 1 has them:
+- `WebGLRenderer` with PCF soft shadows;
+- NeutralToneMapping, exposure 1.1;
+- bloom (.35, .55, .82) created, then set per frame to [.2, .45, 1.05];
+- camera fov 35, motes per set;
+- unlit cartoon faces (MeshBasic);
+- captions from `src/Episode.tsx` with `ep1Captions: true`: lowercase, white, 74 px, black 13 px stroke, 70.5% down the frame;
+- no overlays, no grade passes.
+
+**Sets:**
+- from `src/engine/world.js`:
+  - `makeTown({rule, welcome})`: main street along z at x=0, sidewalks at x ±4.4 (y .05), houses at x ±11.2, the rule sign at (-5.4, -34), the town hall at z -78;
+  - `makeKitchen`, `makeClassroom`;
+- from `src/episodes/ep02b/sets.js`:
+  - `makeLobby`: vault door at z -5.72;
+  - `makeVault`: 6x6 room;
+  - `makeSchool`: a hallway with a wall and door at z -4; keep the action at z > 0.
+- Props from `src/engine/props.js`.
+
+**Shot grammar (this is what "like episode 1" means for the picture):**
+- One shot per sentence, about 1.5-2 s; episode 2 had 55 shots in 95 s. No rapid three-cut bursts.
+- Each new place opens with a wide shot, then medium shots.
+- Most shots show whole bodies with the street or room around them.
+- Close-ups are only head and shoulders of normal-sized characters, about 5 per episode. No giant faces filling the frame, and no macro shots of tiny characters.
+- Every shot moves a little: a slow push (`push .1-.14`) or the built-in drift. Lock the camera (`still: 1`) only when something changes size in the shot.
+- Use the camera helpers:
+  - `F(center, w, h, yaw, pitch, k, o)` frames a box. `yaw` is the direction from the subject to the camera: a character with yaw Y faces (sin Y, cos Y), so a frontal shot uses camera yaw ≈ Y.
+  - `C(p0, l0, p1, l1, k, fov)` places the camera directly.
+  - `S(b0, b1, from, to, set, mode, fn)` adds a shot. `{w: i}` cuts in the gap before word i of beat b0. Print the word table first (see section 7) and never guess word indices.
+
+**Sizes** (heights are `makeBlocky` `height`; metres = 2.16 × height):
+- normal adults .8-.86; kids .6-.66; the mayor .98;
+- a 7-foot brother 1.05, with a big pocket (`pocketSize 2.3`);
+- the "3-inch" hero .3, about knee height; this keeps tiny characters readable;
+- "one inch" is scale .4 of the hero (.12, about a shoe); tiny Mr Pike .22; the vanishing man .12.
+- Size props to match: the keyhole plate was scaled 1.8x so a one-inch person fits.
+- Small characters appear next to normal people or objects for scale: the hydrant, the fence, a person's legs, a purse, a hand.
+
+**Staging patterns that worked:**
+- the hero riding in the pocket: `inPocket()`;
+- the tiny hero on a big character's palm, so tiny and giant share one medium shot: `meV()`;
+- purses and held objects on the hand that faces the camera: `purseOn(..., 'L')` when the camera is on the character's left;
+- a door that really swings on a hinge (`hinge` group) with a dark opening behind it, which hides when shut;
+- crowds in an arc facing what they look at: `crowdAt(T, mood, look, dz)`.
+
+**Glitch checklist.** Run it on every shot before rendering:
+
+```bash
+EP=epNN node tools/sheet.cjs 0.08 0 120
+```
+```bash
+EP=epNN node tools/sheet.cjs 0.5 0 120
+```
+```bash
+EP=epNN node tools/sheet.cjs 0.92 0 120
+```
+
+Each writes `out/sheet_0_<pos>.jpg`, one frame per shot at the start, middle and end. Look at every tile. Episode 2's glitches:
+- a lamp post in front of the subject (street lamps at x ±3.9, z = 17.3, 5.8, -5.7, -17.2, ...);
+- the lobby rope and posts crossing the frame (removed);
+- the camera inside the vault door: lobby `BOUNDS` z is 5.25, not 5.8;
+- a held object on the far hand, hidden by the body;
+- a passer-by walking between the camera and the hero;
+- a tiny character standing inside a big character's shoe;
+- the camera behind a wall, giving a frame of plain wall: the kitchen `BOUNDS` clamp;
+- an opening drawn behind the back wall (put it at z -5.8, not -5.97).
+
+For specific moments:
+
+```bash
+EP=epNN node tools/frames.cjs t1,t2,t3 300
+```
+
+That writes `out/fr_sheet.jpg`.
+
+## 4. Sound: episode 1's mix recipe
+
+Copy the previous episode's mix script (`audio/mix_ep02c.py`, itself built from episode 1's `audio/mix.py`) to `audio/mix_epNN.py` and rewrite only the cue sheet. First export the shot list:
+
+```bash
+node tools/shots_json.cjs epNN
+```
+
+This writes `episodes/epNN/shots.json`, which the ambience beds and footsteps follow.
+
+**Delivered version: voice plus sound effects, no music.** The user asked to remove the music after hearing it. Leave music out unless the user asks for it. Run the mix with `NOMUSIC=1` (the script supports it); it writes `audio/mix_raw.wav`. Then normalise:
+
+```bash
+NOMUSIC=1 .venv/bin/python audio/mix_epNN.py
+```
+```bash
+bash audio/norm.sh audio/mix_raw.wav public/epNN_mix.wav
+```
+
+`norm.sh` is two-pass loudnorm to -14 LUFS / -1.5 dBTP, 48 kHz.
+
+**Chain (unchanged from episode 1; do not retune it):**
+- **Voice:**
+  - high-pass 80 Hz, plus 33% of a 7.5 kHz high-pass added back for air;
+  - compressor: threshold .06, ratio 3 (a 10 ms / 150 ms envelope);
+  - normalised to peak .8.
+- **Effects and ambience:**
+  - summed, reverb 0.22 wet;
+  - ducked under the voice by `1 - .85 * clip(voice_env / .03)`;
+  - mixed in at 0.42.
+- **Music (only if wanted):**
+  - a CC0 track, RMS-normalised to -13.8 dB;
+  - ducked by `1 - .5 * clip(voice_env / .03)`, mixed in at 0.2;
+  - a 2 s crossfade at act C;
+  - a hard drop to 15% on the twist word for 1.6 s, then a 1.2 s return.
+  - Episode 1: "Echoes of the Past" (music box) for A-B, "Creepy Ambient Loop" for C-E.
+  - Episode 2: "Echoes of the Past" for A-B, then "Emotional Piano" (solo) by Centurion_of_war.
+- **Final:** a 30 ms fade-in, a fade-out over the last .45 s, peak normalised to .96, then `norm.sh`.
+
+**Cue sheet** (episode 1's synthesized instruments live in the script):
+- `stretch()`: episode 1's shadow-growth sound. Played falling (`up=False`), it is episode 2's shrink sound, 0.35-0.6 gain, placed on the word.
+- `boom()`: a few big moments only. Never on a spoken word: episode 2's vault slam sits in the pause after "vault".
+- `whoosh()`: section changes and about 30% of cuts, at 0.07.
+- `tick()`: clocks and timers.
+- `riser()`, plus a reversed cymbal, 2 s before the twist.
+- `chime()`, `bell()`: small reveals; a warm bell chord on the twist and the last word.
+- `knock()` / Kenney impacts: thuds.
+- The CC0 heartbeat at 0.35-0.45, once per second, during danger.
+- The CC0 dog bark.
+
+**Ambience by set** (from `shots.json`):
+- town: birds 0.28, wind (low-passed noise at 500 Hz × .05), the playground recording high-passed at 150 Hz × .07;
+- school: playground × .09 plus room tone;
+- indoors: room tone (low-passed noise at 220 Hz × .03; × .045 in the vault);
+- crowd shouting and cheering: band-passed murmur plus the playground recording.
+
+**Footsteps** on every walking shot (Kenney concrete or wood):
+- normal 0.34-0.5 s apart at 0.2-0.35;
+- a big character 0.48 s, low-passed at 900 Hz × 1.3;
+- tiny characters 0.18 s, high-passed at 1.5 kHz.
+
+**Checks:**
+- **Loudness** with `ffmpeg -i <mix> -af ebur128=peak=true -f null -`: I -14 ±0.5, LRA ≤3.
+- **Band balance:** compare to episode 1 with `.venv/bin/python tools/eval/sound_bright2.py <mix>`. Episode 1 reads 60-250 Hz -4.6 | 250-1k -4.5 | 1-4k -9.5 | 4-8k -11.6 | 8k+ -10.1 dB; episode 2 reads -5.6 | -3.0 | -8.7 | -12.1 | -13.4.
+- **Effects on words:** compare the mix to the voice per word. A word more than 2.5 dB above the median that sits next to a boom or a cue means the cue must move to a pause.
+
+Every source must be CC0 or public domain and listed in `audio/CREDITS.md`.
+
+## 5. Render and deliver
+
+1. Preview:
+
+```bash
+npx remotion render src/index.ts FilmSmall out/epNN_draft.mp4 --props='{"audio":"epNN_mix.wav"}' --timeout=300000 --concurrency=3 --log=error
+```
+
+2. Check the file:
+   - duration;
+   - `ebur128` loudness;
+   - `blackdetect`, which must find 0 black spans;
+   - a frame strip: `ffmpeg -i x.mp4 -vf "fps=1/4,scale=135:240,tile=8x3" -frames:v 1 strip.jpg`.
+
+   Then send it to the user, list what changed, and ask.
+3. On approval, render the final:
+
+```bash
+npx remotion render src/index.ts Film out/<title>_1080x1920.mp4 --props='{"audio":"epNN_mix.wav"}' --crf=18 --timeout=300000 --concurrency=3 --log=error
+```
+
+4. An audio-only change needs no re-render. Swap the track:
+
+```bash
+ffmpeg -i video.mp4 -i new_mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -shortest out.mp4
+```
+
+5. Never commit rendered videos (`out/` is ignored) or keys. Commit and push everything else.
+
+## 6. Publishing
+
+Captions, settings, posting time and bios are in `notes/PUBLISHING.md`. Brand files are in `brand/`.
+
+## 7. Useful one-liners
+
+**The word table** (beat, act, start time and word indices). Print it before writing any shot or cue:
+
+```bash
+python3 -c "import json;t=json.load(open('timeline.json'))
+for i,b in enumerate(t['beats']): print(i,b['sec'],round(b['start'],2),' '.join(f'{j}:{w[0]}' for j,w in enumerate(b['words'])))"
+```
+
+---
+
+## Mistakes (do not repeat)
+
+| What was tried | User's verdict | Lesson |
+|---|---|---|
+| ep02 v1: a new "engine v2" with true-scale macro cameras, lit faces, dot-face crowds, overlays (bubbles, timers, height tags) and chasing the rubric score | "completely broken" | Don't replace the look that worked. No overlays. Don't frame tiny people with macro cameras. |
+| Gemini Achird voice, tempo 1.12, gaps .11 | "very fast, not natural" | Puck at 1.07 with .24 gaps is the accepted pace. Don't speed up further. |
+| ElevenLabs Chris voice | rejected later: "forget about elevenlabs if you didn't use it first time" | Keep episode 1's voice (Gemini Puck). |
+| ep02b: synthesized pizzicato music (`audio/music_ep02b.py`), no sound effects | "the music is broken" | Use the real CC0 tracks in `audio/music/` and episode 1's mix script, not new synthesis. |
+| ep02b: 62 shots with many giant-face close-ups, macro shots of a .24 hero, three-cut bursts | "the animation is also broken" (sizes, face close-ups, cuts too fast and confusing, glitches) | Section 3: episode 1's grammar, a .3 hero, whole bodies, the glitch checklist at three positions per shot. |
+| A version with music | the user asked to remove the music and keep the effects | Default to voice plus sound effects only. |
+| A sunset banner with house silhouettes and a moose on orange | "very bad" | The user's logo must stay exactly as given. Brand assets are minimal: white, the logo, dark text (`brand/`). |
+| Guessing which word an index points to | cuts and sounds on the wrong words | Print the word table first. |
+| A boom (the vault slam) on the words "bank vault" | caught in review | Effects go in pauses, never on words. |
+
+Even version c was accepted with the note "There are still problems with animation, but it's good for now". Animation quality is the main thing to improve: ask the user which moments look wrong before the next episode.

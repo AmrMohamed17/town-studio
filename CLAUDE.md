@@ -1,47 +1,79 @@
 # town-studio: daily "In this town..." story reels
 
-Vertical (1080x1920) blocky-3D story videos for YouTube and Facebook, made in code:
-Three.js scenes rendered by Remotion, Gemini TTS narration, CC0 music and foley.
-Current status, decisions and history: `notes/STATUS.md`. Scoring rubric: `notes/RUBRIC.md`. Rules with numbers from 18 viral references: `notes/playbook.md` (read before writing any episode).
+Vertical (1080x1920) blocky-3D story videos for YouTube, TikTok, Instagram and Facebook, made in code:
+Three.js scenes rendered by Remotion, Gemini TTS narration (voice Puck), and CC0 foley and ambience.
+
+**Before any episode work, read `notes/RECIPE.md`.** It is the exact approved recipe (every command and setting) plus a table of mistakes not to repeat. Also read:
+- `notes/STATUS.md`: decisions and history;
+- `notes/playbook.md`: rules with numbers from 18 viral references;
+- `notes/PUBLISHING.md`: captions, platform settings, posting time, bios, brand files;
+- `notes/RUBRIC.md`: the scoring rubric.
+
+## Working with this user
+- Ask clarifying questions before acting (the user's standing preference). Give concrete options with a recommendation.
+- "Like episode 1" means reuse episode 1's actual files and settings from this repo: the engine, `tts2.py` with Puck at tempo 1.07, `audio/mix.py`'s chain, CC0 tracks and samples. Never invent a new engine, voice provider or music on your own. Episode 2 was rejected twice for that.
+- Delivered sound is voice plus sound effects, no music (the user removed the music from episode 2).
+- The user's judgement leads. Show a preview, then ask what is wrong before redoing anything.
+- The user's logo (`brand/moose_source.jpg`) is used exactly as given; brand assets stay minimal (white, the logo, dark text).
 
 ## Skills in this repo (`.claude/skills/`)
-- `town-episode`: make one new episode end to end (story formula, script, voice, shots, sound, render, save). Start here for any new video.
-- `town-evaluate`: score a draft against the reference reels with an evaluator subagent (rubric, measurement tools, prompt templates, history).
-- `town-references`: analyse new viral reels with four analyst subagents (animation, pacing, sound, script) into `notes/playbook.md`.
-- `remotion-*`: Remotion's official agent skills (vendored from remotion-dev/remotion `packages/skills`, v4.0.543). Remotion is free for individuals and companies of up to 3 people; larger companies need a license (`remotion-license`).
-
-Other skill repos that were read for ideas but are not used by this pipeline (install only if switching approach): heygen-com/hyperframes (HTML-to-video), Tejashmakwana/motionmaxxing (motion-graphics craft rules), MegaTroll222/VOX-COLLAGE-BROLL (collage B-roll via image/video generation).
+- `town-episode`: make one new episode end to end. Start here for any new video.
+- `town-evaluate`: score a draft against the reference reels with an evaluator subagent.
+- `town-references`: analyse new viral reels with four analyst subagents into `notes/playbook.md`.
+- `remotion-*`: Remotion's official agent skills (vendored, v4.0.543). Remotion is free for individuals and companies of up to 3 people.
+- `sound-ear` (vendored) and `audio-listening` (fetched by `tools/setup.sh`): local listening checks.
 
 ## Tools
-- `tools/setup.sh` one-time setup; `tools/sheet.cjs` / `tools/frames.cjs` fast frame checks; `tools/serve.cjs` static server for them.
-- `tools/refs/`: `download.sh` (yt-dlp), `transcribe.py` (Whisper word timings), `analyze_video.py` (Gemini video breakdown) with `reference_prompt.txt`.
-- `tools/eval/`: `measure.py` (loudness, cuts, black frames, line levels, bass masking, caption timing, pauses), `rhythm.py` (narration rhythm vs references), `listen.py` (Gemini listening review).
-- Reference data: `notes/refs/` (batch 1, t1-t7) and `notes/refs/batch02/` (r01-r12: index, transcripts, word timings, four analyst reports in `reports/`). `tools/eval/cuts.py` detects cuts in dark scenes; `tools/eval/sound_*.py` measure band shares, pauses and opening hits.
+- **Setup and frame checks:**
+  - `tools/setup.sh`: one-time setup.
+  - `tools/sheet.cjs` (one frame per shot at a given position): `EP=epNN node tools/sheet.cjs 0.5 0 120`.
+  - `tools/frames.cjs` (chosen times): `EP=epNN node tools/frames.cjs t1,t2 300`.
+  - `tools/shots_json.cjs epNN`: the shot list the mixer reads.
+- **Voice:**
+  - `tts2.py` (Gemini TTS; `-` = proxy-injected key);
+  - `align2.py` (Whisper word times);
+  - `tools/splice_act.py` (splice in a re-recorded act);
+  - `build_vo2.py` (pauses and tempo);
+  - `level_vo.py` (line levels).
+- **Sound:**
+  - `audio/mix.py` (episode 1) and `audio/mix_ep02c.py` (episode 2, the current template; `NOMUSIC=1` leaves the music out);
+  - `audio/norm.sh` (-14 LUFS, -1.5 dBTP).
+- **Measurement:**
+  - `tools/eval/`: `measure.py`, `sound_bright2.py` (band balance), `f0_acts.py`, `rhythm.py`, `cuts.py`.
+  - `tools/refs/`: reference downloads, transcription and analysis.
+- **Brand:** `brand/trace_logo.py` (vector trace of the logo), `brand/render_svg.cjs` (any size), `brand/banner.cjs` (YouTube banner).
+
+## Episodes
+| # | Title | Code | Sources |
+|---|---|---|---|
+| 1 | Shadow Town | `src/engine/film.js`, composition `Ep01` | `episodes/ep01/` |
+| 2 | Sorry Shrinks (version c, delivered) | `src/episodes/ep02c/film.js`, compositions `Film`/`FilmSmall` | `episodes/ep02c/` (narration, takes, alignment, timeline, shots, mixes) |
+
+Rejected builds are kept for reference only: `src/episodes/ep02/` (`Ep02v1Small`) and `src/episodes/ep02b/` (`Ep02bSmall`). Only `ep02b/sets.js` (lobby, vault, school) is reused.
 
 ## Setup (fresh machine)
-- `bash tools/setup.sh`, or manually: `npm install` (Remotion 4, three, @react-three/fiber, @fontsource/poppins).
-- Python 3 venv (`.venv/`) with `faster-whisper numpy scipy soundfile yt-dlp` for alignment, mixing and reference downloads. Run the Python scripts with `.venv/bin/python`.
-- Headless Chromium with SwiftShader WebGL (Playwright's bundled Chromium works). `remotion.config.ts` sets the `swangle` GL renderer.
-- Voice: ElevenLabs (voice Chris, model eleven_v3) from episode 2. The key is a network secret injected by the proxy, never stored in the repo. Episode 1 used Gemini TTS (voice Puck); a Gemini key (outside the repo) is still used for video analysis.
-- No music in the videos (user decision); sound is the voice, foley and ambience.
-- Listening checks: skills `sound-ear` (spectrogram and offline CLAP sound map) and `audio-listening` (local pictures and loudness).
+- `bash tools/setup.sh`: npm packages, the `.venv` Python tools, Playwright, ffmpeg and the listening skills. Run Python tools with `.venv/bin/python`.
+- Headless Chromium with SwiftShader (`remotion.config.ts` sets `swangle`). Render with `--timeout=300000 --concurrency=3`.
+- Gemini key: ask the user through the secure credential form (host `generativelanguage.googleapis.com`, header `x-goog-api-key`). Never put it in chat or in the repo. The free tier allows about 10 TTS requests a day.
+- Never commit rendered videos (`out/`) or keys.
 
-## Pipeline for one episode
-1. Script: `narration2.json` (beats with act letters A-E and per-act style prompts). Keep one idea per beat.
-2. Voice: `python3 tts_el.py audio/narr2_X.wav` (one natural ElevenLabs take; `tts` fields carry emotion tags), `python tools/align_el.py audio/narr2_X.wav audio/narr2_X.wav.mp3 X` (exact word times), `python build_vo2.py X 1.0` (natural pauses, clamped, no speed-up), `python level_vo.py`, then copy timeline.json to `src/episodes/epNN/`. Details are in the town-episode skill, section 3.
-3. Picture: from episode 2 on, each episode has `src/episodes/epNN/film.js` (cast, shots, overlays) and `sets.js`, built on `src/engine/core.js` (framing presets FR/TWO, shot table, grade and flash), `blocky.js`, `crowd.js`, `fx.js`, `props.js` and `src/Overlays.tsx`. Episode 1 uses `src/engine/film.js`. Details are in the town-episode skill, section 4. Check every shot fast with `node tools/sheet.cjs 0.5 0 99` (writes `out/sheet_0_0.5.jpg`) or specific times with `node tools/frames.cjs t1,t2,...`.
-4. Sound: `python audio/mix_ep02.py` (episode 2 on, no music; episode 1 used `audio/mix.py`), then `audio/norm.sh audio/mix_raw.wav public/ep02_mix.wav` (-14 LUFS, -1.5 dBTP). Every sound source must be CC0/public domain and listed in `audio/CREDITS.md`.
-5. Render: preview `npx remotion render src/index.ts FilmSmall out/draft.mp4 --props='{"audio":"mix.wav"}'` (about 9 min); final composition `Film` at `--crf=18` (about 30 min).
-6. Evaluate against the reference reels with the rubric; each new episode must score at least 85% and higher than the previous episode before it is delivered.
-
-## Lessons learned (episode 1)
-- Never time-stretch narration per act or slice it word by word; use one natural take and only adjust pauses inside true silences.
-- Level-match every line on the 1-4 kHz band; duck all sound effects under the voice; keep booms off spoken words.
-- Caption word starts must follow the real voice onset; snap mid-line cuts to gaps between words.
-- Big flat shadow shapes can read as black frames; keep dark areas under about half the frame.
-
-## Lessons learned (reference batch 2; details in `notes/playbook.md`)
-- Tight gaps win: a sentence-gap median of 0.16-0.26 s is the strongest pacing predictor of likes (rho -0.61). Keep the energy and speed flat to the end, and never use whispered acts.
-- The protagonist must act in the climax, the twist must reuse the rule's own wording, and the ending must resolve, never threaten the viewer.
-- Frame characters big (≥45% of frame height), draw the rule on the body, and move bodies in most shots.
-- Keep the mix lean in the low end (rho -0.79) with a flat loudness range. Use a pulsed tonal music bed, literal foley, and few booms.
+## Lessons learned
+- **Voice:**
+  - One natural take; only pauses change. Never time-stretch per act or slice word by word.
+  - Puck at tempo 1.07, pause .24 between sentences and .55 at act changes.
+  - Every act style says "fast-paced, minimal pauses". A calm style for the ending halved its speed.
+- **Sound:**
+  - Level-match every line on the 1-4 kHz band.
+  - Duck all effects under the voice.
+  - Booms and slams go in pauses, never on words.
+  - Keep the low end lean.
+- **Picture:**
+  - Episode 1's grammar: about one shot per sentence, wide first, whole bodies with the set, few close-ups, no macro shots, no overlays.
+  - Tiny characters next to normal-sized things; the hero .3, one inch .12.
+  - Check every shot at its start, middle and end for glitches (RECIPE section 3).
+  - Captions follow the real voice onset; cut in the gaps between words.
+  - Keep big dark areas under half the frame.
+- **Story** (playbook):
+  - The protagonist acts in the climax.
+  - The twist reuses the rule's own wording.
+  - The ending resolves the story, never threatens the viewer.
