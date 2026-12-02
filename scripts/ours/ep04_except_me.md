@@ -1,6 +1,6 @@
-# Episode 04: Except Me (1-minute draft v2, awaiting approval)
+# Episode 04: Except Me (1-minute draft v3, awaiting approval)
 
-About 211 words, about 65 s at Puck 1.07. v1 (96 s) is in episodes/ep04/narration2_v1_96s.json.
+About 214 words, about 66 s at Puck 1.07. The deafness reveal now comes while he rings the bell.
 
 ## Act A
 
@@ -21,18 +21,18 @@ Until one night, our kitchen caught fire. Mom was asleep on the couch.
 I shook her. I screamed. The smoke alarm flashed. Nothing.
 All four firemen were asleep in their boots.
 The bell wouldn't ring seven for ten hours. Mom didn't have ten minutes.
-So how do I wake a town that can't hear me?
+So how do I wake up a whole town?
+Then I remembered the bird. Anyone can ring that bell.
 
 ## Act D
 
-Here's the thing. I've never heard that bell. I've never heard anything.
+I ran up the tower and grabbed the rope. One. Two. Three.
+I felt every ring in my chest. Because here's the thing. I've never heard that bell. I've never heard anything.
 The hand language? Sign language. The lights? I can't hear alarms. The flashing smoke alarm? Mine.
-But everyone else hears the bell.
 
 ## Act E
 
-I ran up the tower and grabbed the rope.
-I felt every ring in my chest. One. Two. Three. Four. Five. Six. Seven.
+Four. Five. Six. Seven.
 The town woke up. The firemen had Mom out in a minute.
 She signed one word. Proud.
 And Jake finally finished his sentence. Still boring.

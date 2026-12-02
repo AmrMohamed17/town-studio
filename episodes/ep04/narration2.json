@@ -1,5 +1,5 @@
 {
- "title": "Except Me (episode 4, 1-minute draft v2)",
+ "title": "Except Me (episode 4, 1-minute draft v3)",
  "styles": {
   "A": "teenage boy telling a funny story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses",
   "B": "amused and a little embarrassed, fast-paced, minimal pauses",
@@ -12,9 +12,7 @@
   "act_gap": 0.55,
   "cap": 0.26,
   "thr": -38,
-  "holds": {
-   "12": 0.6
-  }
+  "holds": {}
  },
  "beats": [
   {
@@ -87,37 +85,37 @@
    "i": 11,
    "sec": "C",
    "role": "question",
-   "text": "So how do I wake a town that can't hear me?"
+   "text": "So how do I wake up a whole town?"
   },
   {
    "i": 12,
-   "sec": "D",
-   "role": "twist",
-   "text": "Here's the thing. I've never heard that bell. I've never heard anything."
+   "sec": "C",
+   "role": "escalation",
+   "text": "Then I remembered the bird. Anyone can ring that bell."
   },
   {
    "i": 13,
+   "sec": "D",
+   "role": "climax",
+   "text": "I ran up the tower and grabbed the rope. One. Two. Three."
+  },
+  {
+   "i": 14,
+   "sec": "D",
+   "role": "twist",
+   "text": "I felt every ring in my chest. Because here's the thing. I've never heard that bell. I've never heard anything."
+  },
+  {
+   "i": 15,
    "sec": "D",
    "role": "reexplain",
    "text": "The hand language? Sign language. The lights? I can't hear alarms. The flashing smoke alarm? Mine."
   },
   {
-   "i": 14,
-   "sec": "D",
-   "role": "escalation",
-   "text": "But everyone else hears the bell."
-  },
-  {
-   "i": 15,
-   "sec": "E",
-   "role": "climax",
-   "text": "I ran up the tower and grabbed the rope."
-  },
-  {
    "i": 16,
    "sec": "E",
    "role": "climax",
-   "text": "I felt every ring in my chest. One. Two. Three. Four. Five. Six. Seven."
+   "text": "Four. Five. Six. Seven."
   },
   {
    "i": 17,
