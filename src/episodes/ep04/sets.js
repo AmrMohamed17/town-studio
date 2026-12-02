@@ -62,8 +62,8 @@ export function makeTower(scene) {
     // outer rail: posts at the corners and the middle, one sloping bar
     const ox = (v) => v * 1.2, mx = (ax + bx) / 2, mz = (az + bz) / 2;
     for (const [px, pz, py] of [[ax, az, i], [mx, mz, i + .5]]) B(g, .07, .9, .07, rail, ox(px) * (Math.abs(px) > 1 ? 1 : 1), py + .45, ox(pz), { cast: false });
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(.06, .06, Math.hypot(bx - ax, bz - az, 1) * 1.2), rail); bar.position.set(ox(mx), i + .5 + .9, ox(mz));
-    bar.lookAt(g.localToWorld(new THREE.Vector3(ox(bx), i + 1 + .9, ox(bz)))); g.add(bar);
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(.06, .06, Math.hypot((bx - ax) * 1.2, (bz - az) * 1.2, 1)), rail); bar.position.set(ox(mx), i + .5 + .9, ox(mz));
+    bar.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(ox(bx) - ox(mx), .5, ox(bz) - ox(mz)).normalize()); g.add(bar);   // along the flight, rising with it (local maths: the tower is not placed yet)
   }
   B(g, 1.3, .12, 1.3, wood, R + .1, 11.94, R + .1);   // top landing at the front-right corner, onto the belfry floor
   // the stair path for a climber: s in [0, 1] -> local point on the treads and the walking direction
