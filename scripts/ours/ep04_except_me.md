@@ -1,44 +1,38 @@
-# Episode 04: Except Me (draft, awaiting approval)
+# Episode 04: Except Me (1-minute draft v2, awaiting approval)
+
+About 211 words, about 65 s at Puck 1.07. v1 (96 s) is in episodes/ep04/narration2_v1_96s.json.
 
 ## Act A
 
 In this town, when the bell rings nine, everyone falls asleep. Except me.
-You see, hear it, and you drop. Nobody wakes up until it rings seven.
-Mailmen sleep on their bikes. Still pedaling.
-Late pizza guys wake up in fountains.
-Once, a bird hit the bell nine times at noon. The whole town took a nap.
+Hear it, and you drop. Until it rings seven.
+My cousin Jake fell asleep mid-sentence. Nobody noticed for a week.
+Uncle Ray fell asleep on a date. She liked him better that way.
+A bird once hit the bell nine times at noon. Whole town napped.
 
 ## Act B
 
-But me? Eleven years, and I've never once fallen asleep at nine.
-Every night, the town is mine. Ice cream in the middle of Main Street.
-Kids at school call me Owl.
-Mom and I have a secret hand language. Nobody else in town knows it.
-And every morning, she wakes me up by flicking the lights. Three times.
+Mom and I have a secret hand language.
+She wakes me by flicking the lights.
 
 ## Act C
 
-Until one night, at nine-oh-three, I smelled smoke.
-Our kitchen was on fire. And Mom was asleep on the couch.
-I shook her. I screamed. Nothing.
-The smoke alarm flashed like crazy. The whole street slept. Except me.
-I ran to the fire station. All four firemen, asleep in their boots.
-I pulled Mom by the arms. One foot. Two. She's twice my size.
+Until one night, our kitchen caught fire. Mom was asleep on the couch.
+I shook her. I screamed. The smoke alarm flashed. Nothing.
+All four firemen were asleep in their boots.
 The bell wouldn't ring seven for ten hours. Mom didn't have ten minutes.
-So how do you wake up a town that can't hear you?
+So how do I wake a town that can't hear me?
 
 ## Act D
 
 Here's the thing. I've never heard that bell. I've never heard anything.
-Our secret hand language? It's sign language.
-The flicking lights? I can't hear alarms.
-And our smoke alarm flashes, because it's mine.
-But there's one thing the whole town hears.
+The hand language? Sign language. The lights? I can't hear alarms. The flashing smoke alarm? Mine.
+But everyone else hears the bell.
 
 ## Act E
 
-I ran up the bell tower, all one hundred and twelve stairs, and grabbed the rope.
-I couldn't hear it. But I felt every ring in my chest. One. Two. Three. Four. Five. Six. Seven.
-The town woke up. The firemen had Mom out in one minute.
+I ran up the tower and grabbed the rope.
+I felt every ring in my chest. One. Two. Three. Four. Five. Six. Seven.
+The town woke up. The firemen had Mom out in a minute.
 She signed one word. Proud.
-Now the town sleeps at nine. Except me. Somebody has to keep watch.
+And Jake finally finished his sentence. Still boring.

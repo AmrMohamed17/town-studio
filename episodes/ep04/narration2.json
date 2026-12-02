@@ -1,5 +1,5 @@
 {
- "title": "Except Me (episode 4, draft)",
+ "title": "Except Me (episode 4, 1-minute draft v2)",
  "styles": {
   "A": "teenage boy telling a funny story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses",
   "B": "amused and a little embarrassed, fast-paced, minimal pauses",
@@ -13,7 +13,7 @@
   "cap": 0.26,
   "thr": -38,
   "holds": {
-   "18": 0.6
+   "12": 0.6
   }
  },
  "beats": [
@@ -27,163 +27,115 @@
    "i": 1,
    "sec": "A",
    "role": "mechanic",
-   "text": "You see, hear it, and you drop. Nobody wakes up until it rings seven."
+   "text": "Hear it, and you drop. Until it rings seven."
   },
   {
    "i": 2,
    "sec": "A",
    "role": "example",
-   "text": "Mailmen sleep on their bikes. Still pedaling."
+   "text": "My cousin Jake fell asleep mid-sentence. Nobody noticed for a week."
   },
   {
    "i": 3,
    "sec": "A",
    "role": "example",
-   "text": "Late pizza guys wake up in fountains."
+   "text": "Uncle Ray fell asleep on a date. She liked him better that way."
   },
   {
    "i": 4,
    "sec": "A",
    "role": "example",
-   "text": "Once, a bird hit the bell nine times at noon. The whole town took a nap."
+   "text": "A bird once hit the bell nine times at noon. Whole town napped."
   },
   {
    "i": 5,
    "sec": "B",
-   "role": "difference",
-   "text": "But me? Eleven years, and I've never once fallen asleep at nine."
+   "role": "plant",
+   "text": "Mom and I have a secret hand language."
   },
   {
    "i": 6,
    "sec": "B",
-   "role": "life",
-   "text": "Every night, the town is mine. Ice cream in the middle of Main Street."
+   "role": "plant",
+   "text": "She wakes me by flicking the lights."
   },
   {
    "i": 7,
-   "sec": "B",
-   "role": "life",
-   "text": "Kids at school call me Owl."
+   "sec": "C",
+   "role": "inciting",
+   "text": "Until one night, our kitchen caught fire. Mom was asleep on the couch."
   },
   {
    "i": 8,
-   "sec": "B",
-   "role": "plant",
-   "text": "Mom and I have a secret hand language. Nobody else in town knows it."
+   "sec": "C",
+   "role": "escalation",
+   "text": "I shook her. I screamed. The smoke alarm flashed. Nothing."
   },
   {
    "i": 9,
-   "sec": "B",
-   "role": "plant",
-   "text": "And every morning, she wakes me up by flicking the lights. Three times."
+   "sec": "C",
+   "role": "escalation",
+   "text": "All four firemen were asleep in their boots."
   },
   {
    "i": 10,
-   "sec": "C",
-   "role": "inciting",
-   "text": "Until one night, at nine-oh-three, I smelled smoke."
-  },
-  {
-   "i": 11,
-   "sec": "C",
-   "role": "escalation",
-   "text": "Our kitchen was on fire. And Mom was asleep on the couch."
-  },
-  {
-   "i": 12,
-   "sec": "C",
-   "role": "escalation",
-   "text": "I shook her. I screamed. Nothing."
-  },
-  {
-   "i": 13,
-   "sec": "C",
-   "role": "escalation",
-   "text": "The smoke alarm flashed like crazy. The whole street slept. Except me."
-  },
-  {
-   "i": 14,
-   "sec": "C",
-   "role": "escalation",
-   "text": "I ran to the fire station. All four firemen, asleep in their boots."
-  },
-  {
-   "i": 15,
-   "sec": "C",
-   "role": "escalation",
-   "text": "I pulled Mom by the arms. One foot. Two. She's twice my size."
-  },
-  {
-   "i": 16,
    "sec": "C",
    "role": "escalation",
    "text": "The bell wouldn't ring seven for ten hours. Mom didn't have ten minutes."
   },
   {
-   "i": 17,
+   "i": 11,
    "sec": "C",
    "role": "question",
-   "text": "So how do you wake up a town that can't hear you?"
+   "text": "So how do I wake a town that can't hear me?"
   },
   {
-   "i": 18,
+   "i": 12,
    "sec": "D",
    "role": "twist",
    "text": "Here's the thing. I've never heard that bell. I've never heard anything."
   },
   {
-   "i": 19,
+   "i": 13,
    "sec": "D",
    "role": "reexplain",
-   "text": "Our secret hand language? It's sign language."
+   "text": "The hand language? Sign language. The lights? I can't hear alarms. The flashing smoke alarm? Mine."
   },
   {
-   "i": 20,
-   "sec": "D",
-   "role": "reexplain",
-   "text": "The flicking lights? I can't hear alarms."
-  },
-  {
-   "i": 21,
-   "sec": "D",
-   "role": "reexplain",
-   "text": "And our smoke alarm flashes, because it's mine."
-  },
-  {
-   "i": 22,
+   "i": 14,
    "sec": "D",
    "role": "escalation",
-   "text": "But there's one thing the whole town hears."
+   "text": "But everyone else hears the bell."
   },
   {
-   "i": 23,
+   "i": 15,
    "sec": "E",
    "role": "climax",
-   "text": "I ran up the bell tower, all one hundred and twelve stairs, and grabbed the rope."
+   "text": "I ran up the tower and grabbed the rope."
   },
   {
-   "i": 24,
+   "i": 16,
    "sec": "E",
    "role": "climax",
-   "text": "I couldn't hear it. But I felt every ring in my chest. One. Two. Three. Four. Five. Six. Seven."
+   "text": "I felt every ring in my chest. One. Two. Three. Four. Five. Six. Seven."
   },
   {
-   "i": 25,
+   "i": 17,
    "sec": "E",
    "role": "climax",
-   "text": "The town woke up. The firemen had Mom out in one minute."
+   "text": "The town woke up. The firemen had Mom out in a minute."
   },
   {
-   "i": 26,
+   "i": 18,
    "sec": "E",
    "role": "ending",
    "text": "She signed one word. Proud."
   },
   {
-   "i": 27,
+   "i": 19,
    "sec": "E",
    "role": "ending",
-   "text": "Now the town sleeps at nine. Except me. Somebody has to keep watch."
+   "text": "And Jake finally finished his sentence. Still boring."
   }
  ]
 }

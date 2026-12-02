@@ -1,0 +1,189 @@
+{
+ "title": "Except Me (episode 4, draft)",
+ "styles": {
+  "A": "teenage boy telling a funny story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses",
+  "B": "amused and a little embarrassed, fast-paced, minimal pauses",
+  "C": "tense and worried, close to the mic, fast-paced, keeps moving, minimal pauses",
+  "D": "emotional realization, voice full of feeling, fast-paced, keeps moving",
+  "E": "warm and proud, smiling, fast-paced, energetic, minimal pauses"
+ },
+ "build": {
+  "gap": 0.24,
+  "act_gap": 0.55,
+  "cap": 0.26,
+  "thr": -38,
+  "holds": {
+   "18": 0.6
+  }
+ },
+ "beats": [
+  {
+   "i": 0,
+   "sec": "A",
+   "role": "hook",
+   "text": "In this town, when the bell rings nine, everyone falls asleep. Except me."
+  },
+  {
+   "i": 1,
+   "sec": "A",
+   "role": "mechanic",
+   "text": "You see, hear it, and you drop. Nobody wakes up until it rings seven."
+  },
+  {
+   "i": 2,
+   "sec": "A",
+   "role": "example",
+   "text": "Mailmen sleep on their bikes. Still pedaling."
+  },
+  {
+   "i": 3,
+   "sec": "A",
+   "role": "example",
+   "text": "Late pizza guys wake up in fountains."
+  },
+  {
+   "i": 4,
+   "sec": "A",
+   "role": "example",
+   "text": "Once, a bird hit the bell nine times at noon. The whole town took a nap."
+  },
+  {
+   "i": 5,
+   "sec": "B",
+   "role": "difference",
+   "text": "But me? Eleven years, and I've never once fallen asleep at nine."
+  },
+  {
+   "i": 6,
+   "sec": "B",
+   "role": "life",
+   "text": "Every night, the town is mine. Ice cream in the middle of Main Street."
+  },
+  {
+   "i": 7,
+   "sec": "B",
+   "role": "life",
+   "text": "Kids at school call me Owl."
+  },
+  {
+   "i": 8,
+   "sec": "B",
+   "role": "plant",
+   "text": "Mom and I have a secret hand language. Nobody else in town knows it."
+  },
+  {
+   "i": 9,
+   "sec": "B",
+   "role": "plant",
+   "text": "And every morning, she wakes me up by flicking the lights. Three times."
+  },
+  {
+   "i": 10,
+   "sec": "C",
+   "role": "inciting",
+   "text": "Until one night, at nine-oh-three, I smelled smoke."
+  },
+  {
+   "i": 11,
+   "sec": "C",
+   "role": "escalation",
+   "text": "Our kitchen was on fire. And Mom was asleep on the couch."
+  },
+  {
+   "i": 12,
+   "sec": "C",
+   "role": "escalation",
+   "text": "I shook her. I screamed. Nothing."
+  },
+  {
+   "i": 13,
+   "sec": "C",
+   "role": "escalation",
+   "text": "The smoke alarm flashed like crazy. The whole street slept. Except me."
+  },
+  {
+   "i": 14,
+   "sec": "C",
+   "role": "escalation",
+   "text": "I ran to the fire station. All four firemen, asleep in their boots."
+  },
+  {
+   "i": 15,
+   "sec": "C",
+   "role": "escalation",
+   "text": "I pulled Mom by the arms. One foot. Two. She's twice my size."
+  },
+  {
+   "i": 16,
+   "sec": "C",
+   "role": "escalation",
+   "text": "The bell wouldn't ring seven for ten hours. Mom didn't have ten minutes."
+  },
+  {
+   "i": 17,
+   "sec": "C",
+   "role": "question",
+   "text": "So how do you wake up a town that can't hear you?"
+  },
+  {
+   "i": 18,
+   "sec": "D",
+   "role": "twist",
+   "text": "Here's the thing. I've never heard that bell. I've never heard anything."
+  },
+  {
+   "i": 19,
+   "sec": "D",
+   "role": "reexplain",
+   "text": "Our secret hand language? It's sign language."
+  },
+  {
+   "i": 20,
+   "sec": "D",
+   "role": "reexplain",
+   "text": "The flicking lights? I can't hear alarms."
+  },
+  {
+   "i": 21,
+   "sec": "D",
+   "role": "reexplain",
+   "text": "And our smoke alarm flashes, because it's mine."
+  },
+  {
+   "i": 22,
+   "sec": "D",
+   "role": "escalation",
+   "text": "But there's one thing the whole town hears."
+  },
+  {
+   "i": 23,
+   "sec": "E",
+   "role": "climax",
+   "text": "I ran up the bell tower, all one hundred and twelve stairs, and grabbed the rope."
+  },
+  {
+   "i": 24,
+   "sec": "E",
+   "role": "climax",
+   "text": "I couldn't hear it. But I felt every ring in my chest. One. Two. Three. Four. Five. Six. Seven."
+  },
+  {
+   "i": 25,
+   "sec": "E",
+   "role": "climax",
+   "text": "The town woke up. The firemen had Mom out in one minute."
+  },
+  {
+   "i": 26,
+   "sec": "E",
+   "role": "ending",
+   "text": "She signed one word. Proud."
+  },
+  {
+   "i": 27,
+   "sec": "E",
+   "role": "ending",
+   "text": "Now the town sleeps at nine. Except me. Somebody has to keep watch."
+  }
+ ]
+}
