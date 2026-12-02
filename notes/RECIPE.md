@@ -98,7 +98,7 @@ The take **must** be named `audio/narr2_<tag>.wav`. `build_vo2.py <tag>` reads t
 
 It prints coverage (aim for ≥97%) and words/s per act. Check that no act is far slower than the others.
 
-**4. If one act is off**, re-record only that act and splice it into the pause before it:
+**4. If one act is off**, re-record only that act and splice it into the pause before it (any act: a middle act keeps the rest of the take, joined in the pause before the next act; episode 4 re-recorded act B):
 
 ```bash
 ACTS=E python tts2.py - audio/narr2_XE.wav
