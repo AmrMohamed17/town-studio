@@ -21,6 +21,8 @@ So the story has to fit in fewer words, not be read faster:
 
 Episode 2 was 307 words and came out at 95.6 s. Cut words, never speed.
 
+**From episode 4 on (the user, 2026-12-02):** length can be anything from 1 to 2 minutes, and for now **about 1 minute (190-230 words)** is preferred, so more viewers watch to the end. In a 1-minute script, keep 2 short examples plus the loophole, cut "But me..." if the hook already says it ("...Except me."), and keep the twist around 70%.
+
 ## The 12 beats (about 95 s, 300 words)
 
 | # | Beat | Time | Words | Must contain |
@@ -130,6 +132,23 @@ In the bottom reels the narrator only watches or talks to the camera.
 - **No calls to action in the narration.** "Follow for part 2" goes in the caption.
 - **Safe for all ages:** no slurs, no gore. Comedy can win big (r03, 2.9M likes), but only with an arc and a payoff, not one stretched joke (r05, 163K).
 
+## Logic check: no holes (from episode 4; the user found two)
+
+Before showing any script, walk through it as a skeptical viewer and answer these in one sentence each. If an answer is not in the script, add a line.
+
+1. **Who or what makes the rule happen, every single time?** Episode 4 v3: "when the bell rings nine, everyone falls asleep", but nobody rang it, and nobody rang seven in the morning either. Fixed with one line: "The old tower clock rings it every night... until seven a.m., when it rings seven."
+2. **How does it undo or reset, and who does that?** (The morning bell, the counter refilling, the line washing off.)
+3. **Why can't everyone else solve the problem?** (They are all asleep.) **And why can the narrator?** (He is awake; the bird showed anyone can ring the bell.)
+4. **Does every question get answered by the very next idea?** Episode 4 v2 asked "how do I wake a town that can't hear me?" and answered with "I've never heard that bell", which does not answer it. The user: "doesn't make any sense". Fixed: question, then the answer ("Then I remembered the bird. Anyone can ring that bell."), then the action, and the reveal arrives inside the action ("I felt every ring in my chest. Because here's the thing...").
+5. **Can the narrator really "realize" it?** A narrator cannot realize something they always knew (he always knew he was deaf). Then the twist is revealed to the viewer ("Here's the thing..."), not realized.
+6. **Is anything the narrator says impossible given the twist?** (A deaf narrator never says he heard something before the reveal.)
+
+Write the chain out as cause → effect lines (rule → trigger → reset → problem → why only the narrator → plan → action → result) and check each arrow.
+
+## Shareability (from episode 4; the user)
+
+The user wants a "send this to my friend" pull, like the trend reels ("in this town, everyone has a big butt, except me"). The kind that works for this channel: **"this is so you" roast jokes, borderline disrespectful but never slurs or crude** (platforms cut reach for those). For example: "My cousin Jake fell asleep mid-sentence. Nobody noticed for a week." "Uncle Ray fell asleep on a date. She liked him better that way." Plain cute examples ("the mailman sleeps on his bike") were called boring. Call the roast back at the very end ("And Jake finally finished his sentence. Still boring."), so the video ends on a laugh after the emotional beat. The "In this town, everyone ..., except me" format is optional.
+
 ## What makes a good premise
 
 - **The rule changes the body or the world visibly**: steps, chalk, shadows, height. The animation must be able to show it in every shot.
@@ -151,9 +170,13 @@ In the bottom reels the narrator only watches or talks to the camera.
    It checks length, beat positions, numbers, "you", sentence length, reading grade and the refrain at our pace (3.25 words/s).
 4. Score it on `notes/SCRIPT_RUBRIC.md`. Pass is ≥85 with no category under 75; an independent evaluator subagent can do this.
 5. Read it aloud once. Any line that trips the tongue gets rewritten.
+5b. Do the **logic check** above, in writing, and fix every hole before the user sees the script.
 6. Show the user the full script and wait for approval ("Yes, record it") before any voice or picture work.
 
 ## Checklist (copy into the episode notes)
+
+- [ ] Logic check: who triggers the rule, who resets it, why only the narrator can act, every question answered by the next line
+- [ ] At least 2 roast-style "this is so you" jokes, one called back at the end
 
 - [ ] "In this town, ..." rule in 10-14 words, finished by 3.5 s, physical and visible
 - [ ] "You see, ..." + the cost with a number by 8 s

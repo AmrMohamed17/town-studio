@@ -83,3 +83,5 @@ Rejected builds are kept for reference only: `src/episodes/ep02/` (`Ep02v1Small`
   - The protagonist acts in the climax.
   - The twist reuses the rule's own wording.
   - The ending resolves the story, never threatens the viewer.
+  - No logic holes: say who or what triggers the rule and resets it, and answer every question with the next line (`scripts/HOW_TO_WRITE.md`, "Logic check").
+  - About 1 minute for now (the user allows 1-2 min), with roast-style "this is so you" jokes for sharing.

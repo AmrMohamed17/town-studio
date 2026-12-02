@@ -507,5 +507,8 @@ for i,b in enumerate(t['beats']): print(i,b['sec'],round(b['start'],2),' '.join(
 | A sunset banner with house silhouettes and a moose on orange | "very bad" | The user's logo must stay exactly as given. Brand assets are minimal: white, the logo, dark text (`brand/`). |
 | Guessing which word an index points to | cuts and sounds on the wrong words | Print the word table first. |
 | A boom (the vault slam) on the words "bank vault" | caught in review | Effects go in pauses, never on words. |
+| ep04 script v2: the question "how do I wake a town that can't hear me?" answered by "I've never heard that bell" | "doesn't make any sense" | Every question is answered by the next line; the reveal arrives inside the action. See the logic check in `scripts/HOW_TO_WRITE.md`. |
+| ep04 script v3: "when the bell rings nine, everyone sleeps", but nobody rings it, and nobody rings seven to wake them | "something is missing... who rings it?" | Say who or what triggers the rule and resets it, every time (the tower clock). |
+| ep04 script v1: cute examples ("mailmen sleep on their bikes") and 96 s | "boring", "1 min is enough" | Roast-style "this is so you" jokes; about 1 minute for now. |
 
 Even version c was accepted with the note "There are still problems with animation, but it's good for now". Animation quality is the main thing to improve: ask the user which moments look wrong before the next episode.
