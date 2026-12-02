@@ -66,8 +66,10 @@ for k_,dt in enumerate([.35,.47,.6]): place(sfx,thud(),wt(0,9)+dt+.03*k_,.32,(-.
 for k_ in range(2): place(sfx,bigbell(),BE[1]['start']-.05+k_*1.5,.45)
 place(sfx,thud(),wt(1,12)+.33,.45)                                                 # "you drop": face first on the sidewalk
 place(sfx,bigbell(),wt(1,21)-.25,.5); place(sfx,bigbell(),wt(1,21)+1.25,.35)       # seven a.m.
-place(sfx,snore(1.3),BE[2]['words'][-1][2]+.05,.25,.2)                              # Jake, asleep mid-sentence
-place(sfx,flap(),wt(2,6)+.2,.25,.3); place(sfx,snore(1.4),BE[3]['start']+.1,.3,-.2) # the bird on his head; Ray snoring
+place(sfx,bigbell(),wt(2,2)-.2,.4); place(sfx,thud(),wt(2,3)+.42,.3,.2); place(sfx,thud(),wt(2,3)+.55,.28,-.2)   # nine: Jake and his friend drop mid-sentence
+place(sfx,snore(1.2),BE[2]['words'][5][2]+.05,.22,.2)                              # Jake snoring while I smirk
+place(sfx,snore(1.6),BE[3]['start']+.05,.18,-.2); place(sfx,snore(1.4),wt(3,7)+.1,.16,-.2)   # Ray's date, asleep before the bell
+for j in range(3): place(sfx,tick(),wt(3,5)+.1+j*.45,.3)                           # the tower clock at 8:58
 for j in range(9): place(sfx,tink(),wt(4,3)+j*1.3/9,.22,.15)                        # the bird hitting the bell nine times
 for j,(dt,pn) in enumerate([(0,-.4),(.35,.3),(.7,-.1),(1.0,.45)]): place(sfx,snore(1.5),wt(4,10)+dt,.2,pn)   # the whole town napping
 # ---- B ----

@@ -33,7 +33,7 @@ export function makeTower(scene) {
   for (const sx of [-1, 1]) B(g, .16, .16, 3.6, '#6a4a30', sx * .45, 14.9, 0);           // beam the bell hangs from
   // clock faces on the front and the side toward the street corner
   const face = new THREE.Mesh(new THREE.CircleGeometry(1.15, 32), new THREE.MeshStandardMaterial({ map: clockTex(9, 0), emissiveMap: clockTex(9, 0), emissive: '#fff4d8', emissiveIntensity: 0, roughness: .6 }));
-  face.position.set(0, 10.0, 1.815); g.add(face); B(g, 2.6, 2.6, .08, '#cfc6b4', 0, 10.0, 1.79);
+  face.position.set(0, 10.0, 1.86); g.add(face); B(g, 2.6, 2.6, .08, '#cfc6b4', 0, 10.0, 1.79);
   const face2 = face.clone(); face2.material = face.material; face2.position.set(1.815, 10.0, 0); face2.rotation.y = Math.PI / 2; g.add(face2);
   // a floodlight at the foot of the tower (night)
   const flood = new THREE.SpotLight('#ffe2b0', 0, 30, .55, .6, 1.4); flood.position.set(0, .6, 7); flood.target.position.set(0, 10, 0); g.add(flood, flood.target);

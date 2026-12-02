@@ -169,32 +169,33 @@ export function createFilm(canvas, TL, opts = {}) {
     A.grey({ x: -4.6, y: .05, z: -37.6, yaw: .5, t: T, ...(w > .3 ? { lie: -1 * (1 - ease((w - .3) / .7)), ...STRETCH } : dropped(1, -1)) });
     C([-2.0, 1.4, -28.5], [-3.6, 2.6, -60], [-2.1, 1.5, -29.3], [-3.4, 3.2, -60], k, 46);   // morning: the tower down the street, the sleepers on the sidewalk
   });
-  // 2 "My cousin Jake fell asleep mid-sentence. Nobody noticed for a week."
-  const JK = { x: 4.4, z: 1.0 }, tJake = wt(2, 3);
-  const jakeFrozen = (T) => A.jake({ x: JK.x, y: .05, z: JK.z, yaw: -PI / 2 - .3, t: T, ...SLEEP, armR: [-1.7, .35], armL: [-.9, -.2], headRoll: .25, headPitch: .15, lean: .05 });
-  S(2, 3, 0, { w: 6 }, 'town', 'gold', ({ k, T }) => {
-    if (T < tJake + .2) A.jake({ x: JK.x, y: .05, z: JK.z, yaw: -PI / 2 - .3, t: T, expr: 'talk', talking: 1, armR: [-1.7 + Math.sin(T * 6) * .3, .35], armL: [-.9, -.2] }); else jakeFrozen(T);
-    A.pal({ x: JK.x - .95, y: .02, z: JK.z - .5, yaw: PI / 2 - .5, t: T, expr: T > tJake + .4 ? 'blank' : 'neutral', headPitch: .1 });
-    F([JK.x - .45, .75, JK.z - .2], 2.3, 2.0, -PI / 2 + .35, .06, k, { push: .1 });   // side two-shot at kid eye level
+  // 2 "My cousin Jake fell asleep mid-sentence. Best part of the story."  (nine o'clock: everyone drops, only I stay awake)
+  const JK = { x: 4.4, z: -2.0 }, tJake = wt(2, 3);
+  const jakeDown = (T, f) => A.jake({ x: JK.x, y: .05, z: JK.z, yaw: -PI / 2 - .3, t: T, ...(f > 0 ? { lie: f, ...SLEEP, armL: [.2 * f, .3 * f], armR: [-1.65, .3] } : { expr: 'talk', talking: 1, armR: [-1.7 + Math.sin(T * 6) * .3, .35], armL: [-.9, -.2] }) });   // his finger stays up, mid-sentence
+  const palDown = (T, f) => A.pal({ x: JK.x - 1.05, y: .05, z: JK.z - .55, yaw: PI / 2 - .5, t: T, ...(f > 0 ? dropped(f, 1) : { expr: 'blank', headPitch: .1 }) });
+  S(2, 3, 0, { w: 6 }, 'town', 'night', ({ k, T }) => {
+    tower.setClock(9, 0); const f = fallK(T, tJake + .1, .35); jakeDown(T, f); palDown(T, fallK(T, tJake + .2, .35));
+    F([JK.x - .5, .7, JK.z - .25], 2.6, 2.2, -PI / 2 + .35, .1, k, { push: .1 });   // under the street lamp, kid eye level
   });
-  S(2, 3, { w: 6 }, 1, 'town', 'gold', ({ k, T }) => {
-    jakeFrozen(T); const h = cast.jake.anchor('handR'), hd = cast.jake.anchor('head');
-    const p = []; for (let i = 0; i < 7; i++) { const a = i / 7, b = (i + 3) / 7; p.push(h.x, h.y, h.z, lerp(h.x, hd.x, a) + .03, lerp(h.y, hd.y + .18, a), lerp(h.z, hd.z, b) - .02); } web.geometry.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); web.visible = true;
-    put('bird', hd.x, hd.y + .3, hd.z).rotation.y = T * .4; bird.userData.flap(T, Math.sin(T * 2) > .6 ? 30 : 0);
-    A.pal({ x: 3.25, y: .02, z: -1.8 + k * 3.2, yaw: 0, walk: 1, t: T, expr: 'talk', talking: 1, headYaw: -.6 }); A.pal2({ x: 1.95, y: .02, z: -2.3 + k * 3.2, yaw: 0, walk: 1, t: T, phase: T * 7.5 + 1, ...{ expr: 'laugh' } });
-    F([JK.x - .6, .85, JK.z], 3.0, 2.4, -PI / 2 + .45, .1, k, { push: .1 });
+  S(2, 3, { w: 6 }, 1, 'town', 'night', ({ k, T }) => {
+    jakeDown(T, 1); palDown(T, 1);
+    A.me({ x: JK.x - .35, y: .05, z: JK.z - 1.35, yaw: -.15, t: T, expr: 'smirk', headPitch: .45, armL: [-.2, .05], armR: [-1.3, -.6] });   // standing over them, hand on chin
+    F([JK.x - .4, .55, JK.z - .6], 2.6, 2.3, -.3, .32, k, { push: .1 });   // across the sleepers to my face
   });
-  // 3 "Uncle Ray fell asleep on a date. She liked him better that way."
+  // 3 "Uncle Ray's date fell asleep at 8:58. Two minutes early."  (bored asleep before the bell; Ray keeps talking)
   const CF = { x: -5.0, z: -23.0 };
-  const rayAsleep = (T) => A.ray({ x: CF.x, y: -.06, z: CF.z - .74, yaw: 0, sit: 1, t: T, ...SLEEP, lean: .95, headPitch: .4, armL: [-1.2, .35], armR: [-1.2, .35] });
-  const dateSit = (T, o = {}) => A.date({ x: CF.x, y: -.06, z: CF.z + .74, yaw: PI, sit: 1, t: T, expr: 'smile', ...o });
-  S(3, 4, 0, { w: 7 }, 'town', 'gold', ({ k, T }) => {
-    rayAsleep(T); dateSit(T, { expr: 'neutral', headYaw: Math.sin(T * 1.5) * .2, armR: [-1.0, .1] });
+  const dateAsleep = (T) => A.date({ x: CF.x, y: -.06, z: CF.z + .74, yaw: PI, sit: 1, t: T, ...SLEEP, lean: .95, headPitch: .4, armL: [-1.2, .35], armR: [-1.2, .35] });
+  const rayTalk = (T, o = {}) => A.ray({ x: CF.x, y: -.06, z: CF.z - .74, yaw: 0, sit: 1, t: T, expr: 'happy', talking: 1, armR: [-1.4 + Math.sin(T * 5) * .35, .3], armL: [-1.0, .15], ...o });
+  S(3, 4, 0, { w: 5 }, 'town', 'night', ({ k, T }) => {
+    rayTalk(T); dateAsleep(T);
     F([CF.x, .8, CF.z], 3.0, 2.6, PI / 2 + .05, .1, k, { push: .1 });   // from the street: the table side on
   }, { allow: [['ray', 'date']] });
-  S(3, 4, { w: 7 }, 1, 'town', 'gold', ({ k, T }) => {
-    rayAsleep(T); dateSit(T, { expr: 'happy' }); const g = cafe.glass.getWorldPosition(new THREE.Vector3()); grab('date', [['R', new THREE.Vector3(g.x, g.y + .02, g.z)]]);
-    face('date', k, 1.9, PI / 2 + .25, { dy: .4, pitch: .28 });   // from the street side: her content smile, Ray asleep in his plate
+  S(3, 4, { w: 5 }, { w: 7 }, 'town', 'night', ({ k, T }) => {
+    tower.setClock(8, 58); F(TW(0, 10.0, 0), 3.4, 4.0, .2, .05, k, { push: .1, fov: 38 });   // the tower clock: two minutes to nine
+  });
+  S(3, 4, { w: 7 }, 1, 'town', 'night', ({ k, T }) => {
+    rayTalk(T, { headYaw: .25 }); dateAsleep(T);
+    face('ray', k, 1.9, PI / 2 - .3, { dy: .35, pitch: .2 });   // Ray still telling his story to his sleeping date
   }, { allow: [['ray', 'date']] });
   // 4 "A bird once hit the bell nine times at noon. Whole town napped."
   const tBird = wt(4, 3);
@@ -242,7 +243,7 @@ export function createFilm(canvas, TL, opts = {}) {
   const tScream = wt(8, 3);
   S(8, 9, 0, { w: 5 }, 'living', 'night', ({ k, T }) => { living.update(T, { fire: .8, smoke: .25 });
     momCouch(T, { y: SEAT.y + .02 + Math.abs(Math.sin(T * 14)) * .015 });
-    A.me({ x: SEAT.x - .95, y: 0, z: SEAT.z + .82, yaw: PI - .35, t: T, expr: T > tScream ? 'yell' : 'scared', talking: T > tScream && spk(T) });
+    A.me({ x: SEAT.x - 1.05, y: 0, z: SEAT.z + .98, yaw: PI - .35, t: T, expr: T > tScream ? 'yell' : 'scared', talking: T > tScream && spk(T) });
     const sh = cast.mom.anchor('chest'); grab('me', [['L', new THREE.Vector3(sh.x - .12, sh.y + .1, sh.z + .14)], ['R', new THREE.Vector3(sh.x + .12, sh.y + .1, sh.z + .14)]]);
     C([.95, 1.2, -.55], [-.45, .7, -2.5], [.85, 1.15, -.7], [-.45, .7, -2.5], k, 48);   // front-right: her face and me shaking her, side by side
   }, { look: 'fire', touch: [['me', 'mom']] });
@@ -357,7 +358,7 @@ export function createFilm(canvas, TL, opts = {}) {
     home.win.emissive.set('#ffcf7a'); home.win.color.set('#9fc6e0'); bedLight.intensity = 0; bedroom.hemi.intensity = 2.8; bedroom.lampGlow.material.opacity = 0;
     if (s.set === 'town') {
       const m = town.setMode(s.mode, [0, 0, -20]); renderer.toneMappingExposure = 1.05 * m.exp;
-      HEMI.intensity = m.hemi[2] * .5; town.sun.intensity = m.sun[1] * (s.mode === 'night' ? .8 : 1.0);
+      HEMI.intensity = m.hemi[2] * .5; town.sun.intensity = m.sun[1] * (s.mode === 'night' ? .55 : 1.0);
       if (SKY) SKY.visible = false; if (CLOUDS) CLOUDS.visible = false; TS.background = SKYG[s.mode] || SKYG.gold;
       home.win.emissiveIntensity = s.mode === 'night' ? .9 : 0; winLevel(s.mode === 'night' ? .08 : 0); tower.setNight(s.mode === 'night'); for (const [g, sc] of lampGlows) g.scale.setScalar(sc * .55);
     } else renderer.toneMappingExposure = 1.05;

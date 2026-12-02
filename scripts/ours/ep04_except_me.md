@@ -1,13 +1,13 @@
-# Episode 04: Except Me (1-minute draft v4, awaiting approval)
+# Episode 04: Except Me (approved; jokes fixed to follow the rule)
 
-The old tower clock rings the bell (nine at 9 p.m., seven at 7 a.m.); he rings seven early by hand.
+About 72 s at Puck 1.07.
 
 ## Act A
 
 In this town, when the bell rings nine, everyone falls asleep. Except me.
 The old tower clock rings it every night. Hear it, and you drop. Nobody wakes up until seven a.m., when it rings seven.
-My cousin Jake fell asleep mid-sentence. Nobody noticed for a week.
-Uncle Ray fell asleep on a date. She liked him better that way.
+My cousin Jake fell asleep mid-sentence. Best part of the story.
+Uncle Ray's date fell asleep at 8:58. Two minutes early.
 A bird once hit the bell nine times at noon. Whole town napped.
 
 ## Act B
