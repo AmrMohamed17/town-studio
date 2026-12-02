@@ -45,7 +45,7 @@ const Caption2: React.FC<{ words: [string, number, number][] }> = ({ words }) =>
   return (
     <AbsoluteFill style={{ justifyContent: 'flex-start', alignItems: 'center' }}>
       <div style={{ position: 'absolute', top: '58%', width: '86%', textAlign: 'center', fontFamily: 'PoppinsBlack', fontWeight: 900, fontSize: 78 * s, lineHeight: 1.05, letterSpacing: 1 * s, transform: `scale(${scale})`, WebkitTextStroke: `${12 * s}px #000`, paintOrder: 'stroke fill', textShadow: `0 ${5 * s}px ${10 * s}px rgba(0,0,0,.5)` }}>
-        {c.w.map((w, i) => <span key={i} style={{ color: i === c.key ? '#ffd84a' : '#ffffff' }}>{w[0].replace(/[.,!?;:"…]/g, '').toUpperCase()}{i < c.w.length - 1 ? ' ' : ''}</span>)}
+        {c.w.map((w, i) => <span key={i} style={{ color: i === c.key ? '#ffd84a' : '#ffffff' }}>{w[0].replace(/[.,!?;"…]|:(?=\s|$)/g, '').toUpperCase()}{i < c.w.length - 1 ? ' ' : ''}</span>)}
       </div>
     </AbsoluteFill>
   );

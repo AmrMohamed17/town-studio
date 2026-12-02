@@ -11,6 +11,7 @@ export function clockTex(h, m) {
   const key = h + ':' + m; if (CLK[key]) return CLK[key];
   return (CLK[key] = ctex(256, 256, (g) => {
     g.fillStyle = '#f7f2e4'; g.beginPath(); g.arc(128, 128, 120, 0, 7); g.fill(); g.strokeStyle = '#2b2b2b'; g.lineWidth = 12; g.stroke();
+    g.lineWidth = 3; for (let i = 0; i < 60; i++) { const a = i / 60 * 6.283; g.beginPath(); g.moveTo(128 + Math.cos(a) * 104, 128 + Math.sin(a) * 104); g.lineTo(128 + Math.cos(a) * 110, 128 + Math.sin(a) * 110); g.stroke(); }   // minute marks: 8:58 reads as two minutes to nine
     g.lineWidth = 8; for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; g.beginPath(); g.moveTo(128 + Math.cos(a) * 94, 128 + Math.sin(a) * 94); g.lineTo(128 + Math.cos(a) * 110, 128 + Math.sin(a) * 110); g.stroke(); }
     const hand = (ang, len, w) => { g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + Math.sin(ang) * len, 128 - Math.cos(ang) * len); g.stroke(); };
     hand(((h % 12) + m / 60) / 12 * 6.283, 58, 14); hand(m / 60 * 6.283, 88, 9); g.fillStyle = '#2b2b2b'; g.beginPath(); g.arc(128, 128, 10, 0, 7); g.fill();
