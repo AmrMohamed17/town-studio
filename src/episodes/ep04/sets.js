@@ -32,17 +32,24 @@ export function makeTower(scene) {
   const roof = new THREE.Mesh(new THREE.ConeGeometry(3.0, 2.4, 4), mat('#4e5a66', { roughness: .8 })); roof.position.y = 16.75; roof.rotation.y = Math.PI / 4; roof.castShadow = true; g.add(roof);
   for (const sx of [-1, 1]) B(g, .16, .16, 3.6, '#6a4a30', sx * .45, 14.9, 0);           // beam the bell hangs from
   // clock faces on the front and the side toward the street corner
-  const face = new THREE.Mesh(new THREE.CircleGeometry(1.15, 32), new THREE.MeshStandardMaterial({ map: clockTex(9, 0), roughness: .6 }));
+  const face = new THREE.Mesh(new THREE.CircleGeometry(1.15, 32), new THREE.MeshStandardMaterial({ map: clockTex(9, 0), emissiveMap: clockTex(9, 0), emissive: '#fff4d8', emissiveIntensity: 0, roughness: .6 }));
   face.position.set(0, 10.0, 1.815); g.add(face); B(g, 2.6, 2.6, .08, '#cfc6b4', 0, 10.0, 1.79);
   const face2 = face.clone(); face2.material = face.material; face2.position.set(1.815, 10.0, 0); face2.rotation.y = Math.PI / 2; g.add(face2);
+  // a floodlight at the foot of the tower (night)
+  const flood = new THREE.SpotLight('#ffe2b0', 0, 30, .55, .6, 1.4); flood.position.set(0, .6, 7); flood.target.position.set(0, 10, 0); g.add(flood, flood.target);
   // the bell: a pivot under the beam; the bell swings about x
   const pivot = new THREE.Group(); pivot.position.set(0, 14.75, 0); g.add(pivot);
   const prof = []; for (let i = 0; i <= 12; i++) { const t = i / 12; prof.push(new THREE.Vector2(.28 + .62 * Math.pow(t, 1.7) + (t > .9 ? (t - .9) * 1.2 : 0), -t * 1.55)); }
   const bell = new THREE.Mesh(new THREE.LatheGeometry(prof, 28), new THREE.MeshStandardMaterial({ color: '#c99a3a', metalness: .75, roughness: .32, side: THREE.DoubleSide })); bell.position.y = -.12; bell.castShadow = true; pivot.add(bell);
   B(pivot, .5, .3, .5, '#6a4a30', 0, 0, 0); const clap = new THREE.Mesh(new THREE.SphereGeometry(.16, 12, 10), mat('#5a5048', { metalness: .5 })); clap.position.y = -1.45; pivot.add(clap);
-  // the rope: from a wheel on the pivot down to the belfry floor (front-left), its end moves when pulled
+  // the rope: from a wheel on the bell's axle, over a pulley beam that sticks out over the top landing (front-right corner),
+  // then straight down in front of the landing, so whoever pulls it stands on the landing facing out (we see their face)
+  B(g, .14, .14, 2.2, '#6a4a30', 2.05, 15.2, 2.05, { rot: [0, Math.PI / 4, 0] });   // the pulley beam, diagonal out of the corner
+  const pul = new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, .1, 14), mat('#5a4a3a')); pul.rotation.x = Math.PI / 2; pul.rotation.z = Math.PI / 4; pul.position.set(2.75, 15.1, 2.75); g.add(pul);
   const rope = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 1, 8), mat('#c8a46a', { roughness: 1 })); g.add(rope);
-  const ROPE = { x: .55, z: .55, top: 14.6 };
+  const rope2 = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 1, 8), mat('#c8a46a', { roughness: 1 })); g.add(rope2);   // axle wheel -> pulley
+  { const a = new THREE.Vector3(.45, 14.75, .45), b = new THREE.Vector3(2.75, 15.18, 2.75); rope2.scale.y = a.distanceTo(b); rope2.position.copy(a).add(b).multiplyScalar(.5); rope2.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); }
+  const ROPE = { x: 2.82, z: 2.82, top: 15.05 };
   const setRope = (endY) => { const L = ROPE.top - endY; rope.scale.y = L; rope.position.set(ROPE.x, endY + L / 2, ROPE.z); };
   setRope(12.95);
   // the stairs: 12 flights, 4 per turn, from the front-right corner (+x, +z) anticlockwise seen from above
@@ -58,13 +65,14 @@ export function makeTower(scene) {
     const bar = new THREE.Mesh(new THREE.BoxGeometry(.06, .06, Math.hypot(bx - ax, bz - az, 1) * 1.2), rail); bar.position.set(ox(mx), i + .5 + .9, ox(mz));
     bar.lookAt(g.localToWorld(new THREE.Vector3(ox(bx), i + 1 + .9, ox(bz)))); g.add(bar);
   }
-  B(g, 1.0, .12, 1.0, wood, R, 11.95, R);   // top landing at the front-right corner, onto the belfry floor
+  B(g, 1.3, .12, 1.3, wood, R + .1, 11.94, R + .1);   // top landing at the front-right corner, onto the belfry floor
   // the stair path for a climber: s in [0, 1] -> local point on the treads and the walking direction
   const stairAt = (s) => { const u = Math.min(11.999, Math.max(0, s * 12)), i = Math.floor(u), t = u - i; const [ax, az] = cn[i % 4], [bx, bz] = cn[(i + 1) % 4];
     return { x: ax + (bx - ax) * t, y: u, z: az + (bz - az) * t, yaw: Math.atan2(bx - ax, bz - az) }; };
   const toWorld = (p) => ({ ...p, x: p.x + TOWER.x, z: p.z + TOWER.z });
   return { group: g, face, face2, pivot, bell, rope, ROPE, setRope, stairAt: (s) => toWorld(stairAt(s)),
-    setClock(h, m) { const t = clockTex(h, m); if (face.material.map !== t) { face.material.map = t; face.material.needsUpdate = true; } } };
+    setClock(h, m) { const t = clockTex(h, m); if (face.material.map !== t) { face.material.map = t; face.material.emissiveMap = t; face.material.needsUpdate = true; } },
+    setNight(on) { face.material.emissiveIntensity = on ? .55 : 0; flood.intensity = on ? 45 : 0; } };
 }
 
 // ---------- the living room (night): couch on the back wall, the kitchen doorway on the left wall with the fire, a smoke alarm ----------
@@ -87,14 +95,15 @@ export function makeLiving() {
   for (const [x, c] of [[-.6, '#6ab0d8'], [1.4, '#e8a04a']]) B(scene, .7, .55, .04, c, x, 2.15, -3.38, { cast: false });
   windowLight(scene, 2.2, 1.9, 3.38, Math.PI, 1.4, 1.1, '#5a78c8');
   // the kitchen doorway on the left wall (x -4): a dark-orange opening, a frame, flames and a flickering fire light
-  const door = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.2), new THREE.MeshBasicMaterial({ color: '#ff7a2a', toneMapped: false })); door.position.set(-3.88, 1.1, .6); door.rotation.y = Math.PI / 2; scene.add(door);
-  for (const dz of [-.66, .66]) B(scene, .14, 2.3, .12, '#f4efe4', -3.86, 1.15, .6 + dz, { cast: false }); B(scene, .14, .12, 1.44, '#f4efe4', -3.86, 2.3, .6, { cast: false });
-  const fire = new THREE.Group(); fire.position.set(-3.72, 0, .6); scene.add(fire); const flames = [];
+  const door = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.2), new THREE.MeshBasicMaterial({ color: '#ff7a2a', toneMapped: false })); door.position.set(-3.88, 1.1, -1.4); door.rotation.y = Math.PI / 2; scene.add(door);
+  for (const dz of [-.66, .66]) B(scene, .14, 2.3, .12, '#f4efe4', -3.86, 1.15, -1.4 + dz, { cast: false }); B(scene, .14, .12, 1.44, '#f4efe4', -3.86, 2.3, -1.4, { cast: false });
+  const fire = new THREE.Group(); fire.position.set(-3.72, 0, -1.4); scene.add(fire); const flames = [];
   for (let i = 0; i < 9; i++) { const f = new THREE.Mesh(new THREE.ConeGeometry(.16 + (i % 3) * .05, .6 + (i % 4) * .18, 7), new THREE.MeshBasicMaterial({ color: i % 2 ? '#ffb02a' : '#ff6a1a', toneMapped: false, transparent: true, opacity: .92 })); f.position.set(.05 + (i % 2) * .08, .3, -.45 + i * .11); fire.add(f); flames.push(f); }
-  const fl = new THREE.PointLight('#ff8a3a', 14, 8, 1.5); fl.position.set(-3.2, 1.2, .6); scene.add(fl);
-  const fglow = glow(scene, '#ff8a3a', 3.2, -3.6, 1.0, .6, .5);
-  // smoke under the ceiling: stacked transparent sheets that thicken and sink (setSmoke 0..1)
-  const smoke = []; for (let i = 0; i < 6; i++) { const s = new THREE.Mesh(new THREE.PlaneGeometry(8, 7), new THREE.MeshBasicMaterial({ color: '#3a3a42', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide })); s.rotation.x = Math.PI / 2; scene.add(s); smoke.push(s); }
+  const fl = new THREE.PointLight('#ff8a3a', 14, 8, 1.5); fl.position.set(-3.2, 1.2, -1.4); scene.add(fl);
+  const fglow = glow(scene, '#ff8a3a', 3.2, -3.6, 1.0, -1.4, .5);
+  // smoke under the ceiling: soft dark puffs that thicken and sink (update: smoke 0..1)
+  const puffTex = ctex(128, 128, (gg) => { const gr = gg.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.5, 'rgba(255,255,255,.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); gg.fillStyle = gr; gg.fillRect(0, 0, 128, 128); });
+  const smoke = []; for (let i = 0; i < 60; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, color: '#2e2e36', transparent: true, opacity: 0, depthWrite: false })); const r = (k) => ((Math.sin(i * 91.7 + k * 13.1) * 43758.5453) % 1 + 1) % 1; sp.userData = { x: -3.6 + r(1) * 7.4, z: -3.2 + r(2) * 6.4, y: r(3), s: .9 + r(4) * 1.2, ph: r(5) * 6 }; scene.add(sp); smoke.push(sp); }
   // the smoke alarm on the ceiling, above the couch; its strobe flashes
   const alarm = new THREE.Group(); alarm.position.set(.4, 3.17, -1.6); scene.add(alarm);
   const ab = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, .07, 20), mat('#f4f2ec', { roughness: .5 })); ab.position.y = -.035; alarm.add(ab);
@@ -103,7 +112,7 @@ export function makeLiving() {
   const update = (T, { fire: f = 1, smoke: sm = 0, strobe: st = 0 } = {}) => {
     flames.forEach((m, i) => { const k = .75 + .35 * Math.sin(T * (9 + i) + i * 1.7) + .15 * Math.sin(T * 23 + i); m.scale.set(f * (.8 + .2 * Math.sin(T * 13 + i)), f * k, f * (.8 + .2 * Math.cos(T * 11 + i))); m.position.y = .3 * f * k; m.visible = f > .02; });
     fl.intensity = f * (12 + 5 * Math.sin(T * 17) + 3 * Math.sin(T * 29)); door.material.color.setRGB(1, .45 + .1 * Math.sin(T * 13), .15).multiplyScalar(.6 + .4 * f); fglow.material.opacity = .5 * f;
-    smoke.forEach((s, i) => { s.position.set(0, 3.15 - i * .12 * (1 + sm * 1.6), 0); s.material.opacity = Math.min(.55, sm * (.12 + i * .03)); });
+    smoke.forEach((p) => { const u = p.userData; p.position.set(u.x + Math.sin(T * .3 + u.ph) * .3, 3.05 - u.y * (.35 + sm * 1.3), u.z); p.scale.setScalar(u.s * (1 + sm * .6)); p.material.opacity = Math.min(.6, sm * .5 * (1 - u.y * .5)); p.visible = sm > .01; });
     const on = st > 0 && Math.sin(T * 19) > .2; strobe.material.opacity = on ? .95 : 0; strobeL.intensity = on ? 6 * st : 0; led.material.color.set(on ? '#ffffff' : '#ff3a2a');
   };
   return { scene, couch, alarm, update, hemi, lamp, SEAT: { x: .4, y: .42, z: -2.75 } };

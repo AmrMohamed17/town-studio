@@ -15,18 +15,24 @@ import TL2c from './episodes/ep02c/timeline.json';
 // @ts-ignore
 import { createFilm as createEp03 } from './episodes/ep03/film.js';
 import TL3 from './episodes/ep03/timeline.json';
+// @ts-ignore
+import { createFilm as createEp04 } from './episodes/ep04/film.js';
+import TL4 from './episodes/ep04/timeline.json';
 
 // Current episode: "Film" / "FilmSmall". Older episodes stay renderable under their own ids.
 const KEYWORDS02: Record<string, string> = { sorry: '#ffd23a', sorries: '#ffd23a', milo: '#7fdcff', pocket: '#7fdcff' };
 const Ep02v1 = makeEpisode(createEp02, TL2, KEYWORDS02);  // first ep02 build (rejected by the user, kept for reference)
 const Ep02b = makeEpisode(createEp02b, TL2b, {}, { ep1Captions: true });  // second build (ElevenLabs voice, macro framing; rejected)
 const Ep02 = makeEpisode(createEp02c, TL2c, {}, { ep1Captions: true });
-const Ep03 = makeEpisode(createEp03, TL3, {}, { look2Captions: true });  // episode 3, One Undo (current)  // ep02 on the episode 1 recipe (Gemini Puck, ep1 music and SFX, ep1 framing)
+const Ep03 = makeEpisode(createEp03, TL3, {}, { look2Captions: true });
+const Ep04 = makeEpisode(createEp04, TL4, {}, { look2Captions: true });  // episode 4, Except Me (current)  // episode 3, One Undo (current)  // ep02 on the episode 1 recipe (Gemini Puck, ep1 music and SFX, ep1 framing)
 const d = (tl: any) => Math.ceil(tl.duration * 30);
 export const Root: React.FC = () => (
   <>
-    <Composition id="Film" component={Ep03} width={1080} height={1920} fps={30} durationInFrames={d(TL3)} />
-    <Composition id="FilmSmall" component={Ep03} width={540} height={960} fps={30} durationInFrames={d(TL3)} />
+    <Composition id="Film" component={Ep04} width={1080} height={1920} fps={30} durationInFrames={d(TL4)} />
+    <Composition id="FilmSmall" component={Ep04} width={540} height={960} fps={30} durationInFrames={d(TL4)} />
+    <Composition id="Ep03" component={Ep03} width={1080} height={1920} fps={30} durationInFrames={d(TL3)} />
+    <Composition id="Ep03Small" component={Ep03} width={540} height={960} fps={30} durationInFrames={d(TL3)} />
     <Composition id="Ep02" component={Ep02} width={1080} height={1920} fps={30} durationInFrames={d(TL2c)} />
     <Composition id="Ep02Small" component={Ep02} width={540} height={960} fps={30} durationInFrames={d(TL2c)} />
     <Composition id="Ep02bSmall" component={Ep02b} width={540} height={960} fps={30} durationInFrames={d(TL2b)} />

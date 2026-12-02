@@ -37,19 +37,20 @@ export function createFilm(canvas, TL, opts = {}) {
   const SKY = TS.children.find(o => o.isMesh && o.geometry.type === 'SphereGeometry' && o.material.side === THREE.BackSide); const CLOUDS = TS.children.find(o => o.isGroup && o.children.length && o.children.every(c => c.isSprite));
   const hall = TS.children.find(o => o.isGroup && Math.abs(o.position.z + 78) < .01); if (hall) hall.visible = false;   // our bell tower replaces the town hall
   { const sc = town.sun.shadow.camera; sc.left = -22; sc.right = 22; sc.top = 22; sc.bottom = -22; sc.updateProjectionMatrix(); }
+  const lampGlows = []; TS.traverse(o => { if (o.isSprite && !(CLOUDS && CLOUDS.children.includes(o))) lampGlows.push([o, o.scale.x]); });
   const winMats = []; TS.traverse(o => { if (o.isMesh && o.material && o.material.emissive && ['ffcf7a', 'ffb65c'].includes(o.material.emissive.getHexString()) && !winMats.includes(o.material)) winMats.push(o.material); });
   const home = makeHome(TS); const tower = makeTower(TS); const station = makeStation(TS);
   const cafe = makeCafe(TS, -5.0, -23.0);
   const truck2 = station.truck.clone(); truck2.visible = false; TS.add(truck2);
-  const bird = makeBird(); TS.add(bird);
+  const bird = makeBird(); bird.scale.setScalar(2.6); TS.add(bird);
   const web = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: '#f4f4f8', transparent: true, opacity: .8 })); web.frustumCulled = false; TS.add(web);
   // outdoor smoke puffs (normal blending, so they can be dark)
   const puffTex = glow.tex || (glow(new THREE.Group(), '#fff', 1, 0, 0, 0), glow.tex);
-  const puffs = []; for (let i = 0; i < 14; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, color: '#4a4a52', transparent: true, opacity: .0, depthWrite: false })); TS.add(s); puffs.push(s); }
+  const puffs = []; for (let i = 0; i < 14; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, color: '#8a8a98', transparent: true, opacity: .0, depthWrite: false })); TS.add(s); puffs.push(s); }
   const smokeOut = (T, x, y, z, k = 1) => puffs.forEach((p, i) => { const ph = ((T * .35 + i / puffs.length) % 1); p.visible = true; p.position.set(x + Math.sin(i * 7.1) * .4 + ph * .8, y + ph * 4.5, z + Math.cos(i * 3.3) * .4); p.scale.setScalar(.8 + ph * 2.4); p.material.opacity = k * .55 * Math.sin(ph * PI); });
   const living = makeLiving(); const kitchen = makeKitchen(); const bedroom = makeBedroom();
   const bedLight = new THREE.PointLight('#fff0d0', 0, 12, 1.2); bedLight.position.set(0, 3.4, 0); bedroom.scene.add(bedLight);
-  B2(bedroom.scene, .12, .2, .04, '#f4f1ea', 3.9, 1.25, 2.6);  // the light switch by the door
+  B2(bedroom.scene, .04, .2, .12, '#f4f1ea', 3.9, 1.25, -.5);  // the light switch
   const black = new THREE.Scene(); black.background = new THREE.Color('#000');
   const SCN = { town: TS, living: living.scene, kitchen: kitchen.scene, bed: bedroom.scene, black };
   const grad = (top, mid, bot) => { const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'); const lg = g.createLinearGradient(0, 0, 0, 256); lg.addColorStop(0, top); lg.addColorStop(.55, mid); lg.addColorStop(1, bot); g.fillStyle = lg; g.fillRect(0, 0, 4, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
@@ -96,6 +97,7 @@ export function createFilm(canvas, TL, opts = {}) {
   const C = (p0, l0, p1, l1, k, fov = 40) => { const e = ease(k); cam.position.set(lerp(p0[0], p1[0], e), lerp(p0[1], p1[1], e), lerp(p0[2], p1[2], e)); cam.up.set(0, 1, 0); const lx = lerp(l0[0], l1[0], e), ly = lerp(l0[1], l1[1], e), lz = lerp(l0[2], l1[2], e); cam.lookAt(lx, ly, lz); cam.fov = fov; cam.updateProjectionMatrix(); FOC.set(lx, 0, lz); FD = cam.position.distanceTo(new THREE.Vector3(lx, ly, lz)); };
   const put = (name, x, y, z) => { const o = extras[name]; o.visible = true; o.position.set(x, y, z); return o; };
   const grab = (who, pts) => { const st = { ...state[who] }; for (const [side, p] of pts) { const r = cast[who].reach(side, p); st['arm' + side] = r.arm; } A[who](st); };
+  const grabNear = (who, p) => { const rL = cast[who].reach('L', p), rR = cast[who].reach('R', p); grab(who, [[rL.dist <= rR.dist ? 'L' : 'R', p]]); };
   const face = (who, k, w, yaw, o = {}) => { const f = cast[who].anchor('face'); F([f.x, f.y - (o.dy ?? .3), f.z], w, w * (o.ar ?? 1.05), yaw, o.pitch ?? 0, k, { push: .1, ...o }); };
 
   // ---------- poses and helpers ----------
@@ -114,13 +116,13 @@ export function createFilm(canvas, TL, opts = {}) {
   const ropeEnd = (T) => 12.95 - .32 * pullK(T);
   const ropePt = (T, dy = 0) => tower.group.localToWorld(new THREE.Vector3(tower.ROPE.x, ropeEnd(T) + dy, tower.ROPE.z));
   const TW = (lx, ly, lz) => [TOWER.x + lx, ly, TOWER.z + lz];
-  const FLOOR = 12.175;   // belfry floor top
-  const ME_B = TW(.62, FLOOR, 1.05);   // where I stand to pull the rope
-  const pullMe = (T, o = {}) => { A.me({ x: ME_B[0], y: FLOOR, z: ME_B[2], yaw: PI + .1, t: T, expr: 'determined', ...o }); grab('me', [['L', ropePt(T, .02)], ['R', ropePt(T, -.1)]]); };
+  const FLOOR = 12.0;   // top landing
+  const ME_B = TW(2.4, FLOOR, 2.4);   // where I stand to pull the rope: on the landing, facing out
+  const pullMe = (T, o = {}) => { A.me({ x: ME_B[0], y: FLOOR, z: ME_B[2], yaw: PI / 4, t: T, expr: 'determined', ...o }); grab('me', [['L', ropePt(T, .04)], ['R', ropePt(T, -.1)]]); };
   // the yard and the house (episode 3's house: front wall at x -10, the door near z 46.4, the lawn toward the street)
   const DOOR = { x: -9.2, z: 46.4 };
   const LAWN = { x: -7.0, z: 47.6 };
-  const fireHome = (T, k = 1) => { home.win.emissive.set('#ff7a2a'); home.win.emissiveIntensity = k * (1.1 + .4 * Math.sin(T * 13) + .2 * Math.sin(T * 31)); smokeOut(T, -9.8, 3.2, 44.2, k); };
+  const fireHome = (T, k = 1) => { home.win.emissive.set('#ff7a2a'); home.win.color.set('#ffb070'); home.win.emissiveIntensity = k * (1.1 + .4 * Math.sin(T * 13) + .2 * Math.sin(T * 31)); smokeOut(T, -9.8, 3.2, 44.2, k); };
   // the living room: Mom asleep on the couch, along it, head to the left (-x)
   const SEAT = living.SEAT;
   const momCouch = (T, o = {}) => A.mom({ x: SEAT.x + .15, y: SEAT.y + .02, z: SEAT.z + .05, yaw: PI / 2, lie: 1, t: T, ...SLEEP, armL: [.2, .2], armR: [-.4, -.3], headYaw: .3, ...o });
@@ -141,11 +143,11 @@ export function createFilm(canvas, TL, opts = {}) {
   S(0, 1, { w: 8 }, { w: 11 }, 'town', 'night', ({ k, T }) => {
     tower.setClock(9, 0); tower.pivot.rotation.x = swing(T, tNine - .3);
     A.woman({ x: -1.9, y: .02, z: -36.4, yaw: .3, t: T, ...dropped(fallK(T, tDrop0), -1) }); A.man({ x: 1.2, y: .02, z: -36.9, yaw: -.4, t: T, ...dropped(fallK(T, tDrop0 + .12), 1) });
-    A.guy({ x: -.1, y: .02, z: -38.2, yaw: .2, t: T, ...dropped(fallK(T, tDrop0 + .25), -1) });
+    A.guy({ x: -.7, y: .02, z: -38.7, yaw: .2, t: T, ...dropped(fallK(T, tDrop0 + .25), -1) });
     F([-.2, .7, -37.0], 4.4, 3.0, .15, .18, k, { push: .06 });
   });
   S(0, 1, { w: 11 }, 1, 'town', 'night', ({ k, T }) => {
-    A.woman({ x: -1.9, y: .02, z: -36.4, yaw: .3, t: T, ...dropped(1, -1) }); A.man({ x: 1.2, y: .02, z: -36.9, yaw: -.4, t: T, ...dropped(1, 1) }); A.guy({ x: -.1, y: .02, z: -38.2, yaw: .2, t: T, ...dropped(1, -1) });
+    A.woman({ x: -1.9, y: .02, z: -36.4, yaw: .3, t: T, ...dropped(1, -1) }); A.man({ x: 1.2, y: .02, z: -36.9, yaw: -.4, t: T, ...dropped(1, 1) }); A.guy({ x: -.7, y: .02, z: -38.7, yaw: .2, t: T, ...dropped(1, -1) });
     A.me({ x: .35, y: .02, z: -35.2, yaw: .1, t: T, expr: 'smirk', armL: [-.5, .7], armR: [-.5, .7], headRoll: .1 });   // a shrug among the sleepers
     const f = cast.me.anchor('face'); F([f.x, f.y - .3, f.z], 2.2, 2.0, .15, .1, k, { push: .1 });
   });
@@ -156,8 +158,8 @@ export function createFilm(canvas, TL, opts = {}) {
   });
   const tDrop1 = wt(1, 12) - .05;
   S(1, 2, { w: 8 }, { w: 13 }, 'town', 'night', ({ k, T }) => {
-    const f = fallK(T, tDrop1, .3); A.grey({ x: -4.4, y: .05, z: -30.2 + (f > 0 ? .25 : k * .9), yaw: 0, walk: f > 0 ? 0 : 1, t: T, ...dropped(f, -1) });
-    F([-4.4, .7, -29.6], 2.6, 2.4, .9, .1, k, { push: .06 });   // mid-step, face first onto the sidewalk
+    const f = fallK(T, tDrop1, .3); A.grey({ x: -4.4, y: .05, z: -34.0 + (f > 0 ? .25 : k * .9), yaw: 0, walk: f > 0 ? 0 : 1, t: T, ...dropped(f, -1) });
+    F([-4.4, .7, -33.4], 2.6, 2.4, .9, .1, k, { push: .06 });   // mid-step, face first onto the sidewalk
   });
   const tSeven = wt(1, 21);
   S(1, 2, { w: 13 }, 1, 'town', 'morning', ({ k, T }) => {
@@ -179,7 +181,7 @@ export function createFilm(canvas, TL, opts = {}) {
     jakeFrozen(T); const h = cast.jake.anchor('handR'), hd = cast.jake.anchor('head');
     const p = []; for (let i = 0; i < 7; i++) { const a = i / 7, b = (i + 3) / 7; p.push(h.x, h.y, h.z, lerp(h.x, hd.x, a) + .03, lerp(h.y, hd.y + .18, a), lerp(h.z, hd.z, b) - .02); } web.geometry.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); web.visible = true;
     put('bird', hd.x, hd.y + .3, hd.z).rotation.y = T * .4; bird.userData.flap(T, Math.sin(T * 2) > .6 ? 30 : 0);
-    A.pal({ x: 3.6, y: .02, z: -1.8 + k * 3.2, yaw: 0, walk: 1, t: T, expr: 'talk', talking: 1, headYaw: -.6 }); A.pal2({ x: 3.0, y: .02, z: -2.3 + k * 3.2, yaw: 0, walk: 1, t: T, phase: T * 7.5 + 1, ...{ expr: 'laugh' } });
+    A.pal({ x: 3.25, y: .02, z: -1.8 + k * 3.2, yaw: 0, walk: 1, t: T, expr: 'talk', talking: 1, headYaw: -.6 }); A.pal2({ x: 1.95, y: .02, z: -2.3 + k * 3.2, yaw: 0, walk: 1, t: T, phase: T * 7.5 + 1, ...{ expr: 'laugh' } });
     F([JK.x - .6, .85, JK.z], 3.0, 2.4, -PI / 2 + .45, .1, k, { push: .1 });
   });
   // 3 "Uncle Ray fell asleep on a date. She liked him better that way."
@@ -192,7 +194,7 @@ export function createFilm(canvas, TL, opts = {}) {
   }, { allow: [['ray', 'date']] });
   S(3, 4, { w: 7 }, 1, 'town', 'gold', ({ k, T }) => {
     rayAsleep(T); dateSit(T, { expr: 'happy' }); const g = cafe.glass.getWorldPosition(new THREE.Vector3()); grab('date', [['R', new THREE.Vector3(g.x, g.y + .02, g.z)]]);
-    face('date', k, 1.6, PI + .5, { dy: .35 });   // over Ray's sleeping head: her content smile
+    face('date', k, 1.9, PI / 2 + .25, { dy: .4, pitch: .28 });   // from the street side: her content smile, Ray asleep in his plate
   }, { allow: [['ray', 'date']] });
   // 4 "A bird once hit the bell nine times at noon. Whole town napped."
   const tBird = wt(4, 3);
@@ -212,49 +214,50 @@ export function createFilm(canvas, TL, opts = {}) {
   // ===== B =====
   // 5 "Mom and I have a secret hand language."
   const signShot = ({ k, T }) => {
-    A.mom({ x: -.2, y: 0, z: .4, yaw: PI / 2 + .25, t: T, expr: 'smile', ...signing(T) }); A.me({ x: 1.0, y: 0, z: .75, yaw: -PI / 2 - .25, t: T, expr: 'happy', ...signing(T, 1.5) });
-    F([.4, .95, .55], 2.6, 2.0, .05, .05, k, { push: .1 });
+    A.mom({ x: -.75, y: 0, z: -1.0, yaw: .95, t: T, expr: 'smile', ...signing(T) }); A.me({ x: .92, y: 0, z: -.75, yaw: -.95, t: T, expr: 'happy', ...signing(T, 1.5) });
+    C([.1, 1.25, 2.4], [.05, .85, -.9], [.1, 1.2, 2.1], [.05, .85, -.9], k, 46);   // inside the kitchen, facing the window wall
   };
   S(5, 6, 0, 1, 'kitchen', 'day', signShot);
   // 6 "She wakes me by flicking the lights."
   const flickOn = (T) => { const t0 = wt(6, 4) - .05; if (T < t0) return 0; const n = (T - t0) / .3; return n > 5.5 ? 1 : (Math.floor(n) % 2 === 0 ? 1 : 0); };
-  const flickShot = ({ k, T }) => {
-    const on = flickOn(T); bedLight.intensity = on * 18; bedroom.hemi.intensity = on ? 3.4 : 1.4; bedroom.lampGlow.material.opacity = 0;
-    const up = clamp((T - (wt(6, 6) + .1)) / .5);
-    A.me({ x: 1.4, y: .98 + up * .1, z: -2.7 + up * .5, yaw: 0, lie: 1 - up * .75, t: T, ...(up > 0 ? { expr: 'happy' } : SLEEP) });
-    A.mom({ x: 3.35, y: 0, z: 2.4, yaw: -PI / 2 - .55, t: T, expr: 'smile' }); grab('mom', [['L', new THREE.Vector3(3.86, 1.25, 2.6)]]);
-    F([2.3, 1.2, -.2], 3.6, 3.4, .35, .12, k, { push: .08 });
-  };
-  S(6, 7, 0, 1, 'bed', 'day', flickShot);
+  const bedLights = (T) => { const on = flickOn(T); bedLight.intensity = on * 18; bedroom.hemi.intensity = on ? 3.4 : 1.4; bedroom.lampGlow.material.opacity = 0; return on; };
+  const meInBed = (T, up = 0) => A.me({ x: 1.4, y: 1.2 + up * .05, z: -2.45 + up * .45, yaw: 0, lie: 1 - up * .75, t: T, ...(up > 0 ? { expr: 'happy' } : SLEEP) });
+  const bedShot = ({ k, T }) => { bedLights(T); meInBed(T, clamp((T - (wt(6, 6) + .15)) / .5));
+    C([-.6, 2.0, -.3], [1.4, 1.15, -3.1], [-.45, 1.95, -.45], [1.4, 1.15, -3.1], k, 46); };   // me asleep in bed, then the lights
+  const flickShot = ({ k, T }) => { bedLights(T); meInBed(T, clamp((T - (wt(6, 6) + .15)) / .5));
+    A.mom({ x: 3.5, y: 0, z: -.15, yaw: -1.0, t: T, expr: 'smile', headYaw: -.5 }); grabNear('mom', new THREE.Vector3(3.88, 1.25, -.5));
+    C([.6, 1.5, 1.6], [3.3, 1.05, -.4], [.75, 1.48, 1.45], [3.3, 1.05, -.4], k, 48); };   // Mom at the switch, flicking the lights
+  S(6, 7, 0, { w: 4 }, 'bed', 'day', bedShot);
+  S(6, 7, { w: 4 }, 1, 'bed', 'day', flickShot);
 
   // ===== C =====
   // 7 "Until one night, our kitchen caught fire. Mom was asleep on the couch."
-  S(7, 8, 0, { w: 7 }, 'town', 'night', ({ k, T }) => { fireHome(T, clamp((T - wt(7, 5)) / .6) * .9 + .1);
+  S(7, 8, 0, { w: 7 }, 'town', 'night', ({ k, T }) => { fireHome(T, .45 + clamp((T - wt(7, 5)) / .6) * .55);
     F([-10.2, 2.6, 45.2], 9.5, 7.5, PI / 2 + .45, .1, k, { push: .08 });   // the house at night, the kitchen window glowing orange
   });
   S(7, 8, { w: 7 }, 1, 'living', 'night', ({ k, T }) => { living.update(T, { fire: .7, smoke: .15 });
-    momCouch(T); F([SEAT.x, .9, SEAT.z + .2], 4.2, 3.0, .35, .12, k, { push: .1 });
+    momCouch(T); C([2.9, 1.7, 2.7], [-1.6, .9, -1.1], [2.7, 1.6, 2.4], [-1.6, .9, -1.1], k, 58);   // the room: Mom on the couch, the fire in the kitchen doorway
   }, { look: 'fire' });
   // 8 "I shook her. I screamed. The smoke alarm flashed. Nothing."
   const tScream = wt(8, 3);
   S(8, 9, 0, { w: 5 }, 'living', 'night', ({ k, T }) => { living.update(T, { fire: .8, smoke: .25 });
     momCouch(T, { y: SEAT.y + .02 + Math.abs(Math.sin(T * 14)) * .015 });
-    A.me({ x: SEAT.x - .2, y: 0, z: SEAT.z + .78, yaw: PI, t: T, expr: T > tScream ? 'yell' : 'scared', talking: T > tScream && spk(T) });
+    A.me({ x: SEAT.x - .95, y: 0, z: SEAT.z + .82, yaw: PI - .35, t: T, expr: T > tScream ? 'yell' : 'scared', talking: T > tScream && spk(T) });
     const sh = cast.mom.anchor('chest'); grab('me', [['L', new THREE.Vector3(sh.x - .12, sh.y + .1, sh.z + .14)], ['R', new THREE.Vector3(sh.x + .12, sh.y + .1, sh.z + .14)]]);
-    const f = cast.me.anchor('face'); F([f.x - .1, f.y - .3, f.z - .3], 1.9, 1.8, .25, .05, k, { push: .1 });
+    C([.95, 1.2, -.55], [-.45, .7, -2.5], [.85, 1.15, -.7], [-.45, .7, -2.5], k, 48);   // front-right: her face and me shaking her, side by side
   }, { look: 'fire', touch: [['me', 'mom']] });
   const alarmShot = ({ k, T }) => { living.update(T, { fire: .85, smoke: .35, strobe: 1 }); momCouch(T);
-    A.me({ x: SEAT.x - .3, y: 0, z: SEAT.z + .9, yaw: PI - .3, t: T, expr: 'scared', headPitch: -.7 });
-    C([SEAT.x + .9, .5, SEAT.z + 2.6], [SEAT.x, 1.8, SEAT.z + .6], [SEAT.x + .85, .55, SEAT.z + 2.45], [SEAT.x, 1.9, SEAT.z + .5], k, 50);   // low: me looking up at the flashing alarm
+    A.me({ x: SEAT.x - .1, y: 0, z: SEAT.z + 1.35, yaw: .75, t: T, expr: 'scared', headPitch: -.7 });
+    C([SEAT.x + 1.7, .55, SEAT.z + 2.9], [SEAT.x - .1, 1.95, SEAT.z + 1.0], [SEAT.x + 1.6, .6, SEAT.z + 2.75], [SEAT.x - .1, 2.05, SEAT.z + .95], k, 54);   // low: me looking up at the flashing alarm
   };
   S(8, 9, { w: 5 }, { w: 9 }, 'living', 'night', alarmShot, { look: 'fire' });
   S(8, 9, { w: 9 }, 1, 'living', 'night', ({ k, T }) => { living.update(T, { fire: .9, smoke: .4, strobe: 1 }); momCouch(T);
-    A.me({ x: SEAT.x - .4, y: 0, z: SEAT.z + .95, yaw: PI + .2, t: T, expr: 'sad', headPitch: .3, armL: [-.1, .05], armR: [-.1, .05] });
-    F([SEAT.x - .5, 1.0, SEAT.z + .4], 4.8, 3.3, -.45, .14, k, { push: .08 });   // wide: Mom still asleep, the fire in the doorway
+    A.me({ x: SEAT.x - .4, y: 0, z: SEAT.z + 1.2, yaw: .5, t: T, expr: 'sad', headPitch: .3, armL: [-.1, .05], armR: [-.1, .05] });
+    C([2.9, 1.7, 2.7], [-.8, .8, -1.4], [3.0, 1.75, 2.9], [-.8, .8, -1.4], k, 58);   // wide: Mom still asleep, the fire in the doorway
   }, { look: 'fire' });
   // 9 "All four firemen were asleep in their boots."
   const SW = station.W; const station4 = (T) => {
-    const p1 = SW(1.35, 0, .6), p2 = SW(-2.4, 0, -.6), p3 = SW(-1.3, 0, 2.6), p4 = SW(-3.1, 0, -1.25);
+    const p1 = SW(1.35, 0, .6), p2 = SW(-1.9, 0, -.2), p3 = SW(-1.3, 0, 2.6), p4 = SW(-3.1, 0, -1.25);
     A.f1({ x: p1[0], y: .05, z: p1[2], yaw: -PI / 2 + PI / 2, t: T, ...SLEEP, tilt: .12, headRoll: .35, armL: [-.2, .2], armR: [-.2, .2] });   // standing, leaning on the truck
     A.f2({ x: p2[0], y: -.06, z: p2[2], yaw: -PI / 2 + .3, sit: 1, t: T, ...SLEEP, lean: -.25, headPitch: -.45, armL: [-.6, .5], armR: [-.6, .5] });   // in a chair, head back
     A.f3({ x: p3[0], y: .06, z: p3[2], yaw: -PI / 2 + 1.3, t: T, ...dropped(1, 1) });   // on the floor
@@ -262,7 +265,7 @@ export function createFilm(canvas, TL, opts = {}) {
   };
   S(9, 10, 0, 1, 'town', 'night', ({ k, T }) => {
     station4(T); const st = SW(.0, 0, 5.2 - k * 1.2); A.me({ x: st[0], y: .05, z: st[2], yaw: PI / 2, walk: k < .5 ? 1 : 0, run: true, t: T, expr: 'shock' });
-    const c = SW(-.2, 1.3, 1.2); F(c, 7.0, 4.6, -PI / 2 + .35, .06, k, { push: .1 });   // from the street into the open garage
+    const c = SW(-.6, 1.0, 1.6); F(c, 4.6, 3.4, -PI / 2 + .25, .06, k, { push: .1 });   // from the street into the open garage
   });
   // 10 "The clock wouldn't ring seven for ten hours. Mom didn't have ten minutes."
   S(10, 11, 0, { w: 8 }, 'town', 'night', ({ k, T }) => {
@@ -270,40 +273,40 @@ export function createFilm(canvas, TL, opts = {}) {
     C([1.6, .9, -55.0], TW(0, 9.0, 0), [1.4, .9, -55.6], TW(0, 9.6, 0), k, 50);   // low behind me: the clock on five past nine
   });
   S(10, 11, { w: 8 }, 1, 'living', 'night', ({ k, T }) => { living.update(T, { fire: 1.1, smoke: .75, strobe: 1 }); momCouch(T);
-    F([SEAT.x - .2, .65, SEAT.z], 2.6, 2.0, .6, .1, k, { push: .12 });   // smoke sinking toward the couch
+    face('mom', k, 1.7, .45, { dy: .05, pitch: .25, push: .1 });   // her sleeping face, the smoke sinking toward the couch
   }, { look: 'fire' });
   // 11 "So how do I wake up a whole town?"
   S(11, 12, 0, 1, 'town', 'night', ({ k, T }) => { winLevel(0); nightSleepers(T);
     A.me({ x: .1, y: .02, z: -36.5, yaw: PI + Math.sin(T * 2.2) * 1.2, t: T, expr: 'scared' });
-    F([.1, .8, -37.2], 6.0, 4.6, .2, .3, k, { push: .1, orbit: .4 });   // me in the middle of Main Street, the sleepers round me
+    F([.1, .8, -37.0], 4.2, 3.4, .2, .3, k, { push: .1, orbit: .4 });   // me in the middle of Main Street, the sleepers round me
   });
   // 12 "Then I remembered the bird. Anyone can ring that bell."
   S(12, 13, 0, { w: 5 }, 'town', 'noon', birdBell, { look: 'flash' });
   S(12, 13, { w: 5 }, 1, 'town', 'night', ({ k, T }) => { tower.setClock(9, 6);
     const run = clamp((T - wt(12, 9)) / .5); A.me({ x: .2, y: .02, z: -58.0 - run * 1.5, yaw: PI, walk: run > 0 ? 1 : 0, run: true, t: T, expr: 'determined', headPitch: run > 0 ? 0 : -.5 });
-    C([1.0, 1.0, -53.5], TW(0, 12.5, 0), [.8, 1.0, -54.2], TW(0, 13.0, 0), k, 52);   // looking up past me at the bell
+    C([1.4, 1.1, -52.6], TW(0, 7.5, 0), [1.2, 1.15, -53.2], TW(0, 8.0, 0), k, 54);   // looking up past me at the tower and the bell
   });
 
   // ===== D =====
   // 13 "I ran up the tower and grabbed the rope. One. Two. Three."
   S(13, 14, 0, { w: 6 }, 'town', 'night', ({ k, T }) => { tower.setClock(9, 7);
-    const p = tower.stairAt(lerp(.62, .97, k)); A.me({ x: p.x, y: p.y + .02, z: p.z, yaw: p.yaw, walk: 1, run: true, t: T, expr: 'determined' });
-    F(TW(0, 9.5, 0), 9.5, 13.5, .55, .1, 0, { still: 1 });   // the whole tower: me running up the outside stairs
+    const p = tower.stairAt(lerp(.915, .995, k)); A.me({ x: p.x, y: p.y + .02, z: p.z, yaw: p.yaw, walk: 1, run: true, t: T, expr: 'determined' });
+    F(TW(1.2, 10.4, 1.6), 6.0, 8.0, .45, .12, k, { push: .05 });   // the upper tower: me running up the outside stairs
   });
   S(13, 14, { w: 6 }, { w: 9 }, 'town', 'night', ({ k, T }) => { tower.setClock(9, 7); tower.setRope(12.95); tower.pivot.rotation.x = 0;
-    const r = clamp(k * 1.6); A.me({ x: lerp(ME_B[0] + .6, ME_B[0], r), y: FLOOR, z: lerp(ME_B[2] + .5, ME_B[2], r), yaw: PI + .1, walk: r < 1 ? 1 : 0, t: T, expr: 'determined' });
+    const r = clamp(k * 1.6); A.me({ x: lerp(ME_B[0] - .35, ME_B[0], r), y: FLOOR, z: lerp(ME_B[2] - .25, ME_B[2], r), yaw: PI / 4, walk: r < 1 ? 1 : 0, t: T, expr: 'determined' });
     if (r >= 1) grab('me', [['L', ropePt(T, .02)], ['R', ropePt(T, -.1)]]);
-    face('me', k, 1.6, .7, { dy: .15, pitch: .05 });
+    face('me', k, 1.6, PI / 4 + .45, { dy: .15, pitch: .05 });
   });
   const belfry = ({ k, T }, o = {}) => { tower.setClock(9, 7); tower.setRope(ropeEnd(T)); tower.pivot.rotation.x = bellPulls(T); pullMe(T, o);
-    F(TW(.3, 13.3, .5), 3.6, 3.4, .75, .12, k, { push: .08, shake: pullK(T) * 1.5 }); };
+    F(TW(1.9, 13.4, 1.9), 3.4, 3.8, PI / 4 + .4, .08, k, { push: .08, shake: pullK(T) * 1.5 }); };   // the boy on the landing, the bell swinging behind him
   S(13, 14, { w: 9 }, 1, 'town', 'night', (a) => belfry(a));
   // 14 "I felt every ring in my chest. Because here's the thing. I've never heard that bell. I've never heard anything."
   S(14, 15, 0, { w: 7 }, 'town', 'night', ({ k, T }) => { tower.setClock(9, 7); tower.setRope(ropeEnd(T)); tower.pivot.rotation.x = bellPulls(T); pullMe(T, { expr: 'closed', noBlink: 1 });
-    face('me', k, 1.15, .6, { dy: .22, push: .12 });   // eyes closed: feeling it
+    face('me', k, 1.15, PI / 4 + .25, { dy: .22, push: .12 });   // eyes closed: feeling it
   });
   S(14, 15, { w: 7 }, 1, 'town', 'night', ({ k, T }) => { tower.setClock(9, 7); tower.setRope(ropeEnd(T)); tower.pivot.rotation.x = bellPulls(T); pullMe(T, { expr: 'neutral', headPitch: .35, noBlink: 1 });
-    face('me', k, lerp(1.7, 1.05, ease(k)), .35, { dy: .1, pitch: .32, push: 0 });   // slow push in: calm, looking up at the silent bell
+    face('me', k, lerp(1.7, 1.05, ease(k)), PI / 4 - .2, { dy: .1, pitch: -.1, push: 0 });   // slow push in: calm, looking up at the silent bell
   });
   // 15 "The hand language? Sign language. The lights? I can't hear alarms. The flashing smoke alarm? Mine."
   S(15, 16, 0, { w: 5 }, 'kitchen', 'day', signShot, { look: 'flash' });
@@ -321,20 +324,19 @@ export function createFilm(canvas, TL, opts = {}) {
     nightSleepers(T, clamp(k * 1.6), ['woman', 'man', 'grey', 'guy']); F([0, .8, -35.0], 7.0, 4.4, .2, .25, k, { push: .08 });
   });
   S(17, 18, { w: 4 }, 1, 'town', 'night', ({ k, T }) => { fireHome(T, .7 - k * .4);
-    const tr = put('truck2', -2.2, 0, 47.0); tr.rotation.y = PI; truck2.children.filter(c => c.material && c.material.toneMapped === false).forEach((l, i) => { l.visible = Math.sin(T * 12 + i * PI) > 0; });
-    const c = clamp(k * 1.25), x = lerp(DOOR.x + .9, LAWN.x - .2, c), z = lerp(DOOR.z, LAWN.z, c);
+        const c = clamp(k * 1.25), x = lerp(DOOR.x + .9, LAWN.x - .2, c), z = lerp(DOOR.z, LAWN.z, c);
     A.f1({ x: x - .55, y: .05, z, yaw: PI / 2, walk: c < 1 ? 1 : 0, t: T, expr: 'determined' }); A.f2({ x: x + .55, y: .05, z, yaw: PI / 2, walk: c < 1 ? 1 : 0, t: T, phase: T * 7.5 + 1, expr: 'determined' });
     A.mom({ x, y: .82, z: z + .02, yaw: PI / 2, lie: 1, t: T, ...SLEEP }); const mc = cast.mom.anchor('chest');
     grab('f1', [['L', new THREE.Vector3(mc.x - .25, mc.y - .08, mc.z + .12)], ['R', new THREE.Vector3(mc.x - .25, mc.y - .08, mc.z - .12)]]); grab('f2', [['L', new THREE.Vector3(mc.x + .5, mc.y - .1, mc.z + .12)], ['R', new THREE.Vector3(mc.x + .5, mc.y - .1, mc.z - .12)]]);
     A.me({ x: lerp(-4.6, -6.0, ease(k)), y: .05, z: 48.6, yaw: -PI / 2 - .3, walk: k < .8 ? 1 : 0, run: true, t: T, expr: 'worried' });
-    F([-6.9, 1.2, 47.3], 6.4, 4.4, PI / 2 + .55, .1, k, { push: .08 });
+    F([-7.6, 1.1, 47.3], 4.6, 3.4, PI / 2 + .45, .1, k, { push: .08 });
   }, { allow: [['f1', 'mom'], ['f2', 'mom'], ['f1', 'f2']] });
   // 18 "She signed one word. Proud."
   const tProud = wt(18, 4);
-  S(18, 19, 0, 1, 'town', 'night', ({ k, T }) => { fireHome(T, .2); const tr = put('truck2', -2.2, 0, 47.0); tr.rotation.y = PI;
+  S(18, 19, 0, 1, 'town', 'night', ({ k, T }) => { fireHome(T, .2); const tr = put('truck2', -2.2, 0, 41.0); tr.rotation.y = PI;
     A.mom({ x: LAWN.x, y: -.04, z: LAWN.z, yaw: PI / 2 + .5, sit: 1, t: T, expr: T > tProud - .3 ? 'happy' : 'smile', ...(T > tProud - .25 ? { armR: [-2.4, -.25], armL: [-.4, .1] } : T > wt(18, 1) ? signing(T) : {}) });
-    A.me({ x: LAWN.x + .75, y: .05, z: LAWN.z + .45, yaw: -PI / 2 - .6, t: T, expr: T > tProud ? 'cry' : 'smile', noBlink: T > tProud ? 1 : 0 });
-    A.f1({ x: LAWN.x + 1.9, y: .05, z: LAWN.z - 1.4, yaw: -PI / 2 + .4, t: T, expr: 'smile' });
+    A.me({ x: LAWN.x + .9, y: .05, z: LAWN.z + .55, yaw: -PI / 2 - .6, t: T, expr: T > tProud ? 'cry' : 'smile', noBlink: T > tProud ? 1 : 0 });
+    A.f1({ x: LAWN.x - 1.3, y: .05, z: LAWN.z - 1.2, yaw: PI / 2 + .3, t: T, expr: 'smile' });
     F([LAWN.x + .35, .7, LAWN.z + .2], 2.0, 1.7, PI / 2 + .35, .08, k, { push: .12 });
   });
   // 19 "And Jake finally finished his sentence. Still boring."
@@ -352,19 +354,19 @@ export function createFilm(canvas, TL, opts = {}) {
     for (const k of Object.keys(state)) delete state[k];
     for (const o of Object.values(extras)) o.visible = false; puffs.forEach(p => p.visible = false);
     town.mayorShadow.visible = false; town.key.intensity = 0; tower.pivot.rotation.x = 0; tower.setRope(12.95); tower.setClock(9, 0);
-    home.win.emissive.set('#ffcf7a'); bedLight.intensity = 0; bedroom.hemi.intensity = 2.8; bedroom.lampGlow.material.opacity = 0;
+    home.win.emissive.set('#ffcf7a'); home.win.color.set('#9fc6e0'); bedLight.intensity = 0; bedroom.hemi.intensity = 2.8; bedroom.lampGlow.material.opacity = 0;
     if (s.set === 'town') {
       const m = town.setMode(s.mode, [0, 0, -20]); renderer.toneMappingExposure = 1.05 * m.exp;
       HEMI.intensity = m.hemi[2] * .5; town.sun.intensity = m.sun[1] * (s.mode === 'night' ? .8 : 1.0);
       if (SKY) SKY.visible = false; if (CLOUDS) CLOUDS.visible = false; TS.background = SKYG[s.mode] || SKYG.gold;
-      home.win.emissiveIntensity = s.mode === 'night' ? .9 : 0; winLevel(s.mode === 'night' ? .08 : 0);
+      home.win.emissiveIntensity = s.mode === 'night' ? .9 : 0; winLevel(s.mode === 'night' ? .08 : 0); tower.setNight(s.mode === 'night'); for (const [g, sc] of lampGlows) g.scale.setScalar(sc * .55);
     } else renderer.toneMappingExposure = 1.05;
     const dark = s.mode === 'night'; for (const c of Object.values(cast)) c.faceDim = dark ? (s.set === 'town' ? .6 : .72) : 1;
     washOp = 0; CT = T; const t = T - s.t0, d = s.t1 - s.t0; s.fn({ t, d, k: clamp(t / d), T });
     if (s.set === 'town') { const mo = town.modes[s.mode]; town.sun.position.set(FOC.x + mo.sun[2][0], mo.sun[2][1], FOC.z + mo.sun[2][2]); town.sun.target.position.copy(FOC); town.sun.target.updateMatrixWorld(); }
     for (const [k, c] of Object.entries(cast)) { const st = state[k]; if (st) { if (c.root.parent !== scene) scene.add(c.root); } else c.root.visible = false; }
     if (washOp > 0) { if (wash.parent !== scene) scene.add(wash); wash.visible = true; wash.material.color.set(washCol); wash.material.opacity = washOp; const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion); wash.position.copy(cam.position).addScaledVector(fwd, Math.max(.06, cam.near * 1.5)); wash.quaternion.copy(cam.quaternion); } else wash.visible = false;
-    const BL = dark ? [.35, .45, 1.0] : [.12, .45, 1.1]; bloom.strength = BL[0]; bloom.radius = BL[1]; bloom.threshold = BL[2];
+    const BL = dark ? [.22, .4, 1.05] : [.12, .45, 1.1]; bloom.strength = BL[0]; bloom.radius = BL[1]; bloom.threshold = BL[2];
     const G = GRADES[s.look] || GRADES.day; L.gradeSet(G[0], G[1], G[2], G[3]);
     if (typeof window !== 'undefined' && window.NO_DRAW) return { shot: shots.indexOf(s), anchors: {} };
     const env = s.set !== 'town' ? (dark ? .3 : .5) : dark ? .22 : .5;
