@@ -17,7 +17,7 @@ a 540p preview takes about 2.5 h in a cloud container), which is why we use Lamb
 
 ## Steps
 1. `npx remotion lambda policies validate --region=us-east-1` and `npx remotion lambda quotas --region=us-east-1`.
-   Report the concurrency limit. If validation fails, stop and tell the user exactly which IAM step in SETUP.md to fix.
+   Report the concurrency limit. If validation reports an explicit deny in a service control policy, see SETUP.md ("explicit deny"). If validation fails, stop and tell the user exactly which IAM step in SETUP.md to fix.
 2. Deploy: `npx remotion lambda functions deploy --region=us-east-1 --memory=<the highest the account allows, up to 10240> --timeout=900 --disk=4096`.
    A new account is often capped at 3008 MB.
 3. Upload the site: `npx remotion lambda sites create src/index.ts --site-name=town-studio --region=us-east-1`.
@@ -35,7 +35,7 @@ a 540p preview takes about 2.5 h in a cloud container), which is why we use Lamb
    the frames per Lambda and concurrency used, and anything that went wrong.
 8. Add a short "Rendering on AWS Lambda" section to `notes/RECIPE.md` with the exact commands and settings that worked
    (memory, frames per Lambda, timing, cost), and a short note in `notes/aws/SETUP.md`. Commit with
-   `git -c user.name="shadow-town" -c user.email="noreply@anthropic.com" commit`, `git pull --rebase`, and push to main.
+   `git -c user.name="shadow-town" -c user.email="noreply@anthropic.com" commit`, `git pull --rebase`, and push to main. If this session may push only to its own branch, push there and say so; the main session merges it.
    Never commit videos (`out/`) or keys.
 
 This is a render-only task: do not change the film, the sound or the timeline. If the picture looks broken in the

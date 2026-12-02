@@ -24,6 +24,12 @@ They give access only to what Remotion needs (its Lambda functions, its S3 bucke
    Note: variables in an environment are readable by sessions that use it. That is why the user above has only Remotion's permissions.
    You can delete or rotate the key any time in IAM.
 
+## If validation says "explicit deny in a service control policy"
+The account belongs to an AWS Organization whose service control policy (SCP) blocks Lambda and S3. IAM cannot override an SCP.
+Seen on 2026-12-02: a new account under SCP `p-1ka7zc3b` (all `lambda:*` and most `s3:*` denied; quotas, logs, iam:PassRole allowed).
+Fix: in the organization's management account, AWS Organizations → Policies → Service control policies → that policy → Targets,
+detach it from this account (or its OU); or use a standalone account (sign up with a new email, no organization above it).
+
 ## New AWS accounts: two limits worth raising (optional)
 New accounts often allow only 10 Lambda functions at once and 3008 MB of memory per function, so rendering is slower.
 Raise them in Service Quotas → AWS Lambda → "Concurrent executions" (ask for 1000). Claude can check yours with `npx remotion lambda quotas`.
