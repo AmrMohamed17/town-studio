@@ -479,6 +479,44 @@ ffmpeg -i video.mp4 -i new_mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320
 ```
 
 5. Never commit rendered videos (`out/` is ignored) or keys. Commit and push everything else.
+6. The 1080p final can also be rendered on AWS Lambda; see section 5b.
+
+## 5b. Rendering on AWS Lambda (episode 3 final, 2026-12-02)
+
+Local 1080p renders of look 2 take 10+ h, so the final goes to Remotion Lambda. One-time AWS setup: `notes/aws/SETUP.md`.
+The AWS project only allows **eu-north-1** (us-east-1 is blocked by the project's service control policy).
+The account allows **10 concurrent Lambdas** and **3008 MB** per function (10240 is refused).
+`policies validate` reports failures in eu-north-1 even though real calls work; a short test render is the real check.
+
+```bash
+npx remotion lambda functions deploy --region=eu-north-1 --memory=3008 --timeout=900 --disk=4096
+npx remotion lambda sites create src/index.ts --site-name=town-studio --region=eu-north-1   # re-run after any code change
+```
+
+Render in sequential frame ranges of 280 frames: 8 renderer Lambdas x 35 frames, plus the main Lambda, makes 9 of the 10.
+Keep one slot free: with 9 renderers (10 in total) the CLI's progress call hit "Rate Exceeded" and lost the render.
+The render itself finished, and its `out.mp4` was fetched from S3 under `renders/<id>/`.
+
+```bash
+npx remotion lambda render <serve-url> Film out/parts/part_0315.mp4 --region=eu-north-1 \
+  --props='{"audio":"ep03_mix.wav"}' --gl=swangle --crf=18 --timeout=300000 \
+  --frames=315-594 --frames-per-lambda=35
+```
+
+- **`--timeout=300000` is required.** With the default 30 s per frame, the first test failed at frame 18.
+- **Speed:** about 11.2 s per frame on 3008 MB, so 35 frames take about 430 s per Lambda (the hard limit is 900 s).
+- **Time and cost:** each batch takes about 7.3 min and costs about $0.13. The whole film (2828 frames, 10 batches) took about 73 min and cost about $1.35 by Remotion's estimate.
+- **Joining the parts:** strip each part's audio first, or the concat leaves about 11 ms gaps per part, and `-shortest` then cuts the last frames.
+- **Audio padding:** the mix is 18 ms shorter than the picture, so pad it with `apad`:
+
+```bash
+for f in part_*.mp4; do ffmpeg -i $f -map 0:v -c copy v/$f; done        # video only
+(cd v && ffmpeg -f concat -safe 0 -i list.txt -c copy ../video_only.mp4) # list.txt: file 'part_0000.mp4' ...
+ffmpeg -i video_only.mp4 -i public/ep03_mix.wav -map 0:v -map 1:a -c:v copy -af apad -c:a aac -b:a 192k -shortest \
+  -movflags +faststart out/one_undo_ep03_1080x1920.mp4
+```
+
+Check: 2828 frames, 94.267 s, about -14 LUFS, and blackdetect finds nothing.
 
 ## 6. Publishing
 

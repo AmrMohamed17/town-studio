@@ -34,11 +34,23 @@ detach it from this account (or its OU); or use a standalone account (sign up wi
 New accounts often allow only 10 Lambda functions at once and 3008 MB of memory per function, so rendering is slower.
 Raise them in Service Quotas → AWS Lambda → "Concurrent executions" (ask for 1000). Claude can check yours with `npx remotion lambda quotas`.
 
+Update on 2026-12-02: here the cause was the new AWS experience. The account belongs to a "project", and the project's managed SCP
+allows only the project's selected Region (eu-north-1). us-east-1 and us-west-2 were denied; eu-north-1 works. Check the Region in
+AWS Settings → View all projects → Overview → Additional Info → Region. There is nothing to detach: render in that Region.
+
 ## What Claude runs after that (region eu-north-1)
 ```
 npx remotion lambda functions deploy --region=eu-north-1 --memory=3008 --timeout=900 --disk=4096
 npx remotion lambda sites create src/index.ts --site-name=town-studio --region=eu-north-1
-npx remotion lambda render town-studio Film --region=eu-north-1 --props='{"audio":"ep03_mix.wav"}' --frames-per-lambda=20
 ```
-Costs: Lambda is billed per second of compute; Claude reports the measured cost of the first render, and later renders cost about the same.
+Then render in 280-frame ranges, as in `notes/RECIPE.md` section 5b: `--frames-per-lambda=35 --timeout=300000 --gl=swangle`.
+
+**Result, 2026-12-02 (episode 3 at 1080p):**
+- **Deployed:** function `remotion-render-4-0-544-mem3008mb-disk4096mb-900sec`, bucket `remotionlambda-eunorth1-lr3fz0xton`, site `town-studio`.
+- **Limits:** 10240 MB was refused (the account is capped at 3008 MB), and only 10 Lambdas may run at once.
+- **Batches:** 10 sequential batches, each with 8 renderers plus the main Lambda.
+- **Render:** about 73 min, about $1.35 by Remotion's estimate (plus about $0.04 for test renders).
+- **Faster renders:** raising the concurrency quota (see above) would allow a single run of about 81 Lambdas × 35 frames, which takes about 8 min.
+
+Costs: Lambda is billed per second of compute, so later renders cost about the same.
 To remove everything later: `npx remotion lambda functions rmall` and `npx remotion lambda sites rm town-studio` (plus the remotionlambda-* S3 bucket).
