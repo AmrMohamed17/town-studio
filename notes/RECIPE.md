@@ -17,9 +17,10 @@ bash tools/setup.sh
 This installs ffmpeg, the npm packages, `.venv` (faster-whisper, numpy, scipy, soundfile, librosa, yt-dlp, opencv, pillow), Playwright and the listening skills. Run Python tools with `.venv/bin/python`.
 
 **Gemini key (voice):** never in the repo, never in chat.
-- Preferred: ask for it with the secure credential form (`request_credential`):
+- Preferred: a **Network secret** on the environment, added by the user (environment menu in the title bar → Edit → Network secrets):
   - host `generativelanguage.googleapis.com`;
   - header `x-goog-api-key`, with no prefix.
+  - The secure credential form (`request_credential`) refuses this header (2026-12-02), so ask the user to add it in settings. It works within seconds, no restart.
   - Then run `python tts2.py - out.wav`. The `-` means the proxy injects the key.
 - Alternative: a key file outside the repo, `python tts2.py /path/to/gemini.key out.wav`.
 

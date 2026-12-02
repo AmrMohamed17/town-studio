@@ -57,7 +57,7 @@ Rejected builds are kept for reference only: `src/episodes/ep02/` (`Ep02v1Small`
 ## Setup (fresh machine)
 - `bash tools/setup.sh`: npm packages, the `.venv` Python tools, Playwright, ffmpeg and the listening skills. Run Python tools with `.venv/bin/python`.
 - Headless Chromium with SwiftShader (`remotion.config.ts` sets `swangle`). Render with `--timeout=300000 --concurrency=3`.
-- Gemini key: ask the user through the secure credential form (host `generativelanguage.googleapis.com`, header `x-goog-api-key`). Never put it in chat or in the repo. The free tier allows about 10 TTS requests a day.
+- Gemini key: the user adds it as a Network secret in the environment settings (host `generativelanguage.googleapis.com`, header `x-goog-api-key`, no prefix); the secure credential form refuses that header. Never put it in chat or in the repo. The free tier allows about 10 TTS requests a day.
 - Never commit rendered videos (`out/`) or keys.
 
 ## Lessons learned
