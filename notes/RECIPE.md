@@ -295,8 +295,8 @@ node tools/overlap.cjs ep03 0.1 0.02
 **Order of checks before every render:**
 1. The word table.
 2. Contact sheets at 0.08, 0.5 and 0.92.
-3. `tools/overlap.cjs`: no overlaps.
-4. Frames of any shot you changed.
+3. `tools/overlap.cjs`: no overlaps (with `touch` for hands on props; section 3d).
+4. Frames of any shot you changed: is every face visible, and does no arm cross it?
 
 ## 3c. Look 2: the soft studio look of the top reels (from episode 3; the user's reference reel r13)
 
@@ -355,6 +355,32 @@ The passes, in order:
 - The film reads `window.LOOKV` (tone mapping, exposure, hemi, env, sun, ao).
 - A small Playwright script renders the same frames with each variant and stacks them; use `node tools/look_variants.cjs ep03 '[{"tm":"neutral"},{"tm":"agx"}]' 4.0,8.4`.
 - Pick the variant by eye.
+
+## 3d. Hands on objects (from episode 3; the user: "hands are inside the objects")
+
+**1. Reach.** `cast.X.reach(side, worldPoint)` (blocky) returns the `[x, z]` arm angles that point that arm at the point, so the hand lands on it, plus `dist` and `len` (out of reach when dist > len).
+- Call it after the character is posed.
+- In a film, `grab(who, [['L', p], ['R', q]])` applies both hands.
+- Grip points come from the object's own transform (`ladder.localToWorld(...)`), so hands stay on it while it shakes or moves.
+
+**2. Blocky characters are wider than thin props.** Shoulders about ±0.5 m and hips about ±0.35 m, against ladder rails at ±0.24 m. So:
+- **Hold from the outside:** clamp the rails on their outer faces, with the hand centre at rail + half the widest arm block (the cuff) + 1 cm. Hands inside the rails put the arms through the rails.
+- **Climbing:** stand in front of the ladder, 30 cm out along its facing direction, tilted parallel to it (`onLadder`). Toes reach the rungs and the hands clamp the rails between two rungs (`dadOnRails`).
+- **Holding the foot:** stand at the foot facing it, with the hands on the rails 0.8 m up (`meHold`).
+- **Hanging from an edge:** hands rest on top of it (grip about 0.15 m above the gutter), with the body just in front of the wall.
+- **Talking while holding on:** turn the upper body and head toward the side of the free arm, hold with the far hand, and put the camera on the free side at head height. From below, or on the holding side, the raised arm hides the face.
+
+**3. The overlap checker is precise.**
+- `tools/overlap.cjs` uses oriented boxes (three's OBB) that turn with every part. World-aligned boxes made a leaning rail fill the whole space under the ladder.
+- Depth is the largest equal shrink at which two boxes still intersect.
+- Per shot:
+  - `allow`: pairs whose contact is not checked at all (hug, holding a child, a high five);
+  - `touch`: pairs that may meet only through hands (up to 3.5 cm, resting on the surface) and shoes (up to 7 cm, a toe on a rung). Any other part reports.
+- Props are bodies too: the ladder, the car and the gutter (`bodies()` in the film).
+- Blocky parts are named `hand` and `shoe` for this.
+- `node tools/overlap_debug.cjs ep03 <t> dad ladder` lists the intersecting parts with their centres and sizes.
+
+**4. Build props with the right axes.** A leaning ladder's rails must be side by side along the wall (local z when it leans about z). Episode 3's first ladder had its rails one behind the other, so the climber stood inside it.
 
 ## 4. Sound: episode 1's mix recipe
 

@@ -57,9 +57,10 @@ export function makeHome(scene) {
 // a wooden ladder: base at the origin, leaning along +y; rotate the group about x to lean or fall
 export function makeLadder() {
   const g = new THREE.Group(); const L = 3.9, wood = mat('#c89a5a', { roughness: .8 });
-  for (const s of [-1, 1]) B(g, .07, L, .07, wood, s * .24, L / 2, 0);
-  for (let i = 0; i < 12; i++) B(g, .5, .05, .05, wood, 0, .28 + i * .31, 0);
-  g.userData.L = L; return g;
+  // rails side by side along local z (parallel to the wall when the ladder leans about z), rungs between them
+  for (const s of [-1, 1]) B(g, .07, L, .07, wood, 0, L / 2, s * .24);
+  for (let i = 0; i < 12; i++) B(g, .05, .05, .5, wood, 0, .28 + i * .31, 0);
+  g.userData.L = L; g.userData.rung = (i) => .28 + i * .31; return g;
 }
 
 // a simple blocky car (body, cabin, wheels), driving along -z when rotation.y = PI

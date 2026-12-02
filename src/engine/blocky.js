@@ -153,12 +153,12 @@ export function makeBlocky(spec) {
   for (const [k, sx] of [['L', 1], ['R', -1]]) {
     const sh = new THREE.Group(); sh.position.set(sx * U * 1.5, U * 1.86, 0); spine.add(sh);
     box(U * .96, U * 1.3, U * .96, topM, sh, 0, -U * .52, 0); box(U * .9, U * .62, U * .9, S.shortSleeve ? skinM : topM, sh, 0, -U * 1.42, 0);
-    box(U * .88, U * .34, U * .88, skinM, sh, 0, -U * 1.86, 0, .05);
+    box(U * .88, U * .34, U * .88, skinM, sh, 0, -U * 1.86, 0, .05).name = 'hand';  // named: tools/overlap.cjs lets hands rest on surfaces they 'touch'
     if (S.cuff) box(U * .98, U * .2, U * .98, mat(S.cuff), sh, 0, -U * 1.62, 0, .04);  // a coloured cuff at the end of the sleeve (look 2)
     const grip = new THREE.Group(); grip.position.set(0, -U * 2.05, U * .2); sh.add(grip);
     arms[k] = { sh, grip, sx };
     const hip = new THREE.Group(); hip.position.set(sx * U * .5, 0, 0); hips.add(hip);
-    box(U * .96, U * 1.6, U * .96, S.skirt && !S.pantsUnder ? skinM : pantsM, hip, 0, -U * .8, 0); box(U * 1.0, U * .42, U * 1.12, shoeM, hip, 0, -U * 1.79, U * .06, .04);
+    box(U * .96, U * 1.6, U * .96, S.skirt && !S.pantsUnder ? skinM : pantsM, hip, 0, -U * .8, 0); box(U * 1.0, U * .42, U * 1.12, shoeM, hip, 0, -U * 1.79, U * .06, .04).name = 'shoe';
     if (S.hem) box(U * 1.0, U * .2, U * 1.0, mat(S.hem), hip, 0, -U * 1.48, 0, .04);  // a coloured trouser hem above the shoe (look 2)
     legs[k] = hip;
   }
@@ -218,6 +218,13 @@ export function makeBlocky(spec) {
     shadow.visible = sl > 0 && root.visible;
     if (shadow.visible) { const H = C.height(); shadow.scale.set(H * (st.shadowW ?? 1), 1, H * sl); shadow.rotation.y = (st.shadowDir ?? 0) - (st.yaw || 0); shadow.material.opacity = st.shadowOp ?? .55; }
   };
+  // reach(side, worldPoint): the [x, z] arm angles (as in state.armL / state.armR) that point the arm at the point, so the hand lands on it.
+  // Call after apply() (it reads the current pose). Returns { arm, dist, len }: dist > len means the point is out of reach (move the body).
+  const _q = new THREE.Vector3();
+  C.reach = (side, p) => { root.updateMatrixWorld(true); const a = arms[side], sh = a.sh;
+    const local = spine.worldToLocal(_q.copy(p)).sub(sh.position); const len = U * 2.0 * (spine.getWorldScale(new THREE.Vector3()).y || 1);
+    const d = local.clone().normalize(); const az = Math.asin(Math.max(-1, Math.min(1, d.x))); const ax = Math.atan2(-d.z, -d.y);
+    return { arm: [ax, side === 'L' ? az : -az], dist: local.length() * (spine.getWorldScale(new THREE.Vector3()).y || 1), len }; };
   const _v = new THREE.Vector3();
   // world position of a named point: head (top of head), face, pocket (chest pocket opening), back, handL/handR, feet
   C.anchor = (name = 'head') => { root.updateMatrixWorld(true);

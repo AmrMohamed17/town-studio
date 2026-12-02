@@ -50,7 +50,7 @@ export function createFilm(canvas, TL, opts = {}) {
   const HEMI = town.scene.children.find(o => o.isHemisphereLight);
   // look 2 sky backgrounds: soft screen-space gradients (top -> horizon), pale and clean like the reference
   const grad = (top, mid, bot) => { const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'); const lg = g.createLinearGradient(0, 0, 0, 256); lg.addColorStop(0, top); lg.addColorStop(.55, mid); lg.addColorStop(1, bot); g.fillStyle = lg; g.fillRect(0, 0, 4, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
-  const SKYG = { gold: grad('#8fbde8', '#cfe0ee', '#ffe3c2'), morning: grad('#a9d2f2', '#dcecf6', '#fff1dc'), dusk: grad('#2e2c4e', '#5c4a6e', '#b57a78') };
+  const SKYG = { gold: grad('#8fbde8', '#cfe0ee', '#ffe3c2'), morning: grad('#a9d2f2', '#dcecf6', '#fff1dc'), dusk: grad('#3c3c66', '#6e5c88', '#c98c80') };
   // look 2: the sky as a flat background (the ambient-occlusion pass darkened the sky dome and clouds into brown smudges)
   const SKY = town.scene.children.find(o => o.isMesh && o.geometry.type === 'SphereGeometry' && o.material.side === THREE.BackSide); const CLOUDS = town.scene.children.find(o => o.isGroup && o.children.length && o.children.every(c => c.isSprite));
   { const sc = town.sun.shadow.camera; sc.left = -22; sc.right = 22; sc.top = 22; sc.bottom = -22; sc.updateProjectionMatrix(); }  // the box follows the camera: smaller = crisper shadows
@@ -99,7 +99,7 @@ export function createFilm(canvas, TL, opts = {}) {
   // S(beat0, beat1, from, to, set, mode, fn, meta): from/to are fractions (0/1 = beat edges) or {w: i} = the gap before word i of beat0
   // meta.allow: pairs of cast names that may touch in this shot (hugs, holding); everything else must not overlap (tools/overlap.cjs)
   const at = (b0, f, a, z) => (typeof f === 'object' ? (f.w <= 0 ? a - .03 : (BE[b0].words[f.w - 1][2] + BE[b0].words[f.w][1]) / 2 - .02) : f === 0 ? a - .03 : f === 1 ? z - .03 : lerp(a, z, f));
-  const S = (b0, b1, f0, f1, set, mode, fn, meta = {}) => { const a = bt(b0), z = bt(b1); shots.push({ t0: at(b0, f0, a, z), t1: at(b0, f1, a, z), set, mode, fn, allow: meta.allow || [], look: meta.look || (mode === 'dusk' ? 'storm' : 'day') }); };
+  const S = (b0, b1, f0, f1, set, mode, fn, meta = {}) => { const a = bt(b0), z = bt(b1); shots.push({ t0: at(b0, f0, a, z), t1: at(b0, f1, a, z), set, mode, fn, allow: meta.allow || [], touch: meta.touch || [], look: meta.look || (mode === 'dusk' ? 'storm' : 'day') }); };
   const state = {}; const A = {}; for (const k of Object.keys(cast)) A[k] = (st) => { state[k] = st; cast[k].apply(st); return cast[k]; };
   const ASP = W / H; let CT = 0; const FOC = new THREE.Vector3(); let FD = 5;  // FD: camera-to-subject distance (depth of field focus)  // FOC: what the camera looks at (the sun's shadow box follows it)
   const F = (c, w, h, yaw, pitch, k, o = {}) => {
@@ -128,13 +128,31 @@ export function createFilm(canvas, TL, opts = {}) {
 
   // the yard: positions (the house front wall is at x -10, the street sidewalk at x -4.6)
   const LAD = { x: -7.9, z: 46.95, lean: .42 };  // ladder base and lean (top at the gutter, x -9.5, y 3.56); beside the spot where Dad hangs
-  const ME_L = { x: -7.3, z: 47.85 };            // where I hold the ladder (clear of Dad stepping on)
-  const GUT = { x: -9.55, y: 3.38, z: 46.2 };   // the bendable gutter piece, where Dad hangs
+  const ME_L = { x: LAD.x + .22, z: LAD.z };      // where I hold the ladder: at its foot, facing it (see meHold)
+  const GUT = { x: -9.55, y: 3.38, z: 45.85 };   // the bendable gutter piece, where Dad hangs
   const ladderAt = (lean, shake = 0, T = 0) => { const l = put('ladder', LAD.x, 0, LAD.z); l.rotation.set(Math.sin(T * 23) * .025 * shake, 0, lean + Math.sin(T * 19) * .02 * shake); return l; };
-  const onLadder = (t, lean = LAD.lean) => ({ x: LAD.x - Math.sin(lean) * t + .16, y: Math.cos(lean) * t, z: LAD.z });   // Dad's feet t metres up the ladder (on the street side)
-  const hangDad = (T, drop = 0, o = {}) => { A.dad({ x: GUT.x + .28, y: 0, z: GUT.z, yaw: -PI / 2, t: T, ...HANG, expr: 'scared', legL: Math.sin(T * 6) * .35, legR: -Math.sin(T * 6) * .35, ...o }); const g = gripOf('dad', o.hand || 'R'); A.dad({ ...state.dad, y: GUT.y - drop - g.y + .06 }); };
+  // Dad t metres up the ladder: his body is wider than the ladder, so he stands just in front of it (24 cm out along its facing
+  // direction), tilted parallel to it, toes on the rungs and hands clamping the rails
+  const onLadder = (t, lean = LAD.lean) => ({ x: LAD.x - Math.sin(lean) * t + Math.cos(lean) * .3, y: Math.cos(lean) * t + Math.sin(lean) * .3 + .02, z: LAD.z, lean });
+  const railPt = (Ly, side) => ladder.localToWorld(new THREE.Vector3(.05, Ly, side * .24));   // a point on a rail's street-side face, Ly metres up the ladder
+  // put a character's hands on world points (reach), keeping the rest of its pose
+  const grab = (who, pts) => { const st = { ...state[who] }; for (const [side, p] of pts) { const r = cast[who].reach(side, p); st['arm' + side] = r.arm; } A[who](st); };
+  // Dad on the ladder: both hands on the rails about 1.3 m above his feet (alternating while he climbs)
+  // Dad on the ladder: both hands on the rung about 1.25 m above his feet, inside the rails (climbing: alternate rungs).
+  // If the rung is out of reach, his body moves closer to the ladder until it is not.
+  // grip points: the outer face of a rail (wide blocky shoulders clamp the ladder from outside, arms clear of the frame)
+  const HANDW = (who) => (cast[who].spec.cuff ? .98 : .96) * .4 * cast[who].spec.height / 2 + .012;   // half the widest arm block (cuff/sleeve) + a 1 cm gap
+  const railOut = (Ly, zs, who) => ladder.localToWorld(new THREE.Vector3(0, Ly, zs * (.24 + .035 + HANDW(who))));
+  const rungPt = (i, zs) => railOut(ladder.userData.rung(i) + .155, zs, 'dad');   // between two rungs: the hands clear the rung ends
+  const dadOnRails = (T, climb = 0) => {
+    const Ly = (state.dad.y + 1.15) / Math.cos(LAD.lean), i0 = Math.max(0, Math.min(11, Math.round((Ly - .28) / .31)));
+    const up = climb && Math.sin(T * 5) > 0 ? 1 : 0, iL = Math.min(11, i0 + up), iR = Math.min(11, i0 + (climb ? 1 - up : 0));
+    grab('dad', [['L', rungPt(iL, 1)], ['R', rungPt(iR, -1)]]); };
+  // me at the foot of the ladder, facing it, both hands on the rails
+  const meHold = (T, o = {}) => { A.me({ x: LAD.x + .26, z: LAD.z, yaw: -PI / 2, t: T, button: o.button, ...o }); const Ly = .8 / Math.cos(LAD.lean); grab('me', [['L', railOut(Ly, -1, 'me')], ['R', railOut(Ly, 1, 'me')]]); };
+  const hangDad = (T, drop = 0, o = {}) => { A.dad({ x: GUT.x + .12, y: 0, z: GUT.z, yaw: -PI / 2, t: T, ...HANG, expr: 'scared', legL: Math.sin(T * 6) * .35, legR: -Math.sin(T * 6) * .35, ...o }); const g = gripOf('dad', o.hand || 'R'); A.dad({ ...state.dad, y: GUT.y - drop - g.y + .15 }); };  // hands rest on top of the gutter
   // hanging by the left hand, turned toward the street so we see his face
-  const hang1 = (T, drop, o = {}) => hangDad(T, drop, { yaw: -PI / 2 + 1.25, armL: [-3.05, .05], armR: [-.4, .45], hand: 'L', x: GUT.x + .3, ...o });
+  const hang1 = (T, drop, o = {}) => hangDad(T, drop, { yaw: -PI / 2 + 1.25, armL: [-3.05, .05], armR: [-.4, .45], hand: 'L', x: GUT.x + .18, ...o });
   const dadFace = (k, o = {}) => { const f = cast.dad.anchor('face'); F([f.x, f.y - .3, f.z], o.w || 1.3, (o.w || 1.3) * 1.08, .35, -.35, k, { push: .1, ...o }); };  // he faces +z, the camera is in front of him and off the wall
   const storm = (T, dir = -1) => { RAIN = dir; };
   const strike = (T, t0) => { const x = (T - t0) / .25; if (x >= 0 && x < 1) { washCol = '#ffffff'; washOp = Math.max(washOp, (1 - x) * .6); put('bolt', -6.4, 0, 49.8); } };
@@ -216,7 +234,7 @@ export function createFilm(canvas, TL, opts = {}) {
   // 8 "My button still glows bright blue. I'm saving it for something big."
   S(8, 9, 0, { w: 6 }, 'town', 'gold', ({ k, T }) => {
     A.me({ x: -6.6, y: .02, z: 46.0, yaw: PI / 2 + .3, t: T, expr: 'happy', ...SHOW, headPitch: .35, buttonGlow: 1.8 });
-    const b = cast.me.anchor('handL'); F([b.x, b.y + .08, b.z], .85, .95, PI / 2 + .45, .03, k, { push: .12 });
+    const f = cast.me.anchor('face'); F([f.x, f.y - .3, f.z], 1.05, 1.1, PI / 2 + .3, 0, k, { push: .12 });  // my face, the glowing band in view
   });
   S(8, 9, { w: 6 }, 1, 'town', 'gold', ({ k, T }) => {
     A.me({ x: -6.6, y: .02, z: 46.0, yaw: PI / 2 + .2, t: T, expr: 'smirk', armL: [-.25, .55], armR: [-.25, .55], buttonGlow: 1.4 });
@@ -241,51 +259,49 @@ export function createFilm(canvas, TL, opts = {}) {
     home.ant.rotation.z = -.35 + Math.sin(T * 7) * .15; F([-11.4, 4.9, 46.2], 4.6, 4.4, PI / 2 + .55, .1, k, { push: .12, shake: .6 }); });
   // 11 "Dad climbed the ladder to fix it, and I held the bottom."
   S(11, 12, 0, 1, 'town', 'dusk', ({ k, T }) => { storm(T); home.ant.rotation.z = -.35 + Math.sin(T * 7) * .1;
-    ladderAt(LAD.lean, .3, T); const f = onLadder(lerp(.3, 2.3, ease(k)));
-    A.dad({ ...f, yaw: -PI / 2, t: T, expr: 'determined', walk: 1, phase: T * 5, armL: [-2.6 + Math.sin(T * 5) * .3, .1], armR: [-2.6 - Math.sin(T * 5) * .3, .1] });
-    A.me({ x: ME_L.x, z: ME_L.z, yaw: -PI / 2 - .95, t: T, expr: 'worried', armL: [-1.3, -.15], armR: [-1.3, -.15], lean: .1 });
-    F([-8.4, 2.0, 46.7], 3.4, 4.4, PI / 2 + .6, .05, k, { push: .08 });
-  }, { allow: [['dad', 'ladder'], ['me', 'ladder']] });
+    ladderAt(LAD.lean, .3, T); A.dad({ ...onLadder(lerp(1.6, 2.3, ease(k))), yaw: -PI / 2, t: T, expr: 'determined', walk: .5, phase: T * 5 }); dadOnRails(T, 1);
+    meHold(T, { expr: 'worried' });
+    F([-8.3, 1.9, 46.95], 2.9, 4.1, PI / 2 + .75, .02, k, { push: .08 });  // from the street side: Dad climbing, me holding the foot
+  }, { touch: [['dad', 'ladder'], ['me', 'ladder']] });
   // 12 "The ladder started shaking. Dad yelled, don't let go!"
-  const dadTop = () => ({ ...onLadder(2.3), yaw: -PI / 2, armL: [-2.7, .1], armR: [-2.3, .2] });
-  const dadTurn = () => ({ ...onLadder(2.3), yaw: -PI / 2 + 1.1, armL: [-2.8, .3], armR: [-.6, .5], headPitch: .45 });  // one hand on the ladder, turned to look down
+  const dadTop = () => ({ ...onLadder(2.3), yaw: -PI / 2 });   // call dadOnRails(T) after A.dad(dadTop())
+  const dadTurn = (T) => { A.dad({ ...onLadder(2.3), x: onLadder(2.3).x + .1, yaw: -PI / 2, twist: -.55, headYaw: -.75, headPitch: .45, t: T }); dadOnRails(T); A.dad({ ...state.dad, armR: [-.25, .95] }); grab('dad', [['L', railOut(ladder.userData.rung(7) + .155, 1, 'dad')]]); };  // turns toward -z: the near (right) arm hangs free, the far (left) hand holds the rail, so no arm crosses his face  // faces the ladder, upper body and head turned to look down; one hand stays on the rail  // one hand on a rail, turned to look down
   S(12, 13, 0, { w: 4 }, 'town', 'dusk', ({ k, T }) => { storm(T); ladderAt(LAD.lean, 1.5, T);
-    A.dad({ ...dadTop(), t: T, expr: 'scared' }); A.me({ x: ME_L.x, z: ME_L.z, yaw: -PI / 2 - .95, t: T, expr: 'scared', armL: [-1.3, -.15], armR: [-1.3, -.15], lean: .15 });
-    F([-8.3, 2.0, 46.6], 3.2, 4.4, PI / 2 + .75, -.12, k, { push: .1, shake: .8 });  // low, from the street side: the whole shaking ladder  // low: up the shaking ladder
-  }, { allow: [['dad', 'ladder'], ['me', 'ladder']] });
+    A.dad({ ...dadTop(), t: T, expr: 'scared' }); dadOnRails(T); meHold(T, { expr: 'scared' });
+    F([-8.3, 2.0, 46.95], 3.0, 4.3, PI / 2 + .75, -.12, k, { push: .1, shake: .8 });  // low, from the street side: the whole shaking ladder
+  }, { touch: [['dad', 'ladder'], ['me', 'ladder']] });
   S(12, 13, { w: 4 }, 1, 'town', 'dusk', ({ k, T }) => { storm(T); ladderAt(LAD.lean, 1.5, T);
-    A.dad({ ...dadTurn(), t: T, expr: 'yell', talking: spk(T) });
-    const f = cast.dad.anchor('face'); F([f.x, f.y - .3, f.z], 1.4, 1.5, .25, -.3, k, { push: .1 });  // from below, his face
-  }, { allow: [['dad', 'ladder'], ['me', 'ladder']] });
+    dadTurn(T); A.dad({ ...state.dad, expr: 'yell', talking: spk(T) });
+    const f = cast.dad.anchor('face'); F([f.x, f.y - .25, f.z], 1.4, 1.5, PI - .35, .06, k, { push: .1 });  // at his head height on his free side (from below, his raised arm hides his face)
+  }, { touch: [['dad', 'ladder']] });
   // 13 "Then lightning hit the tree behind me, and I let go."
   const tStrike = wt(13, 2) - .05;
   S(13, 14, 0, { w: 6 }, 'town', 'dusk', ({ k, T }) => { storm(T); strike(T, tStrike); ladderAt(LAD.lean, 1, T);
-    A.dad({ ...dadTop(), t: T, expr: 'scared' }); A.me({ x: ME_L.x, z: ME_L.z, yaw: -PI / 2 - .95, t: T, expr: T > tStrike ? 'shock' : 'worried', armL: [-1.3, -.15], armR: [-1.3, -.15] });
-    F([-7.0, 2.6, 48.0], 4.8, 5.4, PI / 2 + .25, .1, k, { push: .08 });
-  }, { allow: [['dad', 'ladder'], ['me', 'ladder']] });
+    A.dad({ ...dadTop(), t: T, expr: 'scared' }); dadOnRails(T); meHold(T, { expr: T > tStrike ? 'shock' : 'worried' });
+    F([-7.3, 2.4, 48.0], 4.6, 5.2, PI / 2 + .25, .08, k, { push: .08 });
+  }, { touch: [['dad', 'ladder'], ['me', 'ladder']] });
   S(13, 14, { w: 6 }, 1, 'town', 'dusk', ({ k, T }) => { storm(T); strike(T, tStrike); ladderAt(LAD.lean, 1, T);
     const j = Math.sin(clamp(k * 1.6) * PI) * .35;
-    A.me({ x: ME_L.x + k * .5, y: j, z: ME_L.z + k * .25, yaw: -PI / 2 - .95, t: T, expr: 'scared', armL: [-2.9, .5], armR: [-2.9, .5], noBlink: 1 });
-    F([ME_L.x + .1, 1.0, ME_L.z], 2.0, 2.3, -PI + .24, .06, k, { push: .1 });  // in front of me (I face the ladder)
-  }, { allow: [['dad', 'ladder'], ['me', 'ladder']] });
+    A.me({ x: ME_L.x + .2 + k * .5, y: j, z: ME_L.z + .3 + k * .35, yaw: lerp(-PI / 2, .3, ease(k * 2)), t: T, expr: 'scared', armL: [-2.9, .5], armR: [-2.9, .5], noBlink: 1 });
+    F([ME_L.x + .5, 1.0, ME_L.z + .5], 2.0, 2.3, .55, .06, k, { push: .1 });  // I jump back and turn toward the tree: my face
+  });
   // 14 "The ladder fell. Dad grabbed the edge of the roof, hanging by his fingers."
   const tFall = BE[14].start;
   const fallLean = (T) => lerp(LAD.lean, -1.47, Math.pow(clamp((T - tFall) / .8), 2));
   S(14, 15, 0, { w: 3 }, 'town', 'dusk', ({ k, T }) => { storm(T); ladderAt(fallLean(T)); hangDad(T, 0, { expr: 'shock' });
-    A.me({ x: ME_L.x + .5, z: ME_L.z + .3, yaw: -PI / 2 - .6, t: T, expr: 'shock', armL: [-2.2, .3], armR: [-2.2, .3] });
+    A.me({ x: ME_L.x + .75, z: ME_L.z + 1.0, yaw: -PI / 2 + .3, t: T, expr: 'shock', armL: [-2.2, .3], armR: [-2.2, .3] });
     F([-8.2, 1.9, 46.5], 5.0, 4.6, PI / 2 + .5, .08, k, { push: .06 });
   });
-  S(14, 15, { w: 3 }, 1, 'town', 'dusk', ({ k, T }) => { storm(T); ladderAt(-1.47); hangDad(T);
-    F([GUT.x + .25, 2.7, GUT.z], 1.8, 2.3, PI / 2 + .4, -.18, k, { push: .1 });  // from below: hanging by his fingers
+  S(14, 15, { w: 3 }, 1, 'town', 'dusk', ({ k, T }) => { storm(T); ladderAt(-1.47); hang1(T, 0, { expr: 'scared' }); dadFace(k, { w: 1.9 });  // from below and in front: hanging by his fingers, his face
   });
   // 15 "My button started blinking. Ten."
   const MEY = { x: -7.0, z: 47.8 };  // where I stand under Dad (clear of the fallen ladder)
   S(15, 16, 0, 1, 'town', 'dusk', ({ k, T }) => { storm(T); ladderAt(-1.47); hangDad(T);
     A.me({ x: MEY.x, z: MEY.z, yaw: PI / 2 + .3, t: T, expr: 'scared', ...SHOW, headPitch: .4, buttonGlow: blink(T), noBlink: 1 });
-    const b = cast.me.anchor('handL'); F([b.x, b.y + .08, b.z], .85, .95, PI / 2 + .45, .03, k, { push: .14 });
+    const f = cast.me.anchor('face'); F([f.x, f.y - .3, f.z], 1.05, 1.1, PI / 2 + .3, 0, k, { push: .14 });  // my face, the blinking band in view
   });
   // 16 "The neighbors ran out. Nobody pressed theirs. Not for Mr. Small. Nine. Eight."
-  const NB = [['woman', -5.2, 44.0, -.4], ['man', -4.6, 45.6, -.2], ['lady', -5.0, 49.2, -.9], ['grey', -3.8, 47.5, -.6], ['guy', -6.0, 50.5, -1.1]];
+  const NB = [['woman', -5.2, 44.0, -.4], ['man', -4.6, 45.6, -.2], ['lady', -5.0, 49.2, -.9], ['grey', -3.3, 47.55, -.6], ['guy', -6.0, 50.5, -1.1]];
   const neighbors = (T, run = 0, o = {}) => { for (const [n, x, z, y] of NB) A[n]({ x: x + run * 2.6, y: .02, z, yaw: -PI / 2 + y * .5, t: T, walk: run > 0 ? 1 : 0, run: run > 0, ...o }); };
   S(16, 17, 0, { w: 4 }, 'town', 'dusk', ({ k, T }) => { storm(T); ladderAt(-1.47); hangDad(T);
     neighbors(T, 1 - ease(k * 1.4), { expr: 'shock' }); A.me({ x: MEY.x, z: MEY.z, yaw: -PI / 2 + .2, t: T, expr: 'scared', buttonGlow: blink(T) });
@@ -297,8 +313,8 @@ export function createFilm(canvas, TL, opts = {}) {
   });
   // 17 "The gutter started to bend. Seven."
   const bendAmt = (T) => clamp((T - BE[17].start) / 1.6) * .22;
-  S(17, 18, 0, 1, 'town', 'dusk', ({ k, T }) => { storm(T); ladderAt(-1.47); home.bend.rotation.x = -bendAmt(T) * 1.6; hangDad(T, bendAmt(T), { expr: 'scared' });
-    F([GUT.x + .2, 3.1, GUT.z], 1.6, 1.6, PI / 2 + .5, -.05, k, { push: .12, shake: .5 });
+  S(17, 18, 0, 1, 'town', 'dusk', ({ k, T }) => { storm(T); ladderAt(-1.47); home.bend.rotation.x = -bendAmt(T) * 1.6; hang1(T, bendAmt(T), { expr: 'scared' });
+    dadFace(k, { w: 1.5, shake: .5 });  // his face and the bending gutter
   });
   // 18 "It was my only undo. Six."
   S(18, 19, 0, 1, 'town', 'dusk', ({ k, T }) => { storm(T); ladderAt(-1.47); home.bend.rotation.x = -.35; hangDad(T, .22);
@@ -368,36 +384,39 @@ export function createFilm(canvas, TL, opts = {}) {
   });
   S(26, 27, { w: 5 }, 1, 'town', 'dusk', ({ k, T }) => { storm(T, 1);
     const e = ease(k), lean = lerp(-1.47, LAD.lean, e); ladderAt(lean);
-    if (k < .55) hangDad(T, 0, { expr: 'shock' }); else A.dad({ ...dadTop(), t: T, expr: 'shock' });
-    A.me({ x: lerp(MEY.x, ME_L.x, e), z: lerp(MEY.z, ME_L.z, e), yaw: -PI / 2 - .95, t: T, walk: k < 1 ? 1 : 0, phase: -T * 8, expr: 'shock', button: GRAY });
+    if (e < .93) hangDad(T, 0, { expr: 'shock' }); else { A.dad({ ...onLadder(2.3, lean), yaw: -PI / 2, t: T, expr: 'shock' }); dadOnRails(T); }  // back on the ladder only once it has nearly risen
+    // rewind: I wait beside the ladder until it has risen past my spot (lean >= 0), then step back in to hold it
+    const w1 = clamp(e / .5), w2 = clamp((e - .8) / .2);
+    if (w2 < 1) A.me({ x: lerp(lerp(MEY.x, -6.9, w1), ME_L.x, w2), z: lerp(lerp(MEY.z, 47.95, w1), ME_L.z, w2), yaw: -PI / 2, t: T, walk: (w1 > 0 && w1 < 1) ? 1 : w2 > 0 && w2 < 1 ? .35 : 0, phase: -T * 8, expr: 'shock', button: GRAY }); else meHold(T, { expr: 'shock', button: GRAY });
     F([-8.2, 2.0, 46.6], 5.0, 4.6, PI / 2 + .5, .08, k, { push: .06 }); blueWash(true, .2);
-  }, { allow: [['dad', 'ladder']] });
+  }, { touch: [['dad', 'ladder'], ['me', 'ladder']], allow: [['dad', 'gutter']] });
   // 27 "The wind was shaking it again, and Dad yelled, don't let go!"
   S(27, 28, 0, 1, 'town', 'dusk', ({ k, T }) => { storm(T); ladderAt(LAD.lean, 1.5, T);
-    A.dad({ ...dadTop(), t: T, expr: 'yell', talking: spk(T) > 0 && T > wt(27, 8) }); A.me({ x: ME_L.x, z: ME_L.z, yaw: -PI / 2 - .95, t: T, expr: 'determined', armL: [-1.3, -.15], armR: [-1.3, -.15], lean: .2, button: GRAY });
-    F([-8.3, 2.0, 46.6], 3.2, 4.4, PI / 2 + .75, -.12, k, { push: .1, shake: .8 });  // low, from the street side: the whole shaking ladder
-  }, { allow: [['dad', 'ladder'], ['me', 'ladder']] });
+    A.dad({ ...dadTop(), t: T, expr: 'yell', talking: spk(T) > 0 && T > wt(27, 8) }); dadOnRails(T); meHold(T, { expr: 'determined', button: GRAY });
+    F([-8.3, 2.0, 46.95], 3.0, 4.3, PI / 2 + .75, -.12, k, { push: .1, shake: .8 });  // low, from the street side: the whole shaking ladder
+  }, { touch: [['dad', 'ladder'], ['me', 'ladder']] });
   // 28 "This time, I didn't."
   const tStrike2 = BE[28].start + .1;
   S(28, 29, 0, 1, 'town', 'dusk', ({ k, T }) => { storm(T); strike(T, tStrike2); ladderAt(LAD.lean, 1.2, T);
-    A.dad({ ...dadTop(), t: T, expr: 'scared' }); A.me({ x: ME_L.x, z: ME_L.z, yaw: -PI / 2 - .95, t: T, expr: 'determined', armL: [-1.3, -.15], armR: [-1.3, -.15], lean: .25, noBlink: 1, button: GRAY });
-    F([ME_L.x - .2, 1.05, ME_L.z - .35], 1.9, 2.1, -PI + .24, .05, k, { push: .12, shake: .5 });  // my face, gripping the ladder
-  }, { allow: [['me', 'ladder'], ['dad', 'ladder']] });
+    A.dad({ ...dadTop(), t: T, expr: 'scared' }); dadOnRails(T); meHold(T, { expr: 'determined', noBlink: 1, button: GRAY, headYaw: -.35 });
+    const f = cast.me.anchor('face'); F([f.x, f.y - .35, f.z], 1.5, 1.6, -.8, .02, k, { push: .12, shake: .5 });  // three-quarters in front of me, on the open side of the ladder
+  }, { touch: [['dad', 'ladder'], ['me', 'ladder']] });
   // 29 "I held on until Dad climbed down and hugged me."
   S(29, 30, 0, 1, 'town', 'dusk', ({ k, T }) => { storm(T); ladderAt(LAD.lean, .3, T);
-    const down = clamp(k / .55), hug = clamp((k - .6) / .25);
-    if (k < .6) A.dad({ ...onLadder(lerp(2.3, .2, ease(down))), yaw: -PI / 2, t: T, walk: 1, phase: -T * 5, armL: [-2.5 + Math.sin(T * 5) * .3, .1], armR: [-2.5 - Math.sin(T * 5) * .3, .1], expr: 'worried' });
-    else A.dad({ x: lerp(-7.6, ME_L.x + .05, hug), y: 0, z: lerp(LAD.z - .5, ME_L.z - .55, hug), yaw: lerp(-PI / 2, .1, hug), t: T, expr: 'cry', armL: [-1.4, -.7], armR: [-1.4, -.7], lean: .25 * hug });
-    A.me({ x: ME_L.x, z: ME_L.z, yaw: lerp(-PI / 2 - .5, PI + .1, hug), t: T, expr: hug > .5 ? 'cry' : 'determined', armL: hug > .3 ? [-1.5, -.6] : [-1.3, -.15], armR: hug > .3 ? [-1.5, -.6] : [-1.3, -.15], button: GRAY });
-    F([ME_L.x - .2, 1.3, ME_L.z - .4], 2.8, 2.8, PI / 2 + .45, .06, k, { push: .1 });
-  }, { allow: [['dad', 'me'], ['dad', 'ladder'], ['me', 'ladder']] });
+    const down = clamp(k / .5), hug = clamp((k - .55) / .25);
+    if (k < .55) { A.dad({ ...onLadder(lerp(2.3, 1.6, ease(down))), yaw: -PI / 2, t: T, walk: .5, phase: -T * 5, expr: 'worried' }); dadOnRails(T, 1); }
+    else A.dad({ x: lerp(-7.5, ME_L.x + .5, hug), y: 0, z: lerp(LAD.z + .7, ME_L.z + .95, hug), yaw: lerp(-PI / 2, PI + .3, hug), t: T, expr: 'cry', armL: [-1.4, -.7], armR: [-1.4, -.7], lean: .2 * hug });
+    if (hug <= 0) meHold(T, { expr: 'determined', button: GRAY });
+    else A.me({ x: lerp(ME_L.x, ME_L.x + .25, hug), z: lerp(ME_L.z, ME_L.z + .3, hug), yaw: lerp(-PI / 2, .3, hug), t: T, expr: hug > .5 ? 'cry' : 'determined', armL: [-1.5, -.6], armR: [-1.5, -.6], button: GRAY });
+    F([ME_L.x + .3, 1.3, ME_L.z + .6], 2.6, 2.6, PI / 2 + .45, .06, k, { push: .1 });
+  }, { touch: [['dad', 'ladder'], ['me', 'ladder']], allow: [['dad', 'me']] });
   // 30 "Now both our buttons are gray. The town still calls us the Smalls. We don't mind."
   S(30, 31, 0, { w: 6 }, 'town', 'gold', ({ k, T }) => {
     A.dad({ x: -6.9, y: .02, z: 45.6, yaw: PI / 2 + .1, t: T, expr: 'happy', ...SHOW, button: GRAY }); A.me({ x: -6.3, y: .02, z: 46.6, yaw: PI / 2 + .1, t: T, expr: 'happy', ...SHOW, button: GRAY });
     F([-6.4, 1.35, 46.1], 2.1, 1.8, PI / 2 + .25, .05, k, { push: .1 });
   });
   S(30, 31, { w: 6 }, 1, 'town', 'gold', ({ k, T }) => {
-    const z = 41.0 - k * 1.6; A.dad({ x: -5.15, y: Y0, z, yaw: PI, walk: 1, t: T, expr: 'happy' }); A.me({ x: -3.95, y: Y0, z: z - .1, yaw: PI, walk: 1, t: T, phase: T * 7.5 + 1, expr: 'happy', button: GRAY });
+    const z = 41.0 - k * 1.6; A.dad({ x: -5.25, y: Y0, z, yaw: PI, walk: 1, t: T, expr: 'happy' }); A.me({ x: -3.9, y: Y0, z: z - .1, yaw: PI, walk: 1, t: T, phase: T * 7.5 + 1, expr: 'happy', button: GRAY });
     A.lady({ x: -3.4, y: .01, z: 37.4, yaw: -.4, t: T, ...laugh(T) }); A.kidA({ x: -6.0, y: .02, z: 37.6, yaw: .5, t: T, ...laugh(T, 1) });
     F([-4.6, 1.1, 38.8], 4.4, 3.0, PI - .15, .12, k, { push: .1 });
   });
@@ -437,10 +456,10 @@ export function createFilm(canvas, TL, opts = {}) {
     const BL = s.mode === 'dusk' ? [.3, .45, 1.3] : [.15, .45, 1.1]; bloom.strength = BL[0]; bloom.radius = BL[1]; bloom.threshold = BL[2];  // only the wrist bands glow
     const G = GRADES[s.look] || GRADES.day; L.gradeSet(G[0], G[1], G[2], G[3]);
     if (typeof window !== 'undefined' && window.NO_DRAW) return { shot: shots.indexOf(s), anchors: {} };  // tools/overlap.cjs only needs positions
-    L.setScene(scene, (s.mode === 'dusk' ? .5 : 1) * (LV.env ?? .5)); L.focus(FD, FD > 12 ? .0006 : .0018); L.render();
+    L.setScene(scene, (s.mode === 'dusk' ? .9 : 1) * (LV.env ?? .5)); L.focus(FD, FD > 9 ? 0 : .0018); L.render();  // wide shots stay sharp
     return { shot: shots.indexOf(s), anchors: {} };
   };
   // for tools/overlap.cjs: every body that must not pass through another (the cast and the ladder)
-  const bodies = () => { const out = {}; for (const [k, c] of Object.entries(cast)) if (c.root.visible && c.root.parent) out[k] = c.root; if (ladder.visible) out.ladder = ladder; if (car.visible) out.car = car; return out; };
+  const bodies = () => { const out = {}; for (const [k, c] of Object.entries(cast)) if (c.root.visible && c.root.parent) out[k] = c.root; if (ladder.visible) out.ladder = ladder; if (car.visible) out.car = car; out.gutter = home.gutter; return out; };
   return { render, shots, overlays: [], renderer, cast, bodies, X: { cam } };
 }

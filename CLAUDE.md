@@ -73,7 +73,9 @@ Rejected builds are kept for reference only: `src/episodes/ep02/` (`Ep02v1Small`
 - **Picture:**
   - Episode 1's grammar: about one shot per sentence, wide first, whole bodies with the set, few close-ups, no macro shots, no overlays.
   - Tiny characters next to normal-sized things; the hero .3, one inch .12.
-  - Check every shot at its start, middle and end for glitches (RECIPE section 3), and run `tools/overlap.cjs` (RECIPE section 3b).
+  - Check every shot at its start, middle and end for glitches (RECIPE section 3), and run `tools/overlap.cjs` (RECIPE sections 3b and 3d: precise oriented boxes; hands and shoes may only rest on props they `touch`).
+  - The look: RECIPE section 3c (`src/engine/look2.js`, rounded blocks, cuffs, eye-level framing, reference-style captions), after the user's reference reel r13 (`notes/refs/r13_look.md`).
+  - Hands on objects: `reach()` / `grab()` place hands on surfaces; wide blocky bodies hold thin props from the outside (RECIPE section 3d).
   - Contrast: the grade pass in `ep03/film.js`; in dark scenes dim the unlit faces (`faceDim`) or the eyes look like they glow.
   - Captions follow the real voice onset; cut in the gaps between words.
   - Keep big dark areas under half the frame.
