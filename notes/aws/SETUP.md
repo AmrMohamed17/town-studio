@@ -34,11 +34,11 @@ detach it from this account (or its OU); or use a standalone account (sign up wi
 New accounts often allow only 10 Lambda functions at once and 3008 MB of memory per function, so rendering is slower.
 Raise them in Service Quotas → AWS Lambda → "Concurrent executions" (ask for 1000). Claude can check yours with `npx remotion lambda quotas`.
 
-## What Claude runs after that (region us-east-1)
+## What Claude runs after that (region eu-north-1)
 ```
-npx remotion lambda functions deploy --region=us-east-1 --memory=3008 --timeout=900 --disk=4096
-npx remotion lambda sites create src/index.ts --site-name=town-studio --region=us-east-1
-npx remotion lambda render town-studio Film --region=us-east-1 --props='{"audio":"ep03_mix.wav"}' --frames-per-lambda=20
+npx remotion lambda functions deploy --region=eu-north-1 --memory=3008 --timeout=900 --disk=4096
+npx remotion lambda sites create src/index.ts --site-name=town-studio --region=eu-north-1
+npx remotion lambda render town-studio Film --region=eu-north-1 --props='{"audio":"ep03_mix.wav"}' --frames-per-lambda=20
 ```
 Costs: Lambda is billed per second of compute; Claude reports the measured cost of the first render, and later renders cost about the same.
 To remove everything later: `npx remotion lambda functions rmall` and `npx remotion lambda sites rm town-studio` (plus the remotionlambda-* S3 bucket).

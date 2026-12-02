@@ -6,7 +6,8 @@ For a fresh session that has the AWS keys. Start a new session on this repo and 
 Render episode 3 ("One Undo") at full 1080x1920 on AWS with Remotion Lambda, then deliver the file to the user.
 The user asked for this and has finished the AWS setup in `notes/aws/SETUP.md` (IAM role `remotion-lambda-role`,
 user `remotion-user` with the inline policy). Its access keys are in the environment as `REMOTION_AWS_ACCESS_KEY_ID`
-and `REMOTION_AWS_SECRET_ACCESS_KEY`. Never print, log or commit their values. Region: us-east-1. The account is brand new.
+and `REMOTION_AWS_SECRET_ACCESS_KEY`. Never print, log or commit their values. Region: eu-north-1 (the AWS project can only create resources there; us-east-1 is blocked). The account allows 10 Lambdas at once.
+`policies validate` reports failures in eu-north-1 even though real calls work: treat the step-4 test render as the real check.
 
 Context: read CLAUDE.md first. Rendering locally is far too slow (look 2 is about 3x slower than episode 1;
 a 540p preview takes about 2.5 h in a cloud container), which is why we use Lambda. The composition is `Film`
@@ -16,15 +17,17 @@ a 540p preview takes about 2.5 h in a cloud container), which is why we use Lamb
 (Playwright and the Python tools are not needed for this task).
 
 ## Steps
-1. `npx remotion lambda policies validate --region=us-east-1` and `npx remotion lambda quotas --region=us-east-1`.
+1. `npx remotion lambda policies validate --region=eu-north-1` and `npx remotion lambda quotas --region=eu-north-1`.
    Report the concurrency limit. If validation reports an explicit deny in a service control policy, see SETUP.md ("explicit deny"). If validation fails, stop and tell the user exactly which IAM step in SETUP.md to fix.
-2. Deploy: `npx remotion lambda functions deploy --region=us-east-1 --memory=<the highest the account allows, up to 10240> --timeout=900 --disk=4096`.
+2. Deploy: `npx remotion lambda functions deploy --region=eu-north-1 --memory=<the highest the account allows, up to 10240> --timeout=900 --disk=4096`.
    A new account is often capped at 3008 MB.
-3. Upload the site: `npx remotion lambda sites create src/index.ts --site-name=town-studio --region=us-east-1`.
+3. Upload the site: `npx remotion lambda sites create src/index.ts --site-name=town-studio --region=eu-north-1`.
 4. Quick test: render frames 0-59 of `Film` with the props above and gl swangle, download it, and grab a frame with ffmpeg
    to check it looks right (not black, characters and set visible, caption visible). Note the seconds per frame.
 5. Full render:
-   `npx remotion lambda render <serve-url> Film out/one_undo_ep03_1080x1920.mp4 --region=us-east-1 --props='{"audio":"ep03_mix.wav"}' --gl=swangle --crf=18 --frames-per-lambda=<N>`
+   `npx remotion lambda render <serve-url> Film out/one_undo_ep03_1080x1920.mp4 --region=eu-north-1 --props='{"audio":"ep03_mix.wav"}' --gl=swangle --crf=18 --frames-per-lambda=<N>`
+   With 10 concurrent Lambdas, one run of the whole film would need about 283 frames per Lambda, likely over the 15-minute limit
+   at 1080p. So render sequential ranges of about 10 x N frames each (for example N = 100: frames 0-999, 1000-1999, 2000-2827).
    Choose N so each Lambda finishes well under 15 minutes (2x margin on the per-frame time from step 4) and the number of
    Lambdas fits the account's concurrency limit. If the limit is too low for one run (a new account may allow only 10),
    render sequential frame ranges (`--frames=a-b`) that each fit, join them with ffmpeg concat (`-c copy`), and mux
