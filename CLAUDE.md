@@ -38,7 +38,7 @@ Three.js scenes rendered by Remotion, Gemini TTS narration (voice Puck), and CC0
   - `build_vo2.py` (pauses and tempo);
   - `level_vo.py` (line levels).
 - **Sound:**
-  - `audio/mix.py` (episode 1), `audio/mix_ep02c.py` (episode 2) and `audio/mix_ep03.py` (episode 3, the current template; `NOMUSIC=1` leaves the music out);
+  - `audio/mix.py` (episode 1), `audio/mix_ep02c.py` (episode 2), `audio/mix_ep03.py` (episode 3) and `audio/mix_ep04.py` (episode 4, the current template: no music);
   - `audio/norm.sh` (-14 LUFS, -1.5 dBTP).
 - **Measurement:**
   - `tools/eval/`: `measure.py`, `sound_bright2.py` (band balance), `f0_acts.py`, `rhythm.py`, `cuts.py`.
@@ -50,13 +50,15 @@ Three.js scenes rendered by Remotion, Gemini TTS narration (voice Puck), and CC0
 |---|---|---|---|
 | 1 | Shadow Town | `src/engine/film.js`, composition `Ep01` | `episodes/ep01/` |
 | 2 | Sorry Shrinks (version c, delivered) | `src/episodes/ep02c/film.js`, compositions `Ep02`/`Ep02Small` | `episodes/ep02c/` (narration, takes, alignment, timeline, shots, mixes) |
-| 3 | One Undo | `src/episodes/ep03/film.js` and `sets.js`, compositions `Film`/`FilmSmall` | `episodes/ep03/` |
+| 3 | One Undo (delivered) | `src/episodes/ep03/film.js` and `sets.js`, compositions `Ep03`/`Ep03Small` | `episodes/ep03/` |
+| 4 | Except Me | `src/episodes/ep04/film.js` and `sets.js`, compositions `Film`/`FilmSmall` | `episodes/ep04/` |
 
 Rejected builds are kept for reference only: `src/episodes/ep02/` (`Ep02v1Small`) and `src/episodes/ep02b/` (`Ep02bSmall`). Only `ep02b/sets.js` (lobby, vault, school) is reused.
 
 ## Setup (fresh machine)
 - `bash tools/setup.sh`: npm packages, the `.venv` Python tools, Playwright, ffmpeg and the listening skills. Run Python tools with `.venv/bin/python`.
 - Headless Chromium with SwiftShader (`remotion.config.ts` sets `swangle`). Render with `--timeout=300000 --concurrency=3`.
+- Render previews and finals on AWS Lambda (eu-north-1, keys in the environment): RECIPE section 5b. Locally a look-2 preview takes about 2.5 h.
 - Gemini key: the user adds it as a Network secret in the environment settings (host `generativelanguage.googleapis.com`, header `x-goog-api-key`, no prefix); the secure credential form refuses that header. Never put it in chat or in the repo. The free tier allows about 10 TTS requests a day.
 - Never commit rendered videos (`out/`) or keys.
 
@@ -79,6 +81,8 @@ Rejected builds are kept for reference only: `src/episodes/ep02/` (`Ep02v1Small`
   - Contrast: the grade pass in `ep03/film.js`; in dark scenes dim the unlit faces (`faceDim`) or the eyes look like they glow.
   - Captions follow the real voice onset; cut in the gaps between words.
   - Keep big dark areas under half the frame.
+  - Inside rooms, place the camera with `C()` (explicit position), not `F()`: in a vertical frame `F()` backs the camera out through the wall.
+  - To see a face while someone pulls, climbs or holds, put the rope or prop between them and the camera (episode 4's rope over a pulley beam).
 - **Story** (playbook):
   - The protagonist acts in the climax.
   - The twist reuses the rule's own wording.
