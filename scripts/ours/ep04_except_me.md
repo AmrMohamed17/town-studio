@@ -1,11 +1,11 @@
-# Episode 04: Except Me (1-minute draft v3, awaiting approval)
+# Episode 04: Except Me (1-minute draft v4, awaiting approval)
 
-About 214 words, about 66 s at Puck 1.07. The deafness reveal now comes while he rings the bell.
+The old tower clock rings the bell (nine at 9 p.m., seven at 7 a.m.); he rings seven early by hand.
 
 ## Act A
 
 In this town, when the bell rings nine, everyone falls asleep. Except me.
-Hear it, and you drop. Until it rings seven.
+The old tower clock rings it every night. Hear it, and you drop. Nobody wakes up until seven a.m., when it rings seven.
 My cousin Jake fell asleep mid-sentence. Nobody noticed for a week.
 Uncle Ray fell asleep on a date. She liked him better that way.
 A bird once hit the bell nine times at noon. Whole town napped.
@@ -20,7 +20,7 @@ She wakes me by flicking the lights.
 Until one night, our kitchen caught fire. Mom was asleep on the couch.
 I shook her. I screamed. The smoke alarm flashed. Nothing.
 All four firemen were asleep in their boots.
-The bell wouldn't ring seven for ten hours. Mom didn't have ten minutes.
+The clock wouldn't ring seven for ten hours. Mom didn't have ten minutes.
 So how do I wake up a whole town?
 Then I remembered the bird. Anyone can ring that bell.
 

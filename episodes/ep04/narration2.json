@@ -1,5 +1,5 @@
 {
- "title": "Except Me (episode 4, 1-minute draft v3)",
+ "title": "Except Me (episode 4, 1-minute draft v4)",
  "styles": {
   "A": "teenage boy telling a funny story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses",
   "B": "amused and a little embarrassed, fast-paced, minimal pauses",
@@ -25,7 +25,7 @@
    "i": 1,
    "sec": "A",
    "role": "mechanic",
-   "text": "Hear it, and you drop. Until it rings seven."
+   "text": "The old tower clock rings it every night. Hear it, and you drop. Nobody wakes up until seven a.m., when it rings seven."
   },
   {
    "i": 2,
@@ -79,7 +79,7 @@
    "i": 10,
    "sec": "C",
    "role": "escalation",
-   "text": "The bell wouldn't ring seven for ten hours. Mom didn't have ten minutes."
+   "text": "The clock wouldn't ring seven for ten hours. Mom didn't have ten minutes."
   },
   {
    "i": 11,
