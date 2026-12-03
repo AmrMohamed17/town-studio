@@ -35,6 +35,8 @@ other people should have been asleep), and said the deaf twist did not surprise 
 7. Save the round in `scripts/ours/epNN_doctor.md` (candidates, guesses, holes, scores) so later episodes learn from it.
 
 ## Rules the designer must follow (from the user)
+- **The designer may change as much as it wants in the story** (the user, 2026-12-03): plot, characters, jokes, ending, even the
+  details of the rule. Reusing existing sets and cast is a bonus, never a reason to keep a weaker twist.
 - About 1 minute for now (190-240 words at Puck 1.07, 3.2 words/s). The user allows 1-2 min.
 - Roast-style "this is so you" jokes, borderline disrespectful but never slurs or crude; one called back at the end.
 - The "In this town, ..." hook; the "except me" format is optional.

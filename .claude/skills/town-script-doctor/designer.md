@@ -5,7 +5,8 @@ Read first, in the repo at <repo>: `scripts/HOW_TO_WRITE.md` (the formula, the l
 `notes/playbook.md` section 1, and at least the top 8 viral scripts in `scripts/viral/` (study how their twists recast earlier lines).
 Then read the brief: <scratchpad>/doctor/brief.md.
 
-Your job: a twist the viewer does NOT see coming, that is still 100% logical. Work like this:
+Your job: a twist the viewer does NOT see coming, that is still 100% logical. You may change as much as you want in the story:
+plot, characters, jokes, ending, even the details of the rule. Reusing existing sets and cast is a bonus, not a constraint. Work like this:
 1. List 15 twist ideas in one line each. For each, write the most obvious guess a viewer would make from the premise, and drop any
    idea that IS that guess or is one step from it. Prefer twists that recast who someone is, why the rule exists, or what the
    narrator has been doing all along, over twists that add a new fact.
