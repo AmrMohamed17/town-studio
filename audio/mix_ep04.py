@@ -59,76 +59,76 @@ def siren(dur):
     n=int(dur*SR); tt=np.arange(n)/SR; fr=np.where(np.sin(2*np.pi*tt/1.0)>0,700,940); x=np.sign(np.sin(2*np.pi*np.cumsum(fr)/SR)); return bp(x,500,2500)*.5*np.minimum(1,tt/.3)
 def tink(): return bell(98,.5,1.6)*.7
 def flap(): n=int(.25*SR); tt=np.arange(n)/SR; return bp(rs.randn(n),400,2500)*(np.sin(2*np.pi*14*tt)>0)*np.exp(-tt/.12)
+def moo(dur=1.3):
+    n=int(dur*SR); tt=np.arange(n)/SR; f0=np.interp(tt,[0,.25,dur*.7,dur],[95,120,110,80]); x=np.sign(np.sin(2*np.pi*np.cumsum(f0)/SR))
+    y=bp(x,250,900)+bp(x,900,1400)*.4; return y*np.sin(np.pi*np.clip(tt/dur,0,1))**.8*.8
+def rustle(dur=.7): n=int(dur*SR); tt=np.arange(n)/SR; return bp(rs.randn(n),1500,7000)*np.exp(-tt/.18)*(.6+.4*np.sin(2*np.pi*23*tt))
+def slide(dur=1.4): n=int(dur*SR); tt=np.arange(n)/SR; return bp(rs.randn(n),300,2500)*np.sin(np.pi*tt/dur)**.7*.8
+def alarm(dur): n=int(dur*SR); tt=np.arange(n)/SR; g=((tt%.5)<.12).astype(float); return np.sin(2*np.pi*3100*tt)*g*.5
+def ringback(dur): n=int(dur*SR); tt=np.arange(n)/SR; g=((tt%3.0)<1.6).astype(float); return (np.sin(2*np.pi*440*tt)+np.sin(2*np.pi*480*tt))*g*.25
+def scrape(dur): n=int(dur*SR); tt=np.arange(n)/SR; return lp(rs.randn(n),900)*(.5+.5*np.abs(np.sin(2*np.pi*1.4*tt)))*np.minimum(1,np.minimum(tt,dur-tt)/.1)
+def riser2(dur=1.2): n=int(dur*SR); tt=np.arange(n)/SR; return bp(rs.randn(n),800,6000)*(tt/dur)**2
 # ---- A ----
 tNine=wt(0,5)
-for k_ in range(3): place(sfx,bigbell(),tNine-.25+k_*1.5,.55)                     # nine o'clock: the tolls under the hook
-for k_,dt in enumerate([.35,.47,.6]): place(sfx,thud(),wt(0,9)+dt+.03*k_,.32,(-.3,.3,0)[k_])   # three bodies hit the ground
+for k_ in range(3): place(sfx,bigbell(),tNine-.25+k_*1.5,.55)
+for k_,dt in enumerate([.35,.47,.6]): place(sfx,thud(),wt(0,9)+dt+.03*k_,.32,(-.3,.3,0)[k_])
 for k_ in range(2): place(sfx,bigbell(),BE[1]['start']-.05+k_*1.5,.45)
-place(sfx,thud(),wt(1,12)+.33,.45)                                                 # "you drop": face first on the sidewalk
-place(sfx,bigbell(),wt(1,21)-.25,.5); place(sfx,bigbell(),wt(1,21)+1.25,.35)       # seven a.m.
-place(sfx,bigbell(),wt(2,2)-.2,.4); place(sfx,thud(),wt(2,3)+.42,.3,.2); place(sfx,thud(),wt(2,3)+.55,.28,-.2)   # nine: Jake and his friend drop mid-sentence
-place(sfx,snore(1.2),BE[2]['words'][5][2]+.05,.22,.2)                              # Jake snoring while I smirk
-place(sfx,snore(1.6),BE[3]['start']+.05,.18,-.2); place(sfx,snore(1.4),wt(3,7)+.1,.16,-.2)   # Ray's date, asleep before the bell
-for j in range(3): place(sfx,tick(),wt(3,5)+.1+j*.45,.3)                           # the tower clock at 8:58
-for j in range(9): place(sfx,tink(),wt(4,3)+j*1.3/9,.22,.15)                        # the bird hitting the bell nine times
-for j,(dt,pn) in enumerate([(0,-.4),(.35,.3),(.7,-.1),(1.0,.45)]): place(sfx,snore(1.5),wt(4,10)+dt,.2,pn)   # the whole town napping
-# ---- B ----
-for j in range(3): place(sfx,CLOTH[j%len(CLOTH)],BE[5]['start']+.2+j*.45,.25)       # hands signing
-t0f=wt(6,4)-.05
-for j in range(6): place(sfx,click(),t0f+j*.3,.45)                                  # the light switch, flicked three times
+place(sfx,thud(),wt(1,14)+.33,.45)
+place(sfx,bigbell(),wt(1,21)-.25,.5); place(sfx,bigbell(),wt(1,21)+1.25,.35)
+place(sfx,chime(),we(2,5)+.05,.12)                                                     # "built different"
+place(sfx,bigbell(),BE[3]['start']-.1,.25)                                             # nine, from my window
+for j,dt in enumerate([0,.15,.3,.1]): place(sfx,thud(),wt(3,9)+dt+.3,.25,(-.3,.3,0,.2)[j])
+place(sfx,rustle(),wt(3,16)+.2,.55); place(sfx,thud(),wt(3,16)+.25,.3)                # Ray, into his hedge
+place(sfx,bigbell(),BE[4]['start']-.1,.2); place(sfx,slide(1.5),wt(4,4)+.3,.4)        # Jake's sled at nine
+place(sfx,moo(),we(4,19)+.05,.35)                                                      # the cow
 # ---- C ----
-place(sfx,crackle(int(2.2*SR)),wt(7,5),.25)                                          # outside: the kitchen catching fire
-for j in range(2): place(sfx,CLOTH[j],BE[8]['start']+.2+j*.3,.45)                   # shaking her
-for j,pn in enumerate([-.4,.2,.5,-.1]): place(sfx,snore(1.6),BE[9]['start']+.1+j*.45,.22,pn)   # four firemen snoring
-place(sfx,whoosh(.5,200,1800),BE[9]['start']-.15,.15)
-for j in range(4): place(sfx,tick(),BE[10]['start']+.1+j*.55,.35)                  # the tower clock ticking
-place(sfx,whoosh(.6,200,2500),wt(12,5)-.2,.18)
-place(sfx,tink(),BE[12]['start']+.4,.18); place(sfx,tink(),BE[12]['start']+.55,.15) # remembering the bird
-# ---- D: the pulls; then only felt; then nothing ----
-PULLS=[wt(13,9),wt(13,10),wt(13,11),wt(16,0),wt(16,1),wt(16,2),wt(16,3)]
-tFelt=BE[14]['start']; tNothing=wt(14,16); tBack=PULLS[3]-.15
-place(sfx,CREAK[0],wt(13,6),.4); place(sfx,CLOTH[2],wt(13,6)+.05,.35)              # grabbing the rope
-for p in PULLS[:3]: place(sfx,bigbell(),p-.16,.6); place(sfx,CREAK[1],p-.25,.25)
-tt_=tFelt-.2
-while tt_<tNothing: place(sfx,feltbell(),tt_,.7); tt_+=1.55                         # felt, not heard: low thumps in my chest
-for p in PULLS[3:]: place(sfx,bigbell(),p-.16,.7)
-place(sfx,bigbell(6.0),PULLS[3]+1.9,.35)
+place(sfx,whoosh(.4,300,2200),wt(5,6)-.1,.12)
+place(sfx,CLOTH[0],BE[6]['start']+.3,.45); place(sfx,CLOTH[1],BE[6]['start']+.8,.4)
+place(sfx,ringback(4.0),BE[7]['start']+.25,.25)                                         # the phone rings and rings
+for j,pn in enumerate([-.4,.2,.5,-.1]): place(sfx,snore(1.4),wt(7,3)+.1+j*.25,.2,pn)  # the firemen
+# ---- D: the reveal ----
+place(sfx,riser2(1.0),BE[9]['start']-1.0,.18); place(sfx,warmchord(),we(9,8)+.05,.4)  # "My room isn't in this town."
+place(sfx,bigbell(3.5),we(10,13)+.05,.35)                                                # "the bell's just a bell"
+place(sfx,moo(1.0),we(11,11)+.05,.25)
+place(sfx,whoosh(.4,300,2500),BE[12]['start']-.1,.12); place(sfx,chime(),we(13,11)+.05,.1)
 # ---- E ----
-place(sfx,siren(3.4),BE[17]['start']+1.1,.12,-.3)                                   # the truck
-place(sfx,crackle(int(1.5*SR)),wt(17,4),.15)
-place(sfx,warmchord(),we(18,4)+.05,.32)                                              # "Proud."
-place(sfx,snore(1.1),we(19,7)+.05,.32,.2)                                            # Jake's friend dozes off: still boring
-for x in SH[1:]:  # soft cut whooshes on some shot changes, as in episode 1 (none in the silent stretch)
-    if rs.rand()<.3 and not (tFelt-.5<x['t0']<tBack+.5): place(sfx,whoosh(.3,400,3000),x['t0']-.12,.07,rs.uniform(-.4,.4))
+tDrag=BE[14]['start']; place(sfx,scrape(BE[15]['start']-tDrag-.1),tDrag+.05,.35)
+place(sfx,warmchord(),wt(15,1)-.05,.3)                                                  # she wakes past the line
+place(sfx,CREAK[0],wt(15,6),.45); place(sfx,thud(),wt(15,9)+.25,.25)                  # out of the window
+place(sfx,siren(3.0),BE[15]['start']+.8,.08,-.3)
+place(sfx,rustle(),wt(16,6)+.05,.45)                                                     # Ray, into the hedge again
+place(sfx,moo(1.2),we(17,5)+.05,.4)                                                      # the last word goes to the cow
+for x in SH[1:]:
+    if rs.rand()<.3: place(sfx,whoosh(.3,400,3000),x['t0']-.12,.07,rs.uniform(-.4,.4))
 # ---- ambience beds by set (from the shot list) ----
 def bed(path,n,off=0):
     x,_s=sf.read(path); x=x.mean(1) if x.ndim>1 else x
     if _s!=SR: x=resample_poly(x,SR,_s)
     y=np.resize(np.roll(x,-off),n); f=np.minimum(1,np.minimum(np.arange(n),n-np.arange(n))/(.2*SR)); return y*f
 BIRDS='audio/sfx/oga_birds-isaiah658.wav'; CRICK='audio/sfx/oga_crickets_1.wav'
+FLASH=(BE[12]['start']-.05,BE[14]['start']-.05)     # the memories in the house: no fire
 for i,x in enumerate(SH):
     t0=max(0,x['t0']); t1=SH[i+1]['t0'] if i+1<len(SH) else D; n=int((t1-t0)*SR)
     if n<=0: continue
     f=np.minimum(1,np.minimum(np.arange(n),n-np.arange(n))/(.2*SR))
     if x['set']=='town' and x['mode']=='night': place(amb,bed(CRICK,n,int(t0*SR))*f,t0,.16); place(amb,lp(rs.randn(n),400)*f*.04,t0,1.0)
     elif x['set']=='town': place(amb,bed(BIRDS,n,int(t0*SR)),t0,.26); place(amb,lp(rs.randn(n),500)*f*.04,t0,1.0)
-    elif x['set']=='living': place(amb,crackle(n)*f,t0,.22); place(amb,lp(rs.randn(n),200)*f*.05,t0,1.0)   # the fire in the next room
-    else: place(amb,lp(rs.randn(n),250)*f*.03,t0,1.0); place(amb,bed(BIRDS,n,int(t0*SR))*f,t0,.07)      # quiet room, birds outside
-# heartbeat from the clock (ten hours) to the first pull
+    elif x['set']=='living' and not (FLASH[0]<=t0<FLASH[1]):
+        place(amb,crackle(n)*f,t0,.22); place(amb,lp(rs.randn(n),200)*f*.05,t0,1.0)
+        if t0>BE[5]['start']+1: place(amb,alarm(t1-t0)*f,t0,.12)          # the smoke alarm beeps; nobody in town wakes
+    else: place(amb,lp(rs.randn(n),250)*f*.03,t0,1.0); place(amb,bed(BIRDS,n,int(t0*SR))*f,t0,.07)
 HB,_h=sf.read('audio/sfx/oga_heartbeat_slow_0.wav'); HB=HB.mean(1) if HB.ndim>1 else HB; HB=HB[int(.2*SR):int(1.15*SR)]; HB=HB*np.minimum(1,(len(HB)-np.arange(len(HB)))/(.05*SR))
-tt_=BE[10]['start']
-while tt_<PULLS[0]-.3: place(sfx,HB,tt_,.4); tt_+=.9
-# footsteps on walking and running shots (episode 1's CC0 samples)
+tt_=BE[6]['start']
+while tt_<BE[9]['start']-.3: place(sfx,HB,tt_,.4); tt_+=.85
+tt_=BE[14]['start']
+while tt_<BE[15]['start']-.2: place(sfx,HB,tt_,.35); tt_+=.7
 def steps(a,b_,rate,g,FS):
     tt=a+.08; k=0
     while tt<b_-.1:
         place(amb,FS[k%len(FS)],tt,g*rs.uniform(.8,1.1),(.25 if k%2 else -.25)); tt+=rate*rs.uniform(.92,1.08); k+=1
-for a,b_,rate,g,FS in [(0,1.85,.42,.3,FS_CON),(6.25,7.4,.45,.3,FS_CON),(12.6,15.0,.4,.22,FS_CON),(33.5,34.9,.22,.4,FS_CON),(wt(12,9),45.45,.22,.4,FS_CON),(45.5,46.4,.18,.45,FS_WOOD),(46.4,46.8,.3,.3,FS_WOOD),(65.1,67.2,.45,.3,FS_CON)]:
+for a,b_,rate,g,FS in [(0,1.85,.42,.3,FS_CON),(wt(1,10)-.1,wt(1,14),.45,.3,FS_CON),(BE[3]['start'],wt(3,9)+.2,.45,.22,FS_CON),(wt(3,13)-.2,wt(3,16),.45,.25,FS_CON),(BE[14]['start'],BE[15]['start']-.1,.5,.3,FS_WOOD)]:
     steps(a,b_,rate,g,FS)
 sfx+=amb
-# the twist: from "I've never heard anything" every effect falls silent (we are in his world), until the bell returns on "Four"
-sil=np.ones(N); a0=int((tNothing-.1)*SR); a1=int((tNothing+.7)*SR); b0=int((tBack-.05)*SR)
-sil[a0:a1]=np.linspace(1,0,a1-a0); sil[a1:b0]=0; sfx*=sil[:,None]
 sfx=reverb(sfx,.22)
 # voice
 vo,sr=sf.read('audio/vo.wav'); vo=vo[:N] if len(vo)>=N else np.pad(vo,(0,N-len(vo))); vo=hp(vo,80); vo=vo+hp(vo,7500)*0.33
