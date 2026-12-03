@@ -79,6 +79,29 @@ export function makeTower(scene) {
 // ---------- the living room (night): couch on the back wall, the kitchen doorway on the left wall with the fire, a smoke alarm ----------
 export function makeLiving() {
   const scene = room(8, 3.2, 7, woodFloor('#a8784a', [2, 2]), '#e6d2b0', '#efe6d4');
+  // episode 4 v2: the right wall opens onto a 12-foot hall (x 4 -> 7.6) and his small bedroom past the town line (x 7.6 -> 10.6)
+  for (const m of [...scene.children]) if (m.isMesh && Math.abs(m.position.x - 4) < .02 && m.position.y > .5) scene.remove(m);
+  for (const m of [...scene.children]) if (m.isMesh && Math.abs(m.position.x - 3.88) < .02) scene.remove(m);
+  // (the TV and its stand on the old right wall are removed below, after they are built)
+  const HH = 3.2, wm = new THREE.MeshStandardMaterial({ color: '#e6d2b0', roughness: .95, map: room.plaster });
+  B(scene, .2, HH, 2.75, wm, 4, HH / 2, -2.125, { cast: false }); B(scene, .2, HH, 2.75, wm, 4, HH / 2, 2.125, { cast: false }); B(scene, .2, HH - 2.3, 1.5, wm, 4, 2.3 + (HH - 2.3) / 2, 0, { cast: false });
+  const hf = new THREE.Mesh(new THREE.PlaneGeometry(6.8, 3.4), new THREE.MeshStandardMaterial({ map: woodFloor('#a8784a', [2, 1]), roughness: .8 })); hf.rotation.x = -Math.PI / 2; hf.position.set(7.4, .001, 0); hf.receiveShadow = true; scene.add(hf);
+  for (const sz of [-1, 1]) B(scene, 3.6, HH, .15, wm, 5.8, HH / 2, sz * .83, { cast: false });   // hall walls
+  B(scene, 3.6, .2, 1.8, '#efe6d4', 5.8, HH + .1, 0, { cast: false });                              // hall ceiling
+  // his bedroom: x 7.6 -> 10.6, z -1.6 -> 1.6, its door in the wall at x 7.6
+  const bw = new THREE.MeshStandardMaterial({ color: '#b8d0e8', roughness: .95, map: room.plaster });
+  B(scene, .15, HH, .85, bw, 7.6, HH / 2, -1.18, { cast: false }); B(scene, .15, HH, .85, bw, 7.6, HH / 2, 1.18, { cast: false }); B(scene, .15, HH - 2.3, 1.5, bw, 7.6, 2.3 + (HH - 2.3) / 2, 0, { cast: false });
+  B(scene, .2, HH, 3.4, bw, 10.7, HH / 2, 0, { cast: false }); for (const sz of [-1, 1]) B(scene, 3.1, HH, .2, bw, 9.15, HH / 2, sz * 1.7, { cast: false }); B(scene, 3.2, .2, 3.4, '#f2eee4', 9.15, HH + .1, 0, { cast: false });
+  const bed = new THREE.Group(); bed.position.set(9.2, 0, -1.05); scene.add(bed);
+  B(bed, 1.9, .35, .95, '#6a4a30', 0, .18, 0); B(bed, 1.85, .2, .9, '#eef0f5', 0, .45, 0, { r: .05 }); B(bed, 1.2, .14, .92, '#3f8f5a', .3, .58, 0, { r: .05 }); B(bed, .45, .14, .6, '#ffffff', -.65, .6, 0, { r: .06 });
+  const bwin = windowLight(scene, 10.58, 1.75, .35, -Math.PI / 2, 1.1, 1.0, '#5a78c8');
+  for (const [x, y, c] of [[9.0, 2.2, '#e8a04a'], [9.9, 2.4, '#6ab0c8']]) B(scene, .6, .5, .03, c, x, y, 1.58, { cast: false });
+  const roomLight = new THREE.PointLight('#ffd8a8', 5, 6, 1.5); roomLight.position.set(9.2, 2.6, 0); scene.add(roomLight);
+  const hallLight = new THREE.PointLight('#ffd8a8', 3, 5, 1.5); hallLight.position.set(5.8, 2.8, 0); scene.add(hallLight);
+  // the town line: a brass strip across the hall floor just before his door, and a small plaque (hidden until the reveal)
+  const line = new THREE.Group(); scene.add(line);
+  B(line, .16, .016, 1.5, new THREE.MeshStandardMaterial({ color: '#ffd84a', emissive: '#ffb020', emissiveIntensity: .45, roughness: .4 }), 7.4, .009, 0, { cast: false });   // painted bright, like a road line
+  textPlane(line, [['TOWN LINE', 'bold 64px Arial, sans-serif', '#3a2a10']], { w: .7, h: .24, bg: '#e8c050', fg: '#3a2a10', border: '#8a6a20', px: 512 }, 7.4, 1.5, .74, [0, Math.PI, 0]);
   const hemi = new THREE.HemisphereLight('#c8d4ff', '#5a4a3a', 1.1); scene.add(hemi);
   const moon = new THREE.DirectionalLight('#a8c0ff', .9); moon.position.set(3, 5, 4); scene.add(moon);
   const lamp = new THREE.PointLight('#ffc98a', 6, 9, 1.6); lamp.position.set(3.0, 1.9, -2.6); scene.add(lamp);
@@ -98,6 +121,7 @@ export function makeLiving() {
   // the kitchen doorway on the left wall (x -4): a dark-orange opening, a frame, flames and a flickering fire light
   const door = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.2), new THREE.MeshBasicMaterial({ color: '#ff7a2a', toneMapped: false })); door.position.set(-3.88, 1.1, -1.4); door.rotation.y = Math.PI / 2; scene.add(door);
   for (const dz of [-.66, .66]) B(scene, .14, 2.3, .12, '#f4efe4', -3.86, 1.15, -1.4 + dz, { cast: false }); B(scene, .14, .12, 1.44, '#f4efe4', -3.86, 2.3, -1.4, { cast: false });
+  for (const m of [...scene.children]) if (m.isMesh && (Math.abs(m.position.x - 3.85) < .02 || Math.abs(m.position.x - 3.7) < .02)) scene.remove(m);   // the TV stood where the hall now opens
   const fire = new THREE.Group(); fire.position.set(-3.72, 0, -1.4); scene.add(fire); const flames = [];
   for (let i = 0; i < 9; i++) { const f = new THREE.Mesh(new THREE.ConeGeometry(.16 + (i % 3) * .05, .6 + (i % 4) * .18, 7), new THREE.MeshBasicMaterial({ color: i % 2 ? '#ffb02a' : '#ff6a1a', toneMapped: false, transparent: true, opacity: .92 })); f.position.set(.05 + (i % 2) * .08, .3, -.45 + i * .11); fire.add(f); flames.push(f); }
   const fl = new THREE.PointLight('#ff8a3a', 14, 8, 1.5); fl.position.set(-3.2, 1.2, -1.4); scene.add(fl);
@@ -116,7 +140,7 @@ export function makeLiving() {
     smoke.forEach((p) => { const u = p.userData; p.position.set(u.x + Math.sin(T * .3 + u.ph) * .3, 3.05 - u.y * (.35 + sm * 1.3), u.z); p.scale.setScalar(u.s * (1 + sm * .6)); p.material.opacity = Math.min(.6, sm * .5 * (1 - u.y * .5)); p.visible = sm > .01; });
     const on = st > 0 && Math.sin(T * 19) > .2; strobe.material.opacity = on ? .95 : 0; strobeL.intensity = on ? 6 * st : 0; led.material.color.set(on ? '#ffffff' : '#ff3a2a');
   };
-  return { scene, couch, alarm, update, hemi, lamp, SEAT: { x: .4, y: .42, z: -2.75 } };
+  return { scene, couch, alarm, update, hemi, lamp, line, bwin, SEAT: { x: .4, y: .42, z: -2.75 }, HALL: { x0: 4.1, x1: 7.4 }, BED: { x: 9.2, z: -1.05, y: .52 } };
 }
 
 // ---------- the fire station: a brick building with an open garage (front faces -x, toward the street), a truck, a pole ----------
@@ -171,3 +195,57 @@ export function makeBird() {
   g.userData.flap = (T, sp = 30) => { wings.forEach((w, i) => { w.rotation.z = (i ? -1 : 1) * Math.sin(T * sp) * .9; }); };
   return g;
 }
+
+// ---------- episode 4 v2: his window can be seen from outside (a real opening in episode 3's house, a small lit room behind it) ----------
+// the house front faces +x (world); the window is the right-hand one (local x 1.4 -> world z 43.6). Who stands there is seen from the street.
+export function openWindow(home, HOME) {
+  const g = home.group, { w, d, h } = HOME; const body = g.children[0]; g.remove(body);
+  const sm = body.material, hx0 = .62, hx1 = 2.18, hy0 = 1.3, hy1 = 2.95, nd = .95;   // the opening and the depth of the room behind it
+  B(g, w, h, d - nd, sm, 0, h / 2, -nd / 2);                                                  // the back of the house
+  B(g, hx0 + w / 2, h, nd, sm, (-w / 2 + hx0) / 2, h / 2, d / 2 - nd / 2); B(g, w / 2 - hx1, h, nd, sm, (hx1 + w / 2) / 2, h / 2, d / 2 - nd / 2);
+  B(g, hx1 - hx0, hy0, nd, sm, (hx0 + hx1) / 2, hy0 / 2, d / 2 - nd / 2); B(g, hx1 - hx0, h - hy1, nd, sm, (hx0 + hx1) / 2, (h + hy1) / 2, d / 2 - nd / 2);
+  const inner = mat('#b8d0e8', { roughness: .95 }); B(g, hx1 - hx0, hy1 - hy0, .05, inner, (hx0 + hx1) / 2, (hy0 + hy1) / 2, d / 2 - nd + .03, { cast: false });   // his bedroom wall, seen through the window
+  B(g, hx1 - hx0, .05, nd - .05, '#a8784a', (hx0 + hx1) / 2, .9, d / 2 - nd / 2, { cast: false });    // his floor (raised: the room is up a step)
+  for (const m of [...g.children]) if (m.isMesh && Math.abs(m.position.x - 1.4) < .01 && m.position.z > d / 2) g.remove(m);   // the old glass and sill on this window
+  B(g, hx1 - hx0 + .2, .12, .2, '#f4efe4', (hx0 + hx1) / 2, hy0 - .04, d / 2 + .05);
+  const lamp = new THREE.PointLight('#ffd8a8', 4, 3.2, 1.6); lamp.position.set(1.4, 2.6, d / 2 - .5); g.add(lamp);
+  return { floorY: .925, at: (lx, lz = d / 2 - .45) => [HOME.x + lz, .925, HOME.z - lx], lamp };
+}
+
+// ---------- the town line outside: a painted line across the lawn and the road, and a sign (hidden until the reveal) ----------
+export function makeTownLine(scene, z) {
+  const g = new THREE.Group(); scene.add(g);
+  const paint = new THREE.MeshStandardMaterial({ color: '#f4f0e0', roughness: .7 });
+  for (let x = -22; x < 3.5; x += 1.2) B(g, .8, .02, .14, paint, x, .03, z, { cast: false });
+  for (const s of [-1, 1]) B(g, .1, 2.2, .1, '#6a6a70', -5.4 + s * .5, 1.1, z + .3);
+  textPlane(g, [['TOWN LIMIT', 'bold 60px Arial, sans-serif', '#ffffff'], ['NINEBELL  |  PINE HILL', 'bold 40px Arial, sans-serif', '#ffe9a0']], { w: 1.5, h: .8, bg: '#2f5a46', fg: '#ffffff', border: '#ffffff', px: 512 }, -5.4, 1.85, z + .36, [0, Math.PI / 2, 0]);
+  return g;
+}
+
+// ---------- Jake's hill (a sled slope) and the cow field beyond the town limit ----------
+export function makeField(scene) {
+  const g = new THREE.Group(); scene.add(g);
+  const slope = B(g, 3.2, .5, 11, mat('#6fa04e', { roughness: 1 }), -30, 1.35, 56, { rot: [.28, 0, 0] });
+  B(g, 6, 2.9, 4, mat('#6fa04e', { roughness: 1 }), -30, 1.45, 49.2);     // the hilltop
+  for (let i = 0; i < 9; i++) { B(g, .1, .9, .1, '#8a6a44', -36 + i * 1.5, .45, 63.5); } B(g, 12, .08, .06, '#8a6a44', -30, .7, 63.5); B(g, 12, .08, .06, '#8a6a44', -30, .35, 63.5);
+  const sign = new THREE.Group(); sign.position.set(-27.4, 0, 64.4); g.add(sign); for (const s of [-1, 1]) B(sign, .1, 2, .1, '#6a6a70', s * .5, 1, 0);
+  textPlane(sign, [['TOWN LIMIT', 'bold 60px Arial, sans-serif', '#ffffff'], ['PINE HILL', 'bold 48px Arial, sans-serif', '#ffe9a0']], { w: 1.4, h: .75, bg: '#2f5a46', fg: '#ffffff', border: '#ffffff', px: 512 }, 0, 1.7, .06, [0, 0, 0]);
+  const sled = new THREE.Group(); scene.add(sled); B(sled, .55, .08, 1.0, '#c8302a', 0, .1, 0, { r: .03 }); for (const s of [-1, 1]) B(sled, .05, .05, 1.1, '#c8c8c8', s * .24, .03, .02); B(sled, .5, .2, .05, '#c8302a', 0, .2, .5);
+  return { group: g, sign, sled, slope: { top: [-30, 3.16, 51.0], bottom: [-30, .1, 61.2] } };
+}
+
+// ---------- a blocky cow ----------
+export function makeCow() {
+  const g = new THREE.Group();
+  const hide = ctex(128, 128, (c) => { c.fillStyle = '#f4f2ec'; c.fillRect(0, 0, 128, 128); c.fillStyle = '#2a2a2e'; for (const [x, y, r] of [[30, 40, 22], [90, 80, 26], [70, 20, 14], [20, 100, 16]]) { c.beginPath(); c.ellipse(x, y, r, r * .8, .4, 0, 7); c.fill(); } });
+  const hm = new THREE.MeshStandardMaterial({ map: hide, roughness: .9 });
+  B(g, .75, .7, 1.45, hm, 0, .95, 0, { r: .12 }); B(g, .5, .5, .55, hm, 0, 1.2, .95, { r: .1 }); B(g, .42, .24, .2, '#f2a8a8', 0, 1.05, 1.24, { r: .06 });
+  for (const s of [-1, 1]) { B(g, .07, .14, .07, '#e8e2d2', s * .18, 1.5, .92); B(g, .16, .06, .1, '#2a2a2e', s * .3, 1.32, .95); }
+  for (const [x, z] of [[-.25, .5], [.25, .5], [-.25, -.5], [.25, -.5]]) B(g, .16, .6, .16, hm, x, .3, z);
+  B(g, .05, .5, .05, '#2a2a2e', 0, .85, -.75, { rot: [.3, 0, 0] });
+  const eye = new THREE.MeshBasicMaterial({ color: '#111' }); for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.BoxGeometry(.05, .07, .02), eye); e.position.set(s * .14, 1.3, 1.23); g.add(e); }
+  return g;
+}
+
+// ---------- Ray's hedge (in his front yard, across the sidewalk from our window) ----------
+export function makeHedge(scene, x, z) { return B(scene, .9, .9, 2.6, mat('#3f7a3a', { roughness: 1 }), x, .45, z, { r: .25 }); }

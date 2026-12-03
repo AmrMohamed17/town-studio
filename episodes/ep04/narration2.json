@@ -1,5 +1,5 @@
 {
- "title": "Except Me (episode 4, 1-minute draft v4)",
+ "title": "Built Past the Line (episode 4, v2 from the script doctor)",
  "styles": {
   "A": "teenage boy telling a funny story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses",
   "B": "amused and a little embarrassed, fast-paced, minimal pauses",
@@ -12,7 +12,9 @@
   "act_gap": 0.55,
   "cap": 0.26,
   "thr": -38,
-  "holds": {}
+  "holds": {
+   "9": 0.6
+  }
  },
  "beats": [
   {
@@ -25,115 +27,103 @@
    "i": 1,
    "sec": "A",
    "role": "mechanic",
-   "text": "The old tower clock rings it every night. Hear it, and you drop. Nobody wakes up until seven a.m., when it rings seven."
+   "text": "You see, the old tower clock rings it every night. Hear it, and you drop. Nobody in town wakes until it rings seven."
   },
   {
    "i": 2,
    "sec": "A",
-   "role": "example",
-   "text": "My cousin Jake fell asleep mid-sentence. Best part of the story."
+   "role": "difference",
+   "text": "Mom says I'm just built different."
   },
   {
    "i": 3,
    "sec": "A",
-   "role": "example",
-   "text": "Uncle Ray's date fell asleep at 8:58. Two minutes early."
+   "role": "plant",
+   "text": "Every night at nine, I watch the whole street drop from my window. Uncle Ray always lands in his hedge."
   },
   {
    "i": 4,
    "sec": "A",
    "role": "example",
-   "text": "A bird once hit the bell nine times at noon. Whole town napped."
+   "text": "And my cousin Jake fell asleep on his sled at nine. Woke up in a cow field, hugging a cow."
   },
   {
    "i": 5,
-   "sec": "B",
-   "role": "plant",
-   "text": "Mom and I have a secret hand language."
+   "sec": "C",
+   "role": "inciting",
+   "text": "Until one night, at 9:03, I smelled smoke. Mom had left a pan on. She was asleep on the couch."
   },
   {
    "i": 6,
-   "sec": "B",
-   "role": "plant",
-   "text": "She wakes me by flicking the lights."
+   "sec": "C",
+   "role": "escalation",
+   "text": "I could drag her. Not lift her. And the only door was through the kitchen fire."
   },
   {
    "i": 7,
    "sec": "C",
-   "role": "inciting",
-   "text": "Until one night, our kitchen caught fire. Mom was asleep on the couch."
+   "role": "escalation",
+   "text": "I called. Our firemen? Asleep. The next town's trucks? Forty minutes out. Mom didn't have four."
   },
   {
    "i": 8,
    "sec": "C",
-   "role": "escalation",
-   "text": "I shook her. I screamed. The smoke alarm flashed. Nothing."
+   "role": "question",
+   "text": "So how do I wake someone nobody can wake?"
   },
   {
    "i": 9,
-   "sec": "C",
-   "role": "escalation",
-   "text": "All four firemen were asleep in their boots."
+   "sec": "D",
+   "role": "twist",
+   "text": "Here's the thing. My room isn't in this town."
   },
   {
    "i": 10,
-   "sec": "C",
-   "role": "escalation",
-   "text": "The clock wouldn't ring seven for ten hours. Mom didn't have ten minutes."
+   "sec": "D",
+   "role": "explain",
+   "text": "The town line cuts through our hall. Past it, the bell's just a bell."
   },
   {
    "i": 11,
-   "sec": "C",
-   "role": "question",
-   "text": "So how do I wake up a whole town?"
+   "sec": "D",
+   "role": "explain",
+   "text": "Jake's cow field? Out of town too. Out there, you wake up."
   },
   {
    "i": 12,
-   "sec": "C",
-   "role": "escalation",
-   "text": "Then I remembered the bird. Anyone can ring that bell."
+   "sec": "D",
+   "role": "explain",
+   "text": "Built different? Built past the line."
   },
   {
    "i": 13,
    "sec": "D",
-   "role": "climax",
-   "text": "I ran up the tower and grabbed the rope. One. Two. Three."
+   "role": "explain",
+   "text": "There's room for one bed out there. Mom gave it to me. Said the couch was fine."
   },
   {
    "i": 14,
-   "sec": "D",
-   "role": "twist",
-   "text": "I felt every ring in my chest. Because here's the thing. I've never heard that bell. I've never heard anything."
+   "sec": "E",
+   "role": "climax",
+   "text": "So I dragged her down the hall. Twelve feet. Six. Three. One."
   },
   {
    "i": 15,
-   "sec": "D",
-   "role": "reexplain",
-   "text": "The hand language? Sign language. The lights? I can't hear alarms. The flashing smoke alarm? Mine."
+   "sec": "E",
+   "role": "climax",
+   "text": "Mom woke on my floor. We climbed out my window."
   },
   {
    "i": 16,
    "sec": "E",
-   "role": "climax",
-   "text": "Four. Five. Six. Seven."
+   "role": "ending",
+   "text": "Now Mom watches Ray hit the hedge with me."
   },
   {
    "i": 17,
    "sec": "E",
-   "role": "climax",
-   "text": "The town woke up. The firemen had Mom out in a minute."
-  },
-  {
-   "i": 18,
-   "sec": "E",
    "role": "ending",
-   "text": "She signed one word. Proud."
-  },
-  {
-   "i": 19,
-   "sec": "E",
-   "role": "ending",
-   "text": "And Jake finally finished his sentence. Still boring."
+   "text": "And Jake still visits that cow."
   }
  ]
 }
