@@ -1,0 +1,403 @@
+[
+ {
+  "id": "c1b",
+  "title": "Bored to Sleep (v2)",
+  "logline": "Mom pays cousin Jake to 'babysit', and his two-hour story about how the tower clock works knocks the boy out by 8:30, so the bell never gets him. On fire night he can't ring a bell he can't wake anyone with in time, so he uses the only part of Jake's story he's ever heard: push the big hand ten laps, and the clock rings seven itself.",
+  "twist_line": "I don't fall asleep at nine.",
+  "twist_beat_index": 11,
+  "obvious_guess_it_beats": "deaf / earplugs / superpower, and for the plan: 'he rings seven by hand' (he moves the clock to seven instead)",
+  "beats": [
+   {
+    "sec": "A",
+    "role": "hook",
+    "text": "In this town, when the bell rings nine, everyone falls asleep. Except me."
+   },
+   {
+    "sec": "A",
+    "role": "mechanic",
+    "text": "You see, the old tower clock only rings twice. At nine p.m., hear it, and you drop. At seven a.m., it rings seven, and everyone wakes."
+   },
+   {
+    "sec": "A",
+    "role": "plant",
+    "text": "Mom pays my cousin Jake five bucks a night to babysit me. I'm eleven."
+   },
+   {
+    "sec": "A",
+    "role": "plant",
+    "text": "His favorite story is how that clock works. Two hours. Every gear."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "Uncle Ray proposed at 8:59. At seven, she woke up and said no."
+   },
+   {
+    "sec": "C",
+    "role": "inciting",
+    "text": "Until one night, the smoke alarm woke me. The kitchen was on fire. Mom was asleep on the couch."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "I pulled her. She's three of me. Jake was out cold on the rug, mid-sentence."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "I called the fire station. It rang and rang."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "I ran there. Four firemen, asleep in their boots."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "Seven a.m. was ten hours away. Mom had minutes."
+   },
+   {
+    "sec": "C",
+    "role": "question",
+    "text": "So how do I wake a town that can't wake up?"
+   },
+   {
+    "sec": "D",
+    "role": "twist",
+    "text": "Here's the thing. I don't fall asleep at nine. Jake's story knocks me out by 8:30."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Normal sleep. The kind an alarm can wake."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Mom wasn't paying for a babysitter. She was paying for boring."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "The only part of his story I've heard? Push the big hand."
+   },
+   {
+    "sec": "E",
+    "role": "climax",
+    "text": "So I climbed the clock and pushed. Ten laps. And it rang seven."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "The town woke up. The firemen had Mom out in a minute."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "Next morning, Jake set the clock back. Still boring."
+   }
+  ],
+  "hooks": [
+   "In this town, when the bell rings nine, everyone falls asleep. Except me.",
+   "In this town, the nine o'clock bell knocks out every single person. Except me.",
+   "In this town, nine rings of one bell put everyone to sleep. Except me."
+  ],
+  "recasts": [
+   "the smoke alarm woke me (only normal sleep can be woken)",
+   "the babysitter money (Mom was paying for boring, so he'd sleep before the bell)",
+   "Jake's two-hour clock story (he only ever hears the first part: push the big hand), which becomes the plan"
+  ],
+  "changes": [
+   "Fire starts at 34% after 3 pre-fire lines (babysit, clock story, Ray).",
+   "The 'socks' filler is replaced by Jake's story about the tower clock: it reads as a boring-Jake roast, then gives both the twist and the plan.",
+   "The bird line is gone, so nobody can predict 'ring seven by hand'. The plan (move the clock to seven) is revealed in the same breath as the twist.",
+   "Ray's 8:58 joke (it read as breaking the rule) is replaced by one that plainly obeys it: proposed at 8:59, both drop at nine, she says no at seven.",
+   "Hole fixes: 'I pulled her. She's three of me.' / 'I called the fire station. It rang and rang.' / 8:30 instead of 8:50 / 'Normal sleep. The kind an alarm can wake.' (Mom's reason) / Jake sets the clock back next morning (otherwise it would ring nine at 11 a.m. the next day)."
+  ],
+  "logic_check": [
+   "Trigger and reset: the old tower clock rings only twice a day, nine at 9 p.m. (drop) and seven at 7 a.m. (wake). Said in the mechanic line.",
+   "Why only him: Jake's story puts him to sleep by 8:30; a sleeper doesn't hear the bell, so he sleeps normally, and the smoke alarm can wake him. Mom and Jake were awake at nine.",
+   "Why not drag Mom out or phone for help: she's three times his size, and the station phone rang and rang (all four firemen bell-asleep).",
+   "Q 'how do I wake a town that can't wake up?' -> twist plus 'push the big hand' -> he moves the clock ten hours to 7 a.m. and it rings seven.",
+   "Why the clock trick works: the rule says the clock rings seven at seven a.m.; from about 9 p.m. the hands go forward ten hours without passing nine p.m.",
+   "Aftermath: the clock is ten hours fast, so Jake sets it back the next morning, before it would ring nine at 11 a.m.",
+   "Not a realization: he always knew, so it is 'Here's the thing'.",
+   "Jokes: Ray and his date both drop at nine and wake at seven (he hears about it; he is asleep by 8:30). Jake drops at nine mid-sentence on the rug, telling his story to a listener who is already asleep.",
+   "Remaining nitpick: why didn't he ring the bell by hand? He doesn't need to; he used what he knew. Babies asleep before nine would also be safe (nobody in the story)."
+  ],
+  "word_count": 236,
+  "fire_at_pct": 34,
+  "twist_at_pct": 65,
+  "est_seconds": 73,
+  "sets": "Existing: living room fire, Jake on the rug, café (Ray), fire station, tower clock face, bedroom. New: the boy climbing out on the clock face and pushing the minute hand."
+ },
+ {
+  "id": "c2b",
+  "title": "The Bird (v2)",
+  "logline": "The boy is immune (born on the ninth ring). The famous 'bird' that rang nine at noon was him at eight, throwing rocks to end Jake's two-hour story; one rock missed and hit Jake. On fire night the tower is locked, so he does it again: seven rocks.",
+  "twist_line": "That bird? It was me.",
+  "twist_beat_index": 11,
+  "obvious_guess_it_beats": "'he rings the bell every night' / deaf: the twist recasts a throwaway joke (the bird) and Jake's lump, and the method (rocks) only appears with the twist",
+  "beats": [
+   {
+    "sec": "A",
+    "role": "hook",
+    "text": "In this town, when the bell rings nine, everyone falls asleep. Except me."
+   },
+   {
+    "sec": "A",
+    "role": "mechanic",
+    "text": "You see, the old tower clock rings it every night. Hear it, and you drop. Nobody wakes until it rings seven."
+   },
+   {
+    "sec": "A",
+    "role": "difference",
+    "text": "Me? I was born on the ninth ring. It's never worked on me."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "Once, a bird hit the bell nine times at noon. Jake fell asleep mid-sentence. Best part of the story."
+   },
+   {
+    "sec": "A",
+    "role": "plant",
+    "text": "He woke up with a lump on his head. He still blames the bird."
+   },
+   {
+    "sec": "C",
+    "role": "inciting",
+    "text": "Until one night, our kitchen caught fire. Mom was asleep on the couch."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "I pulled her. She's three of me. I called the fire station. It rang and rang."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "I ran there. Four firemen, asleep in their boots."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "I ran to the tower. Locked. The keeper was asleep with the key."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "Smoke was filling our street."
+   },
+   {
+    "sec": "C",
+    "role": "question",
+    "text": "So how do I ring a bell I can't reach?"
+   },
+   {
+    "sec": "D",
+    "role": "twist",
+    "text": "The same way I did when I was eight. That bird? It was me."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Jake had been talking for two hours."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Mid-sentence? Rock number nine. The lump? Rock number ten. I missed."
+   },
+   {
+    "sec": "E",
+    "role": "climax",
+    "text": "So I grabbed seven rocks. One. Two. Three. Four. Five. Six. Seven."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "The town woke up. The firemen had Mom out in a minute."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "She asked who rang the bell. I said a bird."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "And Jake still blames the bird."
+   }
+  ],
+  "hooks": [
+   "In this town, when the bell rings nine, everyone falls asleep. Except me.",
+   "In this town, nine rings of the old bell drop everyone asleep. Except me.",
+   "In this town, every single person falls asleep at the ninth bell. Except me."
+  ],
+  "recasts": [
+   "the bird (it was him, with nine rocks)",
+   "Jake fell asleep mid-sentence (rock number nine)",
+   "Jake's lump that he blames on the bird (rock number ten, a miss)"
+  ],
+  "changes": [
+   "The 'I can hit anything with a rock' plant (gave the climax away 8/10) is cut. The throwing is now hidden in an innocent joke: Jake woke up with a lump and blames the bird. That points at the bird, not at a skill or the bell.",
+   "Fire starts at 37% after 3 pre-fire lines (immunity, bird + Jake, lump).",
+   "Rocks as the method only appear in the twist line, so the plan and the twist land together.",
+   "Ray's 8:58 joke is dropped (it read as breaking the rule). The two roasts are on Jake: mid-sentence, and still blaming the bird.",
+   "Hole fixes: who locked the tower ('the keeper was asleep with the key'), dragging ('She's three of me') and the phone ('It rang and rang')."
+  ],
+  "logic_check": [
+   "Trigger and reset: the clock rings nine at 9 p.m. and seven at 7 a.m. Bird day: nine rings at noon, and the town slept until the clock's seven at 7 a.m.",
+   "Why only him: immunity is a stated world fact at 10 s ('born on the ninth ring'); the twist does not depend on explaining it.",
+   "Why he let the town sleep on bird day: he was eight and wanted Jake to stop talking. The town waking at seven next day is consistent.",
+   "Failed attempts: pull Mom (too heavy), phone (rang and rang), fire station (firemen asleep), tower (locked, keeper asleep with the key). So: 'how do I ring a bell I can't reach?' -> 'The same way I did when I was eight.'",
+   "Jake joke: at noon on bird day, witnessed by the immune narrator. Lump: rock ten missed the bell and hit Jake; Jake slept through it.",
+   "Not a realization: an answer to his own question.",
+   "Risk: 'a bird hit the bell' plus 'a lump on Jake's head' might make a very sharp viewer suspect something was thrown. Kept as the fair clue."
+  ],
+  "word_count": 218,
+  "fire_at_pct": 37,
+  "twist_at_pct": 67,
+  "est_seconds": 67,
+  "sets": "Existing: tower exterior and belfry (Main Street, night and noon), living room fire, fire station, Jake. New: a noon flashback of Jake talking, the locked tower door, rocks."
+ },
+ {
+  "id": "c4b",
+  "title": "Not in This Town (v2)",
+  "logline": "The bell only works in town, and leaving town breaks its sleep (Jake once slid out of town asleep on his sled and woke in a cow field). On fire night he can't drag Mom out of the house, let alone out of town. Then the reveal: the town line runs through their hall, and his room is outside it. He drags her twelve feet into his room and she wakes.",
+  "twist_line": "My room isn't in this town.",
+  "twist_beat_index": 11,
+  "obvious_guess_it_beats": "deaf / superpower / 'ring seven by hand': the answer is the hook's 'In this town' taken literally, and the rescue is twelve feet down the hall, not the bell",
+  "beats": [
+   {
+    "sec": "A",
+    "role": "hook",
+    "text": "In this town, when the bell rings nine, everyone falls asleep. Except me."
+   },
+   {
+    "sec": "A",
+    "role": "mechanic",
+    "text": "You see, the old tower clock rings it every night. Hear it, and you drop. Nobody in town wakes until it rings seven."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "My cousin Jake dropped at nine on his sled. Slid out of town. Woke up in a cow field."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "Uncle Ray proposed at 8:59. At seven, she woke up and said no."
+   },
+   {
+    "sec": "B",
+    "role": "plant",
+    "text": "Mom's one rule: I'm in my room by nine. I'm eleven."
+   },
+   {
+    "sec": "C",
+    "role": "inciting",
+    "text": "Until one night, at 9:03, the kitchen caught fire. Mom was asleep on the couch."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "I screamed in her ear. I pulled. She's three of me. I couldn't get her to the front door."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "I called the fire station. It rang and rang."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "Seven was ten hours away. Mom didn't have ten minutes."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "Smoke rolled down the hall toward my room."
+   },
+   {
+    "sec": "C",
+    "role": "question",
+    "text": "So how do I wake someone nobody can wake?"
+   },
+   {
+    "sec": "D",
+    "role": "twist",
+    "text": "Here's the thing. My room isn't in this town."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Mom's rule? Be past the line by nine."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Her couch? Past the line, there's room for one bed. She gave it to me."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "And out of town, you wake up. Ask Jake."
+   },
+   {
+    "sec": "E",
+    "role": "climax",
+    "text": "So I dragged her down the hall. Twelve feet. Three. One."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "Mom woke on my floor and put the fire out."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "Now Mom sleeps in my room too. Out of town."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "And Jake still sleds at nine."
+   }
+  ],
+  "hooks": [
+   "In this town, when the bell rings nine, everyone falls asleep. Except me.",
+   "In this town, the nine o'clock bell drops every single person asleep. Except me.",
+   "In this town, everyone who hears the bell ring nine falls asleep. Except me."
+  ],
+  "recasts": [
+   "'Except me' (he's in his room, past the town line, at nine)",
+   "Mom's 'in my room by nine' rule (be past the line)",
+   "Mom on the couch (one bed fits past the line; she gave it to him), plus Jake's sled turning into the plan"
+  ],
+  "changes": [
+   "Pine Hill is gone, so there are no awake neighbours to fetch (the hole-finder's high finding). Out of town there are only cow fields. Jake's sled roast now carries the rule's scope and the 'leaving town wakes you' loophole in one line.",
+   "The plan no longer rings seven. He can't drag Mom out of town (he can't even get her to the front door), but his room is twelve feet away and outside town. The twist and the plan arrive in the same breath.",
+   "Fire starts at 35% after 3 pre-fire lines (sled, Ray, Mom's rule).",
+   "Ray's 8:58 joke is replaced by the 8:59 proposal, which plainly obeys the rule.",
+   "Hole fixes: dragging (she's three of me, so not out of the house, but twelve feet is doable), the phone (rang and rang), and why Mom isn't past the line too (one bed)."
+  ],
+  "logic_check": [
+   "Rule scope: 'Nobody in town wakes until it rings seven' (mechanic). Jake's sled (8 s) shows that someone who leaves town wakes up.",
+   "Why only him: at nine he is in his room, which is past the town line (Mom's rule). After nine he can walk into the hall freely, because the bell isn't ringing.",
+   "Why not drag Mom out of the house or out of town: she's three of him, and he can't reach the front door. His room is twelve feet down the hall.",
+   "Why not phone or fetch help: the station phone rang and rang. Out of town there are only cow fields, no awake neighbours.",
+   "Q 'how do I wake someone nobody can wake?' -> 'My room isn't in this town' + 'out of town, you wake up' -> drag -> she wakes and puts the fire out. No bell needed; the town wakes at seven as usual.",
+   "Why Mom sleeps on the couch in town: one bed fits past the line, and she gave it to him. The ending fixes it: she sleeps in his room now.",
+   "Jokes: Ray and his date drop at nine and wake at seven; Jake drops at nine on the sled, slides out of town, and wakes up there. Both obey the rule.",
+   "Animation: the line must not be visible before the reveal (show it after the twist as a painted line or a door sill)."
+  ],
+  "word_count": 229,
+  "fire_at_pct": 35,
+  "twist_at_pct": 66,
+  "est_seconds": 70,
+  "sets": "Existing: Mom's house (living room fire, hall, bedroom), café (Ray), fire station phone. New: Jake's sled on a snowy hill and a cow field (small), a fire extinguisher, the town line in the hall."
+ }
+]

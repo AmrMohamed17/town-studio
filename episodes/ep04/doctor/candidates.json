@@ -1,0 +1,832 @@
+[
+ {
+  "id": "c1",
+  "title": "Bored to Sleep",
+  "logline": "He isn't immune: Mom pays the most boring kid in town, cousin Jake, to 'babysit' him, and Jake's sock story knocks him out at 8:50 every night, so the bell can't drop someone already asleep; the smoke alarm wakes him, he rings seven.",
+  "twist_line": "I don't fall asleep at nine.",
+  "twist_beat_index": 13,
+  "obvious_guess_it_beats": "deaf / earplugs / a superpower: the real reason is the most mundane, roastable one - he's already asleep, bored out by Jake",
+  "beats": [
+   {
+    "sec": "A",
+    "role": "hook",
+    "text": "In this town, when the bell rings nine, everyone falls asleep. Except me."
+   },
+   {
+    "sec": "A",
+    "role": "mechanic",
+    "text": "You see, the old tower clock rings it every night. Hear it, and you drop. Nobody wakes until it rings seven."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "My cousin Jake fell asleep mid-sentence. Best part of the story."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "Uncle Ray's date fell asleep at 8:58. Two minutes early. She woke at midnight and left."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "A bird once hit the bell nine times at noon. Whole town slept nineteen hours."
+   },
+   {
+    "sec": "B",
+    "role": "plant",
+    "text": "Mom pays Jake five bucks a night to babysit me. I'm eleven."
+   },
+   {
+    "sec": "B",
+    "role": "plant",
+    "text": "Every night, same story. His socks."
+   },
+   {
+    "sec": "C",
+    "role": "inciting",
+    "text": "Until one night, the smoke alarm woke me. Kitchen on fire. Mom asleep on the couch."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "I shook her. I shook Jake. Nothing."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "All four firemen slept in their boots. Seven a.m. was ten hours away. Mom didn't have ten minutes."
+   },
+   {
+    "sec": "C",
+    "role": "question",
+    "text": "So how do I wake up a whole town?"
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "Then I remembered the bird. Anyone can ring that bell."
+   },
+   {
+    "sec": "D",
+    "role": "escalation",
+    "text": "I ran up the tower and grabbed the rope. One. Two. Three."
+   },
+   {
+    "sec": "D",
+    "role": "twist",
+    "text": "Here's the thing. I don't fall asleep at nine. Jake's story knocks me out by 8:50."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Mom never paid for a babysitter. She paid for the most boring kid in town."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Mid-sentence? He was telling it to me."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Ray's date? Same trick."
+   },
+   {
+    "sec": "E",
+    "role": "climax",
+    "text": "Four. Five. Six. Seven."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "The town woke up. The firemen had Mom out in a minute."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "Now Jake babysits the fire station."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "And Jake finally finished his sentence. Still boring."
+   }
+  ],
+  "hooks": [
+   "In this town, when the bell rings nine, everyone falls asleep. Except me.",
+   "In this town, the nine o'clock bell knocks out every single person. Except me.",
+   "In this town, nine rings of one bell put everyone to sleep. Except me."
+  ],
+  "recasts": [
+   "the babysitter money (Mom was buying boredom)",
+   "Jake fell asleep mid-sentence (his only listener was already out)",
+   "Ray's date waking at midnight (the same loophole: asleep before nine = normal sleep)"
+  ],
+  "logic_check": [
+   "Rule trigger: the old tower clock rings nine at 9 p.m.; reset: it rings seven at 7 a.m.",
+   "Loophole, planted at 8 s by Ray's date: fall asleep before nine and the bell has nothing to drop, so you sleep normally and wake normally (she woke at midnight).",
+   "Why only him: he is asleep (normal sleep) by 8:50 every night; the smoke alarm can wake normal sleep, not bell sleep. Mom and Jake were awake at nine, so the bell got them.",
+   "Bird day (noon): he was awake, heard it, slept nineteen hours like everyone (no claim to the contrary). The clock's 7 a.m. seven woke them.",
+   "Q 'how do I wake a whole town?' -> next line 'Anyone can ring that bell' (bird).",
+   "Not a realization: he always knew; revealed with 'Here's the thing'.",
+   "Jokes: Jake drops at nine mid-sentence while his only listener (the narrator) is already asleep; narrator sees him slumped mid-word and hears him finish at seven. Ray watches his date doze at 8:58, then drops at nine; she wakes at midnight and leaves; Ray wakes at seven alone. 'Except me' is literally true: he never falls asleep AT nine.",
+   "Ending is the loophole applied: firemen bored asleep before nine sleep normally, so a fire alarm can wake them.",
+   "Watch: babies asleep before nine would also be safe; nobody in the story is a baby, and the hole-finder may ask."
+  ],
+  "word_count": 241,
+  "twist_at_pct": 70,
+  "est_seconds": 74,
+  "sets": "All existing: Mom's living room/kitchen fire, Jake (rug), café (Ray), bell tower, fire station. New: Jake telling a story at the narrator's bed (bedroom set)."
+ },
+ {
+  "id": "c2",
+  "title": "The Bird",
+  "logline": "He really is immune (born on the ninth ring), and the town's famous 'bird' that rang nine at noon was him with nine rocks, to end Jake's two-hour sock story; on fire night the tower is locked, so he does it again: seven rocks.",
+  "twist_line": "That bird? It was me.",
+  "twist_beat_index": 11,
+  "obvious_guess_it_beats": "'he's the one ringing it' at nine every night - instead the twist recasts a throwaway joke example (the bird) and a roast (Jake mid-sentence) as his own doing",
+  "beats": [
+   {
+    "sec": "A",
+    "role": "hook",
+    "text": "In this town, when the bell rings nine, everyone falls asleep. Except me."
+   },
+   {
+    "sec": "A",
+    "role": "mechanic",
+    "text": "You see, the old tower clock rings it every night. Hear it, and you drop. Nobody wakes until it rings seven."
+   },
+   {
+    "sec": "A",
+    "role": "difference",
+    "text": "Me? I was born on the ninth ring. It's never worked on me."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "Uncle Ray's date fell asleep at 8:58. Two minutes early."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "My cousin Jake fell asleep mid-sentence. Best part of the story."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "And once, a bird hit the bell nine times at noon. Whole town slept nineteen hours."
+   },
+   {
+    "sec": "B",
+    "role": "plant",
+    "text": "I can hit anything with a rock. Cans. Mailboxes. Jake."
+   },
+   {
+    "sec": "C",
+    "role": "inciting",
+    "text": "Until one night, our kitchen caught fire. Mom was asleep on the couch."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "I shook her. I screamed. Nothing. All four firemen were asleep in their boots."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "I ran to the tower. Locked. I pulled. I kicked. Nothing. Seven a.m. was ten hours away."
+   },
+   {
+    "sec": "C",
+    "role": "question",
+    "text": "So how do I ring a bell I can't reach?"
+   },
+   {
+    "sec": "D",
+    "role": "twist",
+    "text": "The same way I did when I was eight. That bird? It was me."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Jake had been talking for two hours. About his socks."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Mid-sentence? That was rock number nine."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Best part? Mine."
+   },
+   {
+    "sec": "E",
+    "role": "climax",
+    "text": "Seven rocks. One. Two. Three. Four. Five. Six. Seven."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "The town woke up. The firemen had Mom out in a minute."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "She asked who rang the bell. I said a bird."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "And Jake? Still talking about his socks."
+   }
+  ],
+  "hooks": [
+   "In this town, when the bell rings nine, everyone falls asleep. Except me.",
+   "In this town, nine rings of the old bell drop everyone asleep. Except me.",
+   "In this town, every single person falls asleep at the ninth bell. Except me."
+  ],
+  "recasts": [
+   "the bird (it was him, with rocks)",
+   "Jake fell asleep mid-sentence (at noon, on rock nine)",
+   "'Best part of the story' (he made that part happen)"
+  ],
+  "logic_check": [
+   "Trigger: the clock rings nine at 9 p.m., seven at 7 a.m. Bird day: nine rings at noon, the town slept until the clock's seven at 7 a.m. (nineteen hours).",
+   "Why only him: immunity is a stated world fact at 10 s (born on the ninth ring), not explained later; the twist does not depend on it.",
+   "Why he didn't wake the town on bird day: he was eight and wanted the quiet; he didn't need to.",
+   "Q 'how do I ring a bell I can't reach?' (tower locked = the failed attempt) -> next line answers it: 'The same way I did when I was eight.'",
+   "Jake joke: happened at noon on bird day; the narrator, immune, was there and saw it. Ray: date dozes at 8:58, Ray drops at nine.",
+   "Plant: rock-throwing shown at 35%, paid off in the climax (seven rocks = seven rings).",
+   "Not a realization: revealed as an answer, he always knew.",
+   "Risk: a sharp viewer who knows he's immune might suspect the bird; the bird line sits among jokes and the plant is framed as a roast on Jake."
+  ],
+  "word_count": 221,
+  "twist_at_pct": 68,
+  "est_seconds": 68,
+  "sets": "Existing: tower (exterior belfry from Main Street at night and noon), living room fire, fire station, café, bird. New: rocks, a 'locked' tower door, the noon flashback with Jake talking."
+ },
+ {
+  "id": "c3",
+  "title": "Alarm Clock",
+  "logline": "The clock's seven broke when he was six; since then the immune boy has climbed the tower at 6:40 every morning to ring seven, and nobody knows because they're all asleep until the last ring. On fire night he does his chore ten hours early.",
+  "twist_line": "The clock never rang seven. I did.",
+  "twist_beat_index": 12,
+  "obvious_guess_it_beats": "'he rings the nine' / deaf: the twist recasts the reset half of the rule (seven), which the viewer never questions",
+  "beats": [
+   {
+    "sec": "A",
+    "role": "hook",
+    "text": "In this town, when the bell rings nine, everyone falls asleep. Except me."
+   },
+   {
+    "sec": "A",
+    "role": "mechanic",
+    "text": "You see, the old tower clock rings it every night. Hear it, and you drop. Nobody wakes until it rings seven."
+   },
+   {
+    "sec": "A",
+    "role": "difference",
+    "text": "Me? I've never even yawned at nine. Doctors call it one in a million."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "My cousin Jake fell asleep mid-sentence. Best part of the story."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "Uncle Ray's date fell asleep at 8:58. Two minutes early."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "A bird once hit the bell nine times at noon. Whole town slept nineteen hours."
+   },
+   {
+    "sec": "B",
+    "role": "plant",
+    "text": "I'm up at 6:40 every day. Kids call me Grandpa."
+   },
+   {
+    "sec": "B",
+    "role": "plant",
+    "text": "Mom calls me her little alarm clock. I hate it."
+   },
+   {
+    "sec": "C",
+    "role": "inciting",
+    "text": "Until one night, our kitchen caught fire. Mom was asleep on the couch."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "I shook her. I screamed. Nothing. All four firemen were asleep in their boots."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "Seven a.m. was ten hours away. Mom didn't have ten minutes."
+   },
+   {
+    "sec": "C",
+    "role": "question",
+    "text": "So how do I wake a whole town, ten hours early?"
+   },
+   {
+    "sec": "D",
+    "role": "twist",
+    "text": "Easy. Same as every morning. The clock never rang seven. I did."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Its seven broke when I was six. Nobody noticed."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Up at 6:40? It's a hundred steps."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Alarm clock? The whole town's."
+   },
+   {
+    "sec": "E",
+    "role": "climax",
+    "text": "I ran up. One. Two. Three. Four. Five. Six. Seven."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "The town woke up. The firemen had Mom out in a minute."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "Now the whole town waves at the tower at seven."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "And Jake finally finished his sentence. Still boring."
+   }
+  ],
+  "hooks": [
+   "In this town, when the bell rings nine, everyone falls asleep. Except me.",
+   "In this town, one bell puts everyone to sleep at nine. Except me.",
+   "In this town, nobody wakes up until the bell rings seven. Except me."
+  ],
+  "recasts": [
+   "'until it rings seven' (it was him)",
+   "up at 6:40 / 'Grandpa' (climbing a hundred steps at dawn)",
+   "'Mom's little alarm clock' (the whole town's)"
+  ],
+  "logic_check": [
+   "Trigger: the clock rings nine at 9 p.m. Reset: seven at 7 a.m. - by the clock until he was six, by him since.",
+   "Why nobody noticed: the sleepers only wake on the seventh ring, when he is already done; Mom knows he gets up early, not why.",
+   "Bird day: town slept from noon until seven next morning (rung by the clock or by him, either way consistent).",
+   "Why only him: immunity stated as a fact at 10 s ('one in a million'); he is awake at night anyway.",
+   "Q 'how do I wake a whole town ten hours early?' -> next line 'Same as every morning.'",
+   "Jake joke at nine: the narrator is awake (immune) and saw it. Ray: date dozes at 8:58.",
+   "The bird line also quietly teaches that anyone can ring the bell by hand.",
+   "Risk: 'up at 6:40' + 'alarm clock' could tip a very sharp viewer; both are framed as roasts."
+  ],
+  "word_count": 230,
+  "twist_at_pct": 68,
+  "est_seconds": 71,
+  "sets": "Existing: tower with rope and pulley, Main Street dawn and night, living room fire, fire station. New: a dawn shot of the boy on the tower stairs (re-use the climb)."
+ },
+ {
+  "id": "c4",
+  "title": "Not in This Town",
+  "logline": "His house sits on the town line: the hall is in town, his little bedroom is in Pine Hill, where people hear the bell and stay awake. Mom's 'in your room by nine' rule and her eleven years on the couch were her giving him the only bed past the line.",
+  "twist_line": "My room isn't in this town.",
+  "twist_beat_index": 14,
+  "obvious_guess_it_beats": "deaf / earplugs / superpower: the answer is the first three words of the hook, 'In this town', taken literally",
+  "beats": [
+   {
+    "sec": "A",
+    "role": "hook",
+    "text": "In this town, when the bell rings nine, everyone falls asleep. Except me."
+   },
+   {
+    "sec": "A",
+    "role": "mechanic",
+    "text": "You see, the old tower clock rings it every night. Hear it, and you drop. Nobody wakes until it rings seven."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "Uncle Ray's date fell asleep at 8:58. Two minutes early."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "Pine Hill, next door, hears it too. They just complain."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "A bird once rang it nine times at noon. Town slept till morning."
+   },
+   {
+    "sec": "B",
+    "role": "plant",
+    "text": "Mom's one rule: I'm in my room by nine. I'm eleven."
+   },
+   {
+    "sec": "B",
+    "role": "plant",
+    "text": "Mom sleeps on the couch. Has for eleven years."
+   },
+   {
+    "sec": "B",
+    "role": "example",
+    "text": "My cousin Jake fell asleep mid-sentence at my door. Best part of the story."
+   },
+   {
+    "sec": "C",
+    "role": "inciting",
+    "text": "Until one night, at 9:03, the kitchen caught fire. Mom was asleep on the couch."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "I shook her. Nothing. All four firemen slept in their boots."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "Seven was ten hours away. Mom didn't have ten minutes."
+   },
+   {
+    "sec": "C",
+    "role": "question",
+    "text": "So how do I wake up a whole town?"
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "Then I remembered the bird. Anyone can ring that bell."
+   },
+   {
+    "sec": "D",
+    "role": "escalation",
+    "text": "I ran up the tower. One. Two. Three."
+   },
+   {
+    "sec": "D",
+    "role": "twist",
+    "text": "Here's the thing. My room isn't in this town."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Next door? Literally. The line cuts through our hall."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Mom's rule? Be past the line by nine."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Her couch? Past the line, there's room for one bed. She gave it to me."
+   },
+   {
+    "sec": "E",
+    "role": "climax",
+    "text": "Four. Five. Six. Seven."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "The town woke up. The firemen had Mom out in a minute."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "Now Mom sleeps in my room too. Out of town."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "And Jake finally finished his sentence. Still boring."
+   }
+  ],
+  "hooks": [
+   "In this town, when the bell rings nine, everyone falls asleep. Except me.",
+   "In this town, the nine o'clock bell drops every single person asleep. Except me.",
+   "In this town, everyone who hears the bell ring nine falls asleep. Except me."
+  ],
+  "recasts": [
+   "'Pine Hill, next door' (literally: his bedroom)",
+   "Mom's 'in my room by nine' rule (be past the line)",
+   "Mom on the couch for eleven years (one bed fits past the line; she gave it to him)"
+  ],
+  "logic_check": [
+   "Rule scope is in the hook: 'In this town'. Planted at 8 s: Pine Hill hears the bell and stays awake.",
+   "Trigger: clock rings nine at 9 p.m.; reset: seven at 7 a.m.; anyone can ring it (bird).",
+   "Why only him: he is past the town line at nine every night (Mom's rule). After nine he can walk into town freely; only hearing nine while in town drops you, and seven never drops anyone.",
+   "Why not Mom too: one bed fits past the line; she gave it to him (said in the recast). Ending fixes it: she sleeps in his room now.",
+   "Bird day: noon, he was at school in town, slept too ('whole town'); no hole.",
+   "Jake joke: Jake stands in the doorway on the town side, drops at nine mid-sentence; the narrator, on the bed past the line, sees it.",
+   "Fire at 9:03: he is awake in his room, smells smoke; Mom dropped at nine.",
+   "Q 'how do I wake up a whole town?' -> 'Anyone can ring that bell.'",
+   "Not a realization: revealed with 'Here's the thing'. Animation must not show the line on the floor before the reveal (a rug edge / door sill, revealed as a painted line after)."
+  ],
+  "word_count": 241,
+  "twist_at_pct": 69,
+  "est_seconds": 74,
+  "sets": "Existing: Mom's house, living room fire, bedroom, tower, fire station, café. New: a 'Pine Hill' sign and a painted town line in the hall (small props)."
+ },
+ {
+  "id": "c5",
+  "title": "Souvenir",
+  "logline": "The bell only drops people born in this town - tourists stay awake and take selfies with the sleepers. He's 'special' because Mom adopted him on a trip; her nickname 'my little souvenir' was literal. He rings seven and saves the mom who picked him.",
+  "twist_line": "I just wasn't born in this town.",
+  "twist_beat_index": 14,
+  "obvious_guess_it_beats": "deaf / superpower / robot: the reason is who he is (adopted from elsewhere), reusing 'In this town'",
+  "beats": [
+   {
+    "sec": "A",
+    "role": "hook",
+    "text": "In this town, when the bell rings nine, everyone falls asleep. Except me."
+   },
+   {
+    "sec": "A",
+    "role": "mechanic",
+    "text": "You see, the old tower clock rings it every night. Hear it, and you drop. Nobody wakes until it rings seven."
+   },
+   {
+    "sec": "A",
+    "role": "difference",
+    "text": "Me? I've never even yawned at nine. Mom says I'm special."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "My cousin Jake fell asleep mid-sentence. Best part of the story."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "Uncle Ray's date fell asleep at 8:58. Two minutes early."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "Tourists hear it too. They just take selfies with us."
+   },
+   {
+    "sec": "B",
+    "role": "plant",
+    "text": "She calls me her little souvenir."
+   },
+   {
+    "sec": "B",
+    "role": "example",
+    "text": "When I was three, a bird hit the bell nine times. Whole town slept till morning."
+   },
+   {
+    "sec": "C",
+    "role": "inciting",
+    "text": "Until one night, our kitchen caught fire. Mom was asleep on the couch."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "I shook her. I screamed. Nothing. All four firemen were asleep in their boots."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "Not one tourist in town. Seven was ten hours away. Mom didn't have ten minutes."
+   },
+   {
+    "sec": "C",
+    "role": "question",
+    "text": "So how do I wake up a whole town?"
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "Then I remembered the bird. Anyone can ring that bell."
+   },
+   {
+    "sec": "D",
+    "role": "escalation",
+    "text": "I ran up the tower. One. Two. Three."
+   },
+   {
+    "sec": "D",
+    "role": "twist",
+    "text": "Here's the thing. I'm not special. I just wasn't born in this town."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "The tourists? Same as me."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Her souvenir? She adopted me on a trip, when I was one."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Special? She just picked me."
+   },
+   {
+    "sec": "E",
+    "role": "climax",
+    "text": "Four. Five. Six. Seven."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "The town woke up. The firemen had Mom out in a minute."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "She hugged me and said, best souvenir ever."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "And Jake finally finished his sentence. Still boring."
+   }
+  ],
+  "hooks": [
+   "In this town, when the bell rings nine, everyone falls asleep. Except me.",
+   "In this town, the bell at nine puts every local to sleep. Except me.",
+   "In this town, nine bells and everyone drops asleep. Everyone except me."
+  ],
+  "recasts": [
+   "the tourists who stay awake (he is one, by birth)",
+   "'my little souvenir' (literal: adopted on a trip)",
+   "'Mom says I'm special' (she just picked him)"
+  ],
+  "logic_check": [
+   "Rule scope planted at 10 s: tourists hear the bell and stay awake, so it only drops people born here.",
+   "Why only him that night: no tourists in town (said in the escalation).",
+   "Bird day: he was three and awake while the town slept until the clock's seven; too small to do anything.",
+   "Trigger/reset: clock nine at 9 p.m., seven at 7 a.m.; anyone can ring it (bird).",
+   "Jake joke: narrator awake at nine, saw it. Ray: dozed at 8:58 before the bell.",
+   "Not a realization: he knows he was adopted; revealed with 'Here's the thing'.",
+   "Tone: adoption framed as being chosen; check the user is comfortable with adoption as a twist.",
+   "Risk: tourists line + 'special' + 'souvenir' together could tip a sharp viewer; the hook variant 'every single local' is a stronger clue and should be used only if the blind test says it is still hidden."
+  ],
+  "word_count": 235,
+  "twist_at_pct": 71,
+  "est_seconds": 72,
+  "sets": "Existing: everything. New: 2-3 townsfolk recoloured as tourists with cameras/selfie poses."
+ },
+ {
+  "id": "c6",
+  "title": "Grandpa",
+  "logline": "Kids call him Grandpa because Mom's bedtime is eight sharp; he has never been awake at nine, so the bell never gets him and he wakes like a normal kid. At 2 a.m. the smoke alarm wakes him in a town that can't wake up; Mom's strict bedtime saves her.",
+  "twist_line": "I don't fall asleep at nine.",
+  "twist_beat_index": 13,
+  "obvious_guess_it_beats": "deaf / superpower: the 'Except me' is the most uncool reason possible - the earliest bedtime in town",
+  "beats": [
+   {
+    "sec": "A",
+    "role": "hook",
+    "text": "In this town, when the bell rings nine, everyone falls asleep. Except me."
+   },
+   {
+    "sec": "A",
+    "role": "mechanic",
+    "text": "You see, the old tower clock rings it every night. Hear it, and you drop. Nobody wakes until it rings seven."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "Uncle Ray's date fell asleep at 8:58. Two minutes early."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "My cousin Jake fell asleep mid-sentence. At dawn, his mouth was still open."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "A bird once hit the bell nine times at noon. Whole town slept nineteen hours."
+   },
+   {
+    "sec": "B",
+    "role": "plant",
+    "text": "Me? I've never once stayed up late. Kids call me Grandpa."
+   },
+   {
+    "sec": "B",
+    "role": "plant",
+    "text": "But I'm always first up in town. Every single morning."
+   },
+   {
+    "sec": "C",
+    "role": "inciting",
+    "text": "Until one night, at 2 a.m., the smoke alarm woke me. Kitchen on fire. Mom asleep on the couch."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "I shook her. I screamed. Nothing. All four firemen were asleep in their boots."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "Seven was five hours away. Mom didn't have five minutes."
+   },
+   {
+    "sec": "C",
+    "role": "question",
+    "text": "So how do I wake up a whole town?"
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "Then I remembered the bird. Anyone can ring that bell."
+   },
+   {
+    "sec": "D",
+    "role": "escalation",
+    "text": "I ran up the tower. One. Two. Three."
+   },
+   {
+    "sec": "D",
+    "role": "twist",
+    "text": "Here's the thing. I don't fall asleep at nine. I'm asleep by eight."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Grandpa? Mom's bedtime. Eight sharp, since I was born."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "First up? The bell never got me."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "That smoke alarm? It only works on normal sleep."
+   },
+   {
+    "sec": "E",
+    "role": "climax",
+    "text": "Four. Five. Six. Seven."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "The town woke up. The firemen had Mom out in a minute."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "Now every kid in town goes to bed at eight. They all hate me."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "And Jake finally finished his sentence. Still boring."
+   }
+  ],
+  "hooks": [
+   "In this town, when the bell rings nine, everyone falls asleep. Except me.",
+   "In this town, the bell rings nine and every single person drops. Except me.",
+   "In this town, everyone falls asleep at nine. Every single night. Except me."
+  ],
+  "recasts": [
+   "'Kids call me Grandpa' / 'never stayed up late' (bedtime at eight)",
+   "'always first up' (normal sleep, the bell never got him)",
+   "'the smoke alarm woke me' (alarms only wake normal sleep)"
+  ],
+  "logic_check": [
+   "Shares the c1 loophole (asleep before nine = the bell can't drop you); c1 is the Jake roast flavour, c6 the Mom flavour. Pick one.",
+   "Trigger/reset: clock nine at 9 p.m., seven at 7 a.m.; anyone can ring it (bird).",
+   "Why only him: asleep by eight, normal sleep; the smoke alarm can wake that, not bell sleep.",
+   "2 a.m. hides the clue that he was asleep; 'Seven was five hours away' fits.",
+   "Jake joke reworked to obey the rule: Jake drops on the porch at nine mid-sentence; the narrator, up first at dawn, sees him still frozen mid-word. Callback: rung awake at 2 a.m., Jake finishes the sentence.",
+   "Mom's motive is not claimed (no 'plan' hole): she is just strict, and it saves her.",
+   "Watch: 'never once stayed up late' vs 'Except me' is the fair clue; babies asleep before nine would also be safe (hole-finder may ask)."
+  ],
+  "word_count": 241,
+  "twist_at_pct": 68,
+  "est_seconds": 74,
+  "sets": "Existing: bedroom, living room fire, tower, fire station, café, Main Street dawn. New: Jake asleep standing on the porch."
+ }
+]

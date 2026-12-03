@@ -1,0 +1,276 @@
+[
+ {
+  "id": "c4c",
+  "title": "Not in This Town (c4c: the mustache rule)",
+  "logline": "The town thinks the boy is immune ('Mom calls it my superpower'), and Mom's 'in your room by nine' rule looks like punishment for the night he drew mustaches on the sleeping street. The truth is that the town line runs through their hall and his bedroom is outside it. When Mom is asleep in a fire and can't be carried out, he drags her twelve feet into his room, out of town, and she wakes.",
+  "twist_line": "My room isn't in this town.",
+  "twist_beat_index": 9,
+  "obvious_guess_it_beats": "deaf / superpower / soundproof room / 'he rings seven at the tower': the room rule reads as discipline for a prank, the 'superpower' reads as the cause, and the rescue is twelve feet of hallway",
+  "beats": [
+   {
+    "sec": "A",
+    "role": "hook",
+    "text": "In this town, when the bell rings nine, everyone falls asleep. Except me."
+   },
+   {
+    "sec": "A",
+    "role": "mechanic",
+    "text": "You see, the old tower clock rings it every night. Hear it, and you drop. Nobody in town wakes until it rings seven."
+   },
+   {
+    "sec": "A",
+    "role": "difference",
+    "text": "Mom calls it my superpower."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "My cousin Jake fell asleep on his sled at nine. Woke up in a cow field, hugging a cow."
+   },
+   {
+    "sec": "B",
+    "role": "plant",
+    "text": "Mom's one rule: in my room by nine. Fair. I once drew mustaches on the sleeping street. Uncle Ray kept his."
+   },
+   {
+    "sec": "C",
+    "role": "inciting",
+    "text": "Until one night, at 9:03, I smelled smoke. The kitchen was on fire. Mom was asleep on the couch."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "I pulled her. She's three of me. The front door was through the kitchen. Through the fire."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "I called. Our firemen? Asleep. The next town's trucks? Forty minutes out. Mom didn't have four."
+   },
+   {
+    "sec": "C",
+    "role": "question",
+    "text": "So how do I wake someone nobody can wake?"
+   },
+   {
+    "sec": "D",
+    "role": "twist",
+    "text": "Here's the thing. My room isn't in this town."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "The town line cuts through our hall. Past it, the bell's just a bell."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Mom's rule? Not about mustaches."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "My superpower? The only bed past the line. Mom gave it to me."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Jake's cow field? Out of town too. Out there, you wake up."
+   },
+   {
+    "sec": "E",
+    "role": "climax",
+    "text": "So I dragged her down the hall. Twelve feet. Six. Three. One."
+   },
+   {
+    "sec": "E",
+    "role": "climax",
+    "text": "Mom woke on my floor. We climbed out my window."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "Now Mom sleeps past the line too."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "And Jake still visits that cow."
+   }
+  ],
+  "hooks": [
+   "In this town, when the bell rings nine, everyone falls asleep. Except me.",
+   "In this town, the nine o'clock bell drops every single person asleep. Except me.",
+   "In this town, everyone who hears the bell ring nine falls asleep. Except me."
+  ],
+  "recasts": [
+   "'Mom calls it my superpower' (the superpower is a bedroom)",
+   "Mom's room-by-nine rule (not about mustaches: be past the line)",
+   "Jake's cow field (out of town, you wake up), which becomes the plan; plus Mom on the couch (she gave him the only bed past the line)"
+  ],
+  "changes": [
+   "Front door through the kitchen, so he can't drag her out of the house, but he can drag her twelve feet down the hall (hole-finder MEDIUM).",
+   "'We climbed out my window.' The kid gets them out; Mom doesn't fight the fire (MEDIUM).",
+   "'Past it, the bell's just a bell.' says the bell does nothing past the line (LOW).",
+   "'The next town's trucks? Forty minutes out.' answers why nobody calls the next town (LOW).",
+   "Fire to question in 4 lines: smoke, pull, call, question. Fire starts at about 35%.",
+   "The sled roast now reads as pure comedy: no 'out of town' in it, punchline 'hugging a cow'. The mechanic's 'Nobody in town wakes' plus 'woke up in a cow field' is the fair clue. Callback at the end: 'Jake still visits that cow.'",
+   "Innocent cover for the room rule: 'Fair. I once drew mustaches on the sleeping street. Uncle Ray kept his.' It is a roast on the narrator and on Ray, the rule reads as discipline, and the narrator only says the rule is fair, so he never lies about its reason.",
+   "False cause for 'Except me': 'Mom calls it my superpower.'"
+  ],
+  "logic_check": [
+   "Trigger and reset: the old tower clock rings nine at 9 p.m. (hear it, drop) and seven at 7 a.m.; the rule is scoped 'in town' in the mechanic line.",
+   "Why only him: at nine he is in his bedroom, which is past the town line, where the bell is just a bell. After nine he can walk anywhere, because only hearing nine while in town drops you.",
+   "Why not drag Mom out of the house: she's three of him and the front door is through the kitchen fire. His room is twelve feet down the hall.",
+   "Why not get help: our firemen are bell-asleep, the next town's trucks are forty minutes out, and out of town there are only fields (Jake's cow).",
+   "Q 'how do I wake someone nobody can wake?' -> twist ('My room isn't in this town') -> the cow field shows out of town you wake up -> he drags her -> she wakes -> they climb out his window. No bell needed; the next town's trucks arrive later and the town wakes at seven as usual.",
+   "Why Mom sleeps on the couch in town: only one bed fits past the line, and she gave it to him. The ending changes it.",
+   "Not a lie: the false explanation is Mom's words, not the narrator's claim. Not a realization: 'Here's the thing.'",
+   "Jake's sled: he dropped at nine while sledding, slid out of town and woke there (he told everyone).",
+   "The mustaches happened after nine, when he walked out of his room into the sleeping town. That is allowed, because the bell had already rung. The rule only says 'in my room by nine'."
+  ],
+  "word_count": 231,
+  "fire_at_pct": 35,
+  "twist_at_pct": 62,
+  "est_seconds": 71,
+  "sets": "Existing: Mom's house (living room fire, hall, bedroom with window), Main Street at night (mustache gag, Ray asleep in his front yard), café optional. New: Jake on a sled, a cow field, a town line in the hall revealed after the twist."
+ },
+ {
+  "id": "c4d",
+  "title": "Not in This Town (c4d: the best seat)",
+  "logline": "No rule at all: the boy's nightly habit is watching the street drop at nine from his bedroom window ('Uncle Ray always lands in his hedge'), which reads as a perk of being 'built different'. His window is in fact out of town, because the town line runs through their hall. He drags his sleeping Mom twelve feet past it and she wakes.",
+  "twist_line": "My room isn't in this town.",
+  "twist_beat_index": 9,
+  "obvious_guess_it_beats": "deaf / superpower / soundproof room / 'he rings seven': the room is shown only as a front-row seat that seems to follow from his immunity, never as its cause",
+  "beats": [
+   {
+    "sec": "A",
+    "role": "hook",
+    "text": "In this town, when the bell rings nine, everyone falls asleep. Except me."
+   },
+   {
+    "sec": "A",
+    "role": "mechanic",
+    "text": "You see, the old tower clock rings it every night. Hear it, and you drop. Nobody in town wakes until it rings seven."
+   },
+   {
+    "sec": "A",
+    "role": "difference",
+    "text": "Mom says I'm just built different."
+   },
+   {
+    "sec": "A",
+    "role": "plant",
+    "text": "Every night at nine, I watch the whole street drop from my window. Uncle Ray always lands in his hedge."
+   },
+   {
+    "sec": "A",
+    "role": "example",
+    "text": "And my cousin Jake fell asleep on his sled at nine. Woke up in a cow field, hugging a cow."
+   },
+   {
+    "sec": "C",
+    "role": "inciting",
+    "text": "Until one night, at 9:03, I smelled smoke. The kitchen was on fire. Mom was asleep on the couch."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "I pulled her. She's three of me. The front door was through the kitchen. Through the fire."
+   },
+   {
+    "sec": "C",
+    "role": "escalation",
+    "text": "I called. Our firemen? Asleep. The next town's trucks? Forty minutes out. Mom didn't have four."
+   },
+   {
+    "sec": "C",
+    "role": "question",
+    "text": "So how do I wake someone nobody can wake?"
+   },
+   {
+    "sec": "D",
+    "role": "twist",
+    "text": "Here's the thing. My room isn't in this town."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "The line cuts through our hall. Past it, the bell's just a bell."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Built different? Built past the line."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "There's room for one bed out there. Mom gave it to me."
+   },
+   {
+    "sec": "D",
+    "role": "explain",
+    "text": "Jake's cow field? Out of town too. Out there, you wake up."
+   },
+   {
+    "sec": "E",
+    "role": "climax",
+    "text": "So I dragged her down the hall. Twelve feet. Six. Three. One."
+   },
+   {
+    "sec": "E",
+    "role": "climax",
+    "text": "Mom woke on my floor. We climbed out my window."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "Now Mom watches Ray hit the hedge with me."
+   },
+   {
+    "sec": "E",
+    "role": "ending",
+    "text": "And Jake still visits that cow."
+   }
+  ],
+  "hooks": [
+   "In this town, when the bell rings nine, everyone falls asleep. Except me.",
+   "In this town, at nine every night, the whole town drops asleep. Except me.",
+   "In this town, one bell at nine puts everyone to sleep. Except me."
+  ],
+  "recasts": [
+   "'Mom says I'm just built different' (built past the line)",
+   "watching the street drop from his window at nine (a front-row seat from the next town over)",
+   "Jake's cow field (out of town, you wake up), which becomes the plan; plus the one bed past the line that Mom gave him"
+  ],
+  "changes": [
+   "Front door through the kitchen, so he can't drag her out of the house, but he can drag her twelve feet down the hall (hole-finder MEDIUM).",
+   "'We climbed out my window.' The kid gets them out; Mom doesn't fight the fire (MEDIUM).",
+   "'Past it, the bell's just a bell.' says the bell does nothing past the line (LOW).",
+   "'The next town's trucks? Forty minutes out.' answers why nobody calls the next town (LOW).",
+   "Fire to question in 4 lines: smoke, pull, call, question. Fire starts at about 35%.",
+   "The sled roast now reads as pure comedy: no 'out of town' in it, punchline 'hugging a cow'. The mechanic's 'Nobody in town wakes' plus 'woke up in a cow field' is the fair clue. Callback at the end: 'Jake still visits that cow.'",
+   "The room clue is no longer a rule. It is a habit that reads as a perk of being immune: watching the street drop from his window, with a Ray roast ('always lands in his hedge').",
+   "False cause for 'Except me': 'Mom says I'm just built different.' (Mom's words.)",
+   "The ending calls back both roasts: Mom now watches Ray hit the hedge with him; Jake still visits that cow."
+  ],
+  "logic_check": [
+   "Trigger and reset: the old tower clock rings nine at 9 p.m. (hear it, drop) and seven at 7 a.m.; the rule is scoped 'in town' in the mechanic line.",
+   "Why only him: at nine he is in his bedroom, which is past the town line, where the bell is just a bell. After nine he can walk anywhere, because only hearing nine while in town drops you.",
+   "Why not drag Mom out of the house: she's three of him and the front door is through the kitchen fire. His room is twelve feet down the hall.",
+   "Why not get help: our firemen are bell-asleep, the next town's trucks are forty minutes out, and out of town there are only fields (Jake's cow).",
+   "Q 'how do I wake someone nobody can wake?' -> twist ('My room isn't in this town') -> the cow field shows out of town you wake up -> he drags her -> she wakes -> they climb out his window. No bell needed; the next town's trucks arrive later and the town wakes at seven as usual.",
+   "Why Mom sleeps on the couch in town: only one bed fits past the line, and she gave it to him. The ending changes it.",
+   "Not a lie: the false explanation is Mom's words, not the narrator's claim. Not a realization: 'Here's the thing.'",
+   "Jake's sled: he dropped at nine while sledding, slid out of town and woke there (he told everyone).",
+   "The window habit: he is in his room at nine by choice (the best view), so no rule is needed. Ray lives across the street and drops at nine in his front yard.",
+   "The ending is a world change: Mom now sleeps (and watches) past the line too."
+  ],
+  "word_count": 233,
+  "fire_at_pct": 35,
+  "twist_at_pct": 62,
+  "est_seconds": 72,
+  "sets": "Existing: Mom's house (bedroom window over Main Street at night, hall, living room fire), Main Street townsfolk dropping at nine. New: Ray's hedge, Jake on a sled, a cow field, a town line in the hall revealed after the twist."
+ }
+]
