@@ -32,7 +32,7 @@
    "i": 2,
    "sec": "A",
    "role": "example",
-   "text": "Fat Bao's sword is so heavy, he uses it as a chair."
+   "text": "Big Bruno's sword is so heavy, he uses it as a chair."
   },
   {
    "i": 3,
@@ -50,13 +50,13 @@
    "i": 5,
    "sec": "B",
    "role": "loved",
-   "text": "Then came my year. My sworn brother Feng went first. The golden sword chose him. Best in a hundred years."
+   "text": "Then came my year. My sworn brother Dorian went first. The golden sword chose him. Best in a hundred years."
   },
   {
    "i": 6,
    "sec": "B",
    "role": "loved",
-   "text": "My fianc\u00e9e Yue went next. A silver blade, singing."
+   "text": "My fianc\u00e9e Lena went next. A silver blade, singing."
   },
   {
    "i": 7,
@@ -80,7 +80,7 @@
    "i": 10,
    "sec": "C",
    "role": "escalation",
-   "text": "Yue took off our engagement bracelet, in front of the whole sect."
+   "text": "Lena took off our engagement bracelet, in front of the whole sect."
   },
   {
    "i": 11,
@@ -92,7 +92,7 @@
    "i": 12,
    "sec": "C",
    "role": "escalation",
-   "text": "Feng laughed first. Then everyone did."
+   "text": "Dorian laughed first. Then everyone did."
   },
   {
    "i": 13,
