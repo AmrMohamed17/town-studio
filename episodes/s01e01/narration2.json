@@ -1,0 +1,134 @@
+{
+ "title": "No Sword Chose Me, episode 1 (draft)",
+ "styles": {
+  "A": "teenage boy telling a story to a friend, fast-paced, a little bitter and funny, minimal pauses",
+  "B": "hopeful then crushed, fast-paced, minimal pauses",
+  "C": "hurt and bitter, quiet anger, fast-paced, keeps moving, minimal pauses",
+  "D": "low and eerie, building suspense, fast-paced, keeps moving, minimal pauses"
+ },
+ "build": {
+  "gap": 0.24,
+  "act_gap": 0.55,
+  "cap": 0.26,
+  "thr": -38,
+  "holds": {
+   "14": 0.5
+  }
+ },
+ "beats": [
+  {
+   "i": 0,
+   "sec": "A",
+   "role": "hook",
+   "text": "In the Azure Peak sect, you don't choose your sword. Your sword chooses you."
+  },
+  {
+   "i": 1,
+   "sec": "A",
+   "role": "mechanic",
+   "text": "Once a year, three hundred swords rise out of the Sword Pool. Each one flies to the fifteen-year-old it picks. They have never skipped anyone."
+  },
+  {
+   "i": 2,
+   "sec": "A",
+   "role": "example",
+   "text": "Fat Bao's sword is so heavy, he uses it as a chair."
+  },
+  {
+   "i": 3,
+   "sec": "A",
+   "role": "example",
+   "text": "The cook's son got one the size of a butter knife. Still counts."
+  },
+  {
+   "i": 4,
+   "sec": "A",
+   "role": "example",
+   "text": "One year, a sword picked the sect dog. He outranks me now."
+  },
+  {
+   "i": 5,
+   "sec": "B",
+   "role": "loved",
+   "text": "Then came my year. My sworn brother Feng went first. The golden sword chose him. Best in a hundred years."
+  },
+  {
+   "i": 6,
+   "sec": "B",
+   "role": "loved",
+   "text": "My fianc\u00e9e Yue went next. A silver blade, singing."
+  },
+  {
+   "i": 7,
+   "sec": "B",
+   "role": "inciting",
+   "text": "Then it was my turn."
+  },
+  {
+   "i": 8,
+   "sec": "B",
+   "role": "plant",
+   "text": "Every sword left in the pool rose up, lowered its tip, and turned away from me."
+  },
+  {
+   "i": 9,
+   "sec": "B",
+   "role": "escalation",
+   "text": "The elders said it meant one thing. Not even the swords want you."
+  },
+  {
+   "i": 10,
+   "sec": "C",
+   "role": "escalation",
+   "text": "Yue took off our engagement bracelet, in front of the whole sect."
+  },
+  {
+   "i": 11,
+   "sec": "C",
+   "role": "escalation",
+   "text": "She said, a man with no sword is nothing."
+  },
+  {
+   "i": 12,
+   "sec": "C",
+   "role": "escalation",
+   "text": "Feng laughed first. Then everyone did."
+  },
+  {
+   "i": 13,
+   "sec": "C",
+   "role": "escalation",
+   "text": "By sunset, I was a servant, sweeping the Sword Graveyard, where broken swords are buried."
+  },
+  {
+   "i": 14,
+   "sec": "D",
+   "role": "twist",
+   "text": "At midnight, my broom hit something."
+  },
+  {
+   "i": 15,
+   "sec": "D",
+   "role": "twist",
+   "text": "The oldest broken sword in the graveyard. The founder's."
+  },
+  {
+   "i": 16,
+   "sec": "D",
+   "role": "climax",
+   "text": "It pulled itself out of the ground, turned, and pointed straight at me."
+  },
+  {
+   "i": 17,
+   "sec": "D",
+   "role": "climax",
+   "text": "Then every broken sword in the graveyard did the same."
+  },
+  {
+   "i": 18,
+   "sec": "D",
+   "role": "ending",
+   "text": "The swords in the pool turned away from me. These didn't."
+  }
+ ]
+}
