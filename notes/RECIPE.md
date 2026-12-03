@@ -35,6 +35,24 @@ This installs ffmpeg, the npm packages, `.venv` (faster-whisper, numpy, scipy, s
 
 ---
 
+## 0b. Match the last approved episode (required, from 2026-12-03)
+
+The user: "find a way that each video is exactly the same in animation and sound". Docs alone let episodes drift (episode 4 v2 came
+out with a deeper last act, 4 dB louder effects and 27% less movement). So every new episode is measured against the last approved one:
+
+```bash
+.venv/bin/python tools/match_episode.py ep03 epNN out/ep03_look2_draft.mp4 out/epNN_preview.mp4
+```
+
+- **Voice** (after `level_vo.py`, before any picture work): words/s, syllables per speech-second, pitch median and range, pauses,
+  and pitch and pace **per act** against the same act of the reference. Keep re-recording acts (`ACTS=DE`, splice from that act on)
+  until every row passes. Use the reference's act styles word for word; a tense countdown belongs in act D, not E (in act E it pulled
+  the voice down to 103 Hz against 152).
+- **Mix:** loudness, band balance, and the effects level between lines. Scale the effects gain in the mix script until it passes.
+- **Picture** (on the preview): cuts per minute, motion inside shots (within 15%), brightness, saturation, contrast.
+- The reference is the last episode the user approved; update it when a new one is approved.
+- Nothing goes to the user until it prints ALL MATCH.
+
 ## 1. Script
 
 The full guide is `scripts/HOW_TO_WRITE.md`; the viral reference scripts are in `scripts/viral/`.
@@ -546,6 +564,7 @@ for i,b in enumerate(t['beats']): print(i,b['sec'],round(b['start'],2),' '.join(
 | A sunset banner with house silhouettes and a moose on orange | "very bad" | The user's logo must stay exactly as given. Brand assets are minimal: white, the logo, dark text (`brand/`). |
 | Guessing which word an index points to | cuts and sounds on the wrong words | Print the word table first. |
 | A boom (the vault slam) on the words "bank vault" | caught in review | Effects go in pauses, never on words. |
+| ep04 v2: deeper last act, louder effects, 27% less motion than episode 3 | "the speed and tone is different again", "the animation is really bad" | Run `tools/match_episode.py` against the last approved episode (section 0b) before showing anything. |
 | ep04 first picture draft: interiors framed with `F()` | every room shot showed only a wall | Inside rooms use `C()` with the camera inside the room. |
 | ep04 tower: handrails turned with `lookAt` before the tower group was placed | rails stuck out at odd angles | Orient children with local maths (`setFromUnitVectors`) while a set is being built; `lookAt` needs world matrices. |
 | ep04 script v2: the question "how do I wake a town that can't hear me?" answered by "I've never heard that bell" | "doesn't make any sense" | Every question is answered by the next line; the reveal arrives inside the action. See the logic check in `scripts/HOW_TO_WRITE.md`. |

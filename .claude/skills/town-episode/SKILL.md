@@ -28,6 +28,10 @@ The user prefers **clarifying questions before acting**: ask with concrete optio
 - Never put the key in chat or in the repo.
 - The free tier allows about 10 TTS requests a day.
 
+## 0b. Match the last approved episode (required)
+Run `tools/match_episode.py` (RECIPE section 0b) after the voice, after the mix and on every preview. Re-record acts, rescale effects and add
+movement until it prints ALL MATCH. Nothing goes to the user before that.
+
 ## 1. Story
 Read `scripts/HOW_TO_WRITE.md` first. It has the 12-beat template sized for our voice (about 300 words for 90-95 s) and examples from the 18 viral scripts in `scripts/viral/`.
 

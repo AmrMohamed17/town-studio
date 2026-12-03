@@ -11,6 +11,7 @@ Three.js scenes rendered by Remotion, Gemini TTS narration (voice Puck), and CC0
 - `scripts/`: all 18 viral reference scripts ranked by likes, our episode scripts, and `scripts/HOW_TO_WRITE.md` (how to write the perfect script). Read it before writing any script.
 
 ## Working with this user
+- **Every episode must match the last approved one** in voice, sound and animation: `tools/match_episode.py` must print ALL MATCH before any preview goes to the user (RECIPE section 0b).
 - Ask clarifying questions before acting (the user's standing preference). Give concrete options with a recommendation.
 - "Like episode 1" means reuse episode 1's actual files and settings from this repo: the engine, `tts2.py` with Puck at tempo 1.07, `audio/mix.py`'s chain, CC0 tracks and samples. Never invent a new engine, voice provider or music on your own. Episode 2 was rejected twice for that.
 - Delivered sound is voice plus sound effects, no music (the user removed the music from episode 2).
@@ -41,6 +42,7 @@ Three.js scenes rendered by Remotion, Gemini TTS narration (voice Puck), and CC0
   - `audio/mix.py` (episode 1), `audio/mix_ep02c.py` (episode 2), `audio/mix_ep03.py` (episode 3) and `audio/mix_ep04.py` (episode 4, the current template: no music);
   - `audio/norm.sh` (-14 LUFS, -1.5 dBTP).
 - **Measurement:**
+  - `tools/match_episode.py ref new [ref.mp4 new.mp4]`: voice, mix and picture of a new episode against the approved one (required).
   - `tools/eval/`: `measure.py`, `sound_bright2.py` (band balance), `f0_acts.py`, `rhythm.py`, `cuts.py`.
   - `tools/refs/`: reference downloads, transcription and analysis.
 - **Brand:** `brand/trace_logo.py` (vector trace of the logo), `brand/render_svg.cjs` (any size), `brand/banner.cjs` (YouTube banner).
