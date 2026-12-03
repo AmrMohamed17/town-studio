@@ -88,18 +88,26 @@ export function createFilm(canvas, TL, opts = {}) {
   const wt = (b, w) => BE[b].words[w][1];
   const at = (b0, f, a, z) => (typeof f === 'object' ? (f.w <= 0 ? a - .03 : (BE[b0].words[f.w - 1][2] + BE[b0].words[f.w][1]) / 2 - .02) : f === 0 ? a - .03 : f === 1 ? z - .03 : lerp(a, z, f));
   const S = (b0, b1, f0, f1, set, mode, fn, meta = {}) => { const a = bt(b0), z = bt(b1); shots.push({ t0: at(b0, f0, a, z), t1: at(b0, f1, a, z), set, mode, fn, allow: meta.allow || [], touch: meta.touch || [], look: meta.look || (mode === 'night' ? 'night' : 'day') }); };
-  const state = {}; const A = {}; for (const k of Object.keys(cast)) A[k] = (st) => { state[k] = st; cast[k].apply(st); return cast[k]; };
+  const state = {}; const A = {}; let seedK = 0;
+  // acting layer (the user: "stiff, frozen movement"): awake bodies sway, breathe and look around about twice as much as the engine default;
+  // sleepers breathe (the chest widens and narrows) and twitch now and then
+  for (const k of Object.keys(cast)) { const sd = seedK++ * 1.7; A[k] = (st) => { const t = st.t || 0, s2 = { ...st };
+    if (s2.idle === undefined && !s2.walk) s2.idle = s2.lie || s2.sit ? 0 : 2.2;
+    if (s2.expr === 'closed' && s2.noBlink) { s2.sx = (s2.sx ?? 1) * (1 + .03 * Math.sin(t * 1.7 + sd)); s2.headRoll = (s2.headRoll || 0) + (Math.sin(t * .31 + sd) > .97 ? .08 : 0); }
+    else if (!s2.walk && !s2.lie) { s2.headYaw = (s2.headYaw || 0) + .12 * Math.sin(t * .6 + sd) * Math.sin(t * .23 + sd * 2); s2.sy = (s2.sy ?? 1) * (1 + .012 * Math.sin(t * 2.1 + sd)); }
+    if (s2.dy) s2.y = (s2.y || 0) + s2.dy;
+    state[k] = s2; cast[k].apply(s2); return cast[k]; }; }
   const ASP = W / H; let CT = 0; const FOC = new THREE.Vector3(); let FD = 5;
   const F = (c, w, h, yaw, pitch, k, o = {}) => {
     const fov = o.fov || 40, th = Math.tan(fov * PI / 360), tw = th * ASP; const e = ease(k);
     let dist = Math.max(w / (2 * tw), h / (2 * th)) * (o.pad || 1.06) * (1 - (o.push ?? .08) * e);
     const y = yaw + (o.orbit || 0) * (e - .5), p = pitch + (o.tilt || 0) * (e - .5);
     cam.position.set(c[0] + Math.sin(y) * Math.cos(p) * dist, Math.max(.12, c[1] + Math.sin(p) * dist), c[2] + Math.cos(y) * Math.cos(p) * dist);
-    if (!o.still) { const D = dist * .012; cam.position.x += Math.sin(CT * .9 + 1) * D; cam.position.y += Math.sin(CT * .73 + 2) * D * .7; }
+    if (!o.still) { const D = dist * .02; cam.position.x += Math.sin(CT * .9 + 1) * D; cam.position.y += Math.sin(CT * .73 + 2) * D * .7; }
     if (o.shake) { cam.position.x += Math.sin(CT * 31) * .014 * o.shake; cam.position.y += Math.sin(CT * 37 + 1) * .014 * o.shake; }
     cam.up.set(0, 1, 0); cam.lookAt(c[0], c[1], c[2]); cam.fov = fov; cam.updateProjectionMatrix(); FOC.set(c[0], 0, c[2]); FD = cam.position.distanceTo(new THREE.Vector3(c[0], c[1], c[2]));
   };
-  const C = (p0, l0, p1, l1, k, fov = 40) => { const e = ease(k); cam.position.set(lerp(p0[0], p1[0], e), lerp(p0[1], p1[1], e), lerp(p0[2], p1[2], e)); cam.up.set(0, 1, 0); const lx = lerp(l0[0], l1[0], e), ly = lerp(l0[1], l1[1], e), lz = lerp(l0[2], l1[2], e); cam.lookAt(lx, ly, lz); cam.fov = fov; cam.updateProjectionMatrix(); FOC.set(lx, 0, lz); FD = cam.position.distanceTo(new THREE.Vector3(lx, ly, lz)); };
+  const C = (p0, l0, p1, l1, k, fov = 40) => { const e = ease(k); const dd = Math.hypot(p0[0] - l0[0], p0[1] - l0[1], p0[2] - l0[2]) * .018; cam.position.set(lerp(p0[0], p1[0], e) + Math.sin(CT * .9 + 1) * dd, lerp(p0[1], p1[1], e) + Math.sin(CT * .73 + 2) * dd * .7, lerp(p0[2], p1[2], e) + Math.sin(CT * .61) * dd * .5); cam.up.set(0, 1, 0); const lx = lerp(l0[0], l1[0], e), ly = lerp(l0[1], l1[1], e), lz = lerp(l0[2], l1[2], e); cam.lookAt(lx, ly, lz); cam.fov = fov; cam.updateProjectionMatrix(); FOC.set(lx, 0, lz); FD = cam.position.distanceTo(new THREE.Vector3(lx, ly, lz)); };
   const put = (name, x, y, z) => { const o = extras[name]; o.visible = true; o.position.set(x, y, z); return o; };
   const grab = (who, pts) => { const st = { ...state[who] }; for (const [side, p] of pts) { const r = cast[who].reach(side, p); st['arm' + side] = r.arm; } A[who](st); };
   const grabNear = (who, p) => { const rL = cast[who].reach('L', p), rR = cast[who].reach('R', p); grab(who, [[rL.dist <= rR.dist ? 'L' : 'R', p]]); };
@@ -109,7 +117,7 @@ export function createFilm(canvas, TL, opts = {}) {
   const SLEEP = { expr: 'closed', noBlink: 1, idle: 0 };
   const fallK = (T, t0, dur = .4) => eout(clamp((T - t0) / dur));
   // drop asleep where they stand: dir -1 face down (forward), +1 on the back; f = 0 standing .. 1 lying
-  const dropped = (f, dir = -1) => (f <= 0 ? {} : { lie: dir * f, ...SLEEP, armL: [dir < 0 ? -2.6 * f : .3 * f, .3 * f], armR: [dir < 0 ? -2.6 * f : .3 * f, .3 * f] });
+  const dropped = (f, dir = -1) => (f <= 0 ? {} : { lie: dir * Math.min(1, f * 1.08), dy: (f < .35 ? -.05 * Math.sin(PI * f / .35) : 0) + (f > .82 ? .035 * Math.sin(PI * (f - .82) / .18) : 0), sy: f < .35 ? 1 - .1 * Math.sin(PI * f / .35) : 1, ...SLEEP, armL: [dir < 0 ? -2.6 * f : .3 * f, .3 * f], armR: [dir < 0 ? -2.6 * f : .3 * f, .3 * f] });
   const SIGN = [{ armL: [-1.45, -.35], armR: [-1.3, -.55] }, { armL: [-1.9, .05], armR: [-1.1, -.15] }, { armL: [-1.2, -.6], armR: [-2.1, .1] }, { armL: [-1.6, -.2], armR: [-1.6, -.2] }];
   const signing = (T, x = 0) => SIGN[Math.floor((T * 2.6 + x) % SIGN.length)];
   const STRETCH = { armL: [-3.0, .25], armR: [-3.0, .25], expr: 'happy' };

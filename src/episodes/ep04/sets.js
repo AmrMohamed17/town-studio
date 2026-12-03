@@ -138,8 +138,35 @@ export function makeLiving() {
     flames.forEach((m, i) => { const k = .75 + .35 * Math.sin(T * (9 + i) + i * 1.7) + .15 * Math.sin(T * 23 + i); m.scale.set(f * (.8 + .2 * Math.sin(T * 13 + i)), f * k, f * (.8 + .2 * Math.cos(T * 11 + i))); m.position.y = .3 * f * k; m.visible = f > .02; });
     fl.intensity = f * (12 + 5 * Math.sin(T * 17) + 3 * Math.sin(T * 29)); door.material.color.setRGB(1, .45 + .1 * Math.sin(T * 13), .15).multiplyScalar(.6 + .4 * f); fglow.material.opacity = .5 * f;
     smoke.forEach((p) => { const u = p.userData; p.position.set(u.x + Math.sin(T * .3 + u.ph) * .3, 3.05 - u.y * (.35 + sm * 1.3), u.z); p.scale.setScalar(u.s * (1 + sm * .6)); p.material.opacity = Math.min(.6, sm * .5 * (1 - u.y * .5)); p.visible = sm > .01; });
+    sparks.forEach((p, i) => { const ph = (T * .45 + i / sparks.length) % 1; p.position.set(-3.6 + ph * 1.6 + Math.sin(T * 2 + i) * .15, .4 + ph * 2.4, -1.4 + Math.sin(i * 3.7) * .5 + Math.sin(T * 1.3 + i) * .1); p.material.opacity = f * .9 * Math.sin(Math.PI * ph); p.visible = f > .05; });
     const on = st > 0 && Math.sin(T * 19) > .2; strobe.material.opacity = on ? .95 : 0; strobeL.intensity = on ? 6 * st : 0; led.material.color.set(on ? '#ffffff' : '#ff3a2a');
   };
+  // ---- dressing (the user: "sets look cheap or empty"): the rooms are lived in ----
+  const wood2 = mat('#7a5433', { roughness: .8 }), bookC = ['#c8483f', '#3f6fa8', '#e8c65a', '#4f8a6a', '#8a5a9a', '#e8845a', '#f1efe9'];
+  const shelf = new THREE.Group(); shelf.position.set(-2.7, 0, -3.18); scene.add(shelf);
+  B(shelf, 1.3, 2.0, .36, wood2, 0, 1.0, 0); for (let r = 0; r < 4; r++) { B(shelf, 1.22, .04, .32, '#6a4528', 0, .3 + r * .45, .02, { cast: false });
+    let x = -.55; for (let i = 0; x < .5; i++) { const w = .06 + ((i * 7 + r * 3) % 5) * .015, h = .26 + ((i * 5 + r) % 4) * .03; B(shelf, w, h, .22, bookC[(i + r * 2) % bookC.length], x + w / 2, .32 + r * .45 + h / 2, .04, { cast: false }); x += w + .012; } }
+  const plant = new THREE.Group(); plant.position.set(-1.55, 0, -3.05); scene.add(plant);
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(.2, .15, .38, 14), mat('#c8683a')); pot.position.y = .19; plant.add(pot);
+  for (let i = 0; i < 9; i++) { const l = new THREE.Mesh(new THREE.ConeGeometry(.09, .75, 5), mat(i % 2 ? '#4f9a4a' : '#3f8a3a', { flatShading: true })); l.position.set(Math.cos(i * 2.1) * .1, .7, Math.sin(i * 2.1) * .1); l.rotation.set(Math.sin(i * 1.3) * .5, 0, Math.cos(i * 1.7) * .5); plant.add(l); }
+  const st = new THREE.Group(); st.position.set(2.15, 0, -3.0); scene.add(st); B(st, .5, .55, .45, wood2, 0, .275, 0); for (const [x, c] of [[-.12, '#e8c65a'], [.12, '#6ab0d8']]) B(st, .14, .18, .03, c, x, .66, 0, { cast: false });
+  const clock = new THREE.Mesh(new THREE.CylinderGeometry(.24, .24, .05, 24), mat('#f4f1ea')); clock.rotation.x = Math.PI / 2; clock.position.set(1.0, 2.45, -3.36); scene.add(clock);
+  B(scene, .03, .17, .02, '#222', 1.0, 2.5, -3.32, { cast: false }); B(scene, .12, .03, .02, '#222', 1.05, 2.45, -3.32, { cast: false });
+  for (const dx of [-.95, .95]) B(scene, .35, 2.2, .1, '#c8483f', 2.2 + dx, 1.75, 3.3, { r: .04, cast: false });   // curtains by the window
+  B(scene, 1.9, .1, .1, '#6a4528', 2.2, 2.85, 3.3, { cast: false });
+  B(scene, .7, .06, .5, '#e8c65a', 1.95, .5, -2.4, { r: .03, rot: [0, .3, 0] });   // a throw blanket over the couch arm
+  for (const [x, y, w, h, c] of [[-2.3, 2.2, .5, .4, '#e8845a'], [-1.6, 2.35, .35, .45, '#4f8a6a']]) { B(scene, w + .06, h + .06, .03, '#6a4528', x, y, -3.39, { cast: false }); B(scene, w, h, .035, c, x, y, -3.38, { cast: false }); }
+  // the hall: pictures, coat hooks with coats, a runner
+  for (const [x, z, c] of [[5.0, -.72, '#6ab0d8'], [6.4, .72, '#e8a04a'], [6.9, -.72, '#d86a9a']]) { B(scene, .45, .35, .03, '#6a4528', x, 1.7, z, { cast: false }); B(scene, .38, .28, .035, c, x, 1.7, z + (z > 0 ? -.01 : .01), { cast: false }); }
+  for (const [x, c] of [[4.5, '#3f6fa8'], [4.85, '#c8483f']]) { B(scene, .05, .05, .1, '#3a3a3e', x, 1.95, .7); B(scene, .3, .7, .14, c, x, 1.55, .63, { r: .05 }); }
+  B(scene, 2.9, .012, .7, '#8a5a9a', 5.6, .006, 0, { cast: false });
+  // his room: a desk with a lamp, a poster, a rug, a toy box
+  B(scene, .9, .06, .5, wood2, 10.25, .72, 1.15); for (const [dx, dz] of [[-.4, -.2], [.4, -.2], [-.4, .2], [.4, .2]]) B(scene, .05, .7, .05, wood2, 10.25 + dx, .35, 1.15 + dz);
+  B(scene, .06, .4, .06, '#3a3a3e', 10.5, .95, 1.25); B(scene, .2, .12, .2, '#f2c230', 10.5, 1.15, 1.25, { cast: false });
+  textPlane(scene, [['SPACE', 'bold 60px Arial', '#ffe9a8'], ['CAMP', 'bold 60px Arial', '#ffffff']], { w: .6, h: .8, bg: '#2a3a7a', fg: '#fff', border: '#ffe9a8', px: 256 }, 9.0, 1.9, 1.59, [0, Math.PI, 0]);
+  B(scene, 1.3, .012, .9, '#3f8fd0', 9.3, .006, .3, { cast: false }); B(scene, .6, .4, .4, '#c8483f', 8.2, .2, 1.25, { r: .05 }); B(scene, .22, .22, .22, '#e8c65a', 8.1, .51, 1.25, { r: .05 });
+  // sparks rising from the fire, drifting into the room
+  const sparks = []; for (let i = 0; i < 26; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, color: '#ffb040', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); sp.scale.setScalar(.06); scene.add(sp); sparks.push(sp); }
   return { scene, couch, alarm, update, hemi, lamp, line, bwin, SEAT: { x: .4, y: .42, z: -2.75 }, HALL: { x0: 4.1, x1: 7.4 }, BED: { x: 9.2, z: -1.05, y: .52 } };
 }
 

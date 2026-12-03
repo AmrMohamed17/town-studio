@@ -141,7 +141,7 @@ V=np.stack([vo,vo],1)
 vf=follow(vo,.15,.4); duck=1-.5*np.clip(vf/.03,0,1)
 gate=np.ones(N)
 sduck=np.ones(N); _i=0; sduck[_i:]=1-.85*np.clip(vf[_i:]/.03,0,1); sfx=sfx*sduck[:,None]
-out=V+sfx*(.42*np.clip(gate*1.2,0,1))[:,None]
+out=V+sfx*(.42*.32*np.clip(gate*1.2,0,1))[:,None]   # effects level matched to episode 3 by tools/match_episode.py ("effects between lines")
 # short fade at the very end, tiny fade-in at start
 endi=int((D-.45)*SR); out[endi:]*=np.linspace(1,0,len(out)-endi)[:,None]**6; out[:int(.03*SR)]*=np.linspace(0,1,int(.03*SR))[:,None]
 out/=max(1e-6,np.abs(out).max())/.96
