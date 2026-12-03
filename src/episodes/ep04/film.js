@@ -16,7 +16,7 @@ const eout = t => 1 - Math.pow(1 - clamp(t), 3);
 const PI = Math.PI;
 
 const GRADES = {  // [contrast, saturation, vignette, tint]
-  day: [1.07, 1.06, .3, [1, 1, 1]], night: [1.1, .95, .36, [.93, .97, 1.07]], flash: [1.03, .95, .34, [1.08, 1.0, .86]], fire: [1.08, 1.02, .34, [1.04, .98, .95]],
+  day: [1.07, 1.06, .3, [1, 1, 1]], night: [1.1, .95, .36, [.93, .97, 1.07]], flash: [1.03, .95, .34, [1.08, 1.0, .86]], fire: [1.05, .82, .28, [1.0, .98, .97]],
 };
 
 export function createFilm(canvas, TL, opts = {}) {
@@ -239,7 +239,7 @@ export function createFilm(canvas, TL, opts = {}) {
   }, { look: 'fire' });
   // 6 "I could drag her. Not lift her. And the only door was through the kitchen fire."
   S(6, 7, 0, { w: 7 }, 'living', 'night', ({ k, T }) => { living.update(T, { fire: .85, smoke: .28 });
-    momCouch(T, { armR: [-1.2, .2] }); A.me({ x: SEAT.x - .7, y: 0, z: SEAT.z + 1.38, yaw: PI - .2, t: T, expr: 'scared', lean: -.2 });
+    momCouch(T, { armR: [-.45, .25] }); A.me({ x: SEAT.x - .7, y: 0, z: SEAT.z + 1.38, yaw: PI - .2, t: T, expr: 'scared', lean: -.2 });   // her arm hangs off the couch: my grip is low, my face clear
     const hm = cast.mom.anchor('handR'); grab('me', [['L', new THREE.Vector3(hm.x - .06, hm.y + .03, hm.z + .27)], ['R', new THREE.Vector3(hm.x + .12, hm.y + .01, hm.z + .27)]]);   // holding her wrist from outside
     C([.35, 1.5, -2.3], [-.3, .9, -1.3], [.35, 1.48, -2.27], [-.3, .88, -1.3], k, 64);   // from her side of the couch: my face straining, her arm in the foreground
   }, { look: 'fire', touch: [['me', 'mom']] });
@@ -349,7 +349,7 @@ export function createFilm(canvas, TL, opts = {}) {
     const BL = dark ? [.22, .4, 1.05] : [.12, .45, 1.1]; bloom.strength = BL[0]; bloom.radius = BL[1]; bloom.threshold = BL[2];
     const G = GRADES[s.look] || GRADES.day; L.gradeSet(G[0], G[1], G[2], G[3]);
     if (typeof window !== 'undefined' && window.NO_DRAW) return { shot: shots.indexOf(s), anchors: {} };
-    const env = s.set !== 'town' ? (dark ? .3 : .5) : dark ? .22 : .5;
+    const env = s.set !== 'town' ? (dark ? .55 : .5) : dark ? .22 : .5;   // night interiors as bright as episode 3 (tools/match_episode.py)
     L.setScene(scene, env); L.focus(FD, FD > 9 ? 0 : .0018); L.render();
     return { shot: shots.indexOf(s), anchors: {} };
   };

@@ -102,7 +102,7 @@ export function makeLiving() {
   const line = new THREE.Group(); scene.add(line);
   B(line, .16, .016, 1.5, new THREE.MeshStandardMaterial({ color: '#ffd84a', emissive: '#ffb020', emissiveIntensity: .45, roughness: .4 }), 7.4, .009, 0, { cast: false });   // painted bright, like a road line
   textPlane(line, [['TOWN LINE', 'bold 64px Arial, sans-serif', '#3a2a10']], { w: .7, h: .24, bg: '#e8c050', fg: '#3a2a10', border: '#8a6a20', px: 512 }, 7.4, 1.5, .74, [0, Math.PI, 0]);
-  const hemi = new THREE.HemisphereLight('#c8d4ff', '#5a4a3a', 1.1); scene.add(hemi);
+  const hemi = new THREE.HemisphereLight('#c8d4ff', '#5a4a3a', 1.8); scene.add(hemi);
   const moon = new THREE.DirectionalLight('#a8c0ff', .9); moon.position.set(3, 5, 4); scene.add(moon);
   const lamp = new THREE.PointLight('#ffc98a', 6, 9, 1.6); lamp.position.set(3.0, 1.9, -2.6); scene.add(lamp);
   // couch against the back wall (z -3.5): seat top y .48
