@@ -15,9 +15,9 @@
   "DOCTOR": "Schedar"
  },
  "build": {
-  "gap": 0.24,
+  "gap": 0.28,
   "act_gap": 0.55,
-  "cap": 0.26,
+  "cap": 0.32,
   "thr": -38,
   "holds": {
    "14": 0.5
