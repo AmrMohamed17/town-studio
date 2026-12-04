@@ -116,7 +116,9 @@ place(sfx,CLOTH[1]*.8,wt(3,9)-.05,.35); place(sfx,FS_CON[2],wt(3,9)+.35,.14)   #
 for w in range(4): place(sfx,icestep(),wt(20,w)+.05,.5,-.15)                   # Bea steps out on each count
 place(sfx,icecreak(.8),we(20,3)+.05,.3)                                          # after "Four": the ice groans
 place(sfx,crack(),we(21,1)+.05,1.2)                                              # in the pause after "Seven forty"
-place(sfx,splash(),wt(21,3)+.25,.42); place(sfx,CLOTH[0],wt(21,3)-.2,.35)        # she goes in; Leo lunges
+place(sfx,splash()*.5,wt(21,3)+.25,.42); place(sfx,CLOTH[0],wt(21,3)-.2,.35)    # she slips in to her waist; Leo lunges
+place(sfx,splash(),wt(21,12)+.1,.5)                                              # she drops through his fist
+place(sfx,lp(splash(),900),we(21,14)+.1,.45)                                     # in the pause after "through it.": the water closes over her
 place(sfx,whoosh(.4),wt(21,12)-.12,.1); place(sfx,shimmer(1.3),wt(21,12),.25)   # his hand goes straight through: the mirror's shimmer again
 # this story's sounds are synthesized and quieter than the template's recorded samples: bus gains matched to episode 3's
 # "effects between lines" (tools/match_episode.py)
