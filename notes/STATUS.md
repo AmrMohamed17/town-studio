@@ -121,3 +121,9 @@ All sources are in `episodes/ep02c/`.
 - Fixed: the false start and the missing act B sentence (new composite `narr2_m4e`: A take 1, B `m4_BD`, C take 1, D m4b, E take 1, built with `tools/compose_take.py`); Mom re-cast to Aoede (`m4_MOM2.wav`); a little more silence around "Crack"; Bea's counting 3.5 s; breaths and gasps trimmed; character loudness within 2 LU.
 - Voice track: `episodes/ep04/audio/vo.wav` + `timeline.json` (113.2 s, 28 lines, word times re-timed from the finished track).
 - Still off against episode 3 (narrator only): act B pace -18%, C -14%, D pace -6% and pitch -12%, E pace -11% and pitch -8%. Tomorrow (TTS quota): ONE re-record of acts B-E (`ACTS=BCDE`), styles already in `narration2.json`, then `compose_take.py build` with A from take 1, then `build_vo2`, `level_vo`, `build_dialogue`, `match_episode`.
+
+## 2026-12-04: The Mirror, animation started
+- `src/engine/kit.js`: the shot and action kit = episode 3's renderer, look 2, grade, motes, shot table, F()/C() cameras, poses and render loop in one place, plus framings (FR.establish/wide/full/two/group/face) and actions (ACT). New episodes use only the kit.
+- `src/episodes/ep04/sets.js`: snow on episode 3's town (lawns, banks, roof), the pond behind episode 3's house (ice, crack that grows, hole, chunks), the bathroom with a geometric mirror (a mirrored copy of the room behind an opening; reflections are twin characters inside it, so "tomorrow" = a twin that differs or is missing), the black cloth, `blackEye()`. Blocky: `mittens`, `C.head`.
+- `src/episodes/ep04/film.js`: test shots for beats 0-3 (the mirror rule) and 20-21 (the pond). Overlap check: no overlaps (a person and their reflection are allowed pairs).
+- To fix next: haze in the pond two-shot (near snow motes or bank out of focus), Leo's hand must land on Bea's mitten, then the 15-20 s test render with sound on Lambda and a Gemini review.

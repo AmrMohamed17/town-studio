@@ -153,7 +153,7 @@ export function makeBlocky(spec) {
   for (const [k, sx] of [['L', 1], ['R', -1]]) {
     const sh = new THREE.Group(); sh.position.set(sx * U * 1.5, U * 1.86, 0); spine.add(sh);
     box(U * .96, U * 1.3, U * .96, topM, sh, 0, -U * .52, 0); box(U * .9, U * .62, U * .9, S.shortSleeve ? skinM : topM, sh, 0, -U * 1.42, 0);
-    box(U * .88, U * .34, U * .88, skinM, sh, 0, -U * 1.86, 0, .05).name = 'hand';  // named: tools/overlap.cjs lets hands rest on surfaces they 'touch'
+    box(U * (S.mittens ? 1.08 : .88), U * (S.mittens ? .5 : .34), U * (S.mittens ? 1.08 : .88), S.mittens ? mat(S.mittens) : skinM, sh, 0, -U * (S.mittens ? 1.92 : 1.86), 0, .05).name = 'hand';  // S.mittens: big mittens (episode 4)  // named: tools/overlap.cjs lets hands rest on surfaces they 'touch'
     if (S.cuff) box(U * .98, U * .2, U * .98, mat(S.cuff), sh, 0, -U * 1.62, 0, .04);  // a coloured cuff at the end of the sleeve (look 2)
     const grip = new THREE.Group(); grip.position.set(0, -U * 2.05, U * .2); sh.add(grip);
     arms[k] = { sh, grip, sx };
@@ -236,6 +236,7 @@ export function makeBlocky(spec) {
     if (name === 'handL') return arms.L.grip.localToWorld(_v.set(0, 0, 0)).clone();
     if (name === 'handR') return arms.R.grip.localToWorld(_v.set(0, 0, 0)).clone();
     return root.localToWorld(_v.set(0, 0, 0)).clone(); };
+  C.head = head; C.HW = HW; C.HH = HH;   // for things worn on the head (episode 4: the black eye in the mirror)
   C.apply({});
   return C;
 }
