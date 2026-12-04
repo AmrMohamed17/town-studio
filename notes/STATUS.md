@@ -132,3 +132,10 @@ All sources are in `episodes/ep02c/`.
 - One long B-E take drifted deep and slow (act D 72 Hz): rejected (`m4_BCDE.wav`). Recording ONE ACT PER REQUEST, each with act A's style plus a mood word, kept the pitch at episode 3's level.
 - v3 narrator = `narr2_m4g`: A take 1, B `m4_B5`, C take 1, D `m4_D5`, E take 1. Match vs episode 3 (narrator only): pitch passes in every act (act D 133 Hz vs 128, was 113); pace passes in A and D; B -19%, C -10%, E -18% still slow.
 - Next re-record (quota): acts B, C, E one per request; E with act A's style (the "quick rapid" and "eerie" variants came out slower).
+
+## 2026-12-04: The Mirror, voice v4 (m4k)
+- The proxy swaps any `x-goog-api-key` header for the saved Network secret, so three "different" keys were one account. `tts2.py` now sends a key file's key in the URL (`?key=`), which Google honours; the user's three account keys live only in the scratchpad.
+- 20 more takes (acts B, C, E alone; D+E together; act A's style, "very fast", "low serious", "upbeat", "rushing"): Puck reads this script 10-15% slower than episode 3 whatever the style; faster takes drift in pitch (C +13-27%, B -10%).
+- The user chose **tempo 1.14 for the whole track** (no per-act stretch), with the pauses brought back (gap .28, in-sentence cap .32). Voice v4 = A take 1, B `m4_B_g2`, C take 1, D `m4_D5`, E take 1.
+- Match vs episode 3: acts A-D pass pitch and pace; words/s, syllables/s, pitch median and pauses pass. Still out: act E pace (-13%), pitch range IQR (73 vs 48, failed in every build), largest act pitch offset (15.4 vs 14.7 allowed, noisy between builds).
+- Picture: camera moves x3 (`MOVE`), framed shots push .2 and orbit .12, bright sets expose down: local check motion 12.5, brightness .420 (episode 3: 14.3, .379).
