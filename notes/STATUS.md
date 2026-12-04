@@ -115,3 +115,9 @@ All sources are in `episodes/ep02c/`.
 - 13 Instagram reels were sent and 12 downloaded (r13 is restricted-audience).
 - The four analyst reports are in `notes/refs/batch02/reports/`, merged into `notes/playbook.md`.
 - agent-reach was reviewed and not installed: it is read-only and needs the user's own social logins.
+
+## 2026-12-04: The Mirror (episode 4), voice v2
+- Gemini listened to the voice track (`notes/refs/gemini/voice_mirror.md`, `voice_mirror2.md`): 6.5/10 -> 7.5/10, "good enough to start animating".
+- Fixed: the false start and the missing act B sentence (new composite `narr2_m4e`: A take 1, B `m4_BD`, C take 1, D m4b, E take 1, built with `tools/compose_take.py`); Mom re-cast to Aoede (`m4_MOM2.wav`); a little more silence around "Crack"; Bea's counting 3.5 s; breaths and gasps trimmed; character loudness within 2 LU.
+- Voice track: `episodes/ep04/audio/vo.wav` + `timeline.json` (113.2 s, 28 lines, word times re-timed from the finished track).
+- Still off against episode 3 (narrator only): act B pace -18%, C -14%, D pace -6% and pitch -12%, E pace -11% and pitch -8%. Tomorrow (TTS quota): ONE re-record of acts B-E (`ACTS=BCDE`), styles already in `narration2.json`, then `compose_take.py build` with A from take 1, then `build_vo2`, `level_vo`, `build_dialogue`, `match_episode`.

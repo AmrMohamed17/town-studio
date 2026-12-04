@@ -4,13 +4,13 @@
   "A": "teenage boy telling a funny story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses",
   "B": "amused and a little embarrassed, fast-paced, minimal pauses",
   "C": "tense and worried, close to the mic, fast-paced, keeps moving, minimal pauses",
-  "D": "emotional realization, voice full of feeling, fast-paced, keeps moving",
-  "E": "warm and proud, smiling, fast-paced, energetic, minimal pauses"
+  "D": "sudden realization, tense and urgent, fast-paced, keeps moving, minimal pauses, no dragging",
+  "E": "teenage boy finishing a story to a friend, matter-of-fact with an eerie calm, fast-paced, energetic, minimal pauses"
  },
  "voices": {
   "N": "Puck",
   "BEA": "Leda",
-  "MOM": "Sulafat",
+  "MOM": "Aoede",
   "DAD": "Algenib",
   "DOCTOR": "Schedar"
  },
@@ -22,7 +22,24 @@
   "holds": {
    "21": 0.5
   },
-  "dialogue_gap": 0.22
+  "dialogue_gap": 0.22,
+  "pauses": {
+   "21": {
+    "Crack.": [
+     0.1,
+     0.15
+    ]
+   }
+  },
+  "char_cap": {
+   "18": 0.25,
+   "20": 0.3
+  },
+  "holds_before": {
+   "22": 0.75
+  },
+  "max_gap": 0.5,
+  "max_act_gap": 0.7
  },
  "beats": [
   {
@@ -60,7 +77,7 @@
    "sec": "A",
    "speaker": "MOM",
    "text": "The mirror is never wrong.",
-   "style": "a mother, grim and certain, quiet, a little haunted"
+   "style": "a tired mother stating a plain fact, calm, firm and certain, matter-of-fact, normal speaking voice"
   },
   {
    "i": 6,
@@ -142,7 +159,7 @@
    "i": 18,
    "sec": "D",
    "speaker": "BEA",
-   "text": "Leo? I knew you were here.",
+   "text": "Leo? Leo? I knew you were here.",
    "style": "a little girl, bright high clear voice, surprised and happy"
   },
   {

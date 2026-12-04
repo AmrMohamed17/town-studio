@@ -24,12 +24,12 @@ def voice(ep):
     gaps = np.array([(iv[i + 1][0] - iv[i][1]) / sr for i in range(len(iv) - 1)]); gaps = gaps[gaps > .15]
     f0, vf, _ = librosa.pyin(a16, fmin=70, fmax=400, sr=sr, frame_length=1024, hop_length=320)
     f0v = f0[vf & ~np.isnan(f0)]; times = np.arange(len(f0)) * 320 / sr
-    acts = {}
-    for b in T['beats']:
+    acts = {}; NB = [b for b in T['beats'] if b.get('speaker', 'N') == 'N']   # per-act pitch and pace: the narrator only (character lines are other voices)
+    for b in NB:
         m = (times >= b['start']) & (times < b['end']) & vf & ~np.isnan(f0); acts.setdefault(b['sec'], []).extend(f0[m].tolist())
     act_dev = max(abs(np.median(v) / np.median(f0v) - 1) for v in acts.values() if len(v) > 20)
     pace = {}
-    for b in T['beats']: p_ = pace.setdefault(b['sec'], [0, 0]); p_[0] += len(b['words']); p_[1] += b['end'] - b['start']
+    for b in NB: p_ = pace.setdefault(b['sec'], [0, 0]); p_[0] += len(b['words']); p_[1] += b['end'] - b['start']
     per_act = {k: (float(np.median(v)), pace[k][0] / pace[k][1]) for k, v in acts.items() if len(v) > 20}
     return {'words per second': len(words) / T['duration'], 'syllables per speech-second': nsyl / speech,
             'pitch median (Hz)': float(np.median(f0v)), 'pitch range IQR (Hz)': float(np.percentile(f0v, 75) - np.percentile(f0v, 25)),
