@@ -108,18 +108,18 @@ for i,x in enumerate(SH):
         for tt in np.arange(t0+.6,t1-.1,1.9): place(amb,drip(),tt+rs.uniform(-.2,.2),.05,.3)    # a slow tap drip
 # ---- A: the rule and the three mirrors ----
 for tt in np.arange(.1,1.15,.42): place(sfx,snowstep(),tt+rs.uniform(-.03,.03),.16,rs.uniform(-.4,.4))   # people crossing the snowy street
-place(sfx,shimmer(1.6),1.05,.25)                         # cut to the bathroom: her reflection has tomorrow's haircut
-place(sfx,shimmer(1.4),SH[2]['t0']-.15,.23)              # Jake's black eye
-place(sfx,lp(shimmer(1.8),900),SH[3]['t0']-.15,.3)      # the empty mirror: the same shimmer, hollow
+place(sfx,shimmer(1.6),1.05,.7)                         # cut to the bathroom: her reflection has tomorrow's haircut
+place(sfx,shimmer(1.4),SH[2]['t0']-.15,.65)              # Jake's black eye
+place(sfx,lp(shimmer(1.8),900),SH[3]['t0']-.15,.5); place(sfx,lp(shimmer(1.4),1200),we(3,8)+.02,.9)   # and in the pause after "The mirror is empty."      # the empty mirror: the same shimmer, hollow
 place(sfx,CLOTH[1]*.8,wt(3,9)-.05,.35); place(sfx,FS_CON[2],wt(3,9)+.35,.14)   # Mr Grey turns away from it
 # ---- D: the pond ----
-for w in range(4): place(sfx,icestep(),wt(20,w)+.05,.5,-.15)                   # Bea steps out on each count
+for w in range(4): place(sfx,icestep(),we(20,w)+.12,1.2,-.15)                   # Bea steps out on each count
 place(sfx,icecreak(.8),we(20,3)+.05,.3)                                          # after "Four": the ice groans
-place(sfx,crack(),we(21,1)+.05,1.2)                                              # in the pause after "Seven forty"
+place(sfx,crack(),we(21,1)+.05,1.6)                                              # in the pause after "Seven forty"
 place(sfx,splash()*.5,wt(21,3)+.25,.42); place(sfx,CLOTH[0],wt(21,3)-.2,.35)    # she slips in to her waist; Leo lunges
 place(sfx,splash(),wt(21,12)+.1,.5)                                              # she drops through his fist
 place(sfx,lp(splash(),900),we(21,14)+.1,.45)                                     # in the pause after "through it.": the water closes over her
-place(sfx,whoosh(.4),wt(21,12)-.12,.1); place(sfx,shimmer(1.3),wt(21,12),.25)   # his hand goes straight through: the mirror's shimmer again
+place(sfx,whoosh(.4),wt(21,12)-.12,.1); place(sfx,shimmer(1.3),wt(21,12),.6)   # his hand goes straight through: the mirror's shimmer again
 # this story's sounds are synthesized and quieter than the template's recorded samples: bus gains matched to episode 3's
 # "effects between lines" (tools/match_episode.py)
 FX_GAIN=float(os.environ.get('FX_GAIN',4.0)); AMB_GAIN=float(os.environ.get('AMB_GAIN',6.0))

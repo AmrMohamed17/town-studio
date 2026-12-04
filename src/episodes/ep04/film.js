@@ -70,17 +70,18 @@ export function createFilm(canvas, TL, opts = {}) {
 
   // ===== D: the pond at dawn =====
   const BEA0 = { x: POND.x + POND.r + .4, z: POND.z + .2 }, STEP = .62;     // Bea starts on the snowy rim, steps toward Leo
-  const beaX = (T) => { let n = 0; for (let w = 0; w < 4; w++) { const t0 = wt(20, w); n += ease(clamp((T - t0 + .15) / .35)); } return BEA0.x - n * STEP; };
+  const we = (b, w) => BE[b].words[w][2];
+  const beaX = (T) => { let n = 0; for (let w = 0; w < 4; w++) { const t0 = we(20, w) - .2; n += ease(clamp((T - t0) / .35)); } return BEA0.x - n * STEP; };   // she counts, then steps: each foot lands in the gap after the word
   const LEO = { x: POND.x + .4, z: POND.z + .75 };
   // 20 "One. Two. Three. Four."
   S(20, 21, 0, 1, 'town', 'dawn', ({ k, T }) => {
-    const x = beaX(T), stepping = [0, 1, 2, 3].some(w => Math.abs(T - wt(20, w) - .02) < .2);
+    const x = beaX(T), stepping = [0, 1, 2, 3].some(w => Math.abs(T - we(20, w) + .03) < .2);
     A.bea({ x, y: .06, z: BEA0.z, yaw: -PI / 2, t: T, walk: stepping ? .6 : 0, expr: 'worried', armL: [-.5, .9], armR: [-.5, .9], headPitch: .25 });   // arms out for balance, eyes on the ice
     A.leo({ x: LEO.x, y: .06, z: LEO.z, yaw: PI / 2 - .2, t: T, expr: 'smile', armR: [-1.4, -.2] });           // waiting for her, a hand out
     FR.wide([POND.x + 1.4, .75, POND.z + .45], 3.4, 2.6, PI / 2 - .35 + PI, k, { pitch: .2 });                     // from the far bank: both whole, the house behind them
   });
   // 21 "Seven forty. Crack. I grabbed for her red mitten. My hand went straight through it."
-  const tCrack = K.BE[21].words[1][2] + .05;   // in the pause after "Seven forty", with the sound
+  const tCrack = we(21, 1) + .05;   // in the pause after "Seven forty", with the sound
   S(21, 22, 0, { w: 3 }, 'town', 'dawn', ({ k, T }) => {
     const c = clamp((T - tCrack + .05) / .5); const x = beaX(T);
     pond.set(x, BEA0.z, c, 0);
