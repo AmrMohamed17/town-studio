@@ -32,6 +32,7 @@ Three.js scenes rendered by Remotion, Gemini TTS narration (voice Puck), and CC0
   - `tools/frames.cjs` (chosen times): `EP=epNN node tools/frames.cjs t1,t2 300`.
   - `tools/shots_json.cjs epNN`: the shot list the mixer reads.
   - `tools/overlap.cjs epNN`: finds bodies passing through each other (every shot, every 0.1 s); it must report "no overlaps" before any render.
+  - `tools/quickpic.cjs [t0] [t1] [w]` (EP=epNN): a local 10 fps render and match_episode's picture rows (motion, brightness...) in about 16 min, within about 1% of a Lambda render.
 - **Voice:**
   - `tts2.py` (Gemini TTS; `-` = proxy-injected key);
   - `align2.py` (Whisper word times);
