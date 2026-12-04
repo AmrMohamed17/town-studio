@@ -2,7 +2,7 @@
 # unchanged; only the cues are this story's. No music. Winter wind, snow and ice steps, a mirror shimmer when a reflection is "tomorrow",
 # the ice crack in the pause after "Seven forty", the splash, and the same shimmer as his hand goes through her mitten.
 # usage: .venv/bin/python audio/mix_ep04m.py -> audio/mix_raw.wav ; then bash audio/norm.sh audio/mix_raw.wav public/ep04_mix.wav
-import json,numpy as np,soundfile as sf
+import json,os,numpy as np,soundfile as sf
 from scipy.signal import fftconvolve,butter,sosfilt
 SR=48000; TL=json.load(open('timeline.json')); D=TL['duration']; N=int(D*SR); B=[b['start'] for b in TL['beats']]+[D]
 rs=np.random.RandomState(7)
@@ -104,20 +104,24 @@ for i,x in enumerate(SH):
     t0=max(0,x['t0']); t1=SH[i+1]['t0'] if i+1<len(SH) else D; n=int((t1-t0)*SR)
     if x['set']=='town': place(amb,wind(n,.55),t0,.5); place(amb,bed(BIRDS,n,int(t0*SR))*np.minimum(1,np.minimum(np.arange(n),n-np.arange(n))/(.15*SR)),t0,.05 if x['mode']=='dawn' else .08)
     elif x['set']=='bath':
-        place(amb,roomtone(n),t0,1.0); place(amb,lp(wind(n,.3),300),t0,.25)                     # the wind outside, through the wall
+        place(amb,roomtone(n),t0,2.0); place(amb,lp(wind(n,.3),300),t0,.25)                     # the wind outside, through the wall
         for tt in np.arange(t0+.6,t1-.1,1.9): place(amb,drip(),tt+rs.uniform(-.2,.2),.05,.3)    # a slow tap drip
 # ---- A: the rule and the three mirrors ----
 for tt in np.arange(.1,1.15,.42): place(sfx,snowstep(),tt+rs.uniform(-.03,.03),.16,rs.uniform(-.4,.4))   # people crossing the snowy street
-place(sfx,shimmer(1.6),1.05,.12)                         # cut to the bathroom: her reflection has tomorrow's haircut
-place(sfx,shimmer(1.4),SH[2]['t0']-.15,.11)              # Jake's black eye
-place(sfx,lp(shimmer(1.8),900),SH[3]['t0']-.15,.12)      # the empty mirror: the same shimmer, hollow
+place(sfx,shimmer(1.6),1.05,.25)                         # cut to the bathroom: her reflection has tomorrow's haircut
+place(sfx,shimmer(1.4),SH[2]['t0']-.15,.23)              # Jake's black eye
+place(sfx,lp(shimmer(1.8),900),SH[3]['t0']-.15,.3)      # the empty mirror: the same shimmer, hollow
 place(sfx,CLOTH[1]*.8,wt(3,9)-.05,.35); place(sfx,FS_CON[2],wt(3,9)+.35,.14)   # Mr Grey turns away from it
 # ---- D: the pond ----
-for w in range(4): place(sfx,icestep(),wt(20,w)+.05,.32,-.15)                   # Bea steps out on each count
+for w in range(4): place(sfx,icestep(),wt(20,w)+.05,.5,-.15)                   # Bea steps out on each count
 place(sfx,icecreak(.8),we(20,3)+.05,.3)                                          # after "Four": the ice groans
-place(sfx,crack(),we(21,1)+.05,.55)                                              # in the pause after "Seven forty"
+place(sfx,crack(),we(21,1)+.05,1.2)                                              # in the pause after "Seven forty"
 place(sfx,splash(),wt(21,3)+.25,.42); place(sfx,CLOTH[0],wt(21,3)-.2,.35)        # she goes in; Leo lunges
-place(sfx,whoosh(.4),wt(21,12)-.12,.1); place(sfx,shimmer(1.3),wt(21,12),.12)   # his hand goes straight through: the mirror's shimmer again
+place(sfx,whoosh(.4),wt(21,12)-.12,.1); place(sfx,shimmer(1.3),wt(21,12),.25)   # his hand goes straight through: the mirror's shimmer again
+# this story's sounds are synthesized and quieter than the template's recorded samples: bus gains matched to episode 3's
+# "effects between lines" (tools/match_episode.py)
+FX_GAIN=float(os.environ.get('FX_GAIN',4.0)); AMB_GAIN=float(os.environ.get('AMB_GAIN',6.0))
+sfx*=FX_GAIN; amb*=AMB_GAIN
 sfx+=amb
 sfx=reverb(sfx,.22)
 # voice
@@ -131,7 +135,9 @@ V=np.stack([vo,vo],1)
 vf=follow(vo,.15,.4); duck=1-.5*np.clip(vf/.03,0,1)
 gate=np.ones(N)
 sduck=np.ones(N); _i=0; sduck[_i:]=1-.85*np.clip(vf[_i:]/.03,0,1); sfx=sfx*sduck[:,None]
-out=V+sfx*(.42*.32*np.clip(gate*1.2,0,1))[:,None]   # effects level matched to episode 3 by tools/match_episode.py ("effects between lines")
+out=V+sfx*(.42*.32*np.clip(gate*1.2,0,1))[:,None]
+import os
+if os.environ.get('STEMS'): sf.write('audio/mix_sfx.wav',(sfx*(.42*.32*np.clip(gate*1.2,0,1))[:,None]).astype(np.float32),SR,subtype='FLOAT'); sf.write('audio/mix_vo.wav',V.astype(np.float32),SR,subtype='FLOAT')   # stems for checks   # effects level matched to episode 3 by tools/match_episode.py ("effects between lines")
 # short fade at the very end, tiny fade-in at start
 endi=int((D-.45)*SR); out[endi:]*=np.linspace(1,0,len(out)-endi)[:,None]**6; out[:int(.03*SR)]*=np.linspace(0,1,int(.03*SR))[:,None]
 out/=max(1e-6,np.abs(out).max())/.96

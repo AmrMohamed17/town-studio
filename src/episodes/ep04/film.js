@@ -88,16 +88,20 @@ export function createFilm(canvas, TL, opts = {}) {
     FR.full('bea', -PI / 2 + .45, k, { pitch: .28, shake: c > 0 && c < 1 ? 1.2 : 0, w: 1.6 });            // from above-front: her, and the crack under her feet
   });
   S(21, 22, { w: 3 }, 1, 'town', 'dawn', ({ k, T }) => {
-    const x = beaX(T), sink = ease(clamp((T - wt(21, 3)) / .9));
-    pond.set(x, BEA0.z, 1, clamp(sink * 1.6));
-    A.bea({ x, y: .06 - sink * .75, z: BEA0.z, yaw: -PI / 2 + .9, t: T, expr: 'scared', ...ACT.HANDS_UP, noBlink: 1 });
-    // Leo lunges and grabs for her mitten: his hand closes on it and passes straight through
-    const lunge = ease(clamp((T - wt(21, 3) + .2) / .6));
-    A.leo({ x: lerp(LEO.x, x - .62, lunge), y: .06, z: lerp(LEO.z, BEA0.z + .35, lunge), yaw: PI / 2, t: T, expr: lunge > .9 ? 'shock' : 'scared', lean: lunge * .25, noBlink: 1 });
-    // his near (left, camera-side) hand closes on her nearest mitten
-    const sh = cast.leo.anchor('chest'), hL = cast.bea.anchor('handL'), hR = cast.bea.anchor('handR'); const h = hL.distanceTo(sh) < hR.distanceTo(sh) ? hL : hR;
-    K.grab('leo', [['L', h]]);
-    // from beyond Bea, low: Leo's face as he lunges, his hand on her mitten, the hole under her
+    // "I grabbed for her red mitten": he lunges and his hand closes on it. "My hand went straight through it": his fist stays
+    // where it closed while she drops, so the mitten slides down through his fingers
+    const tGrab = wt(21, 8), tThru = wt(21, 12) - .05;
+    const x = beaX(T), lunge = ease(clamp((T - wt(21, 3) + .2) / (tGrab - wt(21, 3) + .2)));
+    const sinkAt = t => ease(clamp((t - wt(21, 3)) / (tThru - wt(21, 3)))) * .22 + ease(clamp((t - tThru) / .55)) * .8;   // slips to her waist, then drops
+    const beaAt = t => ({ x, y: .06 - sinkAt(t), z: BEA0.z, yaw: -PI / 2 + .9, t: T, expr: 'scared', ...ACT.HANDS_UP, noBlink: 1 });
+    pond.set(x, BEA0.z, 1, clamp(sinkAt(T) * 4));
+    A.leo({ x: lerp(LEO.x, x - .62, lunge), y: .06, z: lerp(LEO.z, BEA0.z + .35, lunge), yaw: PI / 2, t: T, expr: T > tThru ? 'shock' : 'scared', lean: lunge * .25, noBlink: 1 });
+    const mitten = () => { const sh = cast.leo.anchor('chest'), hL = cast.bea.anchor('handL'), hR = cast.bea.anchor('handR'); return hL.distanceTo(sh) < hR.distanceTo(sh) ? hL : hR; };
+    let h;
+    if (T > tThru) { A.bea(beaAt(tThru)); h = mitten(); h.y -= ease(clamp((T - tThru - .25) / .6)) * .28; }   // where his hand closed on it; then it reaches after her, too late
+    A.bea(beaAt(T)); if (!h) h = mitten();
+    K.grab('leo', [['L', h]]);   // his left arm: the camera-side one in this shot
+    // from beyond Bea: Leo's face as he lunges, his hand on her mitten, the hole under her
     const bx = x, bz = BEA0.z;
     C([bx + 2.9, 1.55, bz + 2.1], [bx - .35, .55, bz + .1], [bx + 2.7, 1.45, bz + 1.95], [bx - .3, .5, bz + .1], k, 44);
   }, { allow: [['leo', 'bea']] });
