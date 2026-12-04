@@ -20,6 +20,7 @@ export function createFilm(canvas, TL, opts = {}) {
       grey: { skin: '#e8c4a4', hair: 'old', hairColor: '#d9d9d9', top: '#8a6a4a', topKind: 'coat', topOpts: { scarf: '#b8463a' }, pants: '#4a4a52', shoes: '#3a2a20', height: .8, seed: 6, face: { wrinkles: 1, glasses: 1, brow: '#d9d9d9' }, cuff: '#6a4a30', hem: '#3a3a42' },
       man: { skin: '#d9a57a', hair: 'short', hairColor: '#3a2a20', ...coat('#c8a04a', '#a8823a', '#2a3a2a', '#3a6fb0'), pants: '#3a4a3a', shoes: '#3a2a20', height: .86, seed: 8 },
       beaH: { skin: '#f2d2b0', hair: 'pigtails', hairColor: '#8a4a2a', top: '#f2a6c0', topKind: 'tee', pants: '#f2a6c0', shoes: '#f6f2ea', height: .55, seed: 22, face: { lashes: 1, blush: 1 }, cuff: '#e88aa8' },   // Bea at home, in pyjamas
+      beaHT: { skin: '#f2d2b0', hair: 'pigtails', hairColor: '#8a4a2a', top: '#f2a6c0', topKind: 'tee', pants: '#f2a6c0', shoes: '#f6f2ea', height: .55, seed: 22, face: { lashes: 1, blush: 1 }, cuff: '#e88aa8' },
       mom: { skin: '#efc4a0', hair: 'bun', hairColor: '#6a4428', top: '#c86a5a', topKind: 'cardigan', pants: '#3a3a4a', shoes: '#2a2a30', height: .84, seed: 31, face: { lashes: 1 }, cuff: '#a8504a' },
       momT: { skin: '#efc4a0', hair: 'bun', hairColor: '#6a4428', top: '#c86a5a', topKind: 'cardigan', pants: '#3a3a4a', shoes: '#2a2a30', height: .84, seed: 31, face: { lashes: 1 }, cuff: '#a8504a' },
       dad: { skin: '#e2b088', hair: 'short', hairColor: '#4a3020', top: '#5a6a8a', topKind: 'hoodie', pants: '#2f3440', shoes: '#3a2a20', height: .9, seed: 32, face: { brow: '#4a3020' }, cuff: '#4a5a78', hem: '#3a4a68' },
@@ -40,9 +41,10 @@ export function createFilm(canvas, TL, opts = {}) {
   for (const t of ['womanT', 'jakeT']) { cast[t].keepParent = true; bath.mirror.add(cast[t].root); }   // reflections live in the mirrored room
   blackEye(cast.jakeT); veil(cast.bride); veil(cast.brideT); ring(cast.brideT, 'L');
   for (const t of ['brideT', 'rayT', 'momT']) { cast[t].keepParent = true; bath.mirror.add(cast[t].root); }
-  const kids = makeKidsRoom(); K.SCN.kids = { scene: kids.scene, exp: kids.exp, env: kids.env, setup: (s) => kids.light(s.mode || 'night') };
+  const kids = makeKidsRoom(); cast.beaHT.keepParent = true; kids.mirror.add(cast.beaHT.root); K.SCN.kids = { scene: kids.scene, exp: kids.exp, env: kids.env, setup: (s) => kids.light(s.mode || 'night') };
   const kit = makeKitchen2(); K.SCN.kitchen = { scene: kit.scene, exp: kit.exp, env: kit.env, setup: (s) => kit.light(s.mode || 'day') };
-  K.hooks.reset.push(() => { kids.slide(0); kids.clock('7:40'); });
+  const stool = []; for (const g of [bath.real, bath.mirror]) { const m = new THREE.Mesh(new THREE.BoxGeometry(.5, .3, .38), new THREE.MeshStandardMaterial({ color: '#f0c050', roughness: .6 })); m.position.set(-.25, .15, BATH.ZW + .76); m.castShadow = m.receiveShadow = true; g.add(m); stool.push(m); }
+  K.hooks.reset.push(() => { kids.slide(0); kids.cloth.rotation.z = 0; kids.clock('7:40'); for (const m of stool) m.visible = false; });
   K.hooks.reset.push(() => { pond.set(0, 0, 0, 0); bath.cloth.visible = false; });
 
   // in the bathroom: the person stands at the sink facing the mirror (yaw PI); the twin takes the same state inside the mirror group
@@ -96,6 +98,132 @@ export function createFilm(canvas, TL, opts = {}) {
   S(6, 7, { w: 20 }, 1, 'kids', 'day', ({ k, T }) => {
     A.leo({ x: 1.4, y: .95, z: -.85, yaw: 0, sit: 1, t: T, expr: 'smirk', ...ACT.talk(T), armL: [-.4, .5], armR: [-.4, .5] });
     C([-.6, 2.0, 3.7], [1.3, .9, -1.4], [-.4, 1.95, 3.5], [1.3, .9, -1.4], k, 44);
+  });
+
+  // the people in a room with a mirror: each twin takes its person's state (the mirror group flips it)
+  const both = (who, st) => { A[who](st); if (cast[who + 'T']) A[who + 'T'](st); };
+
+  // ===== A (cont.) =====
+  // 4 "Brides check for rings. Uncle Ray checks for hair. Still bald."
+  S(4, 5, 0, { w: 4 }, 'bath', 'day', ({ k, T }) => {
+    const up = ease(clamp((T - wt(4, 1) + .1) / .4));
+    both('bride', { x: -.25, y: 0, z: MZ, yaw: PI, t: T, expr: up > .5 ? 'happy' : 'smile', armL: [-.2 - up * 1.2, .1 + up * .35], headPitch: up * .15 });
+    C([.95, 1.72, 1.45], [-.1, 1.4, BATH.ZW - .3], [.85, 1.7, 1.25], [-.1, 1.42, BATH.ZW - .3], k, 42);   // her hand bare, the reflection's hand ringed
+  }, { allow: [['bride', 'brideT']] });
+  S(4, 5, { w: 4 }, 1, 'bath', 'day', ({ k, T }) => {
+    const lean = ease(clamp((T - wt(4, 6) + .1) / .5)) * .18, sag = ease(clamp((T - wt(4, 9) + .05) / .4));
+    both('ray', { x: -.2, y: 0, z: MZ - .05, yaw: PI + .2, t: T, lean: lean * (1 - sag), expr: sag > .5 ? 'sad' : 'worried', headPitch: sag * .3, ...(sag < .5 && T > wt(4, 6) ? { armL: [-2.75, -.2] } : {}) });
+    C([1.35, 1.68, 1.3], [-.25, 1.4, BATH.ZW - .2], [1.25, 1.65, 1.1], [-.25, 1.42, BATH.ZW - .2], k, 42);
+  }, { allow: [['ray', 'rayT']] });
+  // 5 MOM "The mirror is never wrong."
+  S(5, 6, 0, 1, 'kitchen', 'day', ({ k, T }) => {
+    const turn = ease(clamp((T - BE[5].start + .1) / .5));
+    A.mom({ x: .3, y: 0, z: -2.85, yaw: PI - turn * (PI - .15), t: T, expr: 'neutral', ...ACT.talk(T, 'MOM'), talkExpr: 'neutral', armL: [-1.1, -.3], armR: [-1.1, -.3] });   // turns from the sink, flat
+    C([-.4, 1.55, 1.6], [.3, 1.05, -2.85], [-.3, 1.5, 1.3], [.3, 1.05, -2.85], k, 42);
+  });
+
+  // ===== B (cont.) =====
+  // 7 "Instead, I skate. Behind our house there's a pond. Bea was three when I taught her, counting steps."
+  const skate = (T, x0, x1, t0, dur) => { const u = clamp((T - t0) / dur); return { x: lerp(x0, x1, u), walk: 0, lean: .14, armL: [-.6, .7 + Math.sin(T * 3) * .1], armR: [-.6, .7 - Math.sin(T * 3) * .1], legL: Math.sin(T * 3.2) * .35, legR: -Math.sin(T * 3.2) * .35 }; };
+  S(7, 8, 0, { w: 3 }, 'town', 'snow', ({ k, T }) => {
+    A.leo({ ...skate(T, POND.x + 2.2, POND.x - .6, BE[7].start - .3, 2.4), y: .06, z: POND.z + .3, yaw: -PI / 2, t: T, expr: 'happy' });
+    FR.wide([POND.x + .8, .5, POND.z + .3], 3.6, 2.6, -PI / 2 + .5, k, { pitch: .2 });
+  });
+  S(7, 8, { w: 3 }, { w: 9 }, 'town', 'snow', ({ k, T }) => {
+    A.leo({ ...skate(T, POND.x + 1.5, POND.x - 1.5, wt(7, 3) - .3, 2.6), y: .06, z: POND.z - .5, yaw: -PI / 2, t: T, expr: 'happy' });
+    C([POND.x - 7, 4.6, POND.z + 1.5], [-17, 1.3, POND.z], [POND.x - 6.4, 4.3, POND.z + 1.3], [-17, 1.4, POND.z], k, 46);   // the house's back and the pond behind it
+  });
+  S(7, 8, { w: 9 }, 1, 'town', 'snow', ({ k, T }) => {   // four years ago: little Bea's first steps on the ice, Leo counting
+    const n = [13, 15, 16, 17].reduce((a, w) => a + ease(clamp((T - wt(7, w) + .1) / .3)), 0);
+    A.bea({ x: POND.x + 1.6 - n * .35, y: .06, z: POND.z + .2, yaw: -PI / 2, t: T, scale: .72, walk: 0, expr: 'happy', armL: [-.6, .8], armR: [-.6, .8] });
+    A.leo({ x: POND.x + .6 - n * .35, y: .06, z: POND.z + .5, yaw: PI / 2 + .3, t: T, expr: 'smile', ...ACT.talk(T), armL: [-1.1, .3], armR: [-1.1, .3] });   // walking backwards in front of her
+    const cx = POND.x + 1.1 - n * .35; C([cx + .3, 1.15, POND.z + 3.7], [cx, .38, POND.z + .35], [cx + .2, 1.1, POND.z + 3.5], [cx, .38, POND.z + .35], k, 44);
+  });
+  // 8 "My sister still wears Grandma's red mittens, way too big. Every night she peeks under my cloth. I look away."
+  S(8, 9, 0, { w: 10 }, 'kitchen', 'day', ({ k, T }) => {
+    const flap = Math.sin(T * 7) * .35 * clamp((T - wt(8, 5)) / .3);
+    A.bea({ x: -2.6, y: 0, z: 1.0, yaw: PI / 2 + .5, t: T, expr: 'laugh', armL: [-1.4 + flap, .5], armR: [-1.4 - flap, .5] });
+    C([1.2, 1.3, 3.4], [-2.6, .55, 1.0], [1.0, 1.25, 3.1], [-2.6, .55, 1.0], k, 42);
+  });
+  S(8, 9, { w: 10 }, 1, 'kids', 'night', ({ k, T }) => {
+    const lift = ease(clamp((T - wt(8, 13) + .1) / .5)), away = ease(clamp((T - wt(8, 17) + .1) / .5));
+    kids.cloth.rotation.z = -lift * .35;
+    both('beaH', { x: 3.3, y: 0, z: KR.mir.z - .7, yaw: .75, t: T, expr: 'smile', armL: [-1.3 - lift * .5, .1], headPitch: -.1 });
+    A.leo({ x: 2.55, y: 0, z: .35, yaw: .9 - away * 2.4, t: T, expr: away > .5 ? 'sad' : 'neutral', headPitch: away * .2 });
+    C([-.2, 1.6, -.4], [3.1, .8, 1.3], [0, 1.58, -.3], [3.1, .8, 1.3], k, 44);   // from along the wall: the cloth lifts, we never see into the mirror
+  }, { allow: [['beaH', 'beaHT']] });
+  // 9 BEA "Goodnight, Leo."
+  S(9, 10, 0, 1, 'kids', 'night', ({ k, T }) => {
+    A.beaH({ x: -2.0, y: .95, z: -1.7, yaw: 1.0, sit: 1, t: T, expr: 'smile', ...ACT.talk(T, 'BEA'), talkExpr: 'smile' });
+    A.leo({ x: -.75, y: 0, z: -.9, yaw: -1.9, t: T, expr: 'smile' });
+    C([-.3, 1.55, 3.6], [-1.4, .95, -1.4], [-.35, 1.5, 3.35], [-1.4, .95, -1.4], k, 42);
+  });
+
+  // ===== C =====
+  // 10 "Until one morning in March, Bea screamed at the bathroom sink. Her reflection was gone. Seven forty. She had one day."
+  S(10, 11, 0, { w: 5 }, 'kitchen', 'day', ({ k, T }) => {
+    A.mom({ x: .3, y: 0, z: -2.85, yaw: PI, t: T, expr: 'neutral', armL: [-1.1, -.3], armR: [-1.1, -.3] });
+    A.dad({ x: 2.2, y: .45, z: .55, yaw: 0, sit: 1, t: T, expr: 'neutral', headPitch: .25 });
+    C([-2.2, 2.0, 3.6], [2.2, 1.1, -.6], [-2.0, 1.95, 3.3], [2.4, 1.1, -.8], k, 44);   // the morning kitchen, March on the calendar
+  });
+  const beaSink = (T, extra = {}) => ({ x: -.25, y: .3, z: MZ, yaw: PI, t: T, ...extra });
+  S(10, 11, { w: 5 }, { w: 15 }, 'bath', 'day', ({ k, T }) => {
+    for (const m of stool) m.visible = true;
+    const scream = T > wt(10, 6) - .05;
+    A.beaH(beaSink(T, { yaw: PI + .3, expr: scream ? 'yell' : 'neutral', noBlink: 1, ...(scream ? ACT.HANDS_UP : {}), headYaw: .1 }));
+    C([1.35, 1.8, 1.3], [-.3, 1.4, BATH.ZW - .2], [1.25, 1.78, 1.12], [-.3, 1.42, BATH.ZW - .2], k, 44);   // her face and the mirror: the room, no Bea
+  });
+  S(10, 11, { w: 15 }, { w: 17 }, 'kids', 'day', ({ k, T }) => {
+    C([.3, 1.25, -1.3], [-.5, .9, -3.3], [.25, 1.22, -1.5], [-.5, .9, -3.3], k, 40);   // the clock on the nightstand between the beds
+  });
+  S(10, 11, { w: 17 }, 1, 'bath', 'day', ({ k, T }) => {
+    for (const m of stool) m.visible = true;
+    const turn = ease(clamp((T - wt(10, 17) + .1) / .6));
+    A.beaH(beaSink(T, { yaw: PI - turn * (PI - .35), expr: 'scared', noBlink: 1, headPitch: turn * .1 }));
+    C([.75, 1.45, 1.45], [-.25, 1.2, -1.4], [.7, 1.43, 1.2], [-.25, 1.22, -1.4], k, 44);   // like Mr Grey: she turns from the empty mirror to us
+  });
+  // 11 MOM "No. No, no, no!"
+  S(11, 12, 0, 1, 'bath', 'day', ({ k, T }) => {
+    for (const m of stool) m.visible = true;
+    const inn = ease(clamp((T - BE[11].start + .35) / .6));
+    A.beaH(beaSink(T, { yaw: .35, expr: 'cry', noBlink: 1 }));
+    both('mom', { x: -1.05, y: 0, z: lerp(1.3, -.05, inn), yaw: PI + .2, t: T, walk: inn < 1 ? 1 : 0, expr: 'yell', ...ACT.talk(T, 'MOM'), talkExpr: 'yell', armL: [-.5, .3], armR: [-.5, .3], headYaw: Math.sin(T * 13) * .28 * clamp((T - wt(11, 1)) / .2), noBlink: 1 });   // she shakes her head
+    C([1.2, 1.8, 1.5], [-.65, 1.3, BATH.ZW], [1.1, 1.78, 1.38], [-.65, 1.32, BATH.ZW], k, 46);   // over Mom: in the mirror, Mom, and no Bea
+  }, { allow: [['mom', 'momT']] });
+  // 12 DOCTOR "She's perfectly healthy."
+  S(12, 13, 0, 1, 'kitchen', 'day', ({ k, T }) => {
+    const down = ease(clamp((T - BE[12].start) / .6));
+    A.beaH({ x: -3.6, y: .45, z: 1.6, yaw: PI / 2, sit: 1, t: T, expr: 'sad' });
+    A.doctor({ x: -3.0, y: 0, z: 2.55, yaw: -2.55, t: T, expr: 'neutral', ...ACT.talk(T, 'DOCTOR'), armR: [-1.2 + down * 1.0, .1] });
+    A.mom({ x: -2.5, y: 0, z: .7, yaw: -PI / 2 + .5, t: T, expr: 'worried' }); A.dad({ x: -3.25, y: 0, z: -.15, yaw: .3, t: T, expr: 'worried' });
+    C([1.3, 1.7, 2.6], [-3.0, .8, 1.4], [1.1, 1.65, 2.4], [-3.0, .8, 1.4], k, 44);
+  });
+  // 13 "I begged Dad to take her away. He wouldn't even answer."
+  S(13, 14, 0, 1, 'kitchen', 'day', ({ k, T }) => {
+    A.dad({ x: -3.3, y: 0, z: .7, yaw: PI / 2, t: T, expr: 'sad', headPitch: .1 });
+    A.leo({ x: -2.35, y: 0, z: 1.15, yaw: -PI / 2 - .55, t: T, expr: 'worried', ...ACT.talk(T), armL: [-1.5, .2], armR: [-1.3 + Math.sin(T * 6) * .1, .25] });
+    C([-1.2, 1.5, -2.4], [-2.9, .85, .9], [-1.3, 1.48, -2.15], [-2.9, .85, .9], k, 42);
+  });
+  // 14 DAD "Wherever she goes, the mirror finds her."
+  S(14, 15, 0, 1, 'kitchen', 'day', ({ k, T }) => {
+    A.dad({ x: -3.3, y: 0, z: .7, yaw: PI / 2 + .2, t: T, expr: 'sad', ...ACT.talk(T, 'DAD'), talkExpr: 'sad' });
+    A.leo({ x: -2.35, y: 0, z: 1.15, yaw: -PI / 2 - .55, t: T, expr: 'sad' });
+    C([-1.6, 1.5, -.8], [-3.3, 1.15, .8], [-1.7, 1.5, -.65], [-3.3, 1.17, .8], k, 40);
+  });
+  // 15 "That night, Dad dozed by the back door. Mom fell asleep on Bea's floor. I sat by her bed, silent, and counted. Eight hours. Six. Three."
+  S(15, 16, 0, { w: 8 }, 'kitchen', 'night', ({ k, T }) => {
+    A.dad({ x: -3.6, y: .45, z: 1.6, yaw: PI / 2, sit: 1, t: T, expr: 'closed', noBlink: 1, headPitch: .45 });
+    C([.5, 1.9, 3.9], [-3.4, .8, 1.5], [.35, 1.85, 3.65], [-3.4, .8, 1.5], k, 44);
+  });
+  const night = (T) => { A.beaH({ x: -2.0, y: 1.0, z: -2.85, yaw: 0, lie: 1, t: T, expr: 'closed', noBlink: 1 }); A.mom({ x: -1.9, y: 0, z: .35, yaw: PI / 2, lie: 1, t: T, expr: 'closed', noBlink: 1 }); };
+  S(15, 16, { w: 8 }, { w: 14 }, 'kids', 'night', ({ k, T }) => {
+    night(T); A.leo({ x: -.6, y: .12, z: -1.7, yaw: -PI / 2, sit: 1, t: T, expr: 'sad' });
+    C([-.5, 2.8, 3.6], [-2.7, .35, -.3], [-.6, 2.7, 3.4], [-2.7, .35, -.3], k, 46);
+  });
+  S(15, 16, { w: 14 }, 1, 'kids', 'night', ({ k, T }) => {
+    night(T); A.leo({ x: -.6, y: .12, z: -1.7, yaw: -PI / 2 + .5, t: T, sit: 1, expr: 'sad', headYaw: T > wt(15, 22) - .2 ? -.5 : 0 });
+    kids.clock(T > wt(15, 25) - .05 ? '4:40' : T > wt(15, 24) - .05 ? '1:40' : T > wt(15, 22) - .05 ? '11:40' : '11:38');
+    C([.35, 1.3, .9], [-.7, .75, -2.6], [.3, 1.28, .7], [-.7, .75, -2.6], k, 42);   // Leo, her bed and the clock
   });
 
   // ===== D: the pond at dawn =====
