@@ -1,0 +1,149 @@
+{
+ "title": "The Mirror (episode 4)",
+ "styles": {
+  "A": "teenage boy telling a funny story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses",
+  "B": "amused and a little embarrassed, light and casual, fast-paced, minimal pauses",
+  "C": "tense and worried, close to the mic, fast-paced, keeps moving, minimal pauses",
+  "D": "emotional realization, voice full of feeling, fast-paced, keeps moving",
+  "E": "warm and proud, smiling, fast-paced, energetic, minimal pauses"
+ },
+ "voices": {
+  "N": "Puck",
+  "BEA": "Leda",
+  "MOM": "Sulafat",
+  "DAD": "Algenib",
+  "DOCTOR": "Schedar"
+ },
+ "build": {
+  "gap": 0.24,
+  "act_gap": 0.55,
+  "cap": 0.26,
+  "thr": -38,
+  "holds": {
+   "14": 0.5
+  },
+  "dialogue_gap": 0.22
+ },
+ "beats": [
+  {
+   "i": 0,
+   "sec": "A",
+   "speaker": "N",
+   "text": "In this town, every mirror shows you as you'll be tomorrow."
+  },
+  {
+   "i": 1,
+   "sec": "A",
+   "speaker": "N",
+   "text": "Same minute, one day later."
+  },
+  {
+   "i": 2,
+   "sec": "A",
+   "speaker": "N",
+   "text": "Black eye tomorrow? The mirror has it today."
+  },
+  {
+   "i": 3,
+   "sec": "A",
+   "speaker": "N",
+   "text": "Won't live to see tomorrow? The mirror is empty. That gives you one day."
+  },
+  {
+   "i": 4,
+   "sec": "A",
+   "speaker": "N",
+   "text": "Brides check for rings. Uncle Ray checks for hair. Still bald."
+  },
+  {
+   "i": 5,
+   "sec": "B",
+   "speaker": "N",
+   "text": "Me? I don't do mirrors. Mom covered mine the winter I turned six. Nobody's answered me since the pond thing. Guess I'm still grounded."
+  },
+  {
+   "i": 6,
+   "sec": "B",
+   "speaker": "N",
+   "text": "Instead, I skate. Behind our house there's a pond. Bea was three when I taught her, counting steps."
+  },
+  {
+   "i": 7,
+   "sec": "B",
+   "speaker": "N",
+   "text": "My sister still wears Grandma's red mittens, way too big. Every night she peeks under my cloth. I look away."
+  },
+  {
+   "i": 8,
+   "sec": "C",
+   "speaker": "N",
+   "text": "Until one morning in March, Bea screamed at the bathroom sink. Her reflection was gone. Seven forty. She had one day."
+  },
+  {
+   "i": 9,
+   "sec": "C",
+   "speaker": "N",
+   "text": "I begged Dad to take her away. He wouldn't even answer."
+  },
+  {
+   "i": 10,
+   "sec": "C",
+   "speaker": "N",
+   "text": "That night, Dad dozed by the back door. Mom fell asleep on Bea's floor. I sat by her bed, silent, and counted. Eight hours. Six. Three."
+  },
+  {
+   "i": 11,
+   "sec": "D",
+   "speaker": "N",
+   "text": "Then it hit me. Nothing bad has happened to me on that pond since. Four years, every morning. If she was out there with me at seven forty, she'd be safe too."
+  },
+  {
+   "i": 12,
+   "sec": "D",
+   "speaker": "N",
+   "text": "At dawn, I whispered, come with me. And she heard me."
+  },
+  {
+   "i": 13,
+   "sec": "D",
+   "speaker": "N",
+   "text": "We slipped out the front. She followed my voice to the pond. The ice looked fine to me. It never creaks under me."
+  },
+  {
+   "i": 14,
+   "sec": "D",
+   "speaker": "N",
+   "text": "Seven forty. Crack. I grabbed for her red mitten. My hand went straight through it."
+  },
+  {
+   "i": 15,
+   "sec": "D",
+   "speaker": "N",
+   "text": "Then I remembered. The same spot. I fell through it, the winter I turned six. That's why Mom covered my mirror. Empty mirrors can hear each other."
+  },
+  {
+   "i": 16,
+   "sec": "D",
+   "speaker": "N",
+   "text": "I brought her here. Mom was right. The mirror is never wrong."
+  },
+  {
+   "i": 17,
+   "sec": "E",
+   "speaker": "N",
+   "text": "The water went still. Then a small, cold hand found mine. The first hand I've held in four years."
+  },
+  {
+   "i": 18,
+   "sec": "E",
+   "speaker": "N",
+   "text": "Now Mom keeps two mirrors covered. Bea and I skate every morning, and the ice never cracks."
+  },
+  {
+   "i": 19,
+   "sec": "E",
+   "speaker": "N",
+   "text": "In this town, an empty mirror doesn't mean you're gone."
+  }
+ ]
+}
