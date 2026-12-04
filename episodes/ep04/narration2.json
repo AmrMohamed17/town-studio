@@ -2,10 +2,10 @@
  "title": "The Mirror (episode 4)",
  "styles": {
   "A": "teenage boy telling a funny story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses",
-  "B": "amused and a little embarrassed, fast-paced, minimal pauses",
-  "C": "tense and worried, close to the mic, fast-paced, keeps moving, minimal pauses",
-  "D": "sudden realization, tense and urgent, fast-paced, keeps moving, minimal pauses, no dragging",
-  "E": "teenage boy finishing a story to a friend, matter-of-fact with an eerie calm, fast-paced, energetic, minimal pauses"
+  "B": "teenage boy telling a story to a friend, brisk and casual, a little embarrassed, fast-paced, minimal pauses",
+  "C": "tense and worried, full voice, racing against the clock, fast-paced, keeps moving, minimal pauses",
+  "D": "teenage boy telling a story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses, a sudden realization",
+  "E": "teenage boy telling a funny story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses, a little eerie"
  },
  "voices": {
   "N": "Puck",
