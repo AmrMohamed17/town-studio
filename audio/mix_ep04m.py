@@ -98,6 +98,13 @@ def shimmer(dur=1.4):                     # the mirror: a soft glassy chord swel
     n=int(dur*SR); tt=np.arange(n)/SR; y=sum(np.sin(2*np.pi*f(m)*tt+i)*(1+.004*np.sin(2*np.pi*5*tt)) for i,m in enumerate((88,93,95,100)))/4
     return y*np.sin(np.pi*np.minimum(1,tt/dur))**2*.5+hp(rs.randn(n),6000)*np.sin(np.pi*tt/dur)**2*.05
 def drip(): n=int(.15*SR); tt=np.arange(n)/SR; return np.sin(2*np.pi*(900+1400*tt)*tt)*np.exp(-tt/.025)*.5
+DOORC=smp('doorClose_*.ogg'); FS_CARP=smp('footstep_carpet_*.ogg')
+def glide(dur=.8):                        # a skate blade: a bright hiss that swells and fades, over a faint low scrape
+    n=int(dur*SR); tt=np.arange(n)/SR; e=np.sin(np.pi*tt/dur)**1.5; return bp(rs.randn(n),2500,8000)*e*.5+lp(rs.randn(n),500)*e*.25
+def lap(n):                               # black water in the hole: slow, dark lapping
+    tt=np.arange(n)/SR; m=(.5+.5*np.sin(2*np.pi*.7*tt))*(.6+.4*np.sin(2*np.pi*.31*tt+1)); f=np.minimum(1,np.minimum(np.arange(n),n-np.arange(n))/(.2*SR)); return lp(rs.randn(n),450)*m*f*.5
+def hum(n): tt=np.arange(n)/SR; f=np.minimum(1,np.minimum(np.arange(n),n-np.arange(n))/(.05*SR)); return (np.sin(2*np.pi*60*tt)*.5+np.sin(2*np.pi*120*tt)*.25)*.02*f   # the fridge
+def clocktick(): n=int(.04*SR); tt=np.arange(n)/SR; return bp(rs.randn(n),2000,6000)*np.exp(-tt/.004)*.6
 def roomtone(n): x=lp(rs.randn(n),250)*.03; f_=np.minimum(1,np.minimum(np.arange(n),n-np.arange(n))/(.05*SR)); return x*f_
 # ---- ambience by set (from the shot list) ----
 for i,x in enumerate(SH):
@@ -106,12 +113,51 @@ for i,x in enumerate(SH):
     elif x['set']=='bath':
         place(amb,roomtone(n),t0,2.0); place(amb,lp(wind(n,.3),300),t0,.25)                     # the wind outside, through the wall
         for tt in np.arange(t0+.6,t1-.1,1.9): place(amb,drip(),tt+rs.uniform(-.2,.2),.05,.3)    # a slow tap drip
+    elif x['set']=='kitchen':
+        place(amb,roomtone(n),t0,2.0); place(amb,lp(wind(n,.3),300),t0,.2 if x['mode']=='night' else .12); place(amb,hum(n),t0,1.0)
+    elif x['set']=='kids':
+        place(amb,roomtone(n),t0,2.0); place(amb,lp(wind(n,.3),300),t0,.25 if x['mode']=='night' else .12)
+        if x['mode']=='night':
+            for tt in np.arange(t0+.3,t1-.05,1.0): place(amb,clocktick(),tt,.05,-.3)   # the bedside clock in the quiet
 # ---- A: the rule and the three mirrors ----
 for tt in np.arange(.1,1.15,.42): place(sfx,snowstep(),tt+rs.uniform(-.03,.03),.16,rs.uniform(-.4,.4))   # people crossing the snowy street
 place(sfx,shimmer(1.6),1.05,.7)                         # cut to the bathroom: her reflection has tomorrow's haircut
 place(sfx,shimmer(1.4),SH[2]['t0']-.15,.65)              # Jake's black eye
 place(sfx,lp(shimmer(1.8),900),SH[3]['t0']-.15,.5); place(sfx,lp(shimmer(1.4),1200),we(3,8)+.02,.9)   # and in the pause after "The mirror is empty."      # the empty mirror: the same shimmer, hollow
 place(sfx,CLOTH[1]*.8,wt(3,9)-.05,.35); place(sfx,FS_CON[2],wt(3,9)+.35,.14)   # Mr Grey turns away from it
+place(sfx,tink(),wt(4,1)+.2,.25,-.2)                                            # the bride's reflection: a ring
+place(sfx,CLOTH[2]*.7,wt(4,6)-.05,.3); place(sfx,lp(shimmer(1.2),1500),wt(4,6)+.1,.35)   # Uncle Ray leans in
+place(sfx,lp(slide(.6),700),we(4,10)-.1,.18)                                       # and sags
+place(sfx,PLATE[0],BE[5]['start']-.15,.35,.2)                                      # Mom at the sink
+# ---- B: Leo ----
+place(sfx,CLOTH[3]*.7,BE[6]['start']+.05,.3)                                       # "Me?"
+place(sfx,FLIP[0],wt(6,15)+.1,.25,.3)                                              # Mom turns a page, doesn't look up
+place(sfx,CREAK[0]*.7,SH[10]['t0']+.1,.25); place(sfx,CLOTH[1]*.6,SH[10]['t0']+.05,.3)   # he flops on his bed
+for tt in np.arange(SH[11]['t0']+.1,SH[13]['t0']-.2,.75): place(sfx,glide(rs.uniform(.6,.8)),tt,.4,rs.uniform(-.3,.3))   # he skates
+for w in (13,15,16,17): place(sfx,icestep(),wt(7,w)+.18,.6,.1)                    # little Bea's counted steps
+for i in range(3): place(sfx,flap(),wt(8,5)+.1+i*.45,.25,-.3)                     # the huge mittens flapping
+place(sfx,CLOTH[0]*.8,wt(8,13)-.05,.35,.3)                                         # she lifts a corner of the cloth
+place(sfx,FS_WOOD[1],wt(8,17)+.05,.12,-.2)                                         # he turns away
+# ---- C: the morning ----
+place(sfx,PLATE[1],BE[10]['start']+.25,.3,.2)
+place(sfx,lp(shimmer(1.8),900),SH[18]['t0']-.1,.55)                                # Bea's mirror: hollow, empty
+for i in range(5): place(sfx,clocktick(),SH[19]['t0']+.05+i*.25,.25,-.2)           # 7:40
+place(sfx,lp(feltbell(),300),we(10,16)+.03,.5)                                     # in the pause after "Seven forty"
+place(sfx,DOORC[0]*.9,BE[11]['start']-.35,.45,.3)                                  # Mom bursts in (before her voice)
+for i in range(2): place(sfx,FS_WOOD[i+2],BE[11]['start']-.2+i*.3,.18,.2)
+place(sfx,CLOTH[2]*.6,BE[12]['start']+.2,.25)                                      # the stethoscope comes down
+place(sfx,FS_WOOD[3],BE[13]['start']+.1,.12); place(sfx,CLOTH[3]*.5,wt(13,1),.2)   # Leo at Dad's side
+place(sfx,snore(1.7),SH[25]['t0']+.35,.05,-.3)                                     # Dad dozing by the back door
+place(sfx,snore(1.9),SH[26]['t0']+.3,.04,.3)                                       # Mom asleep on the floor
+for w in (22,24,25): place(sfx,click(),wt(15,w)-.05,.3,-.3)                        # the clock jumps on each number
+# ---- D: the plan ----
+place(sfx,CLOTH[0]*.8,wt(16,2)-.1,.35); place(sfx,FS_WOOD[0],wt(16,2)+.3,.15)      # "it hit me": he springs up
+for tt in np.arange(SH[29]['t0']+.2,SH[30]['t0']-.3,.8): place(sfx,glide(.75),tt,.4,rs.uniform(-.3,.3))   # every morning on the pond
+place(sfx,CLOTH[1]*.6,wt(17,9)-.2,.25)                                             # her eyes open
+place(sfx,CLOTH[2]*.8,BE[18]['start']-.2,.35); place(sfx,CREAK[1]*.6,BE[18]['start']-.1,.2)   # she sits up in bed
+place(sfx,CREAK[2]*.8,BE[19]['start']-.15,.35,.3); place(sfx,DOORC[1]*.6,BE[19]['start']+1.4,.25,.3)   # out the front door
+for tt in np.arange(BE[19]['start']+.3,wt(19,12)-.2,.42): place(sfx,snowstep(),tt+rs.uniform(-.03,.03),.14,rs.uniform(-.4,.4))   # through the snow
+place(sfx,icestep(),SH[36]['t0']+.25,.8,-.1)                                       # the ice holds under him
 # ---- D: the pond ----
 for w in range(4): place(sfx,icestep(),we(20,w)+.12,1.2,-.15)                   # Bea steps out on each count
 place(sfx,icecreak(.8),we(20,3)+.05,.3)                                          # after "Four": the ice groans
@@ -120,6 +166,17 @@ place(sfx,splash()*.5,wt(21,3)+.25,.42); place(sfx,CLOTH[0],wt(21,3)-.2,.35)    
 place(sfx,splash(),wt(21,12)+.1,.5)                                              # she drops through his fist
 place(sfx,lp(splash(),900),we(21,14)+.1,.45)                                     # in the pause after "through it.": the water closes over her
 place(sfx,whoosh(.4),wt(21,12)-.12,.1); place(sfx,shimmer(1.3),wt(21,12),.6)   # his hand goes straight through: the mirror's shimmer again
+for i in (39,40,45,46): t0=SH[i]['t0']; t1=min(SH[i+1]['t0'],we(24,3)+.1) if i==46 else SH[i+1]['t0']; place(amb,lap(int((t1-t0)*SR)),t0,.35)   # the black water in the hole, until it "went still"
+place(sfx,lp(splash(),600),wt(22,7)+.15,.25)                                       # the winter he was six: muffled, far away
+place(sfx,slide(1.0),wt(22,17)-.05,.35); place(sfx,CLOTH[3]*.8,wt(22,17),.3,.3)   # the cloth slides off his mirror
+place(sfx,lp(shimmer(2.0),900),wt(22,17)+.7,.6)                                    # and it is empty
+place(sfx,lp(shimmer(1.4),900),SH[43]['t0']-.05,.4)                                # Bea's mirror, empty too
+place(sfx,snowstep()*.7,BE[23]['start']+.05,.3); place(sfx,lp(rs.randn(int(.12*SR)),200)*env(int(.12*SR),.005,.05),BE[23]['start']+.1,.3)   # he drops to his knees
+place(sfx,CLOTH[1]*.6,wt(24,8)-.1,.3); place(sfx,shimmer(1.4),wt(24,8),.45)       # a small cold hand finds his: the mirrors hear each other
+place(sfx,lp(shimmer(1.6),2000),we(25,2)+.08,.4)                                   # "There you are."
+place(sfx,slide(.5),wt(26,5)-.35,.3); place(sfx,CLOTH[0]*.7,wt(26,5)-.3,.3)       # Mom draws the cloth over Bea's mirror
+for tt in np.arange(SH[50]['t0']+.1,SH[51]['t0']-.2,.7): place(sfx,glide(.7),tt,.4,-.1); place(sfx,glide(.7),tt+.12,.3,.15)   # two skaters
+place(sfx,lp(shimmer(2.2),900),SH[51]['t0']+.1,.5)                                 # the empty mirror, both of them in front of it
 # this story's sounds are synthesized and quieter than the template's recorded samples: bus gains matched to episode 3's
 # "effects between lines" (tools/match_episode.py)
 FX_GAIN=float(os.environ.get('FX_GAIN',4.0)); AMB_GAIN=float(os.environ.get('AMB_GAIN',6.0))
