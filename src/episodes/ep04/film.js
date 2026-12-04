@@ -80,7 +80,7 @@ export function createFilm(canvas, TL, opts = {}) {
     FR.wide([POND.x + 1.4, .75, POND.z + .45], 3.4, 2.6, PI / 2 - .35 + PI, k, { pitch: .2 });                     // from the far bank: both whole, the house behind them
   });
   // 21 "Seven forty. Crack. I grabbed for her red mitten. My hand went straight through it."
-  const tCrack = wt(21, 2);
+  const tCrack = K.BE[21].words[1][2] + .05;   // in the pause after "Seven forty", with the sound
   S(21, 22, 0, { w: 3 }, 'town', 'dawn', ({ k, T }) => {
     const c = clamp((T - tCrack + .05) / .5); const x = beaX(T);
     pond.set(x, BEA0.z, c, 0);
