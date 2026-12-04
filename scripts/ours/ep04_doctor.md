@@ -96,3 +96,9 @@ Three rounds, each with 2 fresh blind viewers and a hole-finder, plus a final ho
 - A ghost narrator who doesn't know is the most-guessed twist in this genre: sharp viewers call it by the middle in every version. The surprise has to live in what happens next (here: she is not saved, but she is not alone).
 - Any line where the hero's action precedes the death reads as "he caused it". Put the death on the rule's clock with the hero trying to stop it.
 - Every "can hear each other" rule needs a reason the hearing didn't start earlier.
+
+## v9 (348 words): the user could not follow v8's ending
+- The user's rule (2026-12-04): "assume the reader is simple, choose direct way to say what is meant, while making engaging".
+- The ending now says it plainly: "Bea fell through." / "I'm dead. I've been dead for four years." / "Bea was standing next to me on the ice." / "It means nobody can see you anymore."
+- A simple-reader check (13-year-old persona) retold the ending correctly.
+- Lesson: hinted reveals ("I'd seen it before. From underneath.") lose this audience. Say the twist in plain words.
