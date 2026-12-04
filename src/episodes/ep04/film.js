@@ -32,7 +32,13 @@ export function createFilm(canvas, TL, opts = {}) {
       lady: { skin: '#f0c8a8', hair: 'bob', hairColor: '#2c2320', ...coat('#d86a9a', '#b84a7a', '#3a4a6a', '#f3f0e6'), pants: '#4a5a7a', shoes: '#f1efe9', height: .8, seed: 20, face: { lashes: 1, blush: 1 } },
     },
   });
-  const { S, A, C, FR, ACT, cast, wt, BE, ix, lerp, clamp, ease, PI } = K;
+  const { S, A, FR, ACT, cast, wt, BE, ix, lerp, clamp, ease, PI } = K;
+  // match episode 3's motion inside shots (tools/match_episode.py, RECIPE 0b): every explicit camera travels MOVE times further, about the
+  // same midpoint, so the mid-shot framing checked on the contact sheets stays the same
+  const MOVE = 2.6, ex = (a, b, s) => a.map((v, i) => (v + b[i]) / 2 + (v - b[i]) / 2 * s);
+  const C = (p0, l0, p1, l1, k, fov) => K.C(ex(p0, p1, MOVE), ex(l0, l1, MOVE), ex(p1, p0, MOVE), ex(l1, l0, MOVE), k, fov);
+  // match episode 3's brightness: snow, the white bathroom and the day kitchen expose down
+  K.hooks.post.push((s) => { K.renderer.toneMappingExposure *= ({ town: .84, bath: .8, kitchen: .86 })[s.set] ?? 1; });
 
   // ---------- sets ----------
   const home = makeHome(K.town.scene); snowTown(K.town);
