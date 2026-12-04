@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { makeKit } from '../../engine/kit.js';
 import { makeHome } from '../ep03/sets.js';
-import { snowTown, makePond, POND, makeBathroom, BATH, blackEye } from './sets.js';
+import { snowTown, makePond, POND, makeBathroom, BATH, blackEye, makeKidsRoom, KR, makeKitchen2, veil, ring } from './sets.js';
 
 const WINTER = { cuff: null };
 export function createFilm(canvas, TL, opts = {}) {
@@ -19,6 +19,15 @@ export function createFilm(canvas, TL, opts = {}) {
       jakeT: { skin: '#c98d62', hair: 'cap', hairColor: '#e8843a', top: '#6ab0d8', topKind: 'hoodie', pants: '#2f3550', shoes: '#f1efe9', height: .7, seed: 21, cuff: '#4a90b8', hem: '#1f2540' },
       grey: { skin: '#e8c4a4', hair: 'old', hairColor: '#d9d9d9', top: '#8a6a4a', topKind: 'coat', topOpts: { scarf: '#b8463a' }, pants: '#4a4a52', shoes: '#3a2a20', height: .8, seed: 6, face: { wrinkles: 1, glasses: 1, brow: '#d9d9d9' }, cuff: '#6a4a30', hem: '#3a3a42' },
       man: { skin: '#d9a57a', hair: 'short', hairColor: '#3a2a20', ...coat('#c8a04a', '#a8823a', '#2a3a2a', '#3a6fb0'), pants: '#3a4a3a', shoes: '#3a2a20', height: .86, seed: 8 },
+      beaH: { skin: '#f2d2b0', hair: 'pigtails', hairColor: '#8a4a2a', top: '#f2a6c0', topKind: 'tee', pants: '#f2a6c0', shoes: '#f6f2ea', height: .55, seed: 22, face: { lashes: 1, blush: 1 }, cuff: '#e88aa8' },   // Bea at home, in pyjamas
+      mom: { skin: '#efc4a0', hair: 'bun', hairColor: '#6a4428', top: '#c86a5a', topKind: 'cardigan', pants: '#3a3a4a', shoes: '#2a2a30', height: .84, seed: 31, face: { lashes: 1 }, cuff: '#a8504a' },
+      momT: { skin: '#efc4a0', hair: 'bun', hairColor: '#6a4428', top: '#c86a5a', topKind: 'cardigan', pants: '#3a3a4a', shoes: '#2a2a30', height: .84, seed: 31, face: { lashes: 1 }, cuff: '#a8504a' },
+      dad: { skin: '#e2b088', hair: 'short', hairColor: '#4a3020', top: '#5a6a8a', topKind: 'hoodie', pants: '#2f3440', shoes: '#3a2a20', height: .9, seed: 32, face: { brow: '#4a3020' }, cuff: '#4a5a78', hem: '#3a4a68' },
+      doctor: { skin: '#c98d62', hair: 'short', hairColor: '#9a9a9a', top: '#f4f4f0', topKind: 'coat', pants: '#3a4a6a', shoes: '#2a2a30', height: .86, seed: 33, face: { glasses: 1, brow: '#9a9a9a' }, cuff: '#d8d8d0' },
+      bride: { skin: '#f2c9a8', hair: 'long', hairColor: '#e0b860', top: '#fbf8f2', topKind: 'cardigan', pants: '#fbf8f2', shoes: '#fbf8f2', height: .8, seed: 34, face: { lashes: 1, blush: 1 }, cuff: '#ece6da' },
+      brideT: { skin: '#f2c9a8', hair: 'long', hairColor: '#e0b860', top: '#fbf8f2', topKind: 'cardigan', pants: '#fbf8f2', shoes: '#fbf8f2', height: .8, seed: 34, face: { lashes: 1, blush: 1 }, cuff: '#ece6da' },
+      ray: { skin: '#e8b48c', hair: 'old', hairColor: '#7a5a3a', top: '#4f7a4a', topKind: 'hoodie', pants: '#3a3a44', shoes: '#3a2a20', height: .86, seed: 35, face: { brow: '#7a5a3a' }, cuff: '#3f6a3a', hem: '#2f5a2a' },
+      rayT: { skin: '#e8b48c', hair: 'old', hairColor: '#7a5a3a', top: '#4f7a4a', topKind: 'hoodie', pants: '#3a3a44', shoes: '#3a2a20', height: .86, seed: 35, face: { brow: '#7a5a3a' }, cuff: '#3f6a3a', hem: '#2f5a2a' },
       lady: { skin: '#f0c8a8', hair: 'bob', hairColor: '#2c2320', ...coat('#d86a9a', '#b84a7a', '#3a4a6a', '#f3f0e6'), pants: '#4a5a7a', shoes: '#f1efe9', height: .8, seed: 20, face: { lashes: 1, blush: 1 } },
     },
   });
@@ -29,7 +38,11 @@ export function createFilm(canvas, TL, opts = {}) {
   const pond = makePond(K.town.scene);
   const bath = makeBathroom(); K.SCN.bath = bath;
   for (const t of ['womanT', 'jakeT']) { cast[t].keepParent = true; bath.mirror.add(cast[t].root); }   // reflections live in the mirrored room
-  blackEye(cast.jakeT);
+  blackEye(cast.jakeT); veil(cast.bride); veil(cast.brideT); ring(cast.brideT, 'L');
+  for (const t of ['brideT', 'rayT', 'momT']) { cast[t].keepParent = true; bath.mirror.add(cast[t].root); }
+  const kids = makeKidsRoom(); K.SCN.kids = { scene: kids.scene, exp: kids.exp, env: kids.env, setup: (s) => kids.light(s.mode || 'night') };
+  const kit = makeKitchen2(); K.SCN.kitchen = { scene: kit.scene, exp: kit.exp, env: kit.env, setup: (s) => kit.light(s.mode || 'day') };
+  K.hooks.reset.push(() => { kids.slide(0); kids.clock('7:40'); });
   K.hooks.reset.push(() => { pond.set(0, 0, 0, 0); bath.cloth.visible = false; });
 
   // in the bathroom: the person stands at the sink facing the mirror (yaw PI); the twin takes the same state inside the mirror group
@@ -66,6 +79,23 @@ export function createFilm(canvas, TL, opts = {}) {
     const turn = ease(clamp((T - wt(3, 9)) / .6));   // "That gives you one day": he turns from the mirror
     A.grey({ x: -.3, y: 0, z: MZ, yaw: PI - turn * (PI - .4), t: T, expr: turn > .5 ? 'sad' : 'shock', headPitch: turn * .2, noBlink: 1 });
     C([.75, 1.6, 1.45], [-.2, 1.42, -1.4], [.7, 1.58, 1.2], [-.2, 1.44, -1.4], k, 44);   // he turns from the empty mirror to us
+  });
+
+  // ===== B =====
+  // 6 "Me? I don't do mirrors. Mom covered mine the winter I turned six. Nobody's answered me since the pond thing. Guess I'm still grounded."
+  S(6, 7, 0, { w: 13 }, 'kids', 'day', ({ k, T }) => {
+    const show = T > wt(6, 5) - .2;
+    A.leo({ x: 3.15, y: 0, z: 1.15, yaw: -.7, t: T, expr: show ? 'smirk' : 'neutral', ...(show ? ACT.SHOW : {}), ...ACT.talk(T) });
+    C([-2.4, 1.7, 3.7], [3.4, .95, 1.5], [-2.1, 1.65, 3.55], [3.4, .95, 1.55], k, 44);
+  });
+  S(6, 7, { w: 13 }, { w: 20 }, 'kitchen', 'day', ({ k, T }) => {
+    A.mom({ x: 2.2, y: .45, z: 2.65, yaw: PI, sit: 1, t: T, expr: 'neutral', headPitch: .35, armL: [-1.2, -.3], armR: [-1.2, -.3] });   // reading at the table
+    A.leo({ x: 3.7, y: 0, z: .75, yaw: -.75, headPitch: -.25, t: T, expr: 'talk', ...ACT.talk(T), armR: [-1.0, .3] });
+    C([1.0, 2.0, -3.7], [3.3, .75, 1.6], [1.15, 1.95, -3.4], [3.3, .75, 1.6], k, 44);
+  });
+  S(6, 7, { w: 20 }, 1, 'kids', 'day', ({ k, T }) => {
+    A.leo({ x: 1.4, y: .95, z: -.85, yaw: 0, sit: 1, t: T, expr: 'smirk', ...ACT.talk(T), armL: [-.4, .5], armR: [-.4, .5] });
+    C([-.6, 2.0, 3.7], [1.3, .9, -1.4], [-.4, 1.95, 3.5], [1.3, .9, -1.4], k, 44);
   });
 
   // ===== D: the pond at dawn =====

@@ -236,7 +236,7 @@ export function makeBlocky(spec) {
     if (name === 'handL') return arms.L.grip.localToWorld(_v.set(0, 0, 0)).clone();
     if (name === 'handR') return arms.R.grip.localToWorld(_v.set(0, 0, 0)).clone();
     return root.localToWorld(_v.set(0, 0, 0)).clone(); };
-  C.head = head; C.HW = HW; C.HH = HH;   // for things worn on the head (episode 4: the black eye in the mirror)
+  C.head = head; C.HW = HW; C.HH = HH; C.arms = arms;   // for things worn on the head (episode 4: the black eye in the mirror)
   C.apply({});
   return C;
 }

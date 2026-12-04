@@ -8,7 +8,7 @@
 // (a black eye, a new haircut), or is not there at all (the empty mirror). Lights are symmetric about the wall (one ceiling light per
 // side, no shadows from the room lights), so the reflection is lit like the real person.
 import * as THREE from 'three';
-import { B, ctex, noise, glow } from '../../engine/world.js';
+import { B, ctex, noise, glow, makeBedroom, makeKitchen, textPlane } from '../../engine/world.js';
 import { mat } from '../../engine/blocky.js';
 import { HOME } from '../ep03/sets.js';
 
@@ -111,3 +111,65 @@ export function blackEye(ch) {
   const m = new THREE.Mesh(new THREE.CircleGeometry(.11, 20), new THREE.MeshBasicMaterial({ color: '#4a2a5a', transparent: true, opacity: .75, depthWrite: false }));
   m.position.set(ch.HW * .24, -ch.HH * .02, ch.HW * .5 + .004); m.scale.set(1.15, .85, 1); m.renderOrder = 3; ch.head.add(m); return m;
 }
+
+// ---------- the kids' room: episode 1's bedroom, shared by Leo and Bea ----------
+// Leo's bed is the bedroom's own (right of the nightstand); Bea's bed is added on the left. Leo's mirror hangs on the right wall
+// (x = KR.XW), under Mom's black cloth; behind it stands a mirrored copy of the room (scale -1 in x), like the bathroom.
+export const KR = { XW: 3.9, mir: { z: 1.9, w: .8, y0: .32, y1: 2.0 }, beaBed: { x: -2.0, z: -2.4 }, leoBed: { x: 1.4, z: -2.2 } };
+function beaBed(g) {
+  const { x, z } = KR.beaBed;
+  for (const [dx, dz] of [[-.8, -1.4], [.8, -1.4], [-.8, 1.4], [.8, 1.4]]) B(g, .14, .5, .14, '#e8d8c0', x + dx, .25, z + dz);
+  B(g, 1.9, .14, 3.0, '#f0e2c8', x, .56, z); B(g, 1.8, .3, 2.9, '#f6f2ea', x, .78, z, { r: .08 }); B(g, 1.85, .18, 1.9, '#e88aa8', x, .95, z + .5, { r: .08 });
+  B(g, 1.0, .18, .5, '#ffffff', x, 1.0, z - 1.1, { r: .08 }); B(g, 1.9, 1.1, .12, '#f0e2c8', x, .75, z - 1.5, { r: .04 });
+  B(g, .3, .3, .2, '#c8a06a', x - .45, 1.08, z - 1.05, { r: .08 });   // a teddy on the pillow
+}
+function strip(scene) {   // remove the right wall (children[3] of room(): floor, back, left, RIGHT, front, ...) so a mirror can open in it
+  const w = scene.children[3]; scene.remove(w); return w;
+}
+export function makeKidsRoom() {
+  const R = makeBedroom(); const scene = R.scene; const H = 3.8, D = 8, T = .2, { mir } = KR;
+  const wallM = strip(scene).material;
+  // the right wall again, with an opening for the mirror
+  const z0 = mir.z - mir.w / 2, z1 = mir.z + mir.w / 2, x = KR.XW + T / 2;
+  B(scene, T, H, z0 + D / 2, wallM, x, H / 2, (-D / 2 + z0) / 2, { cast: false }); B(scene, T, H, D / 2 - z1, wallM, x, H / 2, (z1 + D / 2) / 2, { cast: false });
+  B(scene, T, mir.y0, mir.w, wallM, x, mir.y0 / 2, mir.z, { cast: false }); B(scene, T, H - mir.y1, mir.w, wallM, x, (mir.y1 + H) / 2, mir.z, { cast: false });
+  for (const [hh, dd, y, zz] of [[.07, mir.w + .14, mir.y0 - .035, mir.z], [.07, mir.w + .14, mir.y1 + .035, mir.z], [mir.y1 - mir.y0, .07, (mir.y0 + mir.y1) / 2, z0 - .035], [mir.y1 - mir.y0, .07, (mir.y0 + mir.y1) / 2, z1 + .035]])
+    B(scene, .05, hh, dd, '#7a5a3a', KR.XW - .02, y, zz, { cast: false });
+  beaBed(scene);
+  // the mirrored copy: a second bedroom (geometry only; the real room's lights light it), its right wall removed
+  const copy = makeBedroom(); strip(copy.scene); beaBed(copy.scene);
+  const mirror = new THREE.Group(); mirror.scale.x = -1; mirror.position.x = 2 * KR.XW; scene.add(mirror);
+  for (const c of [...copy.scene.children]) { if (c.isLight) continue; mirror.add(c); }
+  const glass = new THREE.Mesh(new THREE.PlaneGeometry(mir.w, mir.y1 - mir.y0), new THREE.MeshStandardMaterial({ color: '#dff0ff', transparent: true, opacity: .1, roughness: .05, metalness: .6, depthWrite: false }));
+  glass.rotation.y = -Math.PI / 2; glass.position.set(KR.XW - .005, (mir.y0 + mir.y1) / 2, mir.z); scene.add(glass);
+  // Mom's black cloth over the mirror: it hangs from the frame's top; slide(k) pulls it down off the mirror (k 0 -> 1)
+  const cloth = new THREE.Group(); const cm = mat('#3a3442', { roughness: 1 }), fm = mat('#2a2532', { roughness: 1 }), ch = mir.y1 - mir.y0 + .3;
+  B(cloth, .03, ch, mir.w + .26, cm, 0, -ch / 2, 0); B(cloth, .12, .05, mir.w + .26, cm, .05, 0, 0);
+  for (let i = 0; i < 5; i++) B(cloth, .05, ch * (.9 + (i % 2) * .08), .07, fm, -.02, -ch / 2 - (i % 2) * .03, -mir.w / 2 + .04 + i * (mir.w - .08) / 4, { r: .02 });   // folds
+  cloth.position.set(KR.XW - .05, mir.y1 + .12, mir.z); scene.add(cloth);
+  const slide = (k) => { cloth.position.y = mir.y1 + .12 - k * (ch - .02); cloth.rotation.z = -k * .25; cloth.visible = k < .999; };
+  // the nightstand clock: any text
+  const cache = {}; const clock = (txt) => { R.clockFace.material.map = cache[txt] || (cache[txt] = ctex(256, 128, (g) => { g.fillStyle = '#0a0a0a'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#ff4a3a'; g.font = 'bold 92px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 128, 68); })); R.clockFace.material.needsUpdate = true; };
+  // light: night (episode 1's moonlit room), dawn (a grey-pink morning), day
+  const LIGHT = { night: [2.8, 2.0, '#8fa8ff', '#a8c4ff', .6], dawn: [2.4, 1.6, '#e8d8ff', '#ffc8a8', .45], day: [3.0, 2.4, '#fff4e0', '#fff0d0', 0] };
+  const light = (mode) => { const [h, m, hc, mc, lamp] = LIGHT[mode]; R.hemi.intensity = h; R.hemi.color.set(hc); R.moon.intensity = m; R.moon.color.set(mc); R.lampGlow.material.opacity = lamp; };
+  return { scene, mirror, glass, cloth, slide, clock, light, exp: .9, env: .5 };
+}
+
+// ---------- the kitchen: episode 1's, with a back door on the left wall and a March calendar ----------
+export function makeKitchen2() {
+  const K = makeKitchen(); const scene = K.scene;
+  textPlane(scene, [['MARCH', 'bold 40px Arial', '#c8302a'], ['1  2  3  4  5  6  7', '28px Arial', '#333'], ['8  9 10 11 12 13 14', '28px Arial', '#333']], { w: .7, h: .9, bg: '#fbf8ee', fg: '#333', border: '#c8302a', px: 256 }, 4.32, 2.4, -1.5, [0, -Math.PI / 2, 0]);
+  const door = new THREE.Group(); door.position.set(-4.38, 0, 1.6); scene.add(door);
+  B(door, .08, 2.3, 1.1, '#7a5236', 0, 1.15, 0); B(door, .04, .7, .6, '#cfe4f0', .03, 1.7, 0, { cast: false }); B(door, .08, .08, .08, '#e8c65a', .05, 1.1, .4);
+  for (const [hh, dd, y, z] of [[2.45, .1, 1.22, -.6], [2.45, .1, 1.22, .6], [.1, 1.3, 2.4, 0]]) B(scene, .08, hh, dd, '#f4efe4', -4.4, y, 1.6 + z, { cast: false });
+  // two chairs at the table (table at x 2.2, z 1.6)
+  const chair = (cx, cz, yaw) => { const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = yaw; scene.add(g); B(g, .5, .06, .5, '#8a6a44', 0, .5, 0); B(g, .5, .6, .06, '#8a6a44', 0, .82, -.22); for (const [a, b] of [[-.2, -.2], [.2, -.2], [-.2, .2], [.2, .2]]) B(g, .05, .5, .05, '#6a4a30', a, .25, b); return g; };
+  chair(2.2, .55, 0); chair(2.2, 2.65, Math.PI); chair(-3.6, 1.6, Math.PI / 2);   // the last one by the back door: Dad's
+  const light = (mode) => { scene.traverse(o => { if (o.isHemisphereLight) o.intensity = mode === 'night' ? .45 : 1.5; if (o.isDirectionalLight) o.intensity = mode === 'night' ? .5 : 2.2; }); };
+  return { scene, door, light, exp: 1, env: .5 };
+}
+
+// a bride's veil and a ring (for the reflection's hand)
+export function veil(ch) { const g = new THREE.Group(); B(g, ch.HW * 1.15, .03, ch.HW * 1.0, '#ffffff', 0, ch.HH * .55, -ch.HW * .05, { cast: false }); const v = new THREE.Mesh(new THREE.PlaneGeometry(ch.HW * 1.2, ch.HH * 1.6), new THREE.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: .55, side: THREE.DoubleSide, depthWrite: false })); v.position.set(0, -ch.HH * .2, -ch.HW * .56); g.add(v); ch.head.add(g); return g; }
+export function ring(ch, side = 'L') { const r = new THREE.Mesh(new THREE.TorusGeometry(.035, .012, 8, 16), new THREE.MeshStandardMaterial({ color: '#ffd84a', metalness: .9, roughness: .2, emissive: '#806010', emissiveIntensity: .4 })); ch.arms[side].grip.add(r); r.rotation.x = Math.PI / 2; return r; }
