@@ -16,8 +16,8 @@ import TL2c from './episodes/ep02c/timeline.json';
 import { createFilm as createEp03 } from './episodes/ep03/film.js';
 import TL3 from './episodes/ep03/timeline.json';
 // @ts-ignore
-import { createFilm as createEp04 } from './episodes/ep04/film.js';
-import TL4 from './episodes/ep04/timeline.json';
+import { createFilm as createEp04 } from './episodes/ep04_bell/film.js';
+import TL4 from './episodes/ep04_bell/timeline.json';
 
 // Current episode: "Film" / "FilmSmall". Older episodes stay renderable under their own ids.
 const KEYWORDS02: Record<string, string> = { sorry: '#ffd23a', sorries: '#ffd23a', milo: '#7fdcff', pocket: '#7fdcff' };
