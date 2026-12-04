@@ -94,8 +94,12 @@ export function createFilm(canvas, TL, opts = {}) {
     // Leo lunges and grabs for her mitten: his hand closes on it and passes straight through
     const lunge = ease(clamp((T - wt(21, 3) + .2) / .6));
     A.leo({ x: lerp(LEO.x, x - .62, lunge), y: .06, z: lerp(LEO.z, BEA0.z + .35, lunge), yaw: PI / 2, t: T, expr: lunge > .9 ? 'shock' : 'scared', lean: lunge * .25, noBlink: 1 });
-    const h = cast.bea.anchor('handL'); K.grab('leo', [['R', h]]);
-    FR.two('leo', 'bea', .3, k, { w: 1.7, h: 1.9, pitch: .42 });
+    // his near (left, camera-side) hand closes on her nearest mitten
+    const sh = cast.leo.anchor('chest'), hL = cast.bea.anchor('handL'), hR = cast.bea.anchor('handR'); const h = hL.distanceTo(sh) < hR.distanceTo(sh) ? hL : hR;
+    K.grab('leo', [['L', h]]);
+    // from beyond Bea, low: Leo's face as he lunges, his hand on her mitten, the hole under her
+    const bx = x, bz = BEA0.z;
+    C([bx + 2.9, 1.55, bz + 2.1], [bx - .35, .55, bz + .1], [bx + 2.7, 1.45, bz + 1.95], [bx - .3, .5, bz + .1], k, 44);
   }, { allow: [['leo', 'bea']] });
 
   // test cut (window.TEST_RANGES): only these ranges are used by the test composition

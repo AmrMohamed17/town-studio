@@ -100,7 +100,7 @@ export function makeKit(canvas, TL, opts = {}, spec = {}) {
     establish: (p0, l0, p1, l1, k) => C(p0, l0, p1, l1, k, 50),
     wide: (c, w, h, yaw, k, o = {}) => F(c, w, h, yaw, o.pitch ?? .1, k, { push: .08, ...o }),
     full: (who, yaw, k, o = {}) => { const p = cast[who].anchor('feet'), hh = cast[who].height(); F([p.x, hh * .55, p.z], hh * 1.15, hh * 1.25, yaw, o.pitch ?? .04, k, { push: .1, ...o }); },
-    two: (a, b, yaw, k, o = {}) => { const p = cast[a].anchor('face'), q = cast[b].anchor('face'); const y = Math.min(p.y, q.y) - .45; F([(p.x + q.x) / 2, y, (p.z + q.z) / 2], o.w || Math.max(2.3, p.distanceTo(q) + 1.2), o.h || 1.9, yaw, o.pitch ?? 0, k, { push: .1, ...o }); },
+    two: (a, b, yaw, k, o = {}) => { const p = cast[a].anchor('face'), q = cast[b].anchor('face'); const y = o.y ?? Math.min(p.y, q.y) - .45; F([(p.x + q.x) / 2, y, (p.z + q.z) / 2], o.w || Math.max(2.3, p.distanceTo(q) + 1.2), o.h || 1.9, yaw, o.pitch ?? 0, k, { push: .1, ...o }); },
     group: (names, yaw, k, o = {}) => { const ps = names.map(n => cast[n].anchor('feet')); const cx = ps.reduce((s, p) => s + p.x, 0) / ps.length, cz = ps.reduce((s, p) => s + p.z, 0) / ps.length; const sp = Math.max(...ps.map(p => Math.hypot(p.x - cx, p.z - cz))); F([cx, o.y ?? .9, cz], o.w || Math.max(3, sp * 2 + 1.4), o.h || 2.6, yaw, o.pitch ?? .12, k, { push: .1, ...o }); },
     face: (who, yaw, k, o = {}) => { const f = cast[who].anchor('face'); F([f.x, f.y - (o.dy ?? .3), f.z], o.w || 1.3, (o.w || 1.3) * (o.hk || 1.0), yaw, o.pitch ?? 0, k, { push: .12, ...o }); },
   };
@@ -137,7 +137,7 @@ export function makeKit(canvas, TL, opts = {}, spec = {}) {
       if (s.set === 'town') { const mo = town.modes[s.mode === 'snow' ? 'noon' : s.mode === 'dawn' ? 'morning' : s.mode]; town.sun.position.set(FOC.x + mo.sun[2][0], mo.sun[2][1], FOC.z + mo.sun[2][2]); town.sun.target.position.copy(FOC); town.sun.target.updateMatrixWorld(); }
       for (const f of hooks.post) f(s, T, scene);
       for (const [k, c] of Object.entries(cast)) { const st = state[k]; if (st) { if (c.root.parent !== scene && !c.keepParent) scene.add(c.root); } else c.root.visible = false; }
-      const MOTE = { gold: ['#ffe2a8', .06, .7], morning: ['#fff6e0', .05, .55], dusk: ['#cfe0ff', .03, .25], snow: ['#ffffff', .07, .85, .9], dawn: ['#fff2e6', .06, .7, .6] }[s.mode];
+      const MOTE = { gold: ['#ffe2a8', .06, .7], morning: ['#fff6e0', .05, .55], dusk: ['#cfe0ff', .03, .25], snow: ['#ffffff', .035, .55, .9], dawn: ['#fff2e6', .03, .45, .6] }[s.mode];
       if (W8.op > 0) { if (wash.parent !== scene) scene.add(wash); wash.visible = true; wash.material.color.set(W8.col); wash.material.opacity = W8.op; const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion); wash.position.copy(cam.position).addScaledVector(fwd, Math.max(.06, cam.near * 1.5)); wash.quaternion.copy(cam.quaternion); } else wash.visible = false;
       if (MOTE && s.set === 'town') updateMotes(T, scene, ...MOTE); else motes.visible = false;
       const BL = s.mode === 'dusk' ? [.3, .45, 1.3] : [.15, .45, 1.1]; bloom.strength = BL[0]; bloom.radius = BL[1]; bloom.threshold = BL[2];

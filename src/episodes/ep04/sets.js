@@ -34,7 +34,7 @@ export function snowTown(town) {
 export function makePond(scene) {
   const g = new THREE.Group(); g.position.set(POND.x, 0, POND.z); scene.add(g);
   const iceTex = ctex(512, 512, (c, w, h) => { c.fillStyle = '#cfe4ee'; c.fillRect(0, 0, w, h); for (let i = 0; i < 90; i++) { c.strokeStyle = `rgba(255,255,255,${.15 + (i % 5) * .05})`; c.lineWidth = 1 + (i % 3); c.beginPath(); const x = (i * 97) % w, y = (i * 61) % h; c.moveTo(x, y); c.lineTo(x + 40 + (i % 7) * 9, y + (i % 2 ? 12 : -9)); c.stroke(); } });
-  const ice = new THREE.Mesh(new THREE.CylinderGeometry(POND.r, POND.r, .06, 48), new THREE.MeshStandardMaterial({ color: '#d8ecf5', map: iceTex, roughness: .12, metalness: .08 }));
+  const ice = new THREE.Mesh(new THREE.CylinderGeometry(POND.r, POND.r, .06, 48), new THREE.MeshStandardMaterial({ color: '#d8ecf5', map: iceTex, roughness: .4, metalness: 0 }));
   ice.position.y = .03; ice.receiveShadow = true; g.add(ice);
   const rim = mat('#dde6ed', { roughness: .95 });
   for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2, s = .45 + ((i * 37) % 10) / 30; const m = new THREE.Mesh(new THREE.SphereGeometry(s, 10, 8), rim); m.scale.set(1.4, .45, 1); m.position.set(Math.cos(a) * (POND.r + .25), .02, Math.sin(a) * (POND.r + .25)); m.rotation.y = -a; m.receiveShadow = true; g.add(m); }
@@ -45,8 +45,8 @@ export function makePond(scene) {
   const branch = (x, z, a, len, n, depth) => { for (let i = 0; i < n; i++) { const l = len / n, x2 = x + Math.cos(a) * l, z2 = z + Math.sin(a) * l; segs.push({ x, z, x2, z2, d: depth + i / n }); x = x2; z = z2; a += (Math.sin(i * 7.3 + depth * 3) * .5); if (i === 1 && depth < 1) branch(x, z, a + 1.1, len * .5, 3, depth + .5); } };
   for (let b = 0; b < 6; b++) branch(0, 0, b * 1.05 + .3, 1.6 + (b % 3) * .5, 5, 0);
   for (const s of segs) { const len = Math.hypot(s.x2 - s.x, s.z2 - s.z); const m = new THREE.Mesh(new THREE.BoxGeometry(len, .005, .025), cm); m.position.set((s.x + s.x2) / 2, .062, (s.z + s.z2) / 2); m.rotation.y = -Math.atan2(s.z2 - s.z, s.x2 - s.x); m.userData.d = s.d; crack.add(m); }
-  const hole = new THREE.Mesh(new THREE.CircleGeometry(.75, 28), new THREE.MeshStandardMaterial({ color: '#0e2a38', roughness: .05, metalness: .3 })); hole.rotation.x = -Math.PI / 2; hole.position.y = .065; g.add(hole);
-  const chunks = []; for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; const m = new THREE.Mesh(new THREE.BoxGeometry(.45, .06, .32), new THREE.MeshStandardMaterial({ color: '#d8ecf5', roughness: .15 })); m.userData.a = a; g.add(m); chunks.push(m); }
+  const hole = new THREE.Mesh(new THREE.CircleGeometry(.75, 28), new THREE.MeshStandardMaterial({ color: '#0e2a38', roughness: .3, metalness: 0 })); hole.rotation.x = -Math.PI / 2; hole.position.y = .065; g.add(hole);
+  const chunks = []; for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; const m = new THREE.Mesh(new THREE.BoxGeometry(.45, .06, .32), new THREE.MeshStandardMaterial({ color: '#cfe2ec', roughness: .5 })); m.userData.a = a; g.add(m); chunks.push(m); }
   // at(x, z): put the crack centre under a world point; set(k crack 0..1, open 0..1)
   const set = (cx, cz, k = 0, open = 0) => {
     crack.position.set(cx - POND.x, 0, cz - POND.z); crack.visible = k > 0;
