@@ -19,8 +19,8 @@ export function createFilm(canvas, TL, opts = {}) {
       jakeT: { skin: '#c98d62', hair: 'cap', hairColor: '#e8843a', top: '#6ab0d8', topKind: 'hoodie', pants: '#2f3550', shoes: '#f1efe9', height: .7, seed: 21, cuff: '#4a90b8', hem: '#1f2540' },
       grey: { skin: '#e8c4a4', hair: 'old', hairColor: '#d9d9d9', top: '#8a6a4a', topKind: 'coat', topOpts: { scarf: '#b8463a' }, pants: '#4a4a52', shoes: '#3a2a20', height: .8, seed: 6, face: { wrinkles: 1, glasses: 1, brow: '#d9d9d9' }, cuff: '#6a4a30', hem: '#3a3a42' },
       man: { skin: '#d9a57a', hair: 'short', hairColor: '#3a2a20', ...coat('#c8a04a', '#a8823a', '#2a3a2a', '#3a6fb0'), pants: '#3a4a3a', shoes: '#3a2a20', height: .86, seed: 8 },
-      beaH: { skin: '#f2d2b0', hair: 'pigtails', hairColor: '#8a4a2a', top: '#f2a6c0', topKind: 'tee', pants: '#f2a6c0', shoes: '#f6f2ea', height: .55, seed: 22, face: { lashes: 1, blush: 1 }, cuff: '#e88aa8' },   // Bea at home, in pyjamas
-      beaHT: { skin: '#f2d2b0', hair: 'pigtails', hairColor: '#8a4a2a', top: '#f2a6c0', topKind: 'tee', pants: '#f2a6c0', shoes: '#f6f2ea', height: .55, seed: 22, face: { lashes: 1, blush: 1 }, cuff: '#e88aa8' },
+      beaH: { skin: '#f2d2b0', hair: 'pigtails', hairColor: '#8a4a2a', top: '#8ec8e8', topKind: 'tee', pants: '#8ec8e8', shoes: '#f6f2ea', height: .55, seed: 22, face: { lashes: 1, blush: 1 }, cuff: '#6aaed8' },   // Bea at home, in pyjamas
+      beaHT: { skin: '#f2d2b0', hair: 'pigtails', hairColor: '#8a4a2a', top: '#8ec8e8', topKind: 'tee', pants: '#8ec8e8', shoes: '#f6f2ea', height: .55, seed: 22, face: { lashes: 1, blush: 1 }, cuff: '#6aaed8' },
       mom: { skin: '#efc4a0', hair: 'bun', hairColor: '#6a4428', top: '#c86a5a', topKind: 'cardigan', pants: '#3a3a4a', shoes: '#2a2a30', height: .84, seed: 31, face: { lashes: 1 }, cuff: '#a8504a' },
       momT: { skin: '#efc4a0', hair: 'bun', hairColor: '#6a4428', top: '#c86a5a', topKind: 'cardigan', pants: '#3a3a4a', shoes: '#2a2a30', height: .84, seed: 31, face: { lashes: 1 }, cuff: '#a8504a' },
       dad: { skin: '#e2b088', hair: 'short', hairColor: '#4a3020', top: '#5a6a8a', topKind: 'hoodie', pants: '#2f3440', shoes: '#3a2a20', height: .9, seed: 32, face: { brow: '#4a3020' }, cuff: '#4a5a78', hem: '#3a4a68' },
@@ -43,8 +43,10 @@ export function createFilm(canvas, TL, opts = {}) {
   for (const t of ['brideT', 'rayT', 'momT']) { cast[t].keepParent = true; bath.mirror.add(cast[t].root); }
   const kids = makeKidsRoom(); cast.beaHT.keepParent = true; kids.mirror.add(cast.beaHT.root); K.SCN.kids = { scene: kids.scene, exp: kids.exp, env: kids.env, setup: (s) => kids.light(s.mode || 'night') };
   const kit = makeKitchen2(); K.SCN.kitchen = { scene: kit.scene, exp: kit.exp, env: kit.env, setup: (s) => kit.light(s.mode || 'day') };
-  const stool = []; for (const g of [bath.real, bath.mirror]) { const m = new THREE.Mesh(new THREE.BoxGeometry(.5, .3, .38), new THREE.MeshStandardMaterial({ color: '#f0c050', roughness: .6 })); m.position.set(-.25, .15, BATH.ZW + .76); m.castShadow = m.receiveShadow = true; g.add(m); stool.push(m); }
-  K.hooks.reset.push(() => { kids.slide(0); kids.cloth.rotation.z = 0; kids.clock('7:40'); for (const m of stool) m.visible = false; });
+  const stool = []; for (const g of [bath.real, bath.mirror]) { const m = new THREE.Mesh(new THREE.BoxGeometry(.5, .58, .38), new THREE.MeshStandardMaterial({ color: '#f0c050', roughness: .6 })); m.position.set(-.25, .29, BATH.ZW + .76); m.castShadow = m.receiveShadow = true; g.add(m); stool.push(m); }
+  const prop = (w, h, d, c) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color: c, roughness: .8 })); m.castShadow = true; K.town.scene.add(m); return m; };
+  const mitten = prop(.1, .05, .13, '#d8302a'), scarf = prop(.32, .025, .09, '#e8c65a');
+  K.hooks.reset.push(() => { kids.slide(0); kids.cloth.rotation.z = 0; kids.clock('7:40'); for (const m of stool) m.visible = false; mitten.visible = scarf.visible = false; bath.cloth.visible = false; bath.cloth.scale.y = 1; bath.cloth.position.y = (BATH.mir.y0 + BATH.mir.y1) / 2 - .05; });
   K.hooks.reset.push(() => { pond.set(0, 0, 0, 0); bath.cloth.visible = false; });
 
   // in the bathroom: the person stands at the sink facing the mirror (yaw PI); the twin takes the same state inside the mirror group
@@ -166,7 +168,7 @@ export function createFilm(canvas, TL, opts = {}) {
     A.dad({ x: 2.2, y: .45, z: .55, yaw: 0, sit: 1, t: T, expr: 'neutral', headPitch: .25 });
     C([-2.2, 2.0, 3.6], [2.2, 1.1, -.6], [-2.0, 1.95, 3.3], [2.4, 1.1, -.8], k, 44);   // the morning kitchen, March on the calendar
   });
-  const beaSink = (T, extra = {}) => ({ x: -.25, y: .3, z: MZ, yaw: PI, t: T, ...extra });
+  const beaSink = (T, extra = {}) => ({ x: -.25, y: .58, z: MZ, yaw: PI, t: T, ...extra });
   S(10, 11, { w: 5 }, { w: 15 }, 'bath', 'day', ({ k, T }) => {
     for (const m of stool) m.visible = true;
     const scream = T > wt(10, 6) - .05;
@@ -215,7 +217,7 @@ export function createFilm(canvas, TL, opts = {}) {
     A.dad({ x: -3.6, y: .45, z: 1.6, yaw: PI / 2, sit: 1, t: T, expr: 'closed', noBlink: 1, headPitch: .45 });
     C([.5, 1.9, 3.9], [-3.4, .8, 1.5], [.35, 1.85, 3.65], [-3.4, .8, 1.5], k, 44);
   });
-  const night = (T) => { A.beaH({ x: -2.0, y: 1.0, z: -2.85, yaw: 0, lie: 1, t: T, expr: 'closed', noBlink: 1 }); A.mom({ x: -1.9, y: 0, z: .35, yaw: PI / 2, lie: 1, t: T, expr: 'closed', noBlink: 1 }); };
+  const night = (T) => { A.beaH({ x: -2.0, y: 1.06, z: -2.2, yaw: 0, lie: 1, t: T, expr: 'closed', noBlink: 1 }); A.mom({ x: -1.9, y: 0, z: .35, yaw: PI / 2, lie: 1, t: T, expr: 'closed', noBlink: 1 }); };
   S(15, 16, { w: 8 }, { w: 14 }, 'kids', 'night', ({ k, T }) => {
     night(T); A.leo({ x: -.6, y: .12, z: -1.7, yaw: -PI / 2, sit: 1, t: T, expr: 'sad' });
     C([-.5, 2.8, 3.6], [-2.7, .35, -.3], [-.6, 2.7, 3.4], [-2.7, .35, -.3], k, 46);
@@ -263,6 +265,141 @@ export function createFilm(canvas, TL, opts = {}) {
     // from beyond Bea: Leo's face as he lunges, his hand on her mitten, the hole under her
     const bx = x, bz = BEA0.z;
     C([bx + 2.9, 1.55, bz + 2.1], [bx - .35, .55, bz + .1], [bx + 2.7, 1.45, bz + 1.95], [bx - .3, .5, bz + .1], k, 44);
+  }, { allow: [['leo', 'bea']] });
+
+  // ===== D (cont.) =====
+  const nightBea = (T, o = {}) => A.beaH({ x: -2.0, y: 1.06, z: -2.2, yaw: 0, lie: 1, t: T, expr: 'closed', noBlink: 1, ...o });
+  const floorMom = (T) => A.mom({ x: -1.9, y: 0, z: .35, yaw: PI / 2, lie: 1, t: T, expr: 'closed', noBlink: 1 });
+  // 16 "Then it hit me. Nothing bad has happened to me on that pond since. Four years, every morning. If she was out there with me at seven forty, she'd be safe too."
+  S(16, 17, 0, { w: 4 }, 'kids', 'night', ({ k, T }) => {
+    nightBea(T); floorMom(T); kids.clock('5:10');
+    const up = ease(clamp((T - wt(16, 2) + .1) / .5));
+    A.leo({ x: -.6, y: up < .5 ? .12 : 0, z: -1.7, yaw: -PI / 2 + .5 + up * .6, sit: up < .5 ? 1 : 0, t: T, expr: up > .3 ? 'shock' : 'sad', noBlink: up > .3 ? 1 : 0 });
+    C([1.2, 1.45, 1.4], [-.8, .65, -1.9], [1.1, 1.42, 1.25], [-.8, .65, -1.9], k, 42);
+  });
+  S(16, 17, { w: 4 }, { w: 18 }, 'town', 'dawn', ({ k, T }) => {   // every morning on the pond: the ice holds under him
+    A.leo({ ...skate(T, POND.x - 2.0, POND.x + 2.0, wt(16, 4) - .3, 4.5), y: .06, z: POND.z + .4, yaw: PI / 2, t: T, expr: 'happy' });
+    FR.wide([POND.x, .5, POND.z + .4], 4.6, 3.0, PI / 2 + .55, k, { pitch: .2 });
+  });
+  S(16, 17, { w: 18 }, 1, 'kids', 'night', ({ k, T }) => {
+    nightBea(T); floorMom(T); kids.clock('5:12');
+    A.leo({ x: -.7, y: 0, z: -1.6, yaw: .35, headYaw: -.7, t: T, expr: 'determined' });
+    C([.5, 1.45, 1.9], [-1.0, .75, -1.9], [.45, 1.42, 1.7], [-1.0, .75, -1.9], k, 44);
+  });
+  // 17 "At dawn, I whispered, come with me. And she heard me."
+  S(17, 18, 0, { w: 7 }, 'kids', 'dawn', ({ k, T }) => {
+    nightBea(T); floorMom(T); kids.clock('7:00');
+    A.leo({ x: -2.87, y: .95, z: -3.2, yaw: .35, sit: 1, t: T, expr: 'smile', lean: .15, headYaw: .55, headPitch: .3, ...ACT.talk(T) });   // beside her on the bed, at her ear
+    C([-.6, 1.95, -2.75], [-2.3, 1.35, -3.3], [-.65, 1.9, -2.85], [-2.3, 1.35, -3.3], k, 42);
+  });
+  S(17, 18, { w: 7 }, 1, 'kids', 'dawn', ({ k, T }) => {
+    nightBea(T, { expr: T > wt(17, 9) - .15 ? 'neutral' : 'closed', noBlink: 1 });   // her eyes open
+    A.leo({ x: -2.87, y: .95, z: -3.2, yaw: .35, sit: 1, t: T, expr: 'smile', lean: .15, headYaw: .55, headPitch: .3 });
+    C([.4, 2.2, -1.1], [-2.4, 1.35, -3.2], [.3, 2.18, -1.2], [-2.4, 1.35, -3.2], k, 38);   // both of them: Leo at her ear, her eyes opening
+  });
+  // 18 BEA "Leo? Leo? I knew you were here."
+  S(18, 19, 0, 1, 'kids', 'dawn', ({ k, T }) => {
+    floorMom(T); kids.clock('7:01');
+    const look = T < wt(18, 1) + .1 ? Math.sin((T - BE[18].start) * 5) * .6 : .25;
+    A.beaH({ x: -2.0, y: .95, z: -2.7, yaw: .5, sit: 1, t: T, expr: T > wt(18, 2) ? 'smile' : 'worried', headYaw: look, ...ACT.talk(T, 'BEA'), talkExpr: T > wt(18, 2) ? 'smile' : 'worried' });   // she looks round the room, not quite at him
+    A.leo({ x: -2.68, y: .95, z: -3.2, yaw: .9, sit: 1, t: T, expr: 'happy' });
+    C([.2, 1.6, 1.0], [-1.7, 1.0, -2.5], [.1, 1.58, .8], [-1.7, 1.0, -2.5], k, 42);
+  });
+  // 19 "We slipped out the front. She followed my voice to the pond. The ice looked fine to me. It never creaks under me."
+  const DOOR = [-9.85, 46.4];   // the house's front door (episode 3's house faces +x)
+  S(19, 20, 0, { w: 5 }, 'town', 'dawn', ({ k, T }) => {
+    const u = clamp((T - BE[19].start + .2) / 2.2);
+    A.leo({ ...ACT.walkTo([DOOR[0] + 1.7, DOOR[1] + .9], [DOOR[0] + 2.3, DOOR[1] + 2.5], u), y: .06, t: T, expr: 'smile' });
+    A.bea({ ...ACT.walkTo([DOOR[0] + .35, DOOR[1]], [DOOR[0] + 1.2, DOOR[1] + .9], u), y: .22, t: T, expr: 'neutral', headYaw: .3 });
+    C([DOOR[0] + 6, 1.6, DOOR[1] + 1.5], [DOOR[0] + .6, .8, DOOR[1] + .3], [DOOR[0] + 5.6, 1.55, DOOR[1] + 1.4], [DOOR[0] + .6, .8, DOOR[1] + .4], k, 44);
+  });
+  S(19, 20, { w: 5 }, { w: 12 }, 'town', 'dawn', ({ k, T }) => {   // round the house to the pond behind it, Bea a few steps behind his voice
+    const u = clamp((T - wt(19, 5) + .2) / 3.2);
+    A.leo({ ...ACT.walkTo([-14, 50.5], [POND.x + 3.2, POND.z + 1.0], u), y: .06, t: T, expr: 'smile', ...ACT.talk(T) });
+    A.bea({ ...ACT.walkTo([-12.6, 51.0], [POND.x + 4.4, POND.z + .6], u), y: .06, t: T, expr: 'neutral', headYaw: -.2 });
+    C([-24.5, 2.0, 52.5], [-16.5, .6, 49.5], [-24.0, 1.9, 52.2], [-17.5, .6, 49.0], k, 44);
+  });
+  S(19, 20, { w: 12 }, 1, 'town', 'dawn', ({ k, T }) => {
+    A.leo({ x: LEO.x, y: .06, z: LEO.z, yaw: PI / 2 - .2, t: T, expr: 'smile', armR: [-1.4, -.2] });
+    A.bea({ x: BEA0.x, y: .06, z: BEA0.z, yaw: -PI / 2, t: T, expr: 'worried', headPitch: .25 });
+    C([LEO.x - 3.3, .65, LEO.z + 1.6], [BEA0.x - 1.2, .35, BEA0.z], [LEO.x - 3.2, .62, LEO.z + 1.55], [BEA0.x - 1.2, .35, BEA0.z], k, 44);   // low behind him on the ice: it holds; Bea on the bank
+  });
+
+  // 22 "Then I remembered. The same spot. I fell through it, the winter I turned six. That's why Mom covered my mirror. Empty mirrors can hear each other."
+  const HX = BEA0.x - 4 * STEP, HZ = BEA0.z;   // the hole
+  const hole = (T) => { pond.set(HX, HZ, 1, 1); mitten.visible = true; mitten.position.set(HX + .12, .085 + Math.sin(T * 2) * .006, HZ - .1); mitten.rotation.y = .6; };
+  S(22, 23, 0, { w: 6 }, 'town', 'dawn', ({ k, T }) => {
+    hole(T); A.leo({ x: HX - .75, y: .06, z: HZ + .3, yaw: PI / 2 - .3, t: T, expr: 'shock', headPitch: .45, noBlink: 1 });
+    C([HX + 2.2, 1.6, HZ + 2.6], [HX - .35, .55, HZ + .1], [HX + 2.0, 1.55, HZ + 2.45], [HX - .35, .55, HZ + .1], k, 44);
+  });
+  S(22, 23, { w: 6 }, { w: 15 }, 'town', 'night', ({ k, T }) => {   // four years ago: the same hole, his scarf on the ice
+    pond.set(HX, HZ, 1, 1); scarf.visible = true; scarf.position.set(HX - .95, .085, HZ - .25); scarf.scale.set(1.6, 1, 1.4); scarf.rotation.y = .4;
+    C([HX + 2.2, 1.5, HZ + 2.4], [HX - .1, .1, HZ], [HX + 2.0, 1.4, HZ + 2.2], [HX - .1, .1, HZ], k, 44);
+  });
+  const MIRX = KR.XW - .78;   // where Leo stands at his mirror
+  S(22, 23, { w: 15 }, { w: 21 }, 'kids', 'day', ({ k, T }) => {   // the reveal: the cloth slides off and the mirror is empty
+    kids.slide(ease(clamp((T - wt(22, 17)) / .8)));
+    A.leo({ x: MIRX, y: 0, z: KR.mir.z, yaw: PI / 2, t: T, expr: 'sad' });
+    C([1.35, 1.5, .55], [KR.XW, 1.05, KR.mir.z + .05], [1.5, 1.48, .65], [KR.XW, 1.05, KR.mir.z + .05], k, 44);   // from his left: the mirror where his reflection should be, and nobody
+  });
+  S(22, 23, { w: 21 }, { w: 24 }, 'bath', 'day', ({ k, T }) => {
+    for (const m of stool) m.visible = true;
+    C([.2, 1.6, 1.2], [-.1, 1.5, BATH.ZW], [.15, 1.6, 1.0], [-.1, 1.52, BATH.ZW], k, 40);   // Bea's mirror, nobody
+  });
+  S(22, 23, { w: 24 }, 1, 'kids', 'day', ({ k, T }) => {
+    kids.slide(1); A.leo({ x: MIRX, y: 0, z: KR.mir.z, yaw: PI / 2, t: T, expr: 'sad', headPitch: .1 });
+    C([1.4, 1.5, 3.25], [KR.XW, 1.05, KR.mir.z - .05], [1.55, 1.48, 3.15], [KR.XW, 1.05, KR.mir.z - .05], k, 44);
+  });
+  // 23 "I brought her here. Mom was right. The mirror is never wrong."
+  S(23, 24, 0, 1, 'town', 'dawn', ({ k, T }) => {
+    hole(T); A.leo({ x: HX - 1.0, y: .12, z: HZ + .25, yaw: PI / 2 - .2, sit: 1, t: T, expr: 'cry', headPitch: .4 });
+    C([HX - 1.9, 1.9, HZ + 3.6], [HX - .3, .45, HZ + .1], [HX - 1.8, 1.8, HZ + 3.4], [HX - .3, .45, HZ + .1], k, 44);
+  });
+
+  // ===== E =====
+  // 24 "The water went still. Then a small, cold hand found mine. The first hand I've held in four years."
+  S(24, 25, 0, { w: 4 }, 'town', 'dawn', ({ k, T }) => {
+    hole(T); A.leo({ x: HX - 1.0, y: .12, z: HZ + .25, yaw: PI / 2 - .2, sit: 1, t: T, expr: 'sad', headPitch: .45 });
+    C([HX + 2.6, 2.2, HZ + .9], [HX - .2, .1, HZ], [HX + 2.4, 2.1, HZ + .85], [HX - .2, .1, HZ], k, 44);
+  });
+  S(24, 25, { w: 4 }, 1, 'town', 'dawn', ({ k, T }) => {
+    hole(T);
+    const look = ease(clamp((T - wt(24, 9)) / .6));
+    A.bea({ x: HX - 1.0, y: .06, z: HZ + .95, yaw: PI - .2, t: T, expr: 'smile' });
+    A.leo({ x: HX - 1.0, y: .12, z: HZ + .25, yaw: PI / 2 - .2 - look * 1.3, sit: 1, t: T, expr: look > .5 ? 'happy' : 'sad', headPitch: .4 - look * .7 });
+    const hb = cast.bea.anchor('handR'); K.grab('leo', [['L', hb]]);
+    C([HX - 3.4, 1.05, HZ + .75], [HX - 1.0, .6, HZ + .6], [HX - 3.25, 1.02, HZ + .7], [HX - 1.0, .6, HZ + .6], k, 44);   // in profile: her hand finds his
+  }, { allow: [['leo', 'bea']] });
+  // 25 BEA "There you are."
+  S(25, 26, 0, 1, 'town', 'dawn', ({ k, T }) => {
+    hole(T);
+    A.bea({ x: HX - 1.0, y: .06, z: HZ + .95, yaw: PI - .2, t: T, expr: 'happy', headPitch: .25, ...ACT.talk(T, 'BEA'), talkExpr: 'happy' });   // she looks straight at him
+    A.leo({ x: HX - 1.0, y: .12, z: HZ + .25, yaw: .1, sit: 1, t: T, expr: 'happy', headPitch: -.35 });
+    const hb = cast.bea.anchor('handR'); K.grab('leo', [['L', hb]]);
+    C([HX - 3.6, 1.2, HZ - .25], [HX - 1.0, .75, HZ + .6], [HX - 3.5, 1.18, HZ - .2], [HX - 1.0, .75, HZ + .6], k, 44);
+  }, { allow: [['leo', 'bea']] });
+  // 26 "Now Mom keeps two mirrors covered. Bea and I skate every morning, and the ice never cracks."
+  S(26, 27, 0, { w: 6 }, 'bath', 'day', ({ k, T }) => {
+    const up = ease(clamp((T - BE[26].start) / .5)), d = ease(clamp((T - wt(26, 5) + .35) / .4));   // she draws the cloth down over the glass
+    const HH = BATH.mir.y1 - BATH.mir.y0 + .35, TOP = (BATH.mir.y0 + BATH.mir.y1) / 2 - .05 + HH / 2;
+    bath.cloth.visible = d > 0; bath.cloth.scale.y = Math.max(.01, d); bath.cloth.position.y = TOP - d * HH / 2;
+    both('mom', { x: -.7, y: 0, z: MZ + .1, yaw: PI - .35, t: T, expr: 'sad', armL: [-.3 - up * 1.7, .2], armR: [-.3 - up * 1.7, .2] });   // to one side, so the cloth on the glass reads
+    C([1.35, 1.68, 1.45], [-.3, 1.4, BATH.ZW - .2], [1.25, 1.65, 1.3], [-.3, 1.42, BATH.ZW - .2], k, 50);   // the bride's angle, wider: Mom and the cloth both readable
+  }, { allow: [['mom', 'momT']] });
+  S(26, 27, { w: 6 }, 1, 'town', 'dawn', ({ k, T }) => {   // hand in hand, the ice whole
+    const sk = skate(T, POND.x + 2.6, POND.x - .2, wt(26, 6) - .3, 4.2);
+    A.leo({ ...sk, y: .06, z: POND.z + .1, yaw: -PI / 2, t: T, expr: 'happy' });
+    A.bea({ ...sk, x: sk.x, y: .06, z: POND.z + .75, yaw: -PI / 2, t: T, expr: 'happy' });
+    const hb = cast.bea.anchor('handR'); K.grab('leo', [['L', hb]]);
+    FR.wide([sk.x, .45, POND.z + .4], 3.2, 2.4, -PI / 2 - .3, k, { pitch: .16 });   // from just ahead: side by side, hand in hand
+  }, { allow: [['leo', 'bea']] });   // hand in hand
+  // 27 "In this town, an empty mirror doesn't mean you're gone."
+  S(27, 999, 0, 1, 'kids', 'day', ({ k, T }) => {   // the cloth is off; the two of them stand hand in hand in front of the mirror, which shows the room and nobody
+    kids.slide(1);
+    A.bea({ x: KR.XW - 1.15, y: 0, z: KR.mir.z + .05, yaw: PI / 2 - .35, t: T, expr: 'smile' });
+    A.leo({ x: KR.XW - 1.2, y: 0, z: KR.mir.z + .6, yaw: PI / 2 - .35, t: T, expr: 'smile' });
+    const hb = cast.bea.anchor('handR'); K.grab('leo', [['L', hb]]);
+    C([.2, 1.5, -1.0], [3.25, 1.0, 2.2], [.35, 1.48, -.85], [3.25, 1.0, 2.2], k, 50);   // the reveal's side angle: their reflections should be right there in the glass
   }, { allow: [['leo', 'bea']] });
 
   // test cut (window.TEST_RANGES): only these ranges are used by the test composition

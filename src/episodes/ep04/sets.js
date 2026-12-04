@@ -148,12 +148,13 @@ export function makeKidsRoom() {
   for (let i = 0; i < 5; i++) B(cloth, .05, ch * (.9 + (i % 2) * .08), .07, fm, -.02, -ch / 2 - (i % 2) * .03, -mir.w / 2 + .04 + i * (mir.w - .08) / 4, { r: .02 });   // folds
   cloth.position.set(KR.XW - .05, mir.y1 + .12, mir.z); scene.add(cloth);
   const slide = (k) => { cloth.position.y = mir.y1 + .12 - k * (ch - .02); cloth.rotation.z = -k * .25; cloth.visible = k < .999; };
+  const lift = (k) => { cloth.position.y = mir.y1 + .12 + k * .95; };   // lifted up off the bottom of the mirror (the kids' height)
   // the nightstand clock: any text
   const cache = {}; const clock = (txt) => { R.clockFace.material.map = cache[txt] || (cache[txt] = ctex(256, 128, (g) => { g.fillStyle = '#0a0a0a'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#ff4a3a'; g.font = 'bold 92px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 128, 68); })); R.clockFace.material.needsUpdate = true; };
   // light: night (episode 1's moonlit room), dawn (a grey-pink morning), day
   const LIGHT = { night: [2.8, 2.0, '#8fa8ff', '#a8c4ff', .6], dawn: [2.4, 1.6, '#e8d8ff', '#ffc8a8', .45], day: [3.0, 2.4, '#fff4e0', '#fff0d0', 0] };
   const light = (mode) => { const [h, m, hc, mc, lamp] = LIGHT[mode]; R.hemi.intensity = h; R.hemi.color.set(hc); R.moon.intensity = m; R.moon.color.set(mc); R.lampGlow.material.opacity = lamp; };
-  return { scene, mirror, glass, cloth, slide, clock, light, exp: .9, env: .5 };
+  return { scene, mirror, glass, cloth, slide, lift, clock, light, exp: .9, env: .5 };
 }
 
 // ---------- the kitchen: episode 1's, with a back door on the left wall and a March calendar ----------
