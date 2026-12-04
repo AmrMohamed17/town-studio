@@ -40,7 +40,7 @@ export function createFilm(canvas, TL, opts = {}) {
   // the framed shots push in and orbit a little more for the same reason (episode 3's push is .08)
   const FR = { ...FR0, wide: (c, w, h, yaw, k, o = {}) => FR0.wide(c, w, h, yaw, k, { push: .2, orbit: .12, ...o }), full: (who, yaw, k, o = {}) => FR0.full(who, yaw, k, { push: .22, orbit: .12, ...o }), establish: (p0, l0, p1, l1, k) => C(p0, l0, p1, l1, k, 50) };
   // match episode 3's brightness: snow, the white bathroom and the day kitchen expose down
-  K.hooks.post.push((s) => { K.renderer.toneMappingExposure *= ({ town: .8, bath: .8, kitchen: .86 })[s.set] ?? 1; });
+  K.hooks.post.push((s) => { K.renderer.toneMappingExposure *= ({ town: .78, bath: .78, kitchen: .84 })[s.set] ?? 1; });
 
   // ---------- sets ----------
   const home = makeHome(K.town.scene); snowTown(K.town);
@@ -233,7 +233,7 @@ export function createFilm(canvas, TL, opts = {}) {
   S(15, 16, { w: 14 }, 1, 'kids', 'night', ({ k, T }) => {
     night(T); A.leo({ x: -.6, y: .12, z: -1.7, yaw: -PI / 2 + .5, t: T, sit: 1, expr: 'sad', headYaw: T > wt(15, 22) - .2 ? -.5 : 0 });
     kids.clock(T > wt(15, 25) - .05 ? '4:40' : T > wt(15, 24) - .05 ? '1:40' : T > wt(15, 22) - .05 ? '11:40' : '11:38');
-    C([.35, 1.3, .9], [-.7, .75, -2.6], [.3, 1.28, .7], [-.7, .75, -2.6], k, 42);   // Leo, her bed and the clock
+    C([.35, 1.3, .9], [-.62, .75, -2.6], [.3, 1.28, .7], [-.78, .75, -2.6], k, 42);   // Leo, her bed and the clock (a slow pan through the count)
   });
 
   // ===== D: the pond at dawn =====
@@ -330,7 +330,7 @@ export function createFilm(canvas, TL, opts = {}) {
   S(19, 20, { w: 12 }, 1, 'town', 'dawn', ({ k, T }) => {
     A.leo({ x: LEO.x, y: .06, z: LEO.z, yaw: PI / 2 - .2, t: T, expr: 'smile', armR: [-1.4, -.2] });
     A.bea({ x: BEA0.x, y: .06, z: BEA0.z, yaw: -PI / 2, t: T, expr: 'worried', headPitch: .25 });
-    C([LEO.x - 3.3, .65, LEO.z + 1.6], [BEA0.x - 1.2, .35, BEA0.z], [LEO.x - 3.2, .62, LEO.z + 1.55], [BEA0.x - 1.2, .35, BEA0.z], k, 44);   // low behind him on the ice: it holds; Bea on the bank
+    C([LEO.x - 3.3, .65, LEO.z + 1.6], [BEA0.x - 1.2, .35, BEA0.z], [LEO.x - 3.0, .62, LEO.z + 1.42], [BEA0.x - 1.2, .35, BEA0.z], k, 44);   // low behind him on the ice: it holds; Bea on the bank
   });
 
   // 22 "Then I remembered. The same spot. I fell through it, the winter I turned six. That's why Mom covered my mirror. Empty mirrors can hear each other."
@@ -407,7 +407,7 @@ export function createFilm(canvas, TL, opts = {}) {
     A.bea({ x: KR.XW - 1.15, y: 0, z: KR.mir.z + .05, yaw: PI / 2 - .35, t: T, expr: 'smile' });
     A.leo({ x: KR.XW - 1.2, y: 0, z: KR.mir.z + .6, yaw: PI / 2 - .35, t: T, expr: 'smile' });
     const hb = cast.bea.anchor('handR'); K.grab('leo', [['L', hb]]);
-    C([.2, 1.5, -1.0], [3.25, 1.0, 2.2], [.35, 1.48, -.85], [3.25, 1.0, 2.2], k, 50);   // the reveal's side angle: their reflections should be right there in the glass
+    C([.2, 1.5, -1.0], [3.25, 1.0, 2.2], [.42, 1.46, -.78], [3.25, 1.0, 2.2], k, 50);   // the reveal's side angle: their reflections should be right there in the glass
   }, { allow: [['leo', 'bea']] });
 
   // test cut (window.TEST_RANGES): only these ranges are used by the test composition
