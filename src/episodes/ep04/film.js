@@ -292,7 +292,7 @@ export function createFilm(canvas, TL, opts = {}) {
   S(16, 17, { w: 18 }, 1, 'kids', 'night', ({ k, T }) => {
     nightBea(T); floorMom(T); kids.clock('5:12');
     A.leo({ x: -.7, y: 0, z: -1.6, yaw: .35, headYaw: -.7, t: T, expr: 'determined' });
-    C([.5, 1.45, 1.9], [-1.0, .75, -1.9], [.45, 1.42, 1.7], [-1.0, .75, -1.9], k, 44);
+    C([.5, 1.45, 1.9], [-1.0, .75, -1.9], [.42, 1.4, 1.6], [-1.0, .75, -1.9], k, 44);
   });
   // 17 "At dawn, I whispered, come with me. And she heard me."
   S(17, 18, 0, { w: 7 }, 'kids', 'dawn', ({ k, T }) => {
@@ -361,7 +361,7 @@ export function createFilm(canvas, TL, opts = {}) {
   // 23 "I brought her here. Mom was right. The mirror is never wrong."
   S(23, 24, 0, 1, 'town', 'dawn', ({ k, T }) => {
     hole(T); A.leo({ x: HX - 1.0, y: .12, z: HZ + .25, yaw: PI / 2 - .2, sit: 1, t: T, expr: 'cry', headPitch: .4 });
-    C([HX - 1.9, 1.9, HZ + 3.6], [HX - .3, .45, HZ + .1], [HX - 1.8, 1.8, HZ + 3.4], [HX - .3, .45, HZ + .1], k, 44);
+    C([HX - 1.9, 1.9, HZ + 3.6], [HX - .55, .5, HZ + .15], [HX - 1.75, 1.74, HZ + 3.25], [HX - .55, .5, HZ + .15], k, 44);
   });
 
   // ===== E =====
@@ -399,7 +399,7 @@ export function createFilm(canvas, TL, opts = {}) {
     A.leo({ ...sk, y: .06, z: POND.z + .1, yaw: -PI / 2, t: T, expr: 'happy' });
     A.bea({ ...sk, x: sk.x, y: .06, z: POND.z + .75, yaw: -PI / 2, t: T, expr: 'happy' });
     const hb = cast.bea.anchor('handR'); K.grab('leo', [['L', hb]]);
-    FR.wide([sk.x, .45, POND.z + .4], 3.2, 2.4, -PI / 2 - .3, k, { pitch: .16 });   // from just ahead: side by side, hand in hand
+    FR.wide([sk.x, .45, POND.z + .4], 3.2, 2.4, -PI / 2 - .3, k, { pitch: .16, orbit: .3 });   // from just ahead: side by side, hand in hand
   }, { allow: [['leo', 'bea']] });   // hand in hand
   // 27 "In this town, an empty mirror doesn't mean you're gone."
   S(27, 999, 0, 1, 'kids', 'day', ({ k, T }) => {   // the cloth is off; the two of them stand hand in hand in front of the mirror, which shows the room and nobody
