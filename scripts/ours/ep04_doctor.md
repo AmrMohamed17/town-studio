@@ -43,3 +43,56 @@ Three rounds: 6 candidates, then 3 revised, then 2 final variants. Each tested b
 - Clues that point at the narrator's body or senses (hand language, lights, alarms) give a 'deaf' twist away; a twist about place (where he is) beat every guess.
 - Viewers always predict the plan the rule hands them (ring seven). Let the solution come from the twist, not from the rule.
 - A rule line that names the hiding place ("in my room by nine") is guessed; a habit that looks like a perk ("I watch the street drop from my window") is not.
+
+---
+
+# Episode 4 "The Mirror": flow rewrite doctor (2026-12-04)
+
+The user's note on the preview: "the script feels broken, not like a story with a flow". Same story and characters, about 1:30, voice back to tempo 1.07.
+Three rounds, each with 2 fresh blind viewers and a hole-finder, plus a final hole check. Scripts: `ep04_mirror_v8.txt` (final).
+
+## v5 (327 words): FAIL
+- Both viewers guessed "Leo is a ghost" (8/10 predictable); surprise 2/10.
+- Giveaways: "after the pond thing", "nothing bad has ever happened to me on that pond", "for the first time in four years, somebody heard me".
+- Holes:
+  - Leo contradicts himself about the pond ("the pond thing" against "never in trouble").
+  - Nobody guards Bea at 7:40.
+  - "Nobody's talked to me" sits next to Bea's goodnight.
+  - No rule for the exact minute.
+  - Bea could hear him for 24 hours.
+  - "Empty mirrors can hear each other" is invented at the end.
+  - Leo leads his sister onto the ice: "he killed his sister".
+
+## v6 (323 words): FAIL
+- Both viewers guessed the ghost (7/10), but both expected Leo to SAVE her; her death and the reunion were the surprise (2-3/10).
+- Holes:
+  - Nothing said Bea would die by falling, so Leo's plan to hold her hand on the ice was a leap.
+  - Leo still walks her to her death.
+  - "Payback" and "talking to me again" conflict.
+  - The doctor, car and Dad lines drag.
+
+## v7 (336 words): FAIL (fewer holes)
+- The plot change: Bea goes to the pond herself and Leo runs after her yelling "get off the ice".
+- Viewers: ghost guessed (7/10); surprise 3-4/10 (the ending). One viewer read it as tragic, not his fault; another still felt she "skated toward his voice".
+- "Then I remembered" got eye-rolls from both viewers.
+- Holes:
+  - She skates toward his voice onto his spot.
+  - Bea could hear him for 24 hours.
+  - The parents sleep with the door open.
+  - Dad's keys line is ambiguous.
+  - "Grandma's weirder" comes from nowhere.
+
+## v8 (322 words): final hole check fixes applied
+- She is already in the middle when he arrives; she hears him, laughs, and keeps counting (his shout does not pull her).
+- The reveal is "Then I saw the hole. I'd seen it before. From underneath." (replaces "Then I remembered").
+- "Nobody checked my mirror that morning" explains Leo's own death.
+- "I always answer. She never hears."
+- Dad dozes off and Mom is crying in the kitchen; Bea climbs out of her window.
+- The car mirror stayed empty (replaces the doctor and Dad lines).
+- A second roast: "Cousin Jake checks for a girlfriend. Still single."
+- The drowning stays off screen.
+
+## Lessons
+- A ghost narrator who doesn't know is the most-guessed twist in this genre: sharp viewers call it by the middle in every version. The surprise has to live in what happens next (here: she is not saved, but she is not alone).
+- Any line where the hero's action precedes the death reads as "he caused it". Put the death on the rule's clock with the hero trying to stop it.
+- Every "can hear each other" rule needs a reason the hearing didn't start earlier.
