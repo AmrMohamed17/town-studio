@@ -127,3 +127,8 @@ All sources are in `episodes/ep02c/`.
 - `src/episodes/ep04/sets.js`: snow on episode 3's town (lawns, banks, roof), the pond behind episode 3's house (ice, crack that grows, hole, chunks), the bathroom with a geometric mirror (a mirrored copy of the room behind an opening; reflections are twin characters inside it, so "tomorrow" = a twin that differs or is missing), the black cloth, `blackEye()`. Blocky: `mittens`, `C.head`.
 - `src/episodes/ep04/film.js`: test shots for beats 0-3 (the mirror rule) and 20-21 (the pond). Overlap check: no overlaps (a person and their reflection are allowed pairs).
 - To fix next: haze in the pond two-shot (near snow motes or bank out of focus), Leo's hand must land on Bea's mitten, then the 15-20 s test render with sound on Lambda and a Gemini review.
+
+## 2026-12-05: The Mirror, voice v3
+- One long B-E take drifted deep and slow (act D 72 Hz): rejected (`m4_BCDE.wav`). Recording ONE ACT PER REQUEST, each with act A's style plus a mood word, kept the pitch at episode 3's level.
+- v3 narrator = `narr2_m4g`: A take 1, B `m4_B5`, C take 1, D `m4_D5`, E take 1. Match vs episode 3 (narrator only): pitch passes in every act (act D 133 Hz vs 128, was 113); pace passes in A and D; B -19%, C -10%, E -18% still slow.
+- Next re-record (quota): acts B, C, E one per request; E with act A's style (the "quick rapid" and "eerie" variants came out slower).
