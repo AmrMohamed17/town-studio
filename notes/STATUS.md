@@ -160,3 +160,8 @@ All sources are in `episodes/ep02c/`.
 - Sound: `audio/mix_ep05.py` (episode 4's chain, no music). The clock ticks whenever it is on screen and never again after
   "Crunch"; a low toll at zero; heart monitor in the ward. Mix match vs episode 3: all rows pass (effects gain .42*.56).
 - Rendering locally: Remotion cannot download its browser here; pass `--browser-executable=/opt/pw-browsers/chromium_headless_shell`.
+- **The user (2026-12-05): episode 3 is no longer the reference.** "Don't measure on episode 3, it's not good enough anyway; you
+  measure it yourself and you decide." `match_episode.py` against episode 3 is now information only, not a gate. Judge voice, sound
+  and picture directly (listening checks, loudness, frame sheets, the reference reels' numbers in `notes/playbook.md`).
+  Decision for episode 5: keep take 1's pitch (+8% vs episode 3 is Puck's natural read, and the retakes were worse).
+- Script doctor run on the recorded script while the preview renders (`scripts/ours/ep05_doctor.md`).
