@@ -126,3 +126,43 @@ Change "every day" to "every week" if not posting daily.
   - "New story every day" in Poppins 500 at 44 px, `#ab7d4c` (the nose colour);
   - all inside YouTube's safe area: the centre 1546x423, x 507-2053, y 508-931.
 - The user's direction for brand assets: minimal, the exact logo, white, dark text. TikTok has no banner, only the profile photo.
+
+## Episode 5 "The Clock" (captions)
+
+**YouTube Shorts**
+- **Title:** `A Clock Counts Down to the Next Death… So I Stopped It`
+- **Description:**
+  ```
+  In this town, a giant clock counts down to the next death. When it hit six hours, my grandpa was the only one sick. So I took his key…
+
+  Would you stop the clock? 👇
+
+  #shorts #animation #storytime #plottwist #grandpa
+  ```
+
+**TikTok**
+```
+In this town, a clock counts down to the next death ⏳ It said six hours. Grandpa was the only one sick… so I stopped it.
+
+Would you? 👇
+
+#storytime #animation #plottwist #grandpa #fyp
+```
+
+**Instagram Reels**
+```
+A clock counts down to the next death. I stopped it to save my grandpa… I didn't think about what comes after. ⏳
+
+Would you stop the clock? 👇
+
+#reels #animation #storytime #plottwist #grandpa
+```
+
+**Facebook Reels**
+```
+In this town, a giant clock counts down to the next death. When it said six hours, my grandpa was the only one sick. So I took his key… ⏳
+
+Would you stop the clock? 👇
+
+#animation #storytime #plottwist #reels
+```

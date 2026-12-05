@@ -35,7 +35,7 @@ Three.js scenes rendered by Remotion, Gemini TTS narration (voice Puck), and CC0
   - `tools/quickpic.cjs [t0] [t1] [w]` (EP=epNN): a local 10 fps render and match_episode's picture rows (motion, brightness...) in about 16 min, within about 1% of a Lambda render.
 - **Voice:**
   - `tts2.py` (Gemini TTS; `-` = proxy-injected key);
-  - `align2.py` (Whisper word times);
+  - `align2.py` (Whisper word times); `align2c.py` (the same in 20 s windows: use it when a long take loses words, episode 5);
   - `tools/splice_act.py` (splice in a re-recorded act);
   - `build_vo2.py` (pauses and tempo);
   - `level_vo.py` (line levels).
@@ -54,7 +54,8 @@ Three.js scenes rendered by Remotion, Gemini TTS narration (voice Puck), and CC0
 | 1 | Shadow Town | `src/engine/film.js`, composition `Ep01` | `episodes/ep01/` |
 | 2 | Sorry Shrinks (version c, delivered) | `src/episodes/ep02c/film.js`, compositions `Ep02`/`Ep02Small` | `episodes/ep02c/` (narration, takes, alignment, timeline, shots, mixes) |
 | 3 | One Undo (delivered) | `src/episodes/ep03/film.js` and `sets.js`, compositions `Ep03`/`Ep03Small` | `episodes/ep03/` |
-| 4 | Except Me | `src/episodes/ep04/film.js` and `sets.js`, compositions `Film`/`FilmSmall` | `episodes/ep04/` |
+| 4 | The Mirror | `src/episodes/ep04/film.js` and `sets.js`, compositions `Ep04`/`Ep04Small` | `episodes/ep04/` |
+| 5 | The Clock | `src/episodes/ep05/film.js` and `sets.js`, compositions `Film`/`FilmSmall` | `episodes/ep05/` |
 
 Rejected builds are kept for reference only: `src/episodes/ep02/` (`Ep02v1Small`) and `src/episodes/ep02b/` (`Ep02bSmall`). Only `ep02b/sets.js` (lobby, vault, school) is reused.
 

@@ -9,6 +9,7 @@ How to make an episode: `notes/RECIPE.md`. Publishing: `notes/PUBLISHING.md`.
 | 2 | Sorry Shrinks ("every sorry shrinks you one inch") | 1:36 | Accepted by the user: "There are still problems with animation, but it's good for now." Not scored. | Third build (version c) on episode 1's recipe. Delivered without music, at the user's request. |
 | 3 | One Undo ("every wrist has one undo button") | 1:34 | Delivered at 1080p (rendered on AWS Lambda, 73 min, about $1.35) | Gemini Puck, first take (99.4% coverage); clean-animation pass: contrast grade, overlap checker (RECIPE 3b). |
 | 4 | Except Me ("when the bell rings nine, everyone falls asleep") | 1:12 | Preview on AWS Lambda; awaiting the user | Script v4 after two logic holes the user found (who rings the bell; the question not answered by the next line). Roast jokes for sharing. Twist: the narrator is deaf; the sound drops to silence on "I've never heard anything". |
+| 5 | The Clock ("a giant clock counts down to the next death") | 1:27 | Local 540x960 preview; awaiting the user | Written and built without AWS. Dark ending: the boy jams the clock to save Grandpa; nobody has died in eleven years, and Grandpa, 101, asks every morning to fix it. |
 
 ## Delivered files (in `out/`, not committed; rebuild with the recipe)
 - Episode 1: `out/shadow_town_final_v8_1080x1920.mp4` (-14.3 LUFS).
@@ -139,3 +140,23 @@ All sources are in `episodes/ep02c/`.
 - The user chose **tempo 1.14 for the whole track** (no per-act stretch), with the pauses brought back (gap .28, in-sentence cap .32). Voice v4 = A take 1, B `m4_B_g2`, C take 1, D `m4_D5`, E take 1.
 - Match vs episode 3: acts A-D pass pitch and pace; words/s, syllables/s, pitch median and pauses pass. Still out: act E pace (-13%), pitch range IQR (73 vs 48, failed in every build), largest act pitch offset (15.4 vs 14.7 allowed, noisy between builds).
 - Picture: camera moves x3 (`MOVE`), framed shots push .2 and orbit .12, bright sets expose down: local check motion 12.5, brightness .420 (episode 3: 14.3, .379).
+
+## 2026-12-05: Episode 5 "The Clock"
+- The user: start a new episode; free Gemini key (kept only in a file outside the repo); no AWS for now; the story must flow naturally,
+  be easy to understand, and end impressive and unexpected, dark if needed but logical; animation and script may depart from the
+  recipe if the result is good.
+- Script: `scripts/ours/ep05_the_clock.md` (289 words, 24 beats, 86.8 s). Two turns: the twist (the clock causes the deaths: the
+  lucky winter) at about 57%, then the dark ending at about 82%. The linter flags the early twist; that is deliberate.
+- Voice: ONE full take (`episodes/ep05/audio/narr2_c1.wav`) at tempo 1.14 (the user's episode 4 setting). Retakes of acts C, D, E
+  came out higher-pitched (175-195 Hz) and were dropped. Match vs episode 3: pace, pauses and pitch range pass; overall pitch +8%
+  and every per-act row fail (act D is excited, act E lower). Word timing: new `align2c.py` (20 s Whisper windows, 99.7% coverage;
+  one-pass Whisper skipped a whole climax segment, 94.5%).
+- Network: Whisper's model needed huggingface.co, cdn-lfs*.hf.co, us.aws.cdn.hf.co and the xethub hosts on the Default environment.
+- Picture: `src/episodes/ep05/` (kit only). New sets: the countdown clock in the square (display, NEXT sign, back door, gears,
+  ice for 1979, moss and a cracked display for eleven years later, the jammed wrench), Grandpa's room (free-standing bed so the
+  camera can face the visitors across it; the red tin with the key), the hospital ward. Lying characters: chin tilted to the chest
+  (headPitch .55) so the face reads from the foot of the bed; the blanket sits just under the face height.
+- 55 shots, no overlaps (`overlap.cjs`; the doctor's examination is an allowed contact).
+- Sound: `audio/mix_ep05.py` (episode 4's chain, no music). The clock ticks whenever it is on screen and never again after
+  "Crunch"; a low toll at zero; heart monitor in the ward. Mix match vs episode 3: all rows pass (effects gain .42*.56).
+- Rendering locally: Remotion cannot download its browser here; pass `--browser-executable=/opt/pw-browsers/chromium_headless_shell`.

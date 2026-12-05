@@ -1,0 +1,179 @@
+{
+ "title": "The Clock (episode 5)",
+ "styles": {
+  "A": "teenage boy telling a funny story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses",
+  "B": "teenage boy telling a story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses, fond and proud",
+  "C": "teenage boy telling a story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses, worried",
+  "D": "teenage boy telling a story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses, a sudden realization, urgent",
+  "E": "teenage boy telling a story to a friend, fast-paced, energetic, matter-of-fact, minimal pauses, a little eerie"
+ },
+ "voices": {
+  "N": "Puck"
+ },
+ "build": {
+  "gap": 0.24,
+  "act_gap": 0.55,
+  "cap": 0.26,
+  "thr": -38,
+  "holds": {
+   "12": 0.5
+  },
+  "holds_before": {
+   "23": 0.6
+  },
+  "max_gap": 0.5,
+  "max_act_gap": 0.7
+ },
+ "beats": [
+  {
+   "i": 0,
+   "sec": "A",
+   "role": "hook",
+   "text": "In this town, a giant clock counts down to the next death."
+  },
+  {
+   "i": 1,
+   "sec": "A",
+   "role": "mechanic",
+   "text": "When it hits zero, somebody dies. Right on time. Then it starts again."
+  },
+  {
+   "i": 2,
+   "sec": "A",
+   "role": "example",
+   "text": "Under one hour, Uncle Ray hides under his bed. Forty times now. Still alive. Still single."
+  },
+  {
+   "i": 3,
+   "sec": "A",
+   "role": "example",
+   "text": "Doctors don't even run anymore. What's the point?"
+  },
+  {
+   "i": 4,
+   "sec": "A",
+   "role": "example",
+   "text": "It only stopped once. The winter of seventy-nine, the gears froze for three weeks. Nobody died. Grandpa calls it the lucky winter."
+  },
+  {
+   "i": 5,
+   "sec": "B",
+   "role": "plant",
+   "text": "Grandpa looked after that clock for fifty years. He taught me every gear, every spring, and where he hides the key."
+  },
+  {
+   "i": 6,
+   "sec": "B",
+   "role": "plant",
+   "text": "He always says, every clock can be stopped, kid. Except that one."
+  },
+  {
+   "i": 7,
+   "sec": "C",
+   "role": "inciting",
+   "text": "Until last March. Grandpa got sick."
+  },
+  {
+   "i": 8,
+   "sec": "C",
+   "role": "inciting",
+   "text": "That morning, the clock said six hours. Nobody else in town was sick."
+  },
+  {
+   "i": 9,
+   "sec": "C",
+   "role": "escalation",
+   "text": "The doctor tried everything. Then he looked out at the clock, and took off his hat."
+  },
+  {
+   "i": 10,
+   "sec": "C",
+   "role": "escalation",
+   "text": "Four hours. Mom couldn't stop crying. Two hours. Grandpa squeezed my hand."
+  },
+  {
+   "i": 11,
+   "sec": "C",
+   "role": "question",
+   "text": "Twenty minutes. How do you save someone from a clock that's never wrong?"
+  },
+  {
+   "i": 12,
+   "sec": "D",
+   "role": "twist",
+   "text": "Then I remembered the lucky winter. The clock stopped, and so did dying."
+  },
+  {
+   "i": 13,
+   "sec": "D",
+   "role": "twist",
+   "text": "It never showed us when people die. People die because it hits zero."
+  },
+  {
+   "i": 14,
+   "sec": "D",
+   "role": "climax",
+   "text": "I grabbed his key and ran."
+  },
+  {
+   "i": 15,
+   "sec": "D",
+   "role": "climax",
+   "text": "Ten seconds. I opened the back. Gears everywhere, just like he taught me."
+  },
+  {
+   "i": 16,
+   "sec": "D",
+   "role": "climax",
+   "text": "Five. I jammed his wrench into the big wheel. Three. Two."
+  },
+  {
+   "i": 17,
+   "sec": "D",
+   "role": "climax",
+   "text": "Crunch. It stopped on one."
+  },
+  {
+   "i": 18,
+   "sec": "D",
+   "role": "climax",
+   "text": "At home, Grandpa sat up and asked for pancakes."
+  },
+  {
+   "i": 19,
+   "sec": "E",
+   "role": "ending",
+   "text": "That was eleven years ago. Nobody in this town has died since."
+  },
+  {
+   "i": 20,
+   "sec": "E",
+   "role": "ending",
+   "text": "Not one person. The hospital is full. It's been full for years."
+  },
+  {
+   "i": 21,
+   "sec": "E",
+   "role": "ending",
+   "text": "Uncle Ray still hides under his bed. Still single."
+  },
+  {
+   "i": 22,
+   "sec": "E",
+   "role": "ending",
+   "text": "Grandpa is a hundred and one now. He can't walk. He can't see."
+  },
+  {
+   "i": 23,
+   "sec": "E",
+   "role": "ending",
+   "text": "Every morning, he asks me to fix the clock."
+  }
+ ],
+ "voice_build": {
+  "take": "c1 (one full take, take 1)",
+  "tempo": 1.14,
+  "aligner": "align2c.py (20 s windows)",
+  "rejected_retakes": "c1C, c1D, c4D, c4E: higher pitch than take 1"
+ }
+}
