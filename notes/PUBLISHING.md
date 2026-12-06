@@ -127,40 +127,44 @@ Change "every day" to "every week" if not posting daily.
   - all inside YouTube's safe area: the centre 1546x423, x 507-2053, y 508-931.
 - The user's direction for brand assets: minimal, the exact logo, white, dark text. TikTok has no banner, only the profile photo.
 
-## Episode 5 "The Clock" (captions)
+## Episode 5 "The Clock" (captions, final build 2026-12-06)
+The teasers stop at the ten seconds: never mention the aftermath (nobody dies, the full hospital, Grandpa at 101, "I just can't").
 
 **YouTube Shorts**
-- **Title:** `A Clock Counts Down to the Next Death… So I Stopped It`
+- **Title:** `A Clock Counts Down to the Next Death… I Stopped It at One`
 - **Description:**
   ```
-  In this town, a giant clock counts down to the next death. When it hit six hours, my grandpa was the only one sick. So I took his key…
+  In this town, a giant clock counts down to the next death. When it said six hours, my grandpa was the only one sick. I had his key. I had ten seconds…
 
   Would you stop the clock? 👇
 
   #shorts #animation #storytime #plottwist #grandpa
   ```
+- **Pinned comment:** `Be honest: would you have stopped it, or let it hit zero? 🕰️`
 
 **TikTok**
 ```
-In this town, a clock counts down to the next death ⏳ It said six hours. Grandpa was the only one sick… so I stopped it.
+The town clock said the next death was in 6 hours… and Grandpa was the only one sick ⏳ I had his key. I had 10 seconds.
 
-Would you? 👇
+Would you stop it? 👇
 
 #storytime #animation #plottwist #grandpa #fyp
 ```
 
 **Instagram Reels**
 ```
-A clock counts down to the next death. I stopped it to save my grandpa… I didn't think about what comes after. ⏳
+Grandpa told me one thing: never stop that clock. Not for anyone. ⏳ Then it started counting down to him.
 
-Would you stop the clock? 👇
+Would you stop the clock? Tag the Uncle Ray who'd still be under the bed 👇
 
 #reels #animation #storytime #plottwist #grandpa
 ```
 
 **Facebook Reels**
 ```
-In this town, a giant clock counts down to the next death. When it said six hours, my grandpa was the only one sick. So I took his key… ⏳
+In this town, a giant clock counts down to the next death. Grandpa looked after it for fifty years and taught me one rule: never stop that clock. Not for anyone.
+
+Then it said six hours… and Grandpa was the only one sick. ⏳
 
 Would you stop the clock? 👇
 
