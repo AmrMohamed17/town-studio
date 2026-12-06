@@ -30,6 +30,9 @@ export function makeLook2(renderer, cam, W, H, o = {}) {
   const pmrem = new THREE.PMREMGenerator(renderer); const env = pmrem.fromScene(new RoomEnvironment(), .04).texture;
   const composer = new EffectComposer(renderer); const rpass = new RenderPass(new THREE.Scene(), cam); composer.addPass(rpass);
   const ao = new GTAOPass(new THREE.Scene(), cam, W, H); ao.updateGtaoMaterial({ radius: .45, distanceExponent: 1.4, thickness: 1.2, scale: 1.0, samples: 12 }); ao.blendIntensity = o.ao ?? .85; composer.addPass(ao);
+  // GTAO's normal/depth pass draws sprites (glows) and see-through overlays as solid quads, which shaded a dark see-through square
+  // around every glow (the clock display's halo, street lamps; found 2026-12-06). Hide them for that pass, as three already does for points and lines.
+  ao._overrideVisibility = function () { const cache = this._visibilityCache; this.scene.traverse((x) => { if (x.visible && (x.isPoints || x.isLine || x.isLine2 || x.isSprite || (x.isMesh && x.material && x.material.transparent && x.material.depthWrite === false))) { x.visible = false; cache.push(x); } }); };
   const bokeh = new BokehPass(new THREE.Scene(), cam, { focus: 5, aperture: o.aperture ?? .0018, maxblur: o.maxblur ?? .006 }); composer.addPass(bokeh);
   const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), .18, .5, 1.1); composer.addPass(bloom);
   composer.addPass(new OutputPass());

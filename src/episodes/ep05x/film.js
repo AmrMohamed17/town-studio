@@ -14,6 +14,7 @@ import { mat } from '../../engine/blocky.js';
 import { makeHome, HOME } from '../ep03/sets.js';
 import { makeKitchen2 } from '../ep04/sets.js';
 import { model } from '../../engine/assets.js';
+import { makeStreetRow, makeSky, makeCobbles } from '../../engine/townkit.js';
 import { pose, blend } from '../../engine/mocap.js';
 import QB1L from '../../assets/quaternius/Building1_Large.js'; import QB1S from '../../assets/quaternius/Building1_Small.js';
 import QB2L from '../../assets/quaternius/Building2_Large.js'; import QB2S from '../../assets/quaternius/Building2_Small.js';
@@ -58,17 +59,15 @@ export function createFilm(canvas, TL, opts = {}) {
 
   // ---------- sets (version 1's) ----------
   makeHome(K.town.scene);
-  // ---------- TEST: the square and main street dressed with Quaternius buildings (one floor ~2.9 m, scale 2.6) ----------
+  // ---------- TEST: our own town kit (src/engine/townkit.js, after the r14 frame study): textured, saturated terraces along main
+  // street and round the square, cobbles on the square, a deep-blue cloud sky with snowy mountains ----------
+  const SKY2 = makeSky(K.town.scene, { x: 0, z: -40 });
   { const sc = K.town.scene; const drop = [];
-    sc.children.forEach(o => { if (o.isGroup && Math.abs(Math.abs(o.position.x) - 11.2) < .01 && o.position.z > -56 && o.position.z < 20) drop.push(o); });
-    drop.forEach(o => sc.remove(o));   // version 2's one-storey houses along main street
-    const ROW = [QB1S, QB2L, QB3S, QB4, QB2S, QB3B, QB1L, QB2S];
-    const TINT = [{}, { LightBlue: '#e8c9a0' }, { LightGrey: '#e9dcc0' }, { LightBlue: '#c9d8c0' }, { LightBlue: '#f0b8a0' }, {}, {}, { LightBlue: '#b8c8e0' }];
-    let i = 0; for (let z = 14; z > -54; z -= 10.5) for (const sd of [-1, 1]) { const M = ROW[(i * 3 + (sd > 0 ? 1 : 0)) % ROW.length]; const b = model(M, { s: 2.6, tint: TINT[i % TINT.length] });
-      b.position.set(sd * (7.0 + M.size[2] * 1.3), 0, z); b.rotation.y = sd > 0 ? -Math.PI / 2 : Math.PI / 2; sc.add(b); i++; }
-    // the square's sides (facing in) and corners
-    for (const [M, x, z, yaw, t] of [[QB1L, -19.5, -66, Math.PI / 2, {}], [QB3B, -19, -76, Math.PI / 2, {}], [QB2L, 19.5, -66, -Math.PI / 2, { LightBlue: '#f2d3a6' }], [QB4, 19, -76, -Math.PI / 2, {}],
-      [QH1, -13.5, -50, 0, {}], [QH2, 13.5, -50, 0, {}]]) { const b = model(M, { s: 2.6, tint: t }); b.position.set(x, 0, z); b.rotation.y = yaw; sc.add(b); }
+    sc.children.forEach(o => { const ax = Math.abs(o.position.x); if ((o.isGroup || o.isMesh) && ax > 5.8 && ax < 24 && o.position.z > -57 && o.position.z < 22 && !o.isLight) drop.push(o); });
+    drop.forEach(o => sc.remove(o));   // version 2's houses, gardens, fences and trees along main street
+    makeStreetRow(sc, { x: -7.0, z0: 18, z1: -53, side: -1, seed: 3 }); makeStreetRow(sc, { x: 7.0, z0: 18, z1: -53, side: 1, seed: 8 });
+    makeStreetRow(sc, { x: -20, z0: -55, z1: -80, side: -1, seed: 12, floors: [3, 4] }); makeStreetRow(sc, { x: 20, z0: -55, z1: -80, side: 1, seed: 17, floors: [3, 4] });
+    sc.add(makeCobbles(38, 28, [0, .036, -64]));
     // street life: lamps on the kerbs, parked cars, a market on the square's edge
     for (let z = 12; z > -56; z -= 8) for (const sd of [-1, 1]) { const l = model(z % 16 ? QLAMP1 : QLAMP, { s: 3.8 }); l.position.set(sd * 4.4, 0, z); l.rotation.y = sd > 0 ? Math.PI / 2 : -Math.PI / 2; sc.add(l); }
     for (const [M, x, z, yaw] of [[QCAR1, -2.4, -30, 0], [QTAXI, 2.4, -24, Math.PI], [QCAR2, -2.4, -42, 0], [QCAR1, 2.4, -46, Math.PI], [QTAXI, -2.4, 6, 0], [QCAR2, 2.4, -8, Math.PI]]) { const c = model(M, { s: 1.0, tint: M === QCAR1 && x > 0 ? { Blue: '#c8483f' } : {} }); c.position.set(x, 0, z); c.rotation.y = yaw; sc.add(c); }
@@ -76,7 +75,6 @@ export function createFilm(canvas, TL, opts = {}) {
       for (let j = 0; j < 3; j++) { const c = model(QCRATE, { s: 2.4 }); c.position.set(x + Math.sign(x) * -1.6, 0, z + 1.1 - j * .45); c.rotation.y = j; sc.add(c); } }
   }
   const clock = makeClock(K.town.scene);
-  clock.halo.visible = false; clock.halo.material.opacity = 0;   // TEST: the display's glow sprite drew as a dark see-through square around the clock's head (the 'weird rectangle')
   const snow = makeSnowSquare(K.town.scene);
   const gr = makeGrandpaRoom(); K.SCN.gr = { scene: gr.scene, exp: gr.exp, env: gr.env, setup: (s) => { gr.light(s.mode === 'night' ? 'dusk' : s.mode); nightRoom(s.mode === 'night'); } };
   const bed = makeBedroom(); K.SCN.ray = { scene: bed.scene, exp: 1.05, env: .5 };
@@ -114,6 +112,7 @@ export function createFilm(canvas, TL, opts = {}) {
   });
   K.hooks.post.push((s, T) => {
     if (CRW.o && !CRW.o.mo) CRW.o.mo = crowdMo(CRW.o);
+    SKY2.set(s.set === 'town' ? s.mode : 'night'); if (s.set === 'town' && !['night', 'dusk'].includes(s.mode) && K.town.scene.fog) { K.town.scene.fog.near = 70; K.town.scene.fog.far = 560; K.town.scene.fog.color.set('#cfe0ee'); }
     if (CRW.o) { const avoid = Object.keys(K.state).map(n => { const r = cast[n].root.position; return [r.x, r.z, 1.0]; }); crowd.update(CRW.T, { ...CRW.o, cam: cam.position, clear: 2.2, avoid }); }
     if (s.set === 'town' && s.mode === 'night') { backLamp.intensity = 3.2; dispSpill.intensity = 2.5; }
     if (FX.roll) cam.rotateZ(FX.roll);
@@ -173,7 +172,7 @@ export function createFilm(canvas, TL, opts = {}) {
   const C0 = 3 * 3600 + 12 * 60 + 46;
   S(0, 1, 0, { w: 3 }, 'town', 'morning', ({ k, T }) => {
     tick(T, 0, C0); crowdOn(T, { mode: 'walk', walkDir: PI, speed: .5 });
-    FR.establish([11, 15, -26], [0, 3.5, -60], [5, 9.5, -40], [0, 4.5, -62], k);   // over the rooftops, diving toward the square
+    FR.establish([0, 26, -14], [0, 4, -62], [0, 13, -38], [0, 4.5, -64], k);   // over the rooftops, diving toward the square
   });
   S(0, 1, { w: 3 }, { w: 6 }, 'town', 'morning', ({ k, T }) => {
     tick(T, 0, C0); crowdOn(T, { look: [CX, CZ] });
