@@ -1,0 +1,74 @@
+[   0.0] In this world, everyone learns martial arts, and your rank depends on how many techniques you've mastered.
+[   4.0] There are exactly 1,000 techniques, ranging from simple kicks to legendary attacks capable of splitting mountains.
+[   9.0] Anyone who masters them all earns the title of Grandmaster.
+[  11.6] My childhood rival, Lucas, was considered the greatest martial arts prodigy.
+[  14.6] By 16, he had mastered 900 techniques.
+[  17.0] Meanwhile, I'd spent 10 years practicing the exact same punch.
+[  20.1] Every morning, my master, Kenji, made me punch a training post 1,000 times before breakfast.
+[  24.5] Whenever I asked him to teach me something new, he said,
+[  26.2] You haven't finished learning this one.
+[  27.5] When I broke the wooden post, he replaced it with a stone pillar.
+[  30.1] Everyone at the academy laughed at me.
+[  31.5] Lucas once demonstrated 50 different punches and said,
+[  33.7] You spent 10 years learning something I mastered before lunch.
+[  36.1] Even the youngest students knew more techniques than I did.
+[  38.3] Then came the Grand Martial Arts Tournament, where fighters competed for the title of Supreme Master.
+[  42.3] Lucas entered after mastering his thousandth technique.
+[  44.4] Surprisingly, Master Kenji registered me too.
+[  46.5] But I only know one punch, I protested.
+[  48.2] He smiled. Show them what one really means.
+[  50.2] During my first match, I faced a warrior famous for his unbreakable defense.
+[  53.4] He summoned six shields around himself.
+[  54.9] I threw my punch, and all six shields shattered.
+[  57.4] He stumbled outside the arena before realizing what happened.
+[  59.6] Everyone called it beginner's luck.
+[  60.9] My second opponent could move so quickly that he appeared to be everywhere at once.
+[  63.9] Instead of chasing him, I waited.
+[  65.2] The moment he approached, I threw the same punch.
+[  67.2] His illusions vanished, and he slid outside the ring.
+[  69.4] By the finals, nobody was laughing anymore.
+[  71.4] Lucas entered the arena wearing golden armor, surrounded by waves of energy.
+[  74.7] One thousand techniques against one.
+[  76.4] This should be easy.
+[  77.2] The match began, and Lucas overwhelmed me with countless attacks.
+[  80.0] Whenever I prepared my punch, he switched techniques before I could react.
+[  82.9] Eventually, I fell to my knees.
+[  84.2] Lucas raised his fist, preparing the heaven strike.
+[  86.8] The strongest technique ever recorded.
+[  88.6] Suddenly, I remembered something Kenji had told me during training.
+[  90.8] You haven't mastered a movement until you can perform it under any circumstance.
+[  93.8] I realized I'd been waiting for the perfect opportunity instead of creating one.
+[  96.9] I stood up, stepped forward, and threw my punch without hesitation.
+[ 100.0] Lucas released his attack.
+[ 101.0] Our fists collided, and the entire arena trembled.
+[ 103.4] His golden armor cracked, his energy disappeared, and he landed outside the ring.
+[ 107.0] For several seconds, nobody made a sound.
+[ 108.9] Then, the referee declared me the winner.
+[ 110.7] But before I could celebrate, the oldest grandmaster approached Kenji and bowed.
+[ 113.9] You finally proved us wrong.
+[ 116.1] Apparently, 40 years earlier, Kenji had challenged the belief that learning more techniques automatically made someone stronger.
+[ 121.0] He claimed every martial arts technique shared the same fundamental principles.
+[ 124.2] The council laughed at him, stripped him of his title, and closed his academy.
+[ 127.3] He had spent decades searching for a student willing to prove his theory.
+[ 130.1] That student was me.
+[ 131.2] I looked toward Kenji, expecting him to celebrate.
+[ 133.3] Instead, he was crying.
+[ 134.4] Thank you for trusting me.
+[ 135.4] He whispered.
+[ 135.9] I hugged him and handed him my championship medal.
+[ 137.9] We earned it together.
+[ 138.8] Then, Lucas approached us, holding his broken badge.
+[ 141.1] I expected him to demand another match.
+[ 142.6] Instead, he bowed.
+[ 143.4] Can you teach me your punch?
+[ 144.7] The following morning, I found Lucas standing beside my training post before sunrise.
+[ 148.1] I handed him a pair of training gloves.
+[ 149.5] One thousand punches before breakfast.
+[ 151.0] He smiled.
+[ 151.6] Only one thousand?
+[ 152.4] By lunchtime, he was begging for a break.
+[ 154.3] Kenji laughed from his chair as we continued training.
+[ 156.3] For ten years, everyone believed I was wasting my time mastering one technique.
+[ 159.9] But my master had taught me something no ranking system could ever measure.
+[ 162.9] True strength isn't knowing everything.
+[ 164.7] It's refusing to stop improving what you already know.
