@@ -421,6 +421,13 @@ bash audio/norm.sh audio/mix_raw.wav public/epNN_mix.wav
 ```
 
 `norm.sh` is two-pass loudnorm to -14 LUFS / -1.5 dBTP, 48 kHz.
+Options (episode 5 on): `TP=-2.2` leaves headroom so the AAC encode stays under -1.5 dBTP, and `PRE='acompressor=threshold=-22dB:ratio=1.6:attack=20:release=250:makeup=1'` brings LRA under 3:
+
+```bash
+TP=-2.2 PRE='acompressor=threshold=-22dB:ratio=1.6:attack=20:release=250:makeup=1' bash audio/norm.sh audio/mix_raw.wav public/epNN_mix.wav
+```
+
+Before any render, also run `node tools/clearance.cjs epNN` (it must say "clear"): it flags shots whose camera is blocked by a wall, a prop, a railing or a body.
 
 **Chain (unchanged from episode 1; do not retune it):**
 - **Voice:**

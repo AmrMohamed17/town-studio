@@ -32,6 +32,8 @@ Three.js scenes rendered by Remotion, Gemini TTS narration (voice Puck), and CC0
   - `tools/frames.cjs` (chosen times): `EP=epNN node tools/frames.cjs t1,t2 300`.
   - `tools/shots_json.cjs epNN`: the shot list the mixer reads.
   - `tools/overlap.cjs epNN`: finds bodies passing through each other (every shot, every 0.1 s); it must report "no overlaps" before any render.
+  - `tools/clearance.cjs epNN`: finds shots whose camera is blocked (walls, props, railings, arms filling the frame); it must report "clear" before any render.
+  - `tools/look.cjs '<json [{t,p,tg,fov}]>'`: a free camera at any time, to try framings before writing them.
   - `tools/quickpic.cjs [t0] [t1] [w]` (EP=epNN): a local 10 fps render and match_episode's picture rows (motion, brightness...) in about 16 min, within about 1% of a Lambda render.
 - **Voice:**
   - `tts2.py` (Gemini TTS; `-` = proxy-injected key);
@@ -55,7 +57,7 @@ Three.js scenes rendered by Remotion, Gemini TTS narration (voice Puck), and CC0
 | 2 | Sorry Shrinks (version c, delivered) | `src/episodes/ep02c/film.js`, compositions `Ep02`/`Ep02Small` | `episodes/ep02c/` (narration, takes, alignment, timeline, shots, mixes) |
 | 3 | One Undo (delivered) | `src/episodes/ep03/film.js` and `sets.js`, compositions `Ep03`/`Ep03Small` | `episodes/ep03/` |
 | 4 | The Mirror | `src/episodes/ep04/film.js` and `sets.js`, compositions `Ep04`/`Ep04Small` | `episodes/ep04/` |
-| 5 | The Clock, version 2 (Orus voice, reel r14 grammar) | `src/episodes/ep05v2/film.js` (sets from `ep05/sets.js`), compositions `Film`/`FilmSmall`; version 1 is `Ep05v1Small` | `episodes/ep05/v2/` (narration, takes, alignment, timeline, shots); mix `audio/mix_ep05v2.py` -> `public/ep05v2_mix.wav` |
+| 5 | The Clock (final build `ep05x`: viral pacing, Toy Block captions, restaged with motion capture) | `src/episodes/ep05x/film.js` (sets from `ep05/sets.js`, rooms dressed with `src/engine/roomkit.js`), compositions `Film`/`FilmSmall` (also `Ep05xSmall`); version 2 is `Ep05v2Small`, version 1 `Ep05v1Small` | `episodes/ep05x/` (narration, vo, shots); mix `audio/mix_ep05x.py` -> `public/ep05x_mix.wav` |
 
 Rejected builds are kept for reference only: `src/episodes/ep02/` (`Ep02v1Small`) and `src/episodes/ep02b/` (`Ep02bSmall`). Only `ep02b/sets.js` (lobby, vault, school) is reused.
 
