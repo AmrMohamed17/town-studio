@@ -8,6 +8,7 @@ Three.js scenes rendered by Remotion, Gemini TTS narration (voice Puck), and CC0
 - `notes/playbook.md`: rules with numbers from 18 viral references;
 - `notes/PUBLISHING.md`: captions, platform settings, posting time, bios, brand files;
 - `notes/RUBRIC.md`: the scoring rubric.
+- `notes/LOOK_EP05.md`: the approved look (detailed, colourful rooms and town, motion capture, checked cameras) to reuse in every new episode.
 - `scripts/`: all 18 viral reference scripts ranked by likes, our episode scripts, and `scripts/HOW_TO_WRITE.md` (how to write the perfect script). Read it before writing any script.
 
 ## Working with this user

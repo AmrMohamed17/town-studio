@@ -175,3 +175,27 @@ All sources are in `episodes/ep02c/`.
   unchanged. Mix `audio/mix_ep05v2.py` -> `public/ep05v2_mix.wav` (-14 LUFS). `overlap.cjs ep05v2`: no overlaps.
 - AWS: the environment has the Remotion keys and now the eu-north-1 hosts; the keys load only when a session starts, so this
   session rendered locally.
+
+## The episode 5 look (saved 2026-12-06)
+The user: "I love the details in this video, and how different colors are there." The recipe to reuse it is in `notes/LOOK_EP05.md`; the code is `src/episodes/ep05x/film.js` at commit `1dfffc9` on branch `claude/ep05-the-clock`.
+
+## Pacing for episode 6
+The user (2026-12-06): "the video pacing is still not good in my opinion. we will need to work on it in the next video."
+Episode 5 final, measured from `src/episodes/ep05x/timeline.json`:
+
+| | Episode 5 | Viral references (`notes/playbook.md`) |
+|---|---|---|
+| Length | 1:47 | about 1 min (the user's target; 1-2 min allowed) |
+| Words | 303 | about 250 for a minute |
+| Overall rate | 2.82 words/s | 4.0-4.5 words/s |
+| Rate inside speech | 4.35 words/s | 4.0-4.5 (fine) |
+| Silence | 37.7 s (35% of the video) | |
+| Pauses over .4 s | 36, adding up to 24.8 s | about 18% of sentence gaps at .45 s or more |
+
+So the voice itself is fast enough. The slowness comes from the pauses (the tension holds, chapter pauses and word holds added on 2026-12-06 stack up) and from a script that is about 50 words too long.
+
+Before building episode 6:
+- Ask the user what feels slow (the pauses, the story length, or the cuts) and show options.
+- Start from a script of 230-260 words.
+- Allow at most 3-4 holds over .5 s in the whole video.
+
