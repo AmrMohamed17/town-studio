@@ -46,7 +46,7 @@ Three.js scenes rendered by Remotion, Gemini TTS narration (voice Puck), and CC0
   - `tools/match_episode.py ref new [ref.mp4 new.mp4]`: voice, mix and picture of a new episode against the approved one (required).
   - `tools/eval/`: `measure.py`, `sound_bright2.py` (band balance), `f0_acts.py`, `rhythm.py`, `cuts.py`.
   - `tools/refs/`: reference downloads, transcription and analysis.
-- **Brand:** `brand/trace_logo.py` (vector trace of the logo), `brand/render_svg.cjs` (any size), `brand/banner.cjs` (YouTube banner).
+- **Brand:** `brand/CAPTIONS.md` (the house caption style), `brand/trace_logo.py` (vector trace of the logo), `brand/render_svg.cjs` (any size), `brand/banner.cjs` (YouTube banner).
 
 ## Episodes
 | # | Title | Code | Sources |
@@ -84,6 +84,7 @@ Rejected builds are kept for reference only: `src/episodes/ep02/` (`Ep02v1Small`
   - Hands on objects: `reach()` / `grab()` place hands on surfaces; wide blocky bodies hold thin props from the outside (RECIPE section 3d).
   - Contrast: the grade pass in `ep03/film.js`; in dark scenes dim the unlit faces (`faceDim`) or the eyes look like they glow.
   - Captions follow the real voice onset; cut in the gaps between words.
+  - Caption style: always the house style "Toy Block" (`brand/CAPTIONS.md`: Lilita One, all capitals, 3D edge, key words yellow; `blockCaptions: true`).
   - Keep big dark areas under half the frame.
   - Inside rooms, place the camera with `C()` (explicit position), not `F()`: in a vertical frame `F()` backs the camera out through the wall.
   - To see a face while someone pulls, climbs or holds, put the rope or prop between them and the camera (episode 4's rope over a pulley beam).

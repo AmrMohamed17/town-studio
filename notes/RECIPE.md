@@ -360,7 +360,7 @@ The passes, in order:
 
 **6. Poses:** show a wrist with `SHOW = { armL: [-.95, .28] }` (forward and down, slightly out). A horizontal "wing" arm and an arm across the face both looked wrong.
 
-**7. Captions:**
+**7. Captions:** from episode 5 on, the house style "Toy Block" (`brand/CAPTIONS.md`): `makeEpisode(createFilm, TL, KEYWORDS, { blockCaptions: true })`. The look-2 settings below are kept for re-renders of episodes 3-4.
 - `makeEpisode(createFilm, TL, {}, { look2Captions: true })`.
 - UPPERCASE, Poppins 900 at 78 px (1080 wide), a 12 px black outline, top at 58%.
 - Chunks break at punctuation or after 3 words.

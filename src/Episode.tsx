@@ -73,7 +73,29 @@ const Caption3: React.FC<{ words: [string, number, number][] }> = ({ words }) =>
   );
 };
 
-export const makeEpisode = (createFilm: any, TL: any, keywords: Record<string, string> = {}, opts: { ep1Captions?: boolean; look2Captions?: boolean; wordCaptions?: boolean } = {}) => {
+// ===== THE HOUSE CAPTION STYLE (the user chose it 2026-12-06; brand/CAPTIONS.md): "Toy Block" =====
+// Lilita One (SIL OFL, public/fonts/lilita-one-400.woff2), ALL CAPITALS, white with a thick dark outline and a solid 3D bottom
+// edge like a toy brick; numbers and the episode's key words in yellow. One word (or a short pair) at a time, centred at 68.5%.
+export const BLOCK = { font: 'LilitaBlock', size: 104, stroke: 14, edge: 7, edgeStep: 3.3, ink: '#111', fill: '#fff', key: '#ffd23a', top: '68.5%', maxChars: 13 };
+if (typeof document !== 'undefined' && !(window as any).__lilita) { (window as any).__lilita = 1; const h = delayRender('font-lilita'); const ff = new FontFace(BLOCK.font, `url(${staticFile('fonts/lilita-one-400.woff2')})`); ff.load().then(() => { (document as any).fonts.add(ff); continueRender(h); }).catch(() => continueRender(h)); }
+const CaptionBlock: React.FC<{ words: [string, number, number][]; keywords: Record<string, string> }> = ({ words, keywords }) => {
+  const frame = useCurrentFrame(); const { fps, width } = useVideoConfig(); const t = frame / fps;
+  const G = React.useMemo(() => groupWords(words), [words]);
+  let i = -1; for (let j = 0; j < G.length; j++) if (t >= G[j][1] - .03) i = j;
+  if (i < 0) return null; const c = G[i], n = G[i + 1];
+  const end = Math.min(c[2] + .3, n ? n[1] - .03 : c[2] + .5); if (t > end) return null;
+  const age = (t - (c[1] - .03)) * fps; const scale = interpolate(age, [0, 2, 4], [.85, 1.08, 1], { extrapolateRight: 'clamp' }); const s = width / 1080;
+  const raw = c[0].replace(/[.,!?;"…]|:(?=\s|$)/g, ''); const isKey = raw.split(' ').some(w => { const k = w.toLowerCase().replace(/'s$/, ''); return !!keywords[k] || NUM.test(k); });
+  const size = BLOCK.size * Math.min(1, BLOCK.maxChars / Math.max(1, raw.length));
+  const edge = Array.from({ length: BLOCK.edge }, (_, k) => `0 ${(k + 1) * BLOCK.edgeStep * s}px 0 ${BLOCK.ink}`).join(',');
+  return (
+    <AbsoluteFill style={{ justifyContent: 'flex-start', alignItems: 'center' }}>
+      <div style={{ position: 'absolute', top: BLOCK.top, width: '92%', textAlign: 'center', fontFamily: BLOCK.font, fontSize: size * s, lineHeight: 1, letterSpacing: 1 * s, color: isKey ? BLOCK.key : BLOCK.fill, transform: `scale(${scale})`, WebkitTextStroke: `${BLOCK.stroke * s}px ${BLOCK.ink}`, paintOrder: 'stroke fill', textShadow: `${edge},0 ${(BLOCK.edge * BLOCK.edgeStep + 6) * s}px ${10 * s}px rgba(0,0,0,.4)` }}>{raw.toUpperCase()}</div>
+    </AbsoluteFill>
+  );
+};
+
+export const makeEpisode = (createFilm: any, TL: any, keywords: Record<string, string> = {}, opts: { ep1Captions?: boolean; look2Captions?: boolean; wordCaptions?: boolean; blockCaptions?: boolean } = {}) => {
   const WORDS: [string, number, number][] = TL.beats.flatMap((b: any) => b.words);
   const Comp: React.FC = () => {
     const frame = useCurrentFrame(); const { width, height, fps } = useVideoConfig();
@@ -87,7 +109,7 @@ export const makeEpisode = (createFilm: any, TL: any, keywords: Record<string, s
       <AbsoluteFill style={{ backgroundColor: '#000' }}>
         <canvas ref={ref} width={width} height={height} style={{ width: '100%', height: '100%' }} />
         {film.current ? <Overlays list={film.current.overlays || []} T={frame / fps} anchors={res.anchors || {}} width={width} height={height} /> : null}
-        {props.noCaptions ? null : opts.wordCaptions ? <Caption3 words={WORDS} /> : opts.look2Captions ? <Caption2 words={WORDS} /> : <Caption words={WORDS} keywords={keywords} ep1={opts.ep1Captions} />}
+        {props.noCaptions ? null : opts.blockCaptions ? <CaptionBlock words={WORDS} keywords={keywords} /> : opts.wordCaptions ? <Caption3 words={WORDS} /> : opts.look2Captions ? <Caption2 words={WORDS} /> : <Caption words={WORDS} keywords={keywords} ep1={opts.ep1Captions} />}
         {props.audio ? <Audio src={staticFile(props.audio)} /> : null}
       </AbsoluteFill>
     );

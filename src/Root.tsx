@@ -37,7 +37,9 @@ const Ep03 = makeEpisode(createEp03, TL3, {}, { look2Captions: true });
 const Ep04 = makeEpisode(createEp04, TL4, {}, { look2Captions: true });  // episode 4, The Mirror
 const Ep05 = makeEpisode(createEp05, TL5, {}, { look2Captions: true });  // episode 5 version 1 (Puck voice, episode 1 grammar)
 const Ep05v2 = makeEpisode(createEp05v2, TL5v2, {}, { wordCaptions: true });  // episode 5 version 2 (Orus voice, reel r14 grammar; current)
-const Ep05x = makeEpisode(createEp05x, TL5x, {}, { wordCaptions: true });  // TEST: motion capture + Quaternius set dressing (8.1-12.1 s restaged)
+// key words in yellow (numbers are always yellow): about one word in seven
+const K5: Record<string, string> = { dies: 'k', death: 'k', zero: 'k', crunch: 'k', alive: 'k', single: 'k', sick: 'k', key: 'k', wrench: 'k', stopped: 'k', winter: 'k', pancakes: 'k' };
+const Ep05x = makeEpisode(createEp05x, TL5x, K5, { blockCaptions: true });  // TEST: motion capture + Quaternius set dressing (8.1-12.1 s restaged)
 const d = (tl: any) => Math.ceil(tl.duration * 30);
 export const Root: React.FC = () => (
   <>
