@@ -170,16 +170,16 @@ export function createFilm(canvas, TL, opts = {}) {
   // ===== A =====
   // 0 "In this town, a giant clock counts down to the next death."
   const C0 = 3 * 3600 + 12 * 60 + 46;
-  S(0, 1, 0, { w: 3 }, 'town', 'morning', ({ k, T }) => {
+  S(0, 1, 0, { w: 5 }, 'town', 'morning', ({ k, T }) => {
     tick(T, 0, C0); crowdOn(T, { mode: 'walk', walkDir: PI, speed: .5 });
     FR.establish([0, 26, -14], [0, 4, -62], [0, 13, -38], [0, 4.5, -64], k);   // over the rooftops, diving toward the square
   });
-  S(0, 1, { w: 3 }, { w: 6 }, 'town', 'morning', ({ k, T }) => {
+  S(0, 1, { w: 5 }, { w: 10 }, 'town', 'morning', ({ k, T }) => {
     tick(T, 0, C0); crowdOn(T, { look: [CX, CZ] });
     K.C([2.6, .35, CZ + 5.4], [0, 2.4, CZ], [1.9, .4, CZ + 4.4], [0, 6.2, CZ], k, 54);   // at its foot, tilting up the giant column
   });
-  S(0, 1, { w: 6 }, { w: 10 }, 'town', 'morning', dispShot(C0, 0, 2));
-  S(0, 1, { w: 10 }, 1, 'town', 'morning', ({ k, T }) => {
+  S(0, 1, { w: 10 }, 1, 'town', 'morning', dispShot(C0, 0, 2));
+  if (0) S(0, 1, { w: 10 }, 1, 'town', 'morning', ({ k, T }) => {
     tick(T, 0, C0); crowdOn(T, { look: [CX, CZ], expr: 'shock' });
     at('ray', { x: 2.6, z: CZ + 6.5, yaw: PI + .3, t: T, expr: 'worried', headPitch: -.45 });
     around('ray', PI + .3, k, { d: 2.3, h: -.35, orbit: .3, tilt: .1 });   // a face in the crowd, looking up
@@ -187,16 +187,16 @@ export function createFilm(canvas, TL, opts = {}) {
   // 1 "When it hits zero, somebody dies. Right on time. Then it starts again."
   const Z1 = () => BE[1].words[3][2] + .06;   // the display reaches zero in the pause after "zero" (the toll goes in the pause)
   S(1, 2, 0, { w: 4 }, 'town', 'morning', ({ k, T }) => {
-    const v = tick(T, Z1() - 3.4, 3.4); FX.shake = hit(T, Z1(), .5) * 1.2; if (v <= 0) { K.wash.op = Math.max(0, .55 - (T - Z1()) * 2.5); K.wash.col = '#ffffff'; }
+    const v = tick(T, Z1() - 3.4, 3.4); FX.shake = hit(T, Z1(), .5) * .45; if (v <= 0) { K.wash.op = Math.max(0, .55 - (T - Z1()) * 2.5); K.wash.col = '#ffffff'; }
     disp(k, 0);
   });
   S(1, 2, { w: 4 }, { w: 6 }, 'town', 'morning', ({ k, T }) => {
-    clock.show(0, '#ffffff'); clock.turn(T); crowdOn(T, { expr: 'shock', look: [-1.2, CZ + 5.6] });
+    clock.show(0, '#ffffff'); clock.turn(T); crowdOn(T, { expr: 'shock', look: [-1.2, CZ + 5.6], see: [-1.2, CZ + 6.0], seeR: 1.3 });
     const f = ease(clamp((T - wt(1, 4) + .1) / .45));
     at('old1', { x: -1.2, z: CZ + 5.6, yaw: PI - .25, t: T, idle: 0, lie: f, expr: f > .1 ? 'dead' : 'neutral', armL: [-.2 - f * .2, .5 * f], armR: [-.2 - f * .2, .5 * f] });
     if (T > wt(1, 4) + .3) dust.update(T, { center: [-1.2, 0, CZ + 6.6], size: 1.1, height: .5, t0: wt(1, 4) + .3, opacity: .55 });
-    FX.shake = hit(T, wt(1, 4) + .35, .3) * .6;
-    K.C([-3.4, .75, CZ + 6.9], [-1.0, .7, CZ + 6.1], [-3.0, .6, CZ + 6.8], [-1.0, .45, CZ + 6.2], k, 44);   // low from his side: he topples flat
+    FX.shake = hit(T, wt(1, 4) + .35, .3) * .25;
+    K.C([-3.4, 2.6, CZ + 10.2], [-1.2, .55, CZ + 6.4], [-3.2, 2.4, CZ + 9.7], [-1.2, .4, CZ + 6.5], k, 44);   // low from his side: he topples flat
   });
   S(1, 2, { w: 6 }, { w: 9 }, 'town', 'morning', ({ k, T }) => {
     clock.show(0, '#ffffff'); clock.turn(T); crowdOn(T, { look: [CX, CZ] });
@@ -206,42 +206,43 @@ export function createFilm(canvas, TL, opts = {}) {
   });
   S(1, 2, { w: 9 }, 1, 'town', 'morning', ({ k, T }) => {
     const jump = T > wt(1, 11) - .15; clock.show(jump ? count(T, wt(1, 11), 41 * 3600 + 7 * 60 + 13) : 0, jump ? '#ff5a3c' : '#ffffff'); clock.turn(T); crowdOn(T, { mode: jump ? 'walk' : 'idle', walkDir: PI, speed: .4 });
-    K.C([-2.4, 1.0, CZ + 7.5], [0, 5.6, CZ], [-4.6, 1.6, CZ + 11.5], [0, 5.0, CZ], k, 46);   // pulling back from under the new number
+    K.C([-2.0, 1.0, CZ + 7.5], [0, 5.6, CZ], [-3.0, 1.7, CZ + 11.0], [0, 5.0, CZ], k, 46);   // pulling back from under the new number
   });
   // 2 "Under one hour, Uncle Ray hides under his bed. Forty times now. Still alive. Still single."
-  S(2, 3, 0, { w: 3 }, 'town', 'morning', dispShot(59 * 60 + 12, () => BE[2].start, 2, 'morning', { shake: .5, at: .1 }));
-  S(2, 3, { w: 3 }, { w: 6 }, 'town', 'morning', ({ k, T }) => {
-    tick(T, BE[2].start, 59 * 60 + 12); crowdOn(T, { mode: 'walk', walkDir: 0, speed: 3.2, expr: 'shock' });
+  S(2, 3, 0, { w: 3 }, 'town', 'morning', dispShot(59 * 60 + 12, () => BE[2].start, 2, 'morning', { shake: .2, at: .1 }));
+  S(2, 3, { w: 3 }, { w: 8 }, 'town', 'morning', ({ k, T }) => {
+    tick(T, BE[2].start, 59 * 60 + 12); crowdOn(T, { mode: 'walk', walkDir: 0, speed: 2.2, expr: 'shock' });
     const t0 = wt(2, 4) - .05, u = T - t0;                                   // the snap round starts on "Ray"
-    const turn = ease(clamp(u / .22)), run = clamp((u - .12) / .2);
-    const rt = Math.max(0, u - .12);                                         // running time: accelerates into 3.4 m/s
-    const z = CZ + 6.5 + (rt < .25 ? 3.4 * rt * rt / .5 : 3.4 * (rt - .125));
+    const turn = ease(clamp(u / .32)), run = clamp((u - .15) / .3);
+    const rt = Math.max(0, u - .15);                                         // running time: accelerates into 2.6 m/s
+    const z = CZ + 6.5 + (rt < .3 ? 2.6 * rt * rt / .6 : 2.6 * (rt - .15));
     const scared = pose('Idle', T * 1.6);
-    const mo = blend(scared, pose('Run', rt * 1.45), run);
+    const mo = blend(scared, pose('Run', rt), run);
     at('ray', { x: 2.6 - .3 * run, z, yaw: PI + .3 - turn * (PI + .3), t: T, expr: 'scared', mo, lean: .12 * run,
       ...(run < .5 ? { armL: [-2.7 + run, .55], armR: [-2.7 + run, .55] } : {}) });
     // side-on, low, tracking with him (r14's tracking shots): the dressed square's east side behind him
-    const zc = lerp(CZ + 6.4, z + .6, ease(k)); K.C([-2.6, .85, zc + .9], [2.6, 1.05, zc - .2], [-2.6, .8, zc + 1.0], [2.6, 1.0, zc], k, 46); FX.shake = .1 * run;
+    const zc = lerp(CZ + 6.4, z + .6, ease(k)); K.C([-2.6, .85, zc + .9], [2.6, 1.05, zc - .2], [-2.6, .8, zc + 1.0], [2.6, 1.0, zc], k, 46); 
   });
-  S(2, 3, { w: 6 }, { w: 9 }, 'ray', 'day', ({ k, T, t }) => {
-    const td = .3, u = t - td;                                               // .3 s of running in, then the leap
+  S(2, 3, { w: 8 }, { w: 12 }, 'ray', 'day', ({ k, T, t }) => {
+    const td = .35, u = t - td;                                               // .3 s of running in, then the leap
     // he runs at the foot of the bed and dives flat under it, head first (the bed is open underneath)
-    if (u < 0) A.ray({ x: RB.x, y: 0, z: 2.5 - 2.4 * t, yaw: PI, t: T, expr: 'scared', mo: pose('Run', t * 1.45 + .3), lean: .15, noBlink: 1 });
-    else { const f = ease(clamp(u / .22)), slide = eout(clamp((u - .1) / .35));
-      const z = 1.78 - 1.0 * clamp(u / .22) - 1.6 * slide, y = Math.max(.02, .25 * Math.sin(Math.PI * clamp(u / .25)) * (1 - slide) + .02 * slide);
+    if (u < 0) A.ray({ x: RB.x, y: 0, z: 2.5 - 2.0 * t, yaw: PI, t: T, expr: 'scared', mo: pose('Run', t + .3), lean: .15, noBlink: 1 });
+    else { const f = ease(clamp(u / .3)), slide = eout(clamp((u - .14) / .5));
+      const z = 1.8 - 1.0 * clamp(u / .3) - 1.6 * slide, y = Math.max(.02, .25 * Math.sin(Math.PI * clamp(u / .33)) * (1 - slide) + .02 * slide);
       A.ray({ x: RB.x, y, z, yaw: PI, lie: -f, t: T, idle: 0, expr: 'scared', headPitch: -1.1 * f, armL: [-3.0, .12], armR: [-3.0, .12], legL: .25 * f, legR: -.1 * f, noBlink: 1 }); }
-    if (u > .3) dustR.update(T, { center: [RB.x, 0, -.4], size: 1.0, height: .45, t0: td + .3 + (T - t), opacity: .55 });
+    if (u > .4) dustR.update(T, { center: [RB.x, 0, -.4], size: 1.0, height: .45, t0: td + .4 + (T - t), opacity: .55 });
     K.C([2.7, 1.75, 3.85], [1.4, .55, .4], [2.5, 1.35, 3.4], [1.4, .35, -.9], k, 52);   // from behind his shoulder: he flies flat under the bed   // side on: the whole body flies flat under the frame
   });
-  S(2, 3, { w: 9 }, { w: 12 }, 'ray', 'day', ({ k, T }) => {
+  if (0) S(2, 3, { w: 9 }, { w: 12 }, 'ray', 'day', ({ k, T }) => {
     A.ray({ x: RB.x + .75, y: .02, z: RB.z + .3, yaw: -PI / 2, lie: -1, t: T, idle: 0, expr: 'scared', headPitch: -1.25, noBlink: 1 });   // peeking out from under the side
     K.C([-1.4, .42, -.8], [.6, .35, -1.9], [-.9, .38, -1.2], [.6, .33, -1.9], k, 44);
   });
-  S(2, 3, { w: 12 }, { w: 14 }, 'ray', 'day', ({ k, T }) => {
-    A.ray({ x: RB.x - .3, y: 0, z: RB.z + 2.3, yaw: .2, t: T, expr: 'smirk', mo: pose('Idle', T), ...ACT.SHOW });
-    around('ray', .2, k, { d: 2.4, h: -.15, orbit: .25 });
+  S(2, 3, { w: 12 }, 1, 'ray', 'day', ({ k, T }) => {
+    const sad = T > wt(2, 15) - .05;
+    A.ray({ x: RB.x - .3, y: 0, z: RB.z + 2.3, yaw: .2, t: T, expr: sad ? 'sad' : 'smirk', mo: pose('Idle', T), ...(sad ? { headPitch: .3 } : ACT.SHOW) });
+    around('ray', .15, k, { d: 2.4 - .35 * k, h: -.1 + .2 * k, orbit: .12 });   // a slow push-in; the grin drops on "single"
   });
-  S(2, 3, { w: 14 }, 1, 'ray', 'day', ({ k, T }) => {
+  if (0) S(2, 3, { w: 14 }, 1, 'ray', 'day', ({ k, T }) => {
     A.ray({ x: RB.x - .3, y: 0, z: RB.z + 2.3, yaw: .2, t: T, expr: 'sad', headPitch: .3 });
     around('ray', .1, k, { d: 1.9, h: .2, orbit: -.12, push: .28 });
   });

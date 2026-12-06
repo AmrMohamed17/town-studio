@@ -64,6 +64,7 @@ export function makeCrowd({ n = 80, seed = 1, place }) {
       if (mode === 'yell') { aR = -1.6 + Math.sin(t * 8) * .25; aL = -.4; }
       if (mode === 'point') { aR = -1.55; zR = -.05; }
       let hide = false; if (o.cam) { const dx = x - o.cam.x, dz = z - o.cam.z; if (dx * dx + dz * dz < (o.clear ?? 1.3) ** 2 && o.cam.y < 2.6 * p.h) hide = true; }
+      if (o.cam && o.see) { const ax = o.see[0] - o.cam.x, az = o.see[1] - o.cam.z, L = ax * ax + az * az, u = Math.max(0, Math.min(1, ((x - o.cam.x) * ax + (z - o.cam.z) * az) / L)), ex = o.cam.x + ax * u - x, ez = o.cam.z + az * u - z; if (ex * ex + ez * ez < (o.seeR ?? .9) ** 2) hide = true; }   // keep the line of sight to o.see clear
       if (o.avoid) for (const [ax, az, ar] of o.avoid) if ((x - ax) ** 2 + (z - az) ** 2 < ar * ar) hide = true;
       if (hide) B.makeScale(0, 0, 0);
       const set = (m, Lm) => { M.multiplyMatrices(B, Lm); m.setMatrixAt(i, M); };

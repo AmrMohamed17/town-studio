@@ -24,6 +24,7 @@ import TL5 from './episodes/ep05/timeline.json';
 // @ts-ignore
 import { createFilm as createEp05v2 } from './episodes/ep05v2/film.js';
 import TL5v2 from './episodes/ep05v2/timeline.json';
+import TL5x from './episodes/ep05x/timeline.json';
 // @ts-ignore
 import { createFilm as createEp05x } from './episodes/ep05x/film.js';
 
@@ -36,13 +37,13 @@ const Ep03 = makeEpisode(createEp03, TL3, {}, { look2Captions: true });
 const Ep04 = makeEpisode(createEp04, TL4, {}, { look2Captions: true });  // episode 4, The Mirror
 const Ep05 = makeEpisode(createEp05, TL5, {}, { look2Captions: true });  // episode 5 version 1 (Puck voice, episode 1 grammar)
 const Ep05v2 = makeEpisode(createEp05v2, TL5v2, {}, { wordCaptions: true });  // episode 5 version 2 (Orus voice, reel r14 grammar; current)
-const Ep05x = makeEpisode(createEp05x, TL5v2, {}, { wordCaptions: true });  // TEST: motion capture + Quaternius set dressing (8.1-12.1 s restaged)
+const Ep05x = makeEpisode(createEp05x, TL5x, {}, { wordCaptions: true });  // TEST: motion capture + Quaternius set dressing (8.1-12.1 s restaged)
 const d = (tl: any) => Math.ceil(tl.duration * 30);
 export const Root: React.FC = () => (
   <>
     <Composition id="Film" component={Ep05v2} width={1080} height={1920} fps={30} durationInFrames={d(TL5v2)} />
     <Composition id="FilmSmall" component={Ep05v2} width={540} height={960} fps={30} durationInFrames={d(TL5v2)} />
-    <Composition id="Ep05xSmall" component={Ep05x} width={540} height={960} fps={30} durationInFrames={d(TL5v2)} />
+    <Composition id="Ep05xSmall" component={Ep05x} width={540} height={960} fps={30} durationInFrames={d(TL5x)} />
     <Composition id="Ep05v1Small" component={Ep05} width={540} height={960} fps={30} durationInFrames={d(TL5)} />
     <Composition id="Ep04" component={Ep04} width={1080} height={1920} fps={30} durationInFrames={d(TL4)} />
     <Composition id="Ep04Small" component={Ep04} width={540} height={960} fps={30} durationInFrames={d(TL4)} />
