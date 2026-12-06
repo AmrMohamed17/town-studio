@@ -503,7 +503,7 @@ ffmpeg -i video.mp4 -i new_mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320
 
 Local 1080p renders of look 2 take 10+ h, so the final goes to Remotion Lambda. One-time AWS setup: `notes/aws/SETUP.md`.
 The AWS project only allows **eu-north-1** (us-east-1 is blocked by the project's service control policy).
-The account allowed **10 concurrent Lambdas** at first; on 2026-12-06 a 31-Lambda render (600 frames, `--frames-per-lambda=20`) ran without throttling in 3 min 20 s, and `npx remotion lambda quotas` reports 1000. Render a whole episode in one call (`--frames-per-lambda=40`, about 80 Lambdas) instead of sequential 9-Lambda parts. **3008 MB** per function (10240 is refused).
+The account allowed **10 concurrent Lambdas** at first; on 2026-12-06 a 31-Lambda render (600 frames, `--frames-per-lambda=20`) ran without throttling in 3 min 20 s, and `npx remotion lambda quotas` reports 1000. The user (2026-12-06): the account allows **1000 concurrent Lambdas**. Render a whole episode in ONE call with `--frames-per-lambda=20` (about 150 Lambdas; Remotion allows at most 200 per render) instead of sequential parts. **3008 MB** per function (10240 is refused).
 `policies validate` reports failures in eu-north-1 even though real calls work; a short test render is the real check.
 
 ```bash
