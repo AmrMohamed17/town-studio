@@ -39,7 +39,7 @@ export function makeLook2(renderer, cam, W, H, o = {}) {
     composer, ao, bokeh, bloom, grade, env,
     // prepare a scene once: soft environment light + soft shadows on its lights
     setScene(scene, envIntensity = o.envIntensity ?? .55) {
-      if (!lit.has(scene)) { lit.add(scene); scene.environment = env; scene.traverse(x => { if (x.isDirectionalLight && x.castShadow) { x.shadow.radius = 7; x.shadow.blurSamples = 16; x.shadow.bias = -.0006; x.shadow.normalBias = .02; x.shadow.mapSize.set(2048, 2048); } }); }
+      if (!lit.has(scene)) { lit.add(scene); scene.environment = env; scene.traverse(x => { if (x.isDirectionalLight && x.castShadow) { x.shadow.radius = o.shadowRadius ?? 7; x.shadow.blurSamples = o.shadowRadius !== undefined && o.shadowRadius < 3 ? 8 : 16; x.shadow.bias = -.0006; x.shadow.normalBias = .02; x.shadow.mapSize.set(2048, 2048); } }); }
       scene.environmentIntensity = envIntensity;
       rpass.scene = scene; ao.scene = scene; bokeh.scene = scene;
     },

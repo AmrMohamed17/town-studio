@@ -165,3 +165,13 @@ All sources are in `episodes/ep02c/`.
   and picture directly (listening checks, loudness, frame sheets, the reference reels' numbers in `notes/playbook.md`).
   Decision for episode 5: keep take 1's pitch (+8% vs episode 3 is Puck's natural read, and the retakes were worse).
 - Script doctor run on the recorded script while the preview renders (`scripts/ours/ep05_doctor.md`).
+- **Episode 5 version 2 (2026-12-06).** The user: "the voice is rushed, the animation is not good enough"; copy reel r14's
+  animation, sound pacing and emotion (`notes/refs/r14_one_punch.md`). Decisions: recorded script + the 4-line fix, voice Orus
+  (one Gemini request, a style per mood: sad slower, joy quicker; `tts3.py`), ambience only (no music), one-word captions.
+  Picture rebuilt as `src/episodes/ep05v2/film.js`: 98 shots (mean 1.07 s, r14 1.10 s), every shot moving, medium and medium
+  close-up framing (`around()`), expression swaps, warm hard sun (shadow radius 1.5, grade `warm`), stronger background blur,
+  a dark blue night for the run and the jam, camera shake, Dutch tilt, a snap zoom, a white flash and sparks on the hits.
+  Kit additions are opt-in (`spec.look`, `night` mode, `{t: seconds}` shot bounds, `burst` particles), so episodes 1-4 render
+  unchanged. Mix `audio/mix_ep05v2.py` -> `public/ep05v2_mix.wav` (-14 LUFS). `overlap.cjs ep05v2`: no overlaps.
+- AWS: the environment has the Remotion keys and now the eu-north-1 hosts; the keys load only when a session starts, so this
+  session rendered locally.

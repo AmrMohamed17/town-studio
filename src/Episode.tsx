@@ -51,7 +51,29 @@ const Caption2: React.FC<{ words: [string, number, number][] }> = ({ words }) =>
   );
 };
 
-export const makeEpisode = (createFilm: any, TL: any, keywords: Record<string, string> = {}, opts: { ep1Captions?: boolean; look2Captions?: boolean } = {}) => {
+// One-word captions (episode 5 v2, after reference reel r14): each word as spoken (case kept), white, a thin black outline,
+// centred low. A word shorter than .13 s joins the next one so nothing flashes for a frame or two ("Uncle Ray", "Still single").
+const groupWords = (words: [string, number, number][]) => {
+  const out: [string, number, number][] = [];
+  for (let i = 0; i < words.length; i++) { const w = words[i], n = words[i + 1];
+    if (n && n[1] - w[1] < .13) { out.push([w[0].replace(/[.,!?;:"…]+$/, '') + ' ' + n[0], w[1], n[2]]); i++; } else out.push(w); }
+  return out;
+};
+const Caption3: React.FC<{ words: [string, number, number][] }> = ({ words }) => {
+  const frame = useCurrentFrame(); const { fps, width } = useVideoConfig(); const t = frame / fps;
+  const G = React.useMemo(() => groupWords(words), [words]);
+  let i = -1; for (let j = 0; j < G.length; j++) if (t >= G[j][1] - .03) i = j;
+  if (i < 0) return null; const c = G[i], n = G[i + 1];
+  const end = Math.min(c[2] + .3, n ? n[1] - .03 : c[2] + .5); if (t > end) return null;
+  const age = (t - (c[1] - .03)) * fps; const scale = interpolate(age, [0, 2, 4], [.88, 1.06, 1], { extrapolateRight: 'clamp' }); const s = width / 1080;
+  return (
+    <AbsoluteFill style={{ justifyContent: 'flex-start', alignItems: 'center' }}>
+      <div style={{ position: 'absolute', top: '68.5%', width: '90%', textAlign: 'center', fontFamily, fontWeight: 800, fontSize: 82 * s, lineHeight: 1, color: '#fff', transform: `scale(${scale})`, WebkitTextStroke: `${9 * s}px #000`, paintOrder: 'stroke fill', textShadow: `0 ${4 * s}px ${8 * s}px rgba(0,0,0,.45)` }}>{c[0].replace(/[.,!?;"…]|:(?=\s|$)/g, '')}</div>
+    </AbsoluteFill>
+  );
+};
+
+export const makeEpisode = (createFilm: any, TL: any, keywords: Record<string, string> = {}, opts: { ep1Captions?: boolean; look2Captions?: boolean; wordCaptions?: boolean } = {}) => {
   const WORDS: [string, number, number][] = TL.beats.flatMap((b: any) => b.words);
   const Comp: React.FC = () => {
     const frame = useCurrentFrame(); const { width, height, fps } = useVideoConfig();
@@ -65,7 +87,7 @@ export const makeEpisode = (createFilm: any, TL: any, keywords: Record<string, s
       <AbsoluteFill style={{ backgroundColor: '#000' }}>
         <canvas ref={ref} width={width} height={height} style={{ width: '100%', height: '100%' }} />
         {film.current ? <Overlays list={film.current.overlays || []} T={frame / fps} anchors={res.anchors || {}} width={width} height={height} /> : null}
-        {props.noCaptions ? null : opts.look2Captions ? <Caption2 words={WORDS} /> : <Caption words={WORDS} keywords={keywords} ep1={opts.ep1Captions} />}
+        {props.noCaptions ? null : opts.wordCaptions ? <Caption3 words={WORDS} /> : opts.look2Captions ? <Caption2 words={WORDS} /> : <Caption words={WORDS} keywords={keywords} ep1={opts.ep1Captions} />}
         {props.audio ? <Audio src={staticFile(props.audio)} /> : null}
       </AbsoluteFill>
     );

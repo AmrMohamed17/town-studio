@@ -55,7 +55,7 @@ Three.js scenes rendered by Remotion, Gemini TTS narration (voice Puck), and CC0
 | 2 | Sorry Shrinks (version c, delivered) | `src/episodes/ep02c/film.js`, compositions `Ep02`/`Ep02Small` | `episodes/ep02c/` (narration, takes, alignment, timeline, shots, mixes) |
 | 3 | One Undo (delivered) | `src/episodes/ep03/film.js` and `sets.js`, compositions `Ep03`/`Ep03Small` | `episodes/ep03/` |
 | 4 | The Mirror | `src/episodes/ep04/film.js` and `sets.js`, compositions `Ep04`/`Ep04Small` | `episodes/ep04/` |
-| 5 | The Clock | `src/episodes/ep05/film.js` and `sets.js`, compositions `Film`/`FilmSmall` | `episodes/ep05/` |
+| 5 | The Clock, version 2 (Orus voice, reel r14 grammar) | `src/episodes/ep05v2/film.js` (sets from `ep05/sets.js`), compositions `Film`/`FilmSmall`; version 1 is `Ep05v1Small` | `episodes/ep05/v2/` (narration, takes, alignment, timeline, shots); mix `audio/mix_ep05v2.py` -> `public/ep05v2_mix.wav` |
 
 Rejected builds are kept for reference only: `src/episodes/ep02/` (`Ep02v1Small`) and `src/episodes/ep02b/` (`Ep02bSmall`). Only `ep02b/sets.js` (lobby, vault, school) is reused.
 

@@ -31,6 +31,7 @@ const PI = Math.PI;
 export const GRADES = {  // [contrast, saturation, vignette, tint] -- episode 3 look 2, plus 'snow' (cold daylight) and 'dawn'
   day: [1.07, 1.06, .3, [1, 1, 1]], storm: [1.12, .9, .36, [.94, .98, 1.06]], flash: [1.04, 1.0, .32, [1.08, 1.0, .86]],
   snow: [1.07, 1.0, .3, [.98, 1.0, 1.03]], dawn: [1.06, 1.02, .32, [1.03, .99, 1.0]], under: [1.1, .8, .45, [.8, .95, 1.1]],
+  night: [1.1, .9, .4, [.82, .92, 1.16]],
 };
 
 export function makeKit(canvas, TL, opts = {}, spec = {}) {
@@ -39,14 +40,15 @@ export function makeKit(canvas, TL, opts = {}, spec = {}) {
   renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.outputColorSpace = THREE.SRGBColorSpace;
   const cam = new THREE.PerspectiveCamera(35, W / H, .05, 700);
   const LV = (typeof window !== 'undefined' && window.LOOKV) || {};
-  const L = makeLook2(renderer, cam, W, H, { exposure: LV.exp ?? 1.15, envIntensity: .5, toneMapping: THREE.NeutralToneMapping, ao: LV.ao ?? .7 }); const bloom = L.bloom;
+  const LK = spec.look || {};   // optional per-episode look (episode 5 v2, after reel r14): shadowRadius, aperture, hemi, sun
+  const L = makeLook2(renderer, cam, W, H, { exposure: LV.exp ?? 1.15, envIntensity: .5, toneMapping: THREE.NeutralToneMapping, ao: LV.ao ?? .7, shadowRadius: LK.shadowRadius }); const bloom = L.bloom;
 
   // ---------- the town (episode 3) ----------
   const town = makeTown(spec.town || {});
   const HEMI = town.scene.children.find(o => o.isHemisphereLight);
   const grad = (top, mid, bot) => { const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'); const lg = g.createLinearGradient(0, 0, 0, 256); lg.addColorStop(0, top); lg.addColorStop(.55, mid); lg.addColorStop(1, bot); g.fillStyle = lg; g.fillRect(0, 0, 4, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
   const SKYG = { gold: grad('#8fbde8', '#cfe0ee', '#ffe3c2'), morning: grad('#a9d2f2', '#dcecf6', '#fff1dc'), dusk: grad('#3c3c66', '#6e5c88', '#c98c80'),
-    snow: grad('#9cc0e2', '#d8e6f0', '#f4efe8'), dawn: grad('#7f9cc8', '#d8c8d8', '#ffd9b8') };
+    snow: grad('#9cc0e2', '#d8e6f0', '#f4efe8'), dawn: grad('#7f9cc8', '#d8c8d8', '#ffd9b8'), night: grad('#060a1c', '#13204a', '#2a3a6a') };
   const SKY = town.scene.children.find(o => o.isMesh && o.geometry.type === 'SphereGeometry' && o.material.side === THREE.BackSide); const CLOUDS = town.scene.children.find(o => o.isGroup && o.children.length && o.children.every(c => c.isSprite));
   { const sc = town.sun.shadow.camera; sc.left = -22; sc.right = 22; sc.top = 22; sc.bottom = -22; sc.updateProjectionMatrix(); }
   const black = new THREE.Scene(); black.background = new THREE.Color('#000');
@@ -76,9 +78,9 @@ export function makeKit(canvas, TL, opts = {}, spec = {}) {
   const BI = {}; BE.forEach((b, n) => { BI[b.i ?? n] = n; });   // story beat number (narration2.json "i") -> timeline index
   const ix = (i) => BI[i] ?? i;
   const wt = (b, w) => BE[ix(b)].words[w][1];
-  const at = (b0, f, a, z) => (typeof f === 'object' ? (f.w <= 0 ? a - .03 : (BE[b0].words[f.w - 1][2] + BE[b0].words[f.w][1]) / 2 - .02) : f === 0 ? a - .03 : f === 1 ? z - .03 : lerp(a, z, f));
+  const at = (b0, f, a, z) => (typeof f === 'object' && f.t !== undefined ? f.t - .03 : typeof f === 'object' ? (f.w <= 0 ? a - .03 : (BE[b0].words[f.w - 1][2] + BE[b0].words[f.w][1]) / 2 - .02) : f === 0 ? a - .03 : f === 1 ? z - .03 : lerp(a, z, f));
   // S(beat0, beat1, from, to, set, mode, fn, meta): beats are story numbers ("i"); from/to fractions or {w: i} = the gap before word i
-  const S = (b0, b1, f0, f1, set, mode, fn, meta = {}) => { const i0 = ix(b0), i1 = b1 >= 999 ? BE.length : ix(b1); const a = bt(i0), z = bt(i1); shots.push({ t0: Math.max(0, at(i0, f0, a, z)), t1: at(i0, f1, a, z), set, mode, fn, allow: meta.allow || [], touch: meta.touch || [], look: meta.look || (mode === 'dusk' ? 'storm' : mode === 'snow' ? 'snow' : mode === 'dawn' ? 'dawn' : 'day') }); };
+  const S = (b0, b1, f0, f1, set, mode, fn, meta = {}) => { const i0 = ix(b0), i1 = b1 >= 999 ? BE.length : ix(b1); const a = bt(i0), z = bt(i1); shots.push({ t0: Math.max(0, at(i0, f0, a, z)), t1: at(i0, f1, a, z), set, mode, fn, allow: meta.allow || [], touch: meta.touch || [], look: meta.look || (mode === 'dusk' ? 'storm' : mode === 'snow' ? 'snow' : mode === 'dawn' ? 'dawn' : mode === 'night' ? 'night' : LK.dayLook || 'day') }); };
   const ASP = W / H; let CT = 0; const FOC = new THREE.Vector3(); let FD = 5;
   const F = (c, w, h, yaw, pitch, k, o = {}) => {
     const fov = o.fov || 40, th = Math.tan(fov * PI / 360), tw = th * ASP; const e = ease(k);
@@ -128,22 +130,22 @@ export function makeKit(canvas, TL, opts = {}, spec = {}) {
       if (s.set === 'town') {
         const m = town.setMode(s.mode === 'snow' ? 'noon' : s.mode === 'dawn' ? 'morning' : s.mode, [0, 0, -20]); renderer.toneMappingExposure = (LV.exp ?? 1.05) * m.exp;
         const cold = s.mode === 'snow' || s.mode === 'dawn'; if (cold) renderer.toneMappingExposure *= .82;   // snow is bright: expose down (episode 4)
-        HEMI.intensity = m.hemi[2] * (LV.hemi ?? .5) * (cold ? .75 : 1); town.sun.intensity = m.sun[1] * (LV.sun ?? 1.0) * (cold ? .85 : 1);
+        HEMI.intensity = m.hemi[2] * (LV.hemi ?? LK.hemi ?? .5) * (cold ? .75 : 1); town.sun.intensity = m.sun[1] * (LV.sun ?? LK.sun ?? 1.0) * (cold ? .85 : 1);
         if (SKY) SKY.visible = false; if (CLOUDS) CLOUDS.visible = false; town.scene.background = SKYG[s.mode] || SKYG.gold;
         envK = s.mode === 'dusk' ? .9 : 1;
       } else { renderer.toneMappingExposure = (LV.exp ?? 1.05) * (S_.exp ?? 1); envK = S_.env ?? 1; if (S_.setup) S_.setup(s, T); }
-      for (const c of Object.values(cast)) c.faceDim = s.mode === 'dusk' ? .62 : 1;
+      for (const c of Object.values(cast)) c.faceDim = s.mode === 'dusk' ? .62 : s.mode === 'night' ? (LK.nightFace ?? .7) : 1;
       W8.op = 0; CT = T; const t = T - s.t0, d = s.t1 - s.t0; s.fn({ t, d, k: clamp(t / d), T });
       if (s.set === 'town') { const mo = town.modes[s.mode === 'snow' ? 'noon' : s.mode === 'dawn' ? 'morning' : s.mode]; town.sun.position.set(FOC.x + mo.sun[2][0], mo.sun[2][1], FOC.z + mo.sun[2][2]); town.sun.target.position.copy(FOC); town.sun.target.updateMatrixWorld(); }
       for (const f of hooks.post) f(s, T, scene);
       for (const [k, c] of Object.entries(cast)) { const st = state[k]; if (st) { if (c.root.parent !== scene && !c.keepParent) scene.add(c.root); } else c.root.visible = false; }
-      const MOTE = { gold: ['#ffe2a8', .06, .7], morning: ['#fff6e0', .05, .55], dusk: ['#cfe0ff', .03, .25], snow: ['#ffffff', .035, .55, .9], dawn: ['#fff2e6', .03, .45, .6] }[s.mode];
+      const MOTE = { gold: ['#ffe2a8', .06, .7], morning: ['#fff6e0', .05, .55], dusk: ['#cfe0ff', .03, .25], snow: ['#ffffff', .035, .55, .9], dawn: ['#fff2e6', .03, .45, .6], night: ['#cfe0ff', .03, .3] }[s.mode];
       if (W8.op > 0) { if (wash.parent !== scene) scene.add(wash); wash.visible = true; wash.material.color.set(W8.col); wash.material.opacity = W8.op; const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion); wash.position.copy(cam.position).addScaledVector(fwd, Math.max(.06, cam.near * 1.5)); wash.quaternion.copy(cam.quaternion); } else wash.visible = false;
       if (MOTE && s.set === 'town') updateMotes(T, scene, ...MOTE); else motes.visible = false;
-      const BL = s.mode === 'dusk' ? [.3, .45, 1.3] : [.15, .45, 1.1]; bloom.strength = BL[0]; bloom.radius = BL[1]; bloom.threshold = BL[2];
+      const BL = s.mode === 'dusk' || s.mode === 'night' ? [.3, .45, 1.3] : [.15, .45, 1.1]; bloom.strength = BL[0]; bloom.radius = BL[1]; bloom.threshold = BL[2];
       const G = GRADES[s.look] || GRADES.day; L.gradeSet(G[0], G[1], G[2], G[3]);
       if (typeof window !== 'undefined' && window.NO_DRAW) return { shot: shots.indexOf(s), anchors: {} };   // tools/overlap.cjs only needs positions
-      L.setScene(scene, envK * (LV.env ?? .5)); L.focus(FD, FD > 9 ? 0 : .0018); L.render();
+      L.setScene(scene, envK * (LV.env ?? .5)); L.focus(FD, FD > (LK.dofMax ?? 9) ? 0 : (LK.aperture ?? .0018)); L.render();
       return { shot: shots.indexOf(s), anchors: {} };
     };
     const bodies = () => { const out = {}; for (const [k, c] of Object.entries(cast)) if (c.root.visible && c.root.parent) out[k] = c.root; for (const [k, o] of Object.entries(extras)) if (o.visible && o.userData.body) out[k] = o; return out; };
