@@ -652,21 +652,29 @@ export function createFilm(canvas, TL, opts = {}) {
     const f = cast.gpaO.anchor('face'); K.C([f.x + .45, f.y + .95, f.z + 1.55], [f.x, f.y, f.z], [f.x + .35, f.y + .8, f.z + 1.15], [f.x, f.y, f.z], k, 40);   // from above: his face up, eyes that don't see
   });
   // 23 "Every morning, he asks me to fix the clock."
-  S(23, 999, 0, { w: 2 }, 'gr', 'morning', ({ k, T }) => {
+  S(23, 24, 0, { w: 2 }, 'gr', 'morning', ({ k, T }) => {
     inBed('gpaO', T, { expr: 'neutral', headPitch: -.3 });
     A.meA({ x: -1.85, y: .2, z: -.1, yaw: PI / 2, sit: 1, t: T, expr: 'sad', headPitch: .2 });
     around('meA', PI / 2 + .4, k, { d: 1.9, orbit: .2, push: .2 });
   }, { look: 'warm' });
-  S(23, 999, { w: 2 }, { w: 6 }, 'gr', 'morning', ({ k, T }) => {
+  S(23, 24, { w: 2 }, { w: 6 }, 'gr', 'morning', ({ k, T }) => {
     inBed('gpaO', T, { ...ACT.talk(T), talkExpr: 'sad', expr: 'sad', headYaw: .5, armR: [-.35, 1.15] });
     A.meA({ x: -1.85, y: .2, z: -.1, yaw: PI / 2, sit: 1, t: T, expr: 'sad', headPitch: .2 });
     const p = cast.gpaO.anchor('handR'); K.grab('meA', [['L', p]]);
     K.C([GR.bed.x + 2.3, 2.3, GR.bed.z + 2.2], [GR.bed.x - .75, .95, GR.bed.z - .3], [GR.bed.x + 1.95, 2.1, GR.bed.z + 1.85], [GR.bed.x - .8, .95, GR.bed.z - .3], k, 46);
   }, { allow: [['meA', 'gpaO']], look: 'warm' });
-  S(23, 999, { w: 6 }, 1, 'town', 'gold', ({ k, T }) => {
+  S(23, 24, { w: 6 }, 1, 'town', 'gold', ({ k, T }) => {
     clock.age.visible = true; clock.setWrench(true); clock.show(1); clock.turn(0);
     K.C([0, 5.0, CZ + 9.2], [0, 6.05, CZ], [0, 5.4, CZ + 6.6], [0, 6.12, CZ], k, 36);   // locked on the display: 00:00:01
   });
+  // 24 "I just can't. Not yet."  (the user, 2026-12-06: a sad last line) - a slow push-in on his face, Grandpa's hand in his
+  S(24, 999, 0, 1, 'gr', 'morning', ({ k, T }) => {
+    inBed('gpaO', T, { expr: 'closed', headYaw: .5, armR: [-.35, 1.15] });
+    const down = T > wt(24, 3) - .1;                                         // "Not yet": he looks down
+    A.meA({ x: -1.85, y: .2, z: -.1, yaw: PI / 2, sit: 1, t: T, expr: down ? 'cry' : 'sad', headPitch: down ? .3 : .15, noBlink: down ? 1 : 0 });
+    const p = cast.gpaO.anchor('handR'); K.grab('meA', [['L', p]]);
+    around('meA', PI / 2 + .45, k, { d: 1.6, push: .3, h: .5, dy: .1, orbit: .1 });
+  }, { allow: [['meA', 'gpaO']], look: 'warm' });
 
   return K.finish();
 }
