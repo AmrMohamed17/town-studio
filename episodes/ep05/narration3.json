@@ -1,0 +1,227 @@
+{
+ "title": "The Clock (episode 5, v2: Orus, paced by emotion)",
+ "voices": {
+  "N": "Orus"
+ },
+ "build": {
+  "natural": true,
+  "min_gap": 0.14,
+  "max_gap": 0.32,
+  "act_gap": 0.55,
+  "cap": 0.24,
+  "thr": -32,
+  "holds": {
+   "1": 0.32,
+   "2": 0.18,
+   "3": 0.22,
+   "5": 0.2,
+   "6": 0.45,
+   "7": 0.4,
+   "8": 0.4,
+   "9": 0.45,
+   "10": 0.45,
+   "11": 0.8,
+   "12": 0.28,
+   "13": 0.4,
+   "14": 0.2,
+   "15": 0.3,
+   "16": 0.45,
+   "17": 1.05,
+   "18": 0.55,
+   "19": 0.3,
+   "20": 0.35,
+   "21": 0.5,
+   "22": 0.6
+  }
+ },
+ "beats": [
+  {
+   "i": 0,
+   "sec": "A",
+   "role": "hook",
+   "text": "In this town, a giant clock counts down to the next death.",
+   "mood": "ominous"
+  },
+  {
+   "i": 1,
+   "sec": "A",
+   "role": "mechanic",
+   "text": "When it hits zero, somebody dies. Right on time. Then it starts again.",
+   "mood": "ominous"
+  },
+  {
+   "i": 2,
+   "sec": "A",
+   "role": "example",
+   "text": "Under one hour, Uncle Ray hides under his bed. Forty times now. Still alive. Still single.",
+   "mood": "playful"
+  },
+  {
+   "i": 3,
+   "sec": "A",
+   "role": "example",
+   "text": "Doctors don't even run anymore. What's the point?",
+   "mood": "playful"
+  },
+  {
+   "i": 4,
+   "sec": "A",
+   "role": "example",
+   "text": "It only stopped once. The winter of seventy-nine, the gears froze for three weeks. Nobody died. Grandpa calls it the lucky winter.",
+   "mood": "lore"
+  },
+  {
+   "i": 5,
+   "sec": "B",
+   "role": "plant",
+   "text": "Grandpa looked after that clock for fifty years. Only his key opens the back. He taught me every gear, every spring, and where he hides the key.",
+   "mood": "fond"
+  },
+  {
+   "i": 6,
+   "sec": "B",
+   "role": "plant",
+   "text": "He always says, never stop that clock, kid. Not for anyone.",
+   "mood": "fond"
+  },
+  {
+   "i": 7,
+   "sec": "C",
+   "role": "inciting",
+   "text": "Until one March. Grandpa got sick.",
+   "mood": "sad"
+  },
+  {
+   "i": 8,
+   "sec": "C",
+   "role": "inciting",
+   "text": "That morning, the clock said six hours. Nobody else in town was sick.",
+   "mood": "sad"
+  },
+  {
+   "i": 9,
+   "sec": "C",
+   "role": "escalation",
+   "text": "The doctor didn't even try. He just looked out at the clock, and took off his hat.",
+   "mood": "sad"
+  },
+  {
+   "i": 10,
+   "sec": "C",
+   "role": "escalation",
+   "text": "Four hours. Mom couldn't stop crying. Two hours. Grandpa squeezed my hand.",
+   "mood": "sad"
+  },
+  {
+   "i": 11,
+   "sec": "C",
+   "role": "question",
+   "text": "Twenty minutes. How do you save someone from a clock that's never wrong?",
+   "mood": "tense"
+  },
+  {
+   "i": 12,
+   "sec": "D",
+   "role": "twist",
+   "text": "Then I remembered the lucky winter. The clock stopped, and so did dying.",
+   "mood": "realize"
+  },
+  {
+   "i": 13,
+   "sec": "D",
+   "role": "twist",
+   "text": "It never showed us when people die. People die because it hits zero.",
+   "mood": "realize"
+  },
+  {
+   "i": 14,
+   "sec": "D",
+   "role": "climax",
+   "text": "I grabbed his key and his wrench, and ran.",
+   "mood": "urgent"
+  },
+  {
+   "i": 15,
+   "sec": "D",
+   "role": "climax",
+   "text": "Ten seconds. I opened the back. Gears everywhere, just like he taught me.",
+   "mood": "countdown"
+  },
+  {
+   "i": 16,
+   "sec": "D",
+   "role": "climax",
+   "text": "Five. I jammed his wrench into the big wheel. Three. Two.",
+   "mood": "countdown"
+  },
+  {
+   "i": 17,
+   "sec": "D",
+   "role": "climax",
+   "text": "Crunch. It stopped on one.",
+   "mood": "countdown"
+  },
+  {
+   "i": 18,
+   "sec": "D",
+   "role": "climax",
+   "text": "At home, Grandpa sat up and asked for pancakes.",
+   "mood": "joy"
+  },
+  {
+   "i": 19,
+   "sec": "E",
+   "role": "ending",
+   "text": "That was eleven years ago. Nobody in this town has died since.",
+   "mood": "flat"
+  },
+  {
+   "i": 20,
+   "sec": "E",
+   "role": "ending",
+   "text": "Not one person. The hospital is full. It's been full for years.",
+   "mood": "flat"
+  },
+  {
+   "i": 21,
+   "sec": "E",
+   "role": "ending",
+   "text": "Uncle Ray still hides under his bed. Still single.",
+   "mood": "playful2"
+  },
+  {
+   "i": 22,
+   "sec": "E",
+   "role": "ending",
+   "text": "Grandpa is a hundred and one now. He can't walk. He can't see.",
+   "mood": "haunt"
+  },
+  {
+   "i": 23,
+   "sec": "E",
+   "role": "ending",
+   "text": "Every morning, he asks me to fix the clock.",
+   "mood": "haunt"
+  }
+ ],
+ "voice_build": {
+  "take": "o2 (Orus, one take, mood per chunk; o1 rejected: 146 s, too slow)",
+  "tempo": 1.0,
+  "aligner": "align2c.py"
+ },
+ "moods": {
+  "ominous": "a young man narrating a viral short story video, fast-paced, flowing, minimal pauses between sentences, emotional, stress one key word in each sentence, ominous and intriguing",
+  "playful": "a young man narrating a viral short story video, fast-paced, flowing, minimal pauses between sentences, emotional, stress one key word in each sentence, amused, a smirk in the voice, even quicker",
+  "lore": "a young man narrating a viral short story video, fast-paced, flowing, minimal pauses between sentences, emotional, stress one key word in each sentence, curious and warm",
+  "fond": "a young man narrating a viral short story video, fast-paced, flowing, minimal pauses between sentences, emotional, stress one key word in each sentence, warm, fond and proud, smiling, even quicker",
+  "sad": "a young man narrating a viral short story video, fast-paced, flowing, minimal pauses between sentences, emotional, stress one key word in each sentence, heavy and sad, a little slower",
+  "tense": "a young man narrating a viral short story video, fast-paced, flowing, minimal pauses between sentences, emotional, stress one key word in each sentence, tense and desperate, a little slower, quieter",
+  "realize": "a young man narrating a viral short story video, fast-paced, flowing, minimal pauses between sentences, emotional, stress one key word in each sentence, a sudden realization, energy building",
+  "urgent": "a young man narrating a viral short story video, fast-paced, flowing, minimal pauses between sentences, emotional, stress one key word in each sentence, urgent and breathless, even quicker",
+  "countdown": "a young man narrating a viral short story video, fast-paced, flowing, minimal pauses between sentences, emotional, stress one key word in each sentence, intense, a little slower, each number heavy",
+  "joy": "a young man narrating a viral short story video, fast-paced, flowing, minimal pauses between sentences, emotional, stress one key word in each sentence, relieved and happy, bright, even quicker",
+  "flat": "a young man narrating a viral short story video, fast-paced, flowing, minimal pauses between sentences, emotional, stress one key word in each sentence, calm and matter-of-fact with a dark edge",
+  "playful2": "a young man narrating a viral short story video, fast-paced, flowing, minimal pauses between sentences, emotional, stress one key word in each sentence, amused and dry, even quicker",
+  "haunt": "a young man narrating a viral short story video, fast-paced, flowing, minimal pauses between sentences, emotional, stress one key word in each sentence, quiet, haunted and sad, a little slower on the last line"
+ }
+}
