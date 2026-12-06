@@ -408,8 +408,8 @@ export function createFilm(canvas, TL, opts = {}) {
   });
   S(8, 9, { w: 10 }, 1, 'gr', 'day', ({ k, T }) => {
     inBed('gpa', T, { expr: 'closed' });
-    const turn = ease(clamp((T - wt(8, 11)) / .5)); atWindow(T, { yaw: PI - turn * 2.6, expr: turn > .4 ? 'scared' : 'worried' });
-    around('me', .55, k, { d: 1.6, orbit: .18, push: .28 });   // he turns from the window to Grandpa
+    const turn = ease(clamp((T - wt(8, 10) - .1) / .5)); atWindow(T, { yaw: PI - turn * 2.6, expr: turn > .4 ? 'scared' : 'worried' });
+    around('me', .25, k, { d: 1.9, h: .2, orbit: .18, push: .28 });   // he turns from the window to Grandpa (the window above his head)
   });
   // 9 "The doctor didn't even try. He just looked out at the clock, and took off his hat."
   const docHatOn = () => { const h = cast.doctor.anchor('head'); K.put('hat', h.x, h.y - .1, h.z); hat.rotation.set(0, cast.doctor.root.rotation.y, 0); };
@@ -460,7 +460,7 @@ export function createFilm(canvas, TL, opts = {}) {
   S(11, 12, 0, { w: 2 }, 'town', 'dusk', dispShot(20 * 60, () => BE[11].start, 1, 'dusk', { roll: .06 }));
   S(11, 12, { w: 2 }, { w: 6 }, 'gr', 'dusk', ({ k, T }) => {
     inBed('gpa', T, { expr: 'closed' }); const tn = ease(clamp((T - wt(11, 2) + .1) / .5)); atWindow(T, { yaw: PI - tn * 2.6, expr: 'worried' });
-    around('me', .5, k, { d: 1.5, orbit: -.2, push: .22 });
+    around('me', .5, k, { d: 2.0, h: .2, orbit: -.2, push: .22 });
   });
   S(11, 12, { w: 6 }, { w: 10 }, 'gr', 'dusk', ({ k, T }) => { inBed('gpa', T, { expr: 'closed' }); atWindow(T); winOTS(k); });
   S(11, 12, { w: 10 }, { w: 12 }, 'gr', 'dusk', ({ k, T }) => {
