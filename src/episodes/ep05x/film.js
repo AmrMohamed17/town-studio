@@ -393,7 +393,7 @@ export function createFilm(canvas, TL, opts = {}) {
   S(7, 8, { w: 5 }, 1, 'gr', 'day', ({ k, T }) => {
     inBed('gpa', T, { expr: 'sad', noBlink: 1 });
     A.me({ x: GR.bed.x - 1.15, y: 0, z: GR.bed.z + .2, yaw: PI / 2 + .25, t: T, expr: 'worried' });
-    around('me', PI / 2 - .5, k, { d: 1.6, orbit: .2, push: .25, h: .35 });
+    around('me', PI / 2 - .5, k, { d: 1.7, orbit: .2, push: .25, h: .85, dy: .1 });   // from above the bed: over the blanket
   });
   // 8 "That morning, the clock said six hours. Nobody else in town was sick."
   S(8, 9, 0, { w: 2 }, 'gr', 'day', ({ k, T }) => {
@@ -423,7 +423,7 @@ export function createFilm(canvas, TL, opts = {}) {
   S(9, 10, { w: 5 }, { w: 8 }, 'gr', 'day', ({ k, T }) => {
     const turn = ease(clamp((T - wt(9, 6)) / .6));
     A.doctor({ x: GR.win.x - .75, y: 0, z: -1.95, yaw: lerp(-PI / 2, PI - .2, turn), t: T, expr: 'neutral' }); docHatOn();
-    around('doctor', -.6, k, { d: 1.7, orbit: .3, push: .2 });
+    around('doctor', -1.0, k, { d: 2.1, orbit: .25, push: .15, fov: 44 });
   });
   S(9, 10, { w: 8 }, { w: 13 }, 'gr', 'day', ({ k, T }) => {
     A.doctor({ x: GR.win.x - .75, y: 0, z: -1.95, yaw: PI - .2, t: T, expr: 'neutral' }); docHatOn();
@@ -516,9 +516,9 @@ export function createFilm(canvas, TL, opts = {}) {
   });
   S(14, 15, { w: 4 }, { w: 7 }, 'gr', 'night', ({ k, T }) => {
     const up = ease(clamp((T - wt(14, 4)) / .3));
-    A.me({ x: -1.85, y: 0, z: -1.75, yaw: PI - .2, t: T, expr: 'determined', armR: [-1.0 - up * .6, .1] }); inBed('gpa', T, { expr: 'closed' });
+    A.me({ x: -1.85, y: 0, z: -1.75, yaw: .1, t: T, expr: 'determined', armR: [-1.0 - up * .6, .1] }); inBed('gpa', T, { expr: 'closed' });
     const g = grip('me'); K.put('rwrench', g.x, g.y + .1 - (1 - up) * .2, g.z); rwrench.rotation.set(0, 0, .3);
-    around('me', PI - .5, k, { d: 1.5, orbit: .3, push: .2 });
+    around('me', -.05, k, { d: 1.6, orbit: .3, push: .2 });   // facing into the room: the wrench comes up
   });
   S(14, 15, { w: 7 }, 1, 'town', 'night', ({ k, T, t }) => {
     const r = stroll('me', [-1.8, -18], [-1.8, -40], t, 'Sprint_Loop'), z = r.z;
@@ -537,12 +537,12 @@ export function createFilm(canvas, TL, opts = {}) {
     at('me', { x: CX - .45, z: CZ - 1.75, yaw: .05, t: T, expr: 'determined' });
     K.grab('me', [['R', KEYHOLE.clone().add(new THREE.Vector3(.02, -.08, -.12 - open * .35))]]);
     const g = grip('me'); K.put('tkey', g.x, g.y + .02, g.z - .03); tkey.rotation.set(PI / 2, 0, PI / 2);
-    K.C([CX - 1.65, 1.35, CZ - 2.45], [CX - .5, 1.2, CZ - 1.15], [CX - 1.35, 1.3, CZ - 2.15], [CX - .5, 1.2, CZ - 1.15], k, 42);
+    K.C([CX - 2.8, 1.7, CZ - 4.3], [CX - .3, 1.15, CZ - 1.2], [CX - 2.4, 1.6, CZ - 3.7], [CX - .3, 1.15, CZ - 1.2], k, 40);   // over his shoulder: the back swings open
   });
   S(15, 16, { w: 6 }, { w: 8 }, 'town', 'night', ({ k, T }) => {
     tick(T, BE[15].start, 10); clock.setDoor(1);
     at('me', { x: BACK.x - .1, z: BACK.z - .3, yaw: .05, t: T, expr: 'shock', headPitch: -.05 });
-    K.C([.9, 1.5, CZ - 3.0], [-.05, 1.35, CZ - .1], [.55, 1.45, CZ - 2.4], [-.05, 1.38, CZ - .1], k, 42);   // over his shoulder: gears everywhere
+    K.C([1.4, 1.8, CZ - 3.7], [-.05, 1.35, CZ - .1], [1.05, 1.7, CZ - 3.1], [-.05, 1.38, CZ - .1], k, 42);   // over his shoulder: gears everywhere
   });
   S(15, 16, { w: 8 }, { w: 11 }, 'town', 'morning', ({ k, T }) => {   // the memory: Grandpa teaching him
     clock.setDoor(1); clock.turn(T); clock.show(20 * 3600);
@@ -566,7 +566,7 @@ export function createFilm(canvas, TL, opts = {}) {
     const tip = new THREE.Vector3(CX + .2, clock.y0 + 1.32, CZ - .55 + push * .35); K.grab('me', [['R', tip]]);
     clock.wrench.visible = true; clock.wrench.position.copy(clock.group.worldToLocal(grip('me').clone())).add(new THREE.Vector3(0, .1, 0)); clock.wrench.rotation.set(-.4 + push * .4, 0, .55);
     FX.shake = hit(T, JAM(), .35) * .8;
-    K.C([1.6, 1.75, CZ - 3.2], [-.05, 1.3, CZ - .6], [1.1, 1.62, CZ - 2.6], [-.05, 1.3, CZ - .6], k, 44);
+    K.C([2.1, 1.9, CZ - 3.7], [-.05, 1.3, CZ - .6], [1.65, 1.8, CZ - 3.15], [-.05, 1.3, CZ - .6], k, 44);
   });
   S(16, 17, { w: 5 }, { w: 9 }, 'town', 'night', ({ k, T }) => {
     clock.setDoor(1); clock.turn(T, JAM(), 1); clock.setWrench(true); clock.show(cd(T));
@@ -677,7 +677,7 @@ export function createFilm(canvas, TL, opts = {}) {
   });
   S(22, 23, { w: 7 }, { w: 10 }, 'gr', 'day', ({ k, T }) => {
     inBed('gpaO', T, { expr: 'sad', headPitch: -.2 });
-    K.C([GR.bed.x + .3, 1.9, GR.bed.z + 2.9], [GR.bed.x, .9, GR.bed.z - .5], [GR.bed.x + .2, 1.8, GR.bed.z + 2.3], [GR.bed.x, .9, GR.bed.z - .6], k, 44);   // from the foot of the bed
+    K.C([GR.bed.x + .3, 2.3, GR.bed.z + 2.9], [GR.bed.x, .95, GR.bed.z - .6], [GR.bed.x + .2, 2.15, GR.bed.z + 2.3], [GR.bed.x, .95, GR.bed.z - .7], k, 44);   // from the foot of the bed, high: his face over the blanket
   });
   S(22, 23, { w: 10 }, 1, 'gr', 'day', ({ k, T }) => {
     inBed('gpaO', T, { expr: 'blank', headPitch: -.45, headYaw: -.3, noBlink: 1 });
@@ -687,7 +687,7 @@ export function createFilm(canvas, TL, opts = {}) {
   S(23, 24, 0, { w: 2 }, 'gr', 'morning', ({ k, T }) => {
     inBed('gpaO', T, { expr: 'neutral', headPitch: -.3 });
     A.meA({ x: -1.85, y: .2, z: -.1, yaw: PI / 2, sit: 1, t: T, expr: 'sad', headPitch: .2 });
-    around('meA', PI / 2 + .4, k, { d: 1.9, orbit: .2, push: .2 });
+    around('meA', PI / 2 + .4, k, { d: 1.9, orbit: .2, push: .2, h: .45 });
   }, { look: 'warm' });
   S(23, 24, { w: 2 }, { w: 6 }, 'gr', 'morning', ({ k, T }) => {
     inBed('gpaO', T, { ...ACT.talk(T), talkExpr: 'sad', expr: 'sad', headYaw: .5, armR: [-.35, 1.15] });
