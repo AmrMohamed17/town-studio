@@ -19,13 +19,15 @@
    "16": 0.9,
    "17": 0.8,
    "19": 0.5,
-   "22": 0.7
+   "22": 0.7,
+   "23": 0.75
   },
   "word_holds": {
    "1:5": 0.55,
    "2:13": 0.45,
    "12:5": 0.55,
-   "13:6": 0.6
+   "13:6": 0.6,
+   "24:2": 0.5
   }
  },
  "beats": [
@@ -196,10 +198,17 @@
    "role": "ending",
    "text": "Every morning, he asks me to fix the clock.",
    "mood": "haunt"
+  },
+  {
+   "i": 24,
+   "sec": "E",
+   "role": "ending",
+   "text": "I just can't. Not yet.",
+   "mood": "haunt"
   }
  ],
  "voice_build": {
-  "take": "o2 (Orus, one take, mood per chunk; o1 rejected: 146 s, too slow)",
+  "take": "o3 = o2 + \"I just can't. Not yet.\" spliced from a separate haunt-mood take (2026-12-06)",
   "tempo": 1.0,
   "aligner": "align2c.py"
  },
