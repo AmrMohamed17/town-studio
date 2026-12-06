@@ -253,17 +253,17 @@ export function createFilm(canvas, TL, opts = {}) {
     const g = K.gripOf('doc2', 'R'); K.put('cup', g.x, g.y + .04, g.z);
     K.C([w.x + 1.9, 1.25, w.z + 1.9], [w.x, 1.2, w.z - .4], [w.x + 1.6, 1.2, w.z + 1.6], [w.x, 1.25, w.z - .4], k, 46);   // tracking beside him, the display at nine seconds behind
   });
-  S(3, 4, { w: 5 }, 1, 'town', 'morning', ({ k, T }) => {
+  S(3, 4, { w: 5 }, { t: BE[3].words[7][2] + .3 }, 'town', 'morning', ({ k, T }) => {
     tick(T, BE[3].start, 9); crowdOn(T, { look: [CX, CZ] });
     at('doc2', { x: -.9, z: CZ + 6.6, yaw: .5, t: T, expr: 'smirk', armL: [-.5, .9], armR: [-1.9, -.5], headRoll: .12 });
     const g = K.gripOf('doc2', 'R'); K.put('cup', g.x, g.y + .04, g.z);
     around('doc2', .55, k, { d: 1.9, orbit: .2, push: .25 });   // a shrug to us
   });
   // 4 "It only stopped once. The winter of seventy-nine, the gears froze for three weeks. Nobody died. Grandpa calls it the lucky winter."
-  S(4, 5, 0, { w: 4 }, 'town', 'morning', ({ k, T }) => {
+  S(4, 5, { t: BE[3].words[7][2] + .3 }, { w: 4 }, 'town', 'morning', ({ k, T }) => {   // a new chapter: the cut comes early, the pause plays on Grandpa and the clock
     tick(T, BE[4].start, 2 * 3600 + 14 * 60 + 8);
     at('gpa', { x: -1.1, z: CZ + 4.8, yaw: PI - .2, t: T, expr: 'neutral', headPitch: -.4 });
-    K.C([-1.8, 1.05, CZ + 7.6], [0, 5.2, CZ], [-1.5, 1.1, CZ + 6.8], [0, 5.8, CZ], k, 50);   // over Grandpa's shoulder up to the display
+    K.C([-1.9, 1.5, CZ + 7.9], [-.2, 3.9, CZ], [-1.6, 1.55, CZ + 7.1], [-.1, 4.5, CZ], k, 52);   // over Grandpa's shoulder up to the display
   });
   S(4, 5, { w: 4 }, { w: 8 }, 'town', 'snow', ({ k, T }) => {
     winter(T, { expr: 'shock' });
