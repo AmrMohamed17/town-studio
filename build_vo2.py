@@ -50,6 +50,18 @@ seg_start=src0
 for (bi,qs,qe),nb in zip(cuts,live[1:]):
     seg=(seg_start,qs+.03,bi); pieces.append(seg); seg_start=qe-.03
 last=T[idx[live[-1]][-1]][1]; pieces.append((seg_start,quiet_span(last,min(len(a)/sr,last+.5))[0]+.05,live[-1]))
+# sentence holds inside a beat: "beat:word" -> seconds of silence after that word (a dramatic beat before or after a key line)
+WH={tuple(map(int,k.split(':'))):v for k,v in (BC.get('word_holds',{}) if BC else {}).items()}
+if WH:
+    sp=[]
+    for (x0,x1,bi) in pieces:
+        for (b_,w_),hv in sorted(WH.items()):
+            if b_!=bi: continue
+            k=idx[bi][w_]; e=T[k][1]; s_=T[k+1][0]; qs,qe=quiet_span(min(e,s_)-.05,max(e,s_)+.05)
+            sp.append((x0,qs+.03,bi,hv)); x0=qe-.03
+        sp.append((x0,x1,bi,None))
+    pieces=sp
+else: pieces=[p_+(None,) for p_ in pieces]
 def cap_internal(x0,x1):
     # inside a beat: shorten silent runs longer than CAP
     i0,i1=int(x0/.005),int(x1/.005); parts=[]; cur=x0; j=i0
@@ -67,13 +79,13 @@ import tempfile,os
 def stretch(seg,f):
     d=tempfile.mkdtemp(); i=os.path.join(d,'i.wav'); o=os.path.join(d,'o.wav'); sf.write(i,seg,sr); subprocess.run(['ffmpeg','-y','-v','error','-i',i,'-af',f'atempo={f}',o],check=True); y,_=sf.read(o); return y
 beat_out={}
-for (x0,x1,bi) in pieces:
+for (x0,x1,bi,hv) in pieces:
     for (p0,p1) in cap_internal(x0,x1):
         seg=a[int(p0*sr):int(p1*sr)].copy()
         if bi in SLOW: seg=stretch(seg,SLOW[bi])
         if len(seg)>2*fade: seg[:fade]*=np.linspace(0,1,fade); seg[-fade:]*=np.linspace(1,0,fade)
         tmap.append((p0,p1,t_out,(len(seg)/sr)/(p1-p0))); out.append(seg); t_out+=len(seg)/sr
-    g=GAP.get(bi,.24); out.append(np.zeros(int(g*sr))); t_out+=g
+    g=hv if hv is not None else GAP.get(bi,.24); out.append(np.zeros(int(g*sr))); t_out+=g
 def src2out(t):
     for (p0,p1,o,sc) in tmap:
         if p0-1e-6<=t<=p1+1e-6: return o+(t-p0)*sc

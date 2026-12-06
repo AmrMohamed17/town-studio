@@ -113,6 +113,11 @@ for x in SH:
     if not clock_shot(x): continue
     tt=np.ceil(x['t0']); g=.32 if x['t0']<BE[13]['start'] else .5
     while tt<min(x['t1'],STOP): place(sfx,tick(),tt,g); tt+=1.0
+# tension holds: one heavier clock tick in the middle of every held pause while the clock still runs (the silence after "Crunch" stays empty)
+_W=[w for b in BE for w in b['words']]
+for _a,_b in zip(_W,_W[1:]):
+    _g=_b[1]-_a[2]
+    if _g>.5 and _a[2]<STOP: place(sfx,lp(tick(),2500)*2.0+tick()*.6,_a[2]+_g*.5,.5)
 # ---- A ----
 place(sfx,whoosh(.5,300,2500),0,.18); place(sfx,toll(5.0),.02,.22)                       # frame 0: a hit
 Z1=we(1,3)+.06
