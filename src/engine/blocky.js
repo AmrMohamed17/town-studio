@@ -202,7 +202,21 @@ export function makeBlocky(spec) {
     arms.R.sh.rotation.set(aR ? aR[0] - ab : sw * amp - ab - Math.max(0, -gst), 0, aR ? -(aR[1] || 0) : -.04 - ab);
     legs.L.rotation.x = st.sit ? -1.5 : (st.legL ?? sw * amp);
     legs.R.rotation.x = st.sit ? -1.5 : (st.legR ?? -sw * amp);
+    hips.rotation.set(0, 0, 0); hips.position.x = 0; hips.position.z = 0; legs.L.rotation.z = 0; legs.R.rotation.z = 0;
     head.rotation.set((st.headPitch || 0) + Math.sin(t * .9 + sd * 2) * .035 * idle + nod, (st.headYaw || 0) + Math.sin(t * .47 + sd * 3) * .09 * idle, (st.headRoll || 0) + Math.sin(t * .7 + sd) * .03 * idle);
+    // motion capture (src/engine/mocap.js): st.mo = pose frame; st.moAmp scales the body rotations; st.armL / st.armR still override an arm;
+    // lean, twist and head angles add on top. Hips height keeps the lower foot on the ground (straight R6 legs) unless st.moFree
+    // (sitting, falling: the clip's own hip height). st.moDrop lowers the hips (metres in body units).
+    if (st.mo) { const m = st.mo, w = st.moAmp ?? 1;
+      hips.rotation.set(m.hr[0] * w, m.hr[1] * w, m.hr[2] * w);
+      spine.rotation.set(m.s[0] * w + (st.lean || 0), m.s[1] * w + (st.twist || 0), m.s[2] * w);
+      arms.L.sh.rotation.set(aL ? aL[0] : m.aL[0], 0, aL ? aL[1] || 0 : m.aL[1]);
+      arms.R.sh.rotation.set(aR ? aR[0] : m.aR[0], 0, aR ? -(aR[1] || 0) : m.aR[1]);
+      legs.L.rotation.set(m.lL[0], 0, m.lL[1]); legs.R.rotation.set(m.lR[0], 0, m.lR[1]);
+      const vert = (l) => Math.cos(l[0]) * Math.cos(l[1]);
+      hips.position.set(m.h[0] * U * 2, (st.moFree ? U * 2 * (1 + m.h[1]) : U * 2 * Math.max(vert(m.lL), vert(m.lR))) - (st.moDrop || 0), m.h[2] * U * 2);
+      head.rotation.set(m.n[0] * w + (st.headPitch || 0), m.n[1] * w + (st.headYaw || 0), m.n[2] * w + (st.headRoll || 0));
+    }
     const e = st.expr || 'neutral'; const blink = st.noBlink ? 0 : (((t + (S.seed || 0) * 1.3) % 3.1) < .11 ? 1 : 0);
     const sf = st.shadowForm || 0;
     let fe = sf > .5 ? (st.shadowExpr || 'shadow') : (blink && ['neutral', 'smile', 'sad', 'talk', 'smirk', 'angry'].includes(e) ? 'closed' : e);

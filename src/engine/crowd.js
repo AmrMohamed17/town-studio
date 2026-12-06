@@ -67,6 +67,17 @@ export function makeCrowd({ n = 80, seed = 1, place }) {
       if (o.avoid) for (const [ax, az, ar] of o.avoid) if ((x - ax) ** 2 + (z - az) ** 2 < ar * ar) hide = true;
       if (hide) B.makeScale(0, 0, 0);
       const set = (m, Lm) => { M.multiplyMatrices(B, Lm); m.setMatrixAt(i, M); };
+      if (o.mo) { // motion capture: o.mo(person, i, t) -> pose frame (src/engine/mocap.js); approximate pivots for the background
+        const m = o.mo(p, i, t, mode); if (m) { const vert = (l) => Math.cos(l[0]) * Math.cos(l[1]); const dy = U * 2 * (Math.max(vert(m.lL), vert(m.lR)) - 1);
+          const sx = m.s[0] + m.hr[0], sy = m.s[1] + m.hr[1], sz = m.s[2] + m.hr[2];
+          set(parts.torso, local(0, U * 2 + dy, 0, sx, sy, sz, 0, U, 0));
+          set(parts.armL, local(U * 1.48, U * 3.86 + dy, 0, m.aL[0] + sx, sy, m.aL[1], 0, -U * .95, 0));
+          set(parts.armR, local(-U * 1.48, U * 3.86 + dy, 0, m.aR[0] + sx, sy, m.aR[1], 0, -U * .95, 0));
+          set(parts.legL, local(U * .5, U * 2 + dy, 0, m.lL[0], m.hr[1], m.lL[1], 0, -U, 0));
+          set(parts.legR, local(-U * .5, U * 2 + dy, 0, m.lR[0], m.hr[1], m.lR[1], 0, -U, 0));
+          const hx = m.n[0] + sx + (o.headPitch || 0), hy = m.n[1] + sy;
+          set(parts.head, local(0, U * 4 + HH / 2 + .02 + dy, 0, hx, hy));
+          set(parts.hair, local(0, U * 4 + HH * .9 + dy, 0, hx, hy, 0, 0, HH * .02, 0)); return; } }
       set(parts.torso, local(0, U * 3, 0, (mode === 'yell' ? .12 : 0) + idle * .5));
       set(parts.armL, local(U * 1.48, U * 3.86, 0, aL, 0, zL, 0, -U * .95, 0));
       set(parts.armR, local(-U * 1.48, U * 3.86, 0, aR, 0, zR, 0, -U * .95, 0));
