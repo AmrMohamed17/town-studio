@@ -75,7 +75,9 @@ export function createFilm(canvas, TL, opts = {}) {
     for (const [M, x, z, yaw] of [[QMS1, -8.5, -56, Math.PI / 2], [QMS2, -8.5, -59.5, Math.PI / 2], [QMS1, 8.5, -57, -Math.PI / 2], [QMS2, 8.5, -60.5, -Math.PI / 2]]) { const m = model(M, { s: 2.3 }); m.position.set(x, 0, z); m.rotation.y = yaw; sc.add(m);
       for (let j = 0; j < 3; j++) { const c = model(QCRATE, { s: 2.4 }); c.position.set(x + Math.sign(x) * -1.6, 0, z + 1.1 - j * .45); c.rotation.y = j; sc.add(c); } }
   }
-  const clock = makeClock(K.town.scene); const snow = makeSnowSquare(K.town.scene);
+  const clock = makeClock(K.town.scene);
+  clock.halo.visible = false; clock.halo.material.opacity = 0;   // TEST: the display's glow sprite drew as a dark see-through square around the clock's head (the 'weird rectangle')
+  const snow = makeSnowSquare(K.town.scene);
   const gr = makeGrandpaRoom(); K.SCN.gr = { scene: gr.scene, exp: gr.exp, env: gr.env, setup: (s) => { gr.light(s.mode === 'night' ? 'dusk' : s.mode); nightRoom(s.mode === 'night'); } };
   const bed = makeBedroom(); K.SCN.ray = { scene: bed.scene, exp: 1.05, env: .5 };
   const ward = makeWard(); K.SCN.ward = { scene: ward.scene, exp: ward.exp, env: ward.env };

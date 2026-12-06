@@ -11,6 +11,11 @@ const buf = fs.readFileSync(IN); const ab = buf.buffer.slice(buf.byteOffset, buf
 globalThis.self = globalThis; globalThis.createImageBitmap = undefined;
 const gltf = await new Promise((res, rej) => new GLTFLoader().parse(ab, '', res, rej));
 const root = gltf.scene; const B = {}; root.traverse(o => { if (o.isBone) B[o.name.replace(/[^A-Za-z0-9]/g, '')] = o; }); const bn = (n) => n.replace(/[^A-Za-z0-9]/g, '');
+// bone names per rig (Quaternius animated packs, Universal Animation Library 1 (Rigify DEF-) and 2 (UE-style)); first match wins
+const ALIAS = { Hips: ['Hips', 'DEFhips', 'pelvis'], Torso: ['Torso', 'DEFspine003', 'spine03'], Head: ['Head', 'DEFhead'],
+  'UpperArm.L': ['UpperArmL', 'DEFupperarmL', 'upperarml'], 'Palm.L': ['PalmL', 'DEFhandL', 'handl'], 'UpperArm.R': ['UpperArmR', 'DEFupperarmR', 'upperarmr'], 'Palm.R': ['PalmR', 'DEFhandR', 'handr'],
+  'UpperLeg.L': ['UpperLegL', 'DEFthighL', 'thighl'], 'Foot.L': ['FootL', 'DEFfootL', 'footl'], 'UpperLeg.R': ['UpperLegR', 'DEFthighR', 'thighr'], 'Foot.R': ['FootR', 'DEFfootR', 'footr'] };
+for (const [k, al] of Object.entries(ALIAS)) { const hit = al.find(a => B[a]); if (hit) B[bn(k)] = B[hit]; }
 const need = ['Hips', 'Torso', 'Head', 'UpperArm.L', 'Palm.L', 'UpperArm.R', 'Palm.R', 'UpperLeg.L', 'Foot.L', 'UpperLeg.R', 'Foot.R'];
 for (const n of need) if (!B[bn(n)]) throw new Error('missing bone ' + n);
 const wp = (b) => { b.updateWorldMatrix(true, false); return new THREE.Vector3().setFromMatrixPosition(b.matrixWorld); };
@@ -42,6 +47,7 @@ for (const clip of gltf.animations) {
       aL: limb(dir('UpperArm.L', 'Palm.L', torsoInv)), aR: limb(dir('UpperArm.R', 'Palm.R', torsoInv)),
       lL: limb(dir('UpperLeg.L', 'Foot.L', hipsInv)), lR: limb(dir('UpperLeg.R', 'Foot.R', hipsInv)) });
   }
+  if (/TPose/.test(clip.name)) continue;
   out.clips[clip.name.replace(/^Man_/, '')] = { dur: r3(clip.duration), f: frames };
 }
 fs.mkdirSync(OUT.split('/').slice(0, -1).join('/'), { recursive: true });

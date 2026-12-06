@@ -149,7 +149,7 @@ export function makeKit(canvas, TL, opts = {}, spec = {}) {
       return { shot: shots.indexOf(s), anchors: {} };
     };
     const bodies = () => { const out = {}; for (const [k, c] of Object.entries(cast)) if (c.root.visible && c.root.parent) out[k] = c.root; for (const [k, o] of Object.entries(extras)) if (o.visible && o.userData.body) out[k] = o; return out; };
-    return { render, shots, overlays: [], renderer, cast, bodies, X: { cam } };
+    return { render, shots, overlays: [], renderer, cast, bodies, X: { cam, town, SCN } };
   };
   return { THREE, renderer, cam, L, town, SCN, extras, cast, A, state, addActor, S, F, C, FR, ACT, put, grab, gripOf, BE, bt, wt, ix, spk, spkBy, wash: W8, hooks, finish, PI, clamp, lerp, ease, eout, makeBlocky };
 }
