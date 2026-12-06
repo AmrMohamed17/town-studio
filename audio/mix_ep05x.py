@@ -1,7 +1,7 @@
 # Episode 5 version 2 mix (2026-12-06): version 1's chain (audio/mix_ep05.py: voice processing, ducking, effects level) on the v2
 # timeline (the Orus voice), cues moved to the v2 words and shots. Ambience and effects only, no music (the user: "Ambience only,
 # no music"); after reel r14, the hits are heavier: the toll at zero, the jam, the crunch.
-# usage: .venv/bin/python audio/mix_ep05v2.py -> /tmp/claude-0/s/728582892925/scratchpad/ep05x_mix_raw.wav ; then bash audio/norm.sh audio/mix_raw.wav public/ep05v2_mix.wav
+# usage: .venv/bin/python audio/mix_ep05x.py -> audio/mix_raw.wav ; then bash audio/norm.sh audio/mix_raw.wav public/ep05x_mix.wav (pacing test)
 import json,numpy as np,soundfile as sf
 from scipy.signal import fftconvolve,butter,sosfilt
 SR=48000; TL=json.load(open('src/episodes/ep05x/timeline.json')); D=TL['duration']; N=int(D*SR); B=[b['start'] for b in TL['beats']]+[D]
@@ -166,7 +166,7 @@ for a,b_,rate,g,FS in steps_list: steps(a,b_,rate,g,FS)
 sfx+=amb
 sfx=reverb(sfx,.22)
 # voice
-vo,sr=sf.read('/tmp/claude-0/s/728582892925/scratchpad/vo/audio/vo.wav'); vo=vo[:N] if len(vo)>=N else np.pad(vo,(0,N-len(vo))); vo=hp(vo,80); vo=vo+hp(vo,7500)*0.33
+vo,sr=sf.read('episodes/ep05x/vo.wav'); vo=vo[:N] if len(vo)>=N else np.pad(vo,(0,N-len(vo))); vo=hp(vo,80); vo=vo+hp(vo,7500)*0.33
 def follow(x,att,rel):
     hop=480; n=len(x)//hop; e=np.array([np.sqrt(np.mean(x[i*hop:(i+1)*hop]**2)+1e-12) for i in range(n)]); y=np.zeros(n); a=np.exp(-hop/SR/att); r=np.exp(-hop/SR/rel); v=0
     for i in range(n): v=a*v+(1-a)*e[i] if e[i]>v else r*v+(1-r)*e[i]; y[i]=v
@@ -180,7 +180,7 @@ out=V+sfx*(.42*.56*np.clip(gate*1.2,0,1))[:,None]   # effects level matched to e
 # short fade at the very end, tiny fade-in at start
 endi=int((D-.45)*SR); out[endi:]*=np.linspace(1,0,len(out)-endi)[:,None]**6; out[:int(.03*SR)]*=np.linspace(0,1,int(.03*SR))[:,None]
 out/=max(1e-6,np.abs(out).max())/.96
-sf.write('/tmp/claude-0/s/728582892925/scratchpad/ep05x_mix_raw.wav',out.astype(np.float32),SR,subtype='FLOAT')
+sf.write('audio/mix_raw.wav',out.astype(np.float32),SR,subtype='FLOAT')
 for name,x in (('sfx',sfx),): print(name,'rms dB',round(20*np.log10(np.sqrt(np.mean(x**2))+1e-9),1))
 print('written',D)
 
