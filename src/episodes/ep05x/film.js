@@ -121,7 +121,7 @@ export function createFilm(canvas, TL, opts = {}) {
   const dustR = makeParticles('puff', 90); bed.scene.add(dustR.points);
   const FX = { shake: 0, roll: 0, zoom: 1 };
   K.hooks.reset.push(() => {
-    clock.reset(); snow.set(false); crowd.update(0, { visible: false }); gr.key.visible = false; gr.lid.position.set(0, .155, 0); gr.lid.rotation.set(0, 0, 0); gr.blanket.position.set(0, .82, .4); gr.blanket.scale.z = 1;
+    clock.reset(); snow.set(false); crowd.update(0, { visible: false }); gr.key.visible = false; gr.lid.position.set(0, .155, 0); gr.lid.rotation.set(0, 0, 0); gr.blanket.position.set(0, .82, .4); gr.blanket.scale.set(1, 1, 1);
     CRW.o = null; sparks.points.visible = false; dust.points.visible = false; dustR.points.visible = false; backLamp.intensity = 0; dispSpill.intensity = 0; FX.shake = 0; FX.roll = 0; FX.zoom = 1;
   });
   K.hooks.post.push((s, T) => {
@@ -129,10 +129,27 @@ export function createFilm(canvas, TL, opts = {}) {
     SKY2.set(s.set === 'town' ? s.mode : 'night'); if (s.set === 'town' && !['night', 'dusk'].includes(s.mode) && K.town.scene.fog) { K.town.scene.fog.near = 70; K.town.scene.fog.far = 560; K.town.scene.fog.color.set('#cfe0ee'); }
     if (CRW.o) { const avoid = Object.keys(K.state).map(n => { const r = cast[n].root.position; return [r.x, r.z, 1.0]; }); crowd.update(CRW.T, { ...CRW.o, cam: cam.position, clear: 2.2, avoid }); }
     if (s.set === 'town' && s.mode === 'night') { backLamp.intensity = 3.2; dispSpill.intensity = 2.5; }
+    { const c0 = BE[17].start - .1; if (!(T > c0 && T < c0 + .7)) { FX.shake = 0; FX.roll = 0; } }   // RESTAGE: a calm camera; one hit on "Crunch"
     if (FX.roll) cam.rotateZ(FX.roll);
     if (FX.shake) { const a = FX.shake * .018; cam.rotateX((Math.sin(T * 53) + Math.sin(T * 31.7) * .6) * a); cam.rotateY((Math.sin(T * 47 + 1) + Math.sin(T * 27.3) * .5) * a); }
     if (FX.zoom !== 1) { cam.fov /= FX.zoom; cam.updateProjectionMatrix(); }
   });
+  // ---------- RESTAGE (2026-12-06): motion capture everywhere, walks at the clip's own speed, no shake ----------
+  // natural speed of each locomotion clip in leg lengths per second (measured from the baked data), and each character's leg length
+  const SPD = { Walk: 2.23, Walk_Loop: 1.27, Walk_Formal_Loop: 1.30, Jog_Fwd_Loop: 3.35, Run: 3.5, Sprint_Loop: 4.08 };
+  const LEG = { me: .51, meA: .69, ray: .69, rayO: .69, doc2: .67, doctor: .67, gpa: .64, gpaY: .67, gpaO: .62, mom: .67, nurse: .64, old1: .64 };
+  const vOf = (who, clip) => SPD[clip] * (LEG[who] ?? .66);
+  // walk from a toward b at the clip's natural speed, starting at shot time t0 (seconds into the shot); stops at b
+  // returns the actor state: position, facing, and the clip pose phase-locked to the distance covered (no foot sliding, no speed-up)
+  const stroll = (who, a, b, t, clip = 'Walk_Loop', t0 = 0) => { const dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz), v = vOf(who, clip);
+    const d = Math.min(L, Math.max(0, t - t0) * v), u = L ? d / L : 0; const moving = d > 0 && d < L;
+    return { x: a[0] + dx * u, z: a[1] + dz * u, yaw: Math.atan2(dx, dz), mo: moving ? pose(clip, d / v) : pose('Idle', t), noMo: 1 }; };
+  { const off = {}; Object.keys(A).forEach((n, i) => { off[n] = i * .53; });
+    for (const n of Object.keys(A)) { const f = A[n]; A[n] = (st) => {
+      if (st && !st.mo && !st.noMo && !st.lie && !st.sit && !st.flat) { const T = st.t || 0;
+        if (st.walk) st = { ...st, walk: 0, mo: pose(st.run ? 'Run' : 'Walk_Loop', T + off[n]) };   // legacy walk flags: a real clip at its own rate
+        else st = { ...st, mo: pose(st.talking ? 'Idle_Talking_Loop' : 'Idle', T * .9 + off[n]) }; }
+      return f(st); }; } }
   const hit = (T, t0, dur = .4) => { const u = (T - t0) / dur; return u >= 0 && u < 1 ? (1 - u) * (1 - u) : 0; };
 
   // ---------- helpers ----------
@@ -163,7 +180,7 @@ export function createFilm(canvas, TL, opts = {}) {
   };
   const dispShot = (from, t0f, v, mode = 'morning', o = {}) => ({ k, T }) => { const t0 = typeof t0f === 'function' ? t0f() : t0f; tick(T, t0, from); if (o.roll) FX.roll = o.roll * (1 - .4 * k); if (o.shake) FX.shake = o.shake * hit(T, t0 + (o.at ?? 0), .5) + (o.hum ?? 0); disp(k, v); };
   const roomCam = (k, dz = 0) => K.C([GR.bed.x + 2.6, 2.5, GR.bed.z + 2.5], [GR.bed.x - .5, .95, GR.bed.z - .55 + dz * .4], [GR.bed.x + 2.2, 2.3, GR.bed.z + 2.0], [GR.bed.x - .5, .95, GR.bed.z - .55 + dz * .4], k, 50);
-  const inBed = (who, T, st = {}) => { A[who]({ x: GR.bed.x, y: .79, z: GR.bed.z + .55, yaw: 0, lie: 1, t: T, idle: 0, ...st, headPitch: .55 + (st.headPitch || 0) * .3 }); gr.blanket.position.set(0, 1.11, .45); gr.blanket.scale.z = .95; };
+  const inBed = (who, T, st = {}) => { A[who]({ x: GR.bed.x, y: .79, z: GR.bed.z + .55, yaw: 0, lie: 1, t: T, idle: 0, ...st, headPitch: .55 + (st.headPitch || 0) * .3 }); gr.blanket.position.set(0, .99, .45); gr.blanket.scale.set(1, 3.3, .95); };   // a thick drape down to the mattress: no gap under it
   const sitBed = (who, T, st = {}) => A[who]({ x: GR.bed.x, y: .7, z: GR.bed.z - .55, yaw: 0, sit: 1, t: T, ...st });
   // a close-up on someone lying in the bed: the face from the bed's right, a little above
   const bedFace = (who, k, o = {}) => { const f = cast[who].anchor('face'); const d = o.d ?? 1.25; K.C([f.x + d * .75, f.y + (o.h ?? .55), f.z + d * .7], [f.x, f.y, f.z], [f.x + d * .62, f.y + (o.h ?? .55) * .9, f.z + d * .55], [f.x, f.y, f.z], k, o.fov ?? 40); };
@@ -189,8 +206,9 @@ export function createFilm(canvas, TL, opts = {}) {
     FR.establish([0, 26, -14], [0, 4, -62], [0, 13, -38], [0, 4.5, -64], k);   // over the rooftops, diving toward the square
   });
   S(0, 1, { w: 5 }, { w: 10 }, 'town', 'morning', ({ k, T }) => {
-    tick(T, 0, C0); crowdOn(T, { look: [CX, CZ] });
-    K.C([2.6, .35, CZ + 5.4], [0, 2.4, CZ], [1.9, .4, CZ + 4.4], [0, 6.2, CZ], k, 54);   // at its foot, tilting up the giant column
+    tick(T, 0, C0); crowdOn(T, { look: [CX, CZ], expr: 'worried', see: [2.6, CZ + 6.5], seeR: .9 });
+    at('ray', { x: 2.6, z: CZ + 6.5, yaw: PI + .3, t: T, expr: 'worried', headPitch: -.45 });
+    around('ray', PI + .05, k, { d: 2.3, h: -.35, orbit: -.25, tilt: .1 });   // a face in the crowd, looking up at it
   });
   S(0, 1, { w: 10 }, 1, 'town', 'morning', dispShot(C0, 0, 2));
   if (0) S(0, 1, { w: 10 }, 1, 'town', 'morning', ({ k, T }) => {
@@ -261,15 +279,15 @@ export function createFilm(canvas, TL, opts = {}) {
     around('ray', .1, k, { d: 1.9, h: .2, orbit: -.12, push: .28 });
   });
   // 3 "Doctors don't even run anymore. What's the point?"
-  S(3, 4, 0, { w: 5 }, 'town', 'morning', ({ k, T }) => {
+  S(3, 4, 0, { w: 5 }, 'town', 'morning', ({ k, T, t }) => {
     tick(T, BE[3].start, 9); crowdOn(T, { look: [CX, CZ], expr: 'shock' });
-    const w = ACT.walkTo([-3.2, CZ + 6.2], [-.9, CZ + 6.6], k); at('doc2', { ...w, walk: .55, phase: T * 4, t: T, expr: 'smile', armR: [-1.9, -.5] });
+    const w = stroll('doc2', [-2.4, CZ + 6.3], [-.9, CZ + 6.6], t, 'Walk_Loop'); at('doc2', { ...w, t: T, expr: 'smile', armR: [-1.2, -.4] });   // a lazy stroll, coffee in hand
     const g = K.gripOf('doc2', 'R'); K.put('cup', g.x, g.y + .04, g.z);
     K.C([w.x + 1.9, 1.25, w.z + 1.9], [w.x, 1.2, w.z - .4], [w.x + 1.6, 1.2, w.z + 1.6], [w.x, 1.25, w.z - .4], k, 46);   // tracking beside him, the display at nine seconds behind
   });
   S(3, 4, { w: 5 }, { t: BE[3].words[7][2] + .3 }, 'town', 'morning', ({ k, T }) => {
     tick(T, BE[3].start, 9); crowdOn(T, { look: [CX, CZ] });
-    at('doc2', { x: -.9, z: CZ + 6.6, yaw: .5, t: T, expr: 'smirk', armL: [-.5, .9], armR: [-1.9, -.5], headRoll: .12 });
+    at('doc2', { x: -.9, z: CZ + 6.6, yaw: .5, t: T, expr: 'smirk', armL: [-.5, .9], armR: [-1.2, -.4], headRoll: .12 });
     const g = K.gripOf('doc2', 'R'); K.put('cup', g.x, g.y + .04, g.z);
     around('doc2', .55, k, { d: 1.9, orbit: .2, push: .25 });   // a shrug to us
   });
@@ -281,7 +299,7 @@ export function createFilm(canvas, TL, opts = {}) {
   });
   S(4, 5, { w: 4 }, { w: 8 }, 'town', 'snow', ({ k, T }) => {
     winter(T, { expr: 'shock' });
-    K.C([7, 3.2, CZ + 14], [0, 4.5, CZ], [4.6, 3.0, CZ + 10.5], [0, 4.8, CZ], k, 44);   // the square under snow, the clock iced up
+    K.C([2.4, 3.6, CZ + 14], [0, 4.5, CZ], [2.2, 3.0, CZ + 10.5], [0, 4.8, CZ], k, 44);   // the square under snow, the clock iced up
   }, WINTER);
   S(4, 5, { w: 8 }, { w: 11 }, 'town', 'snow', ({ k, T }) => {
     winter(T); clock.setDoor(1);
@@ -290,7 +308,7 @@ export function createFilm(canvas, TL, opts = {}) {
   S(4, 5, { w: 11 }, { w: 14 }, 'town', 'snow', ({ k, T }) => { winter(T); disp(k, 1); }, WINTER);
   S(4, 5, { w: 14 }, { w: 16 }, 'town', 'snow', ({ k, T }) => {
     winter(T, { mode: 'cheer', expr: 'happy', wave: .6 });
-    K.C([1.6, 1.7, CZ + 13.5], [0, 1.9, CZ + 4], [1.0, 1.75, CZ + 12.0], [0, 2.1, CZ + 4], k, 40);   // through the cheering crowd to the iced clock
+    K.C([2.6, 1.3, CZ + 2.0], [0, 1.5, CZ + 7], [2.3, 1.3, CZ + 2.4], [0, 1.5, CZ + 7], k, 46);   // from the clock's foot: the crowd cheering in the snow
   }, WINTER);
   S(4, 5, { w: 16 }, { w: 19 }, 'town', 'snow', ({ k, T }) => {
     winter(T, { mode: 'cheer', expr: 'happy', wave: .4 });
@@ -314,7 +332,7 @@ export function createFilm(canvas, TL, opts = {}) {
   S(5, 6, { w: 4 }, { w: 8 }, 'town', 'morning', ({ k, T }) => {
     tick(T, 0, 20 * 3600);
     at('gpa', { x: .7, z: CZ + 3.0, yaw: .15, t: T, expr: 'happy', armL: [-.35, .3], lean: -.05 });
-    around('gpa', .2, k, { d: 2.4, h: -.85, orbit: .2, tilt: .9, dy: .1 });   // low: proud, the clock towering behind him
+    K.C([1.5, 1.4, CZ + 5.2], [.6, 1.9, CZ + 2], [1.35, 1.45, CZ + 4.8], [.6, 1.95, CZ + 2], k, 46);   // low: proud, the clock towering behind him
   });
   S(5, 6, { w: 8 }, { w: 14 }, 'town', 'morning', ({ k, T }) => {
     tick(T, 0, 20 * 3600);
@@ -322,18 +340,18 @@ export function createFilm(canvas, TL, opts = {}) {
     at('gpa', { x: CX - .45, z: CZ - 1.75, yaw: .05, t: T, expr: 'smirk' });
     K.grab('gpa', [['R', KEYHOLE.clone().add(new THREE.Vector3(.02, -.02, -.12 - open * .35))]]);
     const g = grip('gpa'); K.put('tkey', g.x, g.y + .02, g.z - .03); tkey.rotation.set(PI / 2, 0, turn * PI / 2);
-    K.C([CX - 1.75, 1.65, CZ - 2.45], [CX - .5, 1.35, CZ - 1.1], [CX - 1.45, 1.55, CZ - 2.15], [CX - .5, 1.33, CZ - 1.1], k, 42);   // over his shoulder: the key turns, the back opens
+    K.C([CX - 2.9, 1.85, CZ - 4.4], [CX - .3, 1.3, CZ - 1.2], [CX - 2.5, 1.75, CZ - 3.8], [CX - .3, 1.3, CZ - 1.2], k, 40);   // over his shoulder: the back swings open on the gears
   });
   S(5, 6, { w: 14 }, { w: 19 }, 'town', 'morning', ({ k, T }) => {
     clock.setDoor(1); clock.turn(T);
     const pt = T > wt(5, 17) - .1;
-    at('gpa', { x: BACK.x - .25, z: BACK.z - .3, yaw: PI / 2 + .55, t: T, ...ACT.talk(T), ...(pt ? { armL: [-1.6, .25] } : {}) });
-    at('me', { x: BACK.x + .65, z: BACK.z - .45, yaw: -PI / 2 - .55, t: T, expr: 'happy', headPitch: -.1 });
+    at('gpa', { x: BACK.x - .4, z: BACK.z - .3, yaw: PI / 2 + .55, t: T, ...ACT.talk(T), ...(pt ? { armL: [-1.6, .25] } : {}) });
+    at('me', { x: BACK.x + .8, z: BACK.z - .5, yaw: -PI / 2 - .55, t: T, expr: 'happy', headPitch: -.1 });
     FR.two('gpa', 'me', PI + .15, k, { pitch: .04, y: 1.0, w: 2.4, push: .25, orbit: .2 });
   });
   S(5, 6, { w: 19 }, { w: 21 }, 'town', 'morning', ({ k, T }) => {
     clock.setDoor(1); clock.turn(T);
-    at('me', { x: BACK.x + .65, z: BACK.z - .45, yaw: -PI / 2 - .25, t: T, expr: 'grin', headPitch: -.05 });
+    at('me', { x: BACK.x + .8, z: BACK.z - .5, yaw: -PI / 2 - .25, t: T, expr: 'grin', headPitch: -.05 });
     around('me', -PI / 2 - .55, k, { d: 1.7, orbit: .25, h: .05 });
   });
   S(5, 6, { w: 21 }, 1, 'gr', 'day', ({ k, T }) => {
@@ -383,9 +401,9 @@ export function createFilm(canvas, TL, opts = {}) {
     winOTS(k);
   });
   S(8, 9, { w: 2 }, { w: 7 }, 'town', 'morning', dispShot(6 * 3600, () => BE[8].start, 0, 'morning', { shake: .6, at: wt(8, 5) - BE[8].start }));
-  S(8, 9, { w: 7 }, { w: 10 }, 'town', 'morning', ({ k, T }) => {
+  S(8, 9, { w: 7 }, { w: 10 }, 'town', 'morning', ({ k, T, t }) => {
     tick(T, BE[8].start, 6 * 3600); crowdOn(T, { mode: 'walk', walkDir: PI / 2, speed: .5, expr: 'happy' });
-    at('ray', { ...ACT.walkTo([-4, CZ + 7.6], [-1.5, CZ + 7.0], k), t: T, expr: 'happy', walk: 1 }); at('doc2', { ...ACT.walkTo([3.5, CZ + 6.4], [1.6, CZ + 6.9], k), t: T, expr: 'smile', walk: 1 });
+    at('ray', { ...stroll('ray', [-3.6, CZ + 7.5], [-1.5, CZ + 7.0], t, 'Walk'), t: T, expr: 'happy' }); at('doc2', { ...stroll('doc2', [3.2, CZ + 6.5], [1.6, CZ + 6.9], t, 'Walk'), t: T, expr: 'smile' });
     FR.wide([0, 2.4, CZ + 5], 8, 7.2, .05, k, { pitch: .1, push: .2, orbit: .25 });   // the whole town healthy, out walking
   });
   S(8, 9, { w: 10 }, 1, 'gr', 'day', ({ k, T }) => {
@@ -502,15 +520,15 @@ export function createFilm(canvas, TL, opts = {}) {
     const g = grip('me'); K.put('rwrench', g.x, g.y + .1 - (1 - up) * .2, g.z); rwrench.rotation.set(0, 0, .3);
     around('me', PI - .5, k, { d: 1.5, orbit: .3, push: .2 });
   });
-  S(14, 15, { w: 7 }, 1, 'town', 'night', ({ k, T }) => {
-    const z = lerp(-18, -38, k);
-    A.me({ x: -1.8, y: 0, z, yaw: PI, walk: 1, run: 1, t: T, expr: 'determined', lean: .2 });
+  S(14, 15, { w: 7 }, 1, 'town', 'night', ({ k, T, t }) => {
+    const r = stroll('me', [-1.8, -18], [-1.8, -40], t, 'Sprint_Loop'), z = r.z;
+    A.me({ ...r, y: 0, t: T, expr: 'determined', lean: .15 });
     K.C([-1.8 + 1.4, .7, z - 3.6], [-1.8, .8, z], [-1.8 + 1.0, .55, z - 3.0], [-1.8, .75, z], k, 50); FX.shake = .25;   // low, running at us
   });
   // 15 "Ten seconds. I opened the back. Gears everywhere, just like he taught me."
-  S(15, 16, 0, { w: 2 }, 'town', 'night', ({ k, T }) => {
+  S(15, 16, 0, { w: 2 }, 'town', 'night', ({ k, T, t }) => {
     tick(T, BE[15].start, 10);
-    const z = lerp(CZ + 9, CZ + 3.5, k); at('me', { x: 1.8, z, yaw: PI + .15, walk: 1, run: 1, t: T, expr: 'determined', lean: .2 });
+    const r = stroll('me', [1.8, CZ + 6.4], [1.5, CZ + 3.4], t, 'Sprint_Loop'); at('me', { ...r, t: T, expr: 'determined', lean: .15 });
     K.C([4.2, .55, CZ + 11], [0, 3.6, CZ], [3.2, .6, CZ + 9.2], [0, 4.6, CZ], k, 52); FX.shake = .2;   // the display and the boy running to its foot
   });
   S(15, 16, { w: 2 }, { w: 6 }, 'town', 'night', ({ k, T }) => {
@@ -529,7 +547,7 @@ export function createFilm(canvas, TL, opts = {}) {
   S(15, 16, { w: 8 }, { w: 11 }, 'town', 'morning', ({ k, T }) => {   // the memory: Grandpa teaching him
     clock.setDoor(1); clock.turn(T); clock.show(20 * 3600);
     at('gpa', { x: BACK.x - .25, z: BACK.z - .3, yaw: PI / 2 + .55, t: T, ...ACT.talk(T), armL: [-1.6, .25] });
-    at('me', { x: BACK.x + .65, z: BACK.z - .45, yaw: -PI / 2 - .55, t: T, expr: 'happy', headPitch: -.1 });
+    at('me', { x: BACK.x + .8, z: BACK.z - .5, yaw: -PI / 2 - .55, t: T, expr: 'happy', headPitch: -.1 });
     FR.two('gpa', 'me', PI + .35, k, { pitch: .04, y: 1.0, w: 2.2, push: .15, orbit: .15 });
   }, { look: 'memory' });
   S(15, 16, { w: 11 }, 1, 'town', 'night', ({ k, T }) => {
@@ -572,7 +590,7 @@ export function createFilm(canvas, TL, opts = {}) {
     at('me', { x: BACK.x - .05, z: BACK.z - .25 - fall * .4, yaw: 0, t: T, expr: 'shock', lean: -fall * .25, armL: [-.8, .6], armR: [-.8, -.6], noBlink: 1 });
     clock.setWrench(true); clock.spark.material.opacity = Math.max(0, 1 - (T - CR()) * 2.5) * .95;
     sparks.update(T, { center: [CX + .2, clock.y0 + 1.3, CZ - .45], size: 3.2, t0: CR(), life: .7, dir: [0, .3, -.8], opacity: 1 });
-    FX.shake = hit(T, CR(), .55) * 2.2;
+    FX.shake = hit(T, CR(), .55) * 1.1;
     K.C([1.4, 1.6, CZ - 3.4], [0, 1.25, CZ - .5], [1.3, 1.58, CZ - 3.25], [0, 1.25, CZ - .5], k, 46);
     K.wash.op = Math.max(0, .85 - (T - CR()) * 4); K.wash.col = '#fff4dc';
   });
@@ -614,9 +632,9 @@ export function createFilm(canvas, TL, opts = {}) {
     clock.age.visible = true; clock.setWrench(true); clock.turn(0); clock.show(1);
     K.C([2.4, 3.6, CZ + 8.6], [0, 5.6, CZ], [1.6, 5.0, CZ + 7.0], [0, 6.05, CZ], k, 40);   // still on one, moss on it now
   });
-  S(19, 20, { w: 5 }, { w: 9 }, 'town', 'gold', ({ k, T }) => {
+  S(19, 20, { w: 5 }, { w: 9 }, 'town', 'gold', ({ k, T, t }) => {
     clock.age.visible = true; clock.show(1); crowdOn(T, { mode: 'walk', walkDir: PI / 2, speed: .25, expr: 'smile' });
-    at('rayO', { ...ACT.walkTo([-2.6, CZ + 6.6], [-1.6, CZ + 6.5], k), walk: .5, phase: T * 3.5, t: T, expr: 'neutral', lean: .2 });
+    at('rayO', { ...stroll('rayO', [-2.6, CZ + 6.6], [-1.6, CZ + 6.5], t, 'Walk_Loop'), t: T, expr: 'neutral', lean: .15 });
     FR.wide([0, 2.4, CZ + 4.5], 8.5, 7.6, .1, k, { pitch: .12, push: .2, orbit: .25 });
   });
   S(19, 20, { w: 9 }, 1, 'town', 'gold', ({ k, T }) => {
@@ -633,9 +651,9 @@ export function createFilm(canvas, TL, opts = {}) {
     WARD.beds.forEach(([x, z], i) => { const s = Math.sign(x); A[P[i]]({ x: x - s * .9, y: .8, z, yaw: s > 0 ? -PI / 2 : PI / 2, lie: 1, t: T, idle: 0, expr: ['sad', 'neutral', 'closed', 'sad', 'worried', 'neutral'][i], headPitch: .5 }); });
     K.C([0, 1.7, 1.2], [0, 2.2, -3.88], [0, 2.0, -1.4], [0, 2.3, -3.88], k, 44);   // pushing in on the FULL sign
   });
-  S(20, 21, { w: 7 }, 1, 'ward', 'day', ({ k, T }) => {
+  S(20, 21, { w: 7 }, 1, 'ward', 'day', ({ k, T, t }) => {
     WARD.beds.forEach(([x, z], i) => { const s = Math.sign(x); A[P[i]]({ x: x - s * .9, y: .8, z, yaw: s > 0 ? -PI / 2 : PI / 2, lie: 1, t: T, idle: 0, expr: ['sad', 'neutral', 'closed', 'sad', 'worried', 'neutral'][i], headPitch: .5 }); });
-    A.nurse({ x: .7, y: 0, z: lerp(-2.6, -.2, k), yaw: .15, walk: 1, run: 1, t: T, expr: 'worried' });
+    A.nurse({ ...stroll('nurse', [.35, -2.6], [.55, .2], t, 'Jog_Fwd_Loop'), y: 0, t: T, expr: 'worried' });
     K.C([1.2, 2.5, 3.8], [2.2, .6, -2.2], [1.0, 2.2, 2.8], [2.0, .6, -1.6], k, 56);   // down the right row: every bed taken
   });
   // 21 "Uncle Ray still hides under his bed. Still single."
