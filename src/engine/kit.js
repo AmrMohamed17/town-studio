@@ -144,6 +144,7 @@ export function makeKit(canvas, TL, opts = {}, spec = {}) {
       if (MOTE && s.set === 'town') updateMotes(T, scene, ...MOTE); else motes.visible = false;
       const BL = s.mode === 'dusk' || s.mode === 'night' ? [.3, .45, 1.3] : [.15, .45, 1.1]; bloom.strength = BL[0]; bloom.radius = BL[1]; bloom.threshold = BL[2];
       const G = GRADES[s.look] || GRADES.day; L.gradeSet(G[0], G[1], G[2], G[3]);
+      if (typeof window !== 'undefined' && window.CAM) { cam.position.set(...window.CAM.p); cam.lookAt(...window.CAM.t); cam.fov = window.CAM.fov || cam.fov; cam.updateProjectionMatrix(); FD = cam.position.distanceTo(new THREE.Vector3(...window.CAM.t)); }   // debug only: a free camera (tools/look.cjs)
       if (typeof window !== 'undefined' && window.NO_DRAW) return { shot: shots.indexOf(s), anchors: {} };   // tools/overlap.cjs only needs positions
       L.setScene(scene, envK * (LV.env ?? .5)); L.focus(FD, FD > (LK.dofMax ?? 9) ? 0 : (LK.aperture ?? .0018)); L.render();
       return { shot: shots.indexOf(s), anchors: {} };

@@ -16,6 +16,7 @@ import { makeKitchen2 } from '../ep04/sets.js';
 import { model } from '../../engine/assets.js';
 import { makeStreetRow, makeSky, makeCobbles } from '../../engine/townkit.js';
 import { pose, blend } from '../../engine/mocap.js';
+import { restyleRoom, picture, curtains, bookshelf, plant, rugs } from '../../engine/roomkit.js';
 import QB1L from '../../assets/quaternius/Building1_Large.js'; import QB1S from '../../assets/quaternius/Building1_Small.js';
 import QB2L from '../../assets/quaternius/Building2_Large.js'; import QB2S from '../../assets/quaternius/Building2_Small.js';
 import QB3B from '../../assets/quaternius/Building3_Big.js'; import QB3S from '../../assets/quaternius/Building3_Small.js';
@@ -80,6 +81,19 @@ export function createFilm(canvas, TL, opts = {}) {
   const bed = makeBedroom(); K.SCN.ray = { scene: bed.scene, exp: 1.05, env: .5 };
   const ward = makeWard(); K.SCN.ward = { scene: ward.scene, exp: ward.exp, env: ward.env };
   const kit = makeKitchen2(); K.SCN.kitchen = { scene: kit.scene, exp: kit.exp, env: kit.env, setup: (s) => kit.light(s.mode === 'dusk' || s.mode === 'night' ? 'night' : 'day') };
+  // the rooms in the town kit's textured, saturated look (src/engine/roomkit.js; the shared set builders stay unchanged)
+  rugs(gr.scene); rugs(bed.scene, '#ffe9a8');   // before restyleRoom, which would otherwise turn them into plain fabric
+  restyleRoom(gr.scene, { paper: '#e8c48c', paper2: '#b46e3c', wains: '#4a6b4c', rail: '#f4ead6', floor: '#9a6038' });
+  restyleRoom(bed.scene, { paper: '#33467c', paper2: '#e8d27a', wains: '#26305a', rail: '#c9b98a', floor: '#8a5a3a' });
+  restyleRoom(ward.scene, { paper: '#d6eee4', paper2: '#86c2ae', wains: '#3a8a84', rail: '#ffffff', tiles: ['#d8ece4', '#b8dccd'] });
+  // dressing (r14's rooms are full): Grandpa's room
+  curtains(gr.scene, GR.win.x, GR.win.y, -2.9, 0); picture(gr.scene, -2.7, 1.95, -2.88, 0, .55, .42, 2); picture(gr.scene, -2.9, 1.5, -2.88, 0, .3, .38, 5, '#c8a060');
+  bookshelf(gr.scene, -3.28, 1.3, Math.PI / 2, 1.3, 1.9, '#6a4a30', 4); plant(gr.scene, 2.95, .4, 1.1); picture(gr.scene, -3.38, 1.9, -.9, Math.PI / 2, .5, .4, 3);
+  // Ray's bedroom, the kitchen, the ward
+  plant(bed.scene, -3.3, -3.3, 1.0, '#e8c65a'); bookshelf(bed.scene, 3.75, -.8, -Math.PI / 2, 1.1, 1.4, '#5a4028', 9);
+  plant(kit.scene, -3.9, -2.4, 1.0); picture(kit.scene, -4.38, 1.95, -1.2, Math.PI / 2, .6, .45, 7); picture(kit.scene, -4.38, 1.85, -.3, Math.PI / 2, .35, .45, 8, '#c8483f');
+  plant(ward.scene, -.9, -3.5, 1.1, '#f1efe9'); plant(ward.scene, .9, -3.5, 1.1, '#f1efe9');
+  restyleRoom(kit.scene, { paper: '#e3eef2', paper2: '#e8843a', wains: '#3f7a8a', rail: '#fff6e0', floor: '#a8703f' });
   K.hooks.post.push((s) => { K.renderer.toneMappingExposure *= ({ kitchen: .84, ward: .82 })[s.set] ?? (s.set === 'gr' && s.mode === 'night' ? .7 : 1); });
   // Grandpa's room at night: a cold blue window, the lamp's warm pool
   const roomMoon = new THREE.PointLight('#ffc890', 0, 5, 1.6); roomMoon.position.set(-1.6, 1.4, -1.9); gr.scene.add(roomMoon);
