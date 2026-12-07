@@ -13,7 +13,8 @@
    "req": "H",
    "sp": "N",
    "text": "Solve this one, and you're either a genius... or the killer.",
-   "style": "base+ This is the hook, spoken close to the listener's ear. Intrigued and playful on 'Solve this one', a knowing smile on 'genius', then a long dramatic pause. 'or the killer' drops into a dark, intense, chilling half-whisper, slow and deliberate, with real menace, as if you suspect the listener."
+   "style": "base+ This is the hook, spoken close to the listener's ear. Intrigued and playful on 'Solve this one', a knowing smile on 'genius', then a long dramatic pause. 'or the killer' drops into a dark, intense, chilling half-whisper, slow and deliberate, with real menace, as if you suspect the listener.",
+   "max_gap": 0.6
   },
   {
    "req": "A",

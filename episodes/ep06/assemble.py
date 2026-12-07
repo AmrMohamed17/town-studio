@@ -5,7 +5,7 @@ import json, re, sys, difflib, numpy as np, soundfile as sf, pathlib
 from scipy.signal import resample_poly
 from faster_whisper import WhisperModel
 H = pathlib.Path(__file__).parent; N = json.load(open(H / "narration.json")); T = pathlib.Path(sys.argv[1])
-PAUSE, GAP, CHAR_GAP, NAME_HOLD, EDGE, TAIL = 3.0, .28, .3, .4, .14, 2.4   # TAIL: the picture holds after the last word (the story ends, it does not stop)
+PAUSE, GAP, CHAR_GAP, NAME_HOLD, EDGE, TAIL = 3.0, .28, .3, .4, .14, 2.0   # TAIL: the picture holds after the last word (the story ends, it does not stop)
 m = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=4)
 norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 NUM = {"10": "ten", "11": "eleven", "15": "fifteen", "1110": "1110"}
@@ -53,6 +53,17 @@ nar = np.median([rms(seg[i]) for i, b in enumerate(N["beats"]) if b["sp"] == "N"
 out, beats, t = [], [], 0.0; sil = lambda d: np.zeros(int(d*sr), np.float32)
 for i, b in enumerate(N["beats"]):
     x = seg[i]
+    if b.get("max_gap"):   # shorten any silence inside this beat to max_gap seconds (the hook: "genius... or the killer")
+        h = int(.01*sr); e = np.array([np.sqrt(np.mean(x[j:j+h]**2)) for j in range(0, len(x) - h, h)]); q = e < e.max() * 10**(-40/20)
+        keep = np.ones(len(x), bool); j = 0; mg = int(b["max_gap"] * 100)
+        while j < len(q):
+            if q[j]:
+                k_ = j
+                while k_ < len(q) and q[k_]: k_ += 1
+                if k_ < len(q) and j > 0 and k_ - j > mg: c0 = (j + (k_ - j - mg) // 2) * h; keep[c0:c0 + (k_ - j - mg) * h] = False
+                j = k_
+            else: j += 1
+        x = x[keep]
     if b["sp"] != "N": x = x * min(2.0, nar / rms(x)) * (.8 if "whisper" in b["style"] else 1)
     prev = N["beats"][i-1] if i else None
     pre = 0 if not i else PAUSE if prev["text"].startswith("Pause the video") else .55 if b["text"].startswith("Pause the video") else .5 if b["text"] == "or the killer." else GAP - 2*EDGE + .12
