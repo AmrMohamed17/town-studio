@@ -1,0 +1,28 @@
+{
+ "title": "The Silent Call",
+ "voices": {"N": "voice_1fo8uomyzdr8", "NEPHEW": "Fenrir", "ROSE": "Gacrux", "BROTHER": "Algenib"},
+ "base": "A deep, gripping true-crime storyteller with a gentle Irish accent. Fast-paced, minimal pauses, about three words per second. Emphasize the clues.",
+ "name": "Say only this name slowly, deeply and with weight, much lower than the words around it, like announcing a suspect in a police lineup, with a clear pause before and after it.",
+ "beats": [
+  {"req": "A", "sp": "N", "text": "Solve this one, and you're either a genius...", "style": "base+ This is the hook. A knowing smile on 'genius', then hold the pause."},
+  {"req": "A", "sp": "N", "text": "or the killer.", "style": "base+ The hook's payoff: dark, intense and full of menace, slower and lower, like a chilling accusation straight at the listener."},
+  {"req": "A", "sp": "N", "text": "Rich old Mr. Doyle lost his voice to an illness ten years ago. He could not say one word. Not even a whisper. So he wrote insults to everyone in town, in a little notebook. The whole town knew that notebook.", "style": "base+ Mysterious, setting the scene, a dry smile on the insults."},
+  {"req": "A", "sp": "N", "text": "At 11:10 one night, police got a call from his phone. A man whispered:", "style": "base+ Tense, leaning in."},
+  {"req": "B", "sp": "BROTHER", "text": "Help... my nephew is here...", "style": "A desperate, breathless whisper on a phone, hoarse and frightened, barely audible, a man pretending to be dying."},
+  {"req": "A", "sp": "N", "text": "Then the call ended. Minutes later, police found Doyle dead. There are three suspects.", "style": "base+ Dark and tense."},
+  {"req": "A", "sp": "N", "text": "The nephew.", "style": "name"},
+  {"req": "A", "sp": "N", "text": "He gets everything.", "style": "base"},
+  {"req": "C", "sp": "NEPHEW", "text": "I was home, asleep!", "style": "A young man in his twenties, defensive and panicked, talking fast, insisting he is innocent."},
+  {"req": "A", "sp": "N", "text": "The nurse, Rose.", "style": "name"},
+  {"req": "A", "sp": "N", "text": "She worked for him for ten years. She is in his will.", "style": "base"},
+  {"req": "D", "sp": "ROSE", "text": "I left at eleven.", "style": "A tired, plain-spoken woman in her fifties, cold and short with the police, a little annoyed."},
+  {"req": "A", "sp": "N", "text": "And the brother.", "style": "name"},
+  {"req": "A", "sp": "N", "text": "He gets the money after the nephew. He worked on ships for fifteen years. They never wrote. Never called. He came home yesterday.", "style": "base"},
+  {"req": "B", "sp": "BROTHER", "text": "I was going to see him tomorrow. Fifteen years... and I'm one day late.", "style": "A rough old sailor in his sixties, gravelly voice, sad and quiet, sounding sincere and heartbroken, a little catch in his throat."},
+  {"req": "A", "sp": "N", "text": "Only one of them is lying.", "style": "base+ Low and ominous."},
+  {"req": "E", "sp": "N", "text": "Pause the video. Who did it? Comment before the answer.", "style": "Break the fourth wall: stop the story and speak straight to the listener, commanding and urgent, louder, with real impact. Three separate punches with a short pause between them, like a dare. A deep voice with a gentle Irish accent."},
+  {"req": "E", "sp": "N", "text": "Doyle had no voice. So the caller was the killer, faking his voice to blame the nephew. But the nurse knew he had no voice. The nephew knew. The whole town knew. Only the brother, gone before the illness, did not. He killed Doyle before he could write a word. With the nephew in jail, the money is his.", "style": "A deep storyteller with a gentle Irish accent revealing a dark secret, mysterious and low, like explaining a mystery by the fire, deliberate but not slow, each clue landing, building toward the answer."},
+  {"req": "E", "sp": "N", "text": "He said he'd see him tomorrow. He saw him tonight. Not one day late... One day early.", "style": "The final reveal, mysterious and chilling, slower, a pause before 'One day early', said low and quiet."},
+  {"req": "E", "sp": "N", "text": "And Rose? Ten years of insults. She earned that money.", "style": "Still mysterious and low, with a dry, knowing smile, like closing a dark tale by the fire."}
+ ]
+}
