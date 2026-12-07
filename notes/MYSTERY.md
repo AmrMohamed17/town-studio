@@ -36,3 +36,20 @@ Same channel; English; our blocky 3D look (test first); solved in the same video
 `src/episodes/ep06/film.js` (5 stills: island at night, dock with wet footprints, study crime scene, interview room, lineup):
 `EP=ep06 node tools/frames.cjs 1.5,4.5,7.5,10.5,13.5 540`. A vertical lineup of three needs about 8 m of camera distance
 (room depth 12), and the hanging lamp must stay soft or the hands blow out to white.
+
+## The Island script was rejected (the user, 2026-12-07)
+"very easy to guess, there is no twist at all, anyone with half a brain can get it." Also: no hard idioms
+("can't swim a stroke", "never sends a bill"): plain words only. Two-clue elimination is a checklist, not a puzzle.
+
+## Research: what makes a puzzle actually good (2026-12-07)
+- The aha comes from finding that your FIRST READING was wrong, not from reasoning harder (lateral-thinking literature;
+  Wikipedia "Situation puzzle": ordinary-looking words that invite the wrong interpretation).
+- Passive misdirection: lure the solver into the assumption they must later drop; make the obvious wrong answer the first
+  thing people try (game-design discussion). Every detail is used, so nothing is decoration.
+- Fair play (Ellery Queen's "challenge to the reader", Christianna Brand, Sayers): every clue is in the text; hide it with an
+  innocent reason, among ordinary details, or inside a strong feeling (a joke, a sad line) so attention is elsewhere.
+- Best viral logic puzzles (Cheryl's Birthday, the two doors) reason about what OTHER people know, not about objects.
+- Overused (avoid): ice weapon, poisoned ice, the surgeon is his mother, the man in the elevator, albatross soup,
+  Sunday mail, the dog that didn't bark, "how did you know it was poison/a blow to the head", left-handed, burnt-out candle,
+  sunset/power-cut alibis, clean shoes after rain, a background sound in a voicemail (Christie's The Clocks, Hy Conrad).
+- Checked as new (no riddle found): a victim who could not speak "calling" for help; dry ground under a car after rain.
