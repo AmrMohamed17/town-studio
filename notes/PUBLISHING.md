@@ -170,3 +170,51 @@ Would you stop the clock? 👇
 
 #animation #storytime #plottwist #reels
 ```
+
+## Episode 6 "The Silent Call" (captions, 2026-12-07)
+The first mystery-puzzle video. Captions ask for the answer in the comments and never give it.
+- Don't mention the whisper, the brother's absence, or "one day late".
+- Hashtags: mystery and riddle tags, not the town tags.
+- Cover: the lineup frame (the three suspects under the numbers 1 2 3).
+- YouTube playlist: a new "Who Did It?" playlist, not "Town Rules".
+
+**YouTube Shorts**
+- **Title:** `A Man Who Couldn't Speak Called the Police… Who Killed Him?`
+- **Description:**
+  ```
+  Mr. Doyle lost his voice ten years ago. Not one word. Not even a whisper. Then, one night, the police got a call from his phone. Three suspects. Only one of them is lying.
+
+  Solve it before the answer. Comment your suspect 👇
+
+  #shorts #mystery #riddle #whodunit #animation
+  ```
+- **Pinned comment:** `Who did it? Nephew, nurse or brother? Tell us how you knew 🔍`
+
+**TikTok**
+```
+He couldn't say one word. So who called the police from his phone? 📞 Three suspects. One liar.
+
+Pause and comment your answer before the reveal 👇
+
+#mystery #riddle #whodunit #animation #fyp
+```
+
+**Instagram Reels**
+```
+Solve this one, and you're either a genius… or the killer. 🔍 A man with no voice. A whisper on the phone. Three suspects.
+
+Comment your suspect before the answer. Tag a friend who thinks they're a detective 👇
+
+#reels #mystery #riddle #whodunit #animation
+```
+
+**Facebook Reels**
+```
+Rich old Mr. Doyle lost his voice ten years ago. He couldn't say one word, so he wrote insults in a little notebook. Then one night the police got a whispered call from his phone… and minutes later, he was dead. 📞
+
+Three suspects: his nephew, his nurse, his brother. Only one of them is lying.
+
+Who did it? Comment before the answer 👇
+
+#mystery #riddle #whodunit #reels
+```
