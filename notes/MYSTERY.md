@@ -53,3 +53,7 @@ Same channel; English; our blocky 3D look (test first); solved in the same video
   Sunday mail, the dog that didn't bark, "how did you know it was poison/a blow to the head", left-handed, burnt-out candle,
   sunset/power-cut alibis, clean shoes after rain, a background sound in a voicemail (Christie's The Clocks, Hy Conrad).
 - Checked as new (no riddle found): a victim who could not speak "calling" for help; dry ground under a car after rain.
+
+## The Silent Call (2026-12-07)
+Script `scripts/ours/ep06_silent_call.txt`, doctor rounds in `scripts/ours/ep06_silent_call_doctor.md`.
+In tests, gut guesses were mostly wrong (the nephew) and careful passes found the brother. Waiting for the user's approval before recording.
