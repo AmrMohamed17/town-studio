@@ -202,6 +202,8 @@ export function createFilm(canvas, TL, opts = {}) {
   const iv = makeInterview(); K.SCN.interview = iv;
   const lu = makeLineup(); K.SCN.lineup = lu;
   K.hooks.post.push((s) => { for (const c of Object.values(cast)) c.faceDim = s.set === 'manor' ? .7 : .85; });
+  // the end: after the last word the picture holds, then fades out with the fire (the story closes; it does not stop)
+  K.hooks.post.push((s, T) => { const u = (T - (TL.duration - 1.5)) / 1.4; if (u > 0) K.renderer.toneMappingExposure *= Math.max(0, 1 - u) ** 1.5; });
   const D = ISL.dock;
   // props: shown only in the shots that place them
   const nb = notebook(); st.scene.add(nb); K.extras.nb = nb;
@@ -320,7 +322,7 @@ export function createFilm(canvas, TL, opts = {}) {
   S(17, 18, { w: 10 }, 1, 'interview', 'night', ({ k, T }) => { seated('brother', T, { expr: k < .55 ? 'sad' : 'smirk' }); C([.28, 1.32, 1.3], [0, 1.05, -.9], [.18, 1.28, .75], [0, 1.08, -.9], k, 40); }, { look: 'warm' });
 
   // ===== 18 "And Rose? Ten years of insults. She earned that money." Rose in his armchair, feet up, tea =====
-  S(18, 999, 0, 1, 'study', 'night', ({ k, T }) => { A.rose({ ...SEAT, t: T, sit: 1, expr: 'happy', armL: [-1.1, -.2], armR: [-1.5, .1] }); const g = K.gripOf('rose', 'R'); K.put('cupR', g.x, g.y + .05, g.z); holdNb('rose', 'L', false); C([-1.9, 1.35, .9], [-.13, .78, -1.36], [-1.6, 1.3, .55], [-.13, .8, -1.36], k, 54); }, { look: 'warm' });
+  S(18, 999, 0, 1, 'study', 'night', ({ k, T }) => { A.rose({ ...SEAT, t: T, sit: 1, expr: 'happy', armL: [-1.1, -.2], armR: [-1.5, .1] }); const g = K.gripOf('rose', 'R'); K.put('cupR', g.x, g.y + .05, g.z); holdNb('rose', 'L', false); C([-1.95, 1.4, 1.0], [-.13, .78, -1.36], [-1.65, 1.3, .62], [-.13, .8, -1.36], k, 54); }, { look: 'warm' });
 
   return K.finish();
 }

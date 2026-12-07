@@ -14,7 +14,7 @@ def smp(pat):
         x,sr=sf.read(f); x=x.mean(1) if x.ndim>1 else x
         out.append((resample_poly(x,SR,sr) if sr!=SR else x).astype(np.float64))
     return out
-FS_WOOD=smp('footstep_wood_*.ogg'); KNOCK=smp('impactWood_heavy_*.ogg'); CLOTH=smp('cloth*.ogg'); PLATE=smp('impactPlate_light_*.ogg')
+FS_WOOD=smp('footstep_wood_*.ogg'); DOOR=smp('doorClose_*.ogg'); FLIP=smp('bookFlip*.ogg'); CREAK=smp('creak*.ogg'); FS_CON=smp('footstep_concrete_*.ogg'); KNOCK=smp('impactWood_heavy_*.ogg'); CLOTH=smp('cloth*.ogg'); PLATE=smp('impactPlate_light_*.ogg')
 def lp(x,f): return sosfilt(butter(2,f/(SR/2),'low',output='sos'),x)
 def hp(x,f): return sosfilt(butter(2,f/(SR/2),'high',output='sos'),x)
 def bp(x,a,b): return sosfilt(butter(2,[a/(SR/2),b/(SR/2)],'band',output='sos'),x)
@@ -74,8 +74,44 @@ place(sfx,boom(1.8,52),we(16,49)+.04,.45)                         # "before he c
 place(sfx,riser(1.0),wt(17,10)-1.0,.25)
 place(sfx,boom(2.6,48),we(17,16)+.04,1.0); place(sfx,hit(),we(17,16)+.04,.3)   # "One day early."
 if PLATE: place(sfx,PLATE[0],wt(18,5)+.1,.25)                     # Rose's teacup
+
+# ---- more effects (the user, 2026-12-07: "add a bit more sound effects") ----
+def owl():
+    n=int(1.4*SR); tt=np.arange(n)/SR; x=np.zeros(n)
+    for t0_,d_ in ((0,.35),(.5,.7)):
+        m=(tt>=t0_)&(tt<t0_+d_); u=(tt-t0_)/d_; x+=np.where(m,np.sin(2*np.pi*(380-40*u)*tt+.5*np.sin(2*np.pi*6*tt))*np.sin(np.pi*np.clip(u,0,1))**1.5,0)
+    return lp(x,1200)*.6
+def thunder(dur=4.0): n=int(dur*SR); tt=np.arange(n)/SR; return hp(lp(rs.randn(n),140),25)*(np.exp(-tt/1.3)*np.minimum(1,tt/.25))*(1+.5*np.sin(2*np.pi*1.7*tt))*2.2
+def foghorn(dur=2.6): n=int(dur*SR); tt=np.arange(n)/SR; x=sum(np.sign(np.sin(2*np.pi*f_*tt))*g_ for f_,g_ in ((98,1),(147,.5))); return lp(x,500)*np.minimum(1,tt/.3)*np.minimum(1,(dur-tt)/.6)*.5
+def gull(): n=int(.9*SR); tt=np.arange(n)/SR; f_=np.interp(tt,[0,.15,.5,.9],[1400,2100,1500,1100]); return bp(np.sign(np.sin(2*np.pi*np.cumsum(f_)/SR)),900,3500)*np.sin(np.pi*tt/.9)**2*.3
+def scribble(dur=1.6): n=int(dur*SR); tt=np.arange(n)/SR; return bp(rs.randn(n),2500,8000)*(np.abs(np.sin(2*np.pi*3.3*tt))**3)*.5
+def kaching():
+    x=np.zeros(int(1.2*SR)); tt=np.arange(len(x))/SR
+    for k_,(f_,d_) in enumerate(((2093,.5),(2637,.6),(3136,.7))): i_=int(k_*.05*SR); x[i_:]+=np.sin(2*np.pi*f_*tt[:len(x)-i_])*np.exp(-tt[:len(x)-i_]/d_)*.3
+    x[:int(.15*SR)]+=bp(rs.randn(int(.15*SR)),3000,9000)*np.exp(-tt[:int(.15*SR)]/.03); return x
+def flash(): n=int(.9*SR); tt=np.arange(n)/SR; return bp(rs.randn(n),2000,8000)*np.exp(-tt/.01)*.8+np.sin(2*np.pi*np.cumsum(np.interp(tt,[0,.9],[3000,7000]))/SR)*np.exp(-tt/.35)*.06
+def clang(): n=int(2.0*SR); tt=np.arange(n)/SR; x=sum(np.sin(2*np.pi*f_*tt)*np.exp(-tt/d_)*g_ for f_,d_,g_ in ((180,.9,1),(407,.6,.6),(733,.4,.4),(1290,.25,.3))); return x*.5+lp(rs.randn(n),2000)*np.exp(-tt/.02)*.8
+def breath(dur=.9): n=int(dur*SR); tt=np.arange(n)/SR; return bp(rs.randn(n),400,3000)*np.sin(np.pi*tt/dur)**2*.4
+def pickup(): n=int(.12*SR); tt=np.arange(n)/SR; return bp(rs.randn(n),600,4000)*np.exp(-tt/.02)+np.sin(2*np.pi*500*tt)*np.exp(-tt/.03)*.4
+place(sfx,thunder(),0.05,.55); place(sfx,owl(),2.6,.25,.4)                         # the hook: far thunder, an owl
+if FLIP: place(sfx,FLIP[0],wt(1,23)+.05,.5)                                          # the notebook opens
+place(sfx,scribble(1.8),wt(1,25),.35)                                                # he writes
+place(sfx,pickup(),bs(2)+1.15,.5); CREAK and place(sfx,CREAK[0],bs(2)+.2,.3)         # the officer picks up; his chair creaks
+place(sfx,breath(.7),bs(3)-.6,.35)                                                   # a breath before the whisper
+if DOOR: place(sfx,DOOR[0],wt(4,7)-.05,.45,-.2)                                      # a car door at the house
+place(sfx,kaching(),be(6)+.03,.2)                                                   # "He gets everything."
+for b in (5,8,11): place(sfx,flash(),bs(b)+.02,.25)                                  # the mugshot camera on each name
+if PLATE: place(sfx,PLATE[1 % len(PLATE)],bs(9)+.4,.3)                                # Rose sets down the tea
+place(sfx,foghorn(),wt(12,7)-.2,.35); place(sfx,gull(),wt(12,14),.2,.5)              # the harbour: a ship's horn, a gull
+place(sfx,clang(),we(16,54)+.03,.35)                                                 # "in jail" (the cell door)
+place(sfx,static(1.4),wt(16,4)+.4,.15)                                               # the fake call, remembered
+tk=be(15)+.2
+while tk<bs(16)-.3: place(sfx,tick(),tk,.3); tk+=.5                                  # the clock, loud in the silence
+# the end: the story closes (fire, a last low boom, the clock)
+place(sfx,boom(3.0,45),be(18)+.35,.55); tk=be(18)+.5
+while tk<D-.6: place(sfx,tick(),tk,.12); tk+=1.0
 for x in SH[1:]:
-    if rs.rand()<.35: place(sfx,whoosh(.3),x['t0']-.15,.08,rs.uniform(-.4,.4))
+    if rs.rand()<.5: place(sfx,whoosh(.3),x['t0']-.15,.08,rs.uniform(-.4,.4))
 # ---- ambience by set ----
 CRICK='audio/sfx/oga_crickets_1.wav'
 def bed(path,n,off=0):
@@ -106,7 +142,7 @@ ev=follow(vo,.01,.15); thr=.06; g=np.where(ev>thr,(thr/np.maximum(ev,1e-6))**(1-
 V=np.stack([vo,vo],1); vf=follow(vo,.15,.4)
 sduck=1-.85*np.clip(vf/.03,0,1); sfx=sfx*sduck[:,None]
 out=V+sfx*(.42*.32)
-endi=int((D-.45)*SR); out[endi:]*=np.linspace(1,0,len(out)-endi)[:,None]**6; out[:int(.03*SR)]*=np.linspace(0,1,int(.03*SR))[:,None]
+endi=int((D-1.6)*SR); out[endi:]*=np.linspace(1,0,len(out)-endi)[:,None]**2   # the end fades with the fire; out[:int(.03*SR)]*=np.linspace(0,1,int(.03*SR))[:,None]
 out/=max(1e-6,np.abs(out).max())/.96
 sf.write('audio/mix_raw.wav',out.astype(np.float32),SR,subtype='FLOAT')
 print('sfx rms dB',round(20*np.log10(np.sqrt(np.mean(sfx**2))+1e-9),1),'written',D)

@@ -19,7 +19,8 @@
    "req": "A",
    "sp": "N",
    "text": "Rich old Mr. Doyle lost his voice to an illness ten years ago. He could not say one word. Not even a whisper. So he wrote insults to everyone in town, in a little notebook. The whole town knew that notebook.",
-   "style": "base+ Mysterious, setting the scene, a dry smile on the insults."
+   "style": "base+ The story begins here, after the hook: open it like a storyteller starting a tale by the fire, warm and drawing the listener in, a little slower and deeper on 'Rich old Mr. Doyle', then settle into the brisk pace. A dry smile on the insults.",
+   "pre": 1.0
   },
   {
    "req": "A",
@@ -121,7 +122,7 @@
    "req": "E",
    "sp": "N",
    "text": "And Rose? Ten years of insults. She earned that money.",
-   "style": "Still mysterious and low, with a dry, knowing smile, like closing a dark tale by the fire."
+   "style": "The last words of the story, a deep storyteller with a gentle Irish accent closing the tale by the fire. 'And Rose?' with a knowing, amused lift, then a pause. 'Ten years of insults.' dry. 'She earned that money.' slower and lower, warm and final, with a falling intonation, like closing a book. Clearly the end."
   }
  ]
 }

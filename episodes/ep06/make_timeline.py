@@ -7,6 +7,13 @@ H = pathlib.Path(__file__).parent; R = H.parents[1]
 a, sr = sf.read(H / "vo.wav"); a16 = resample_poly(a.astype(np.float32), 16000, sr).astype(np.float32)
 m = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=4)
 norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower()); NUM = {"10": "ten", "11": "eleven", "15": "fifteen"}
+hop = int(.01*sr); env = np.array([np.sqrt(np.mean(a[i:i+hop]**2)) for i in range(0, len(a) - hop, hop)]); loud = env > env.max() * 10**(-40/20)
+def snap(s, e):  # Whisper stretches a word over the pause before or after it: keep only its own speech (caption onset = voice onset)
+    i0, i1 = int(s*100), max(int(s*100) + 1, int(e*100)); L = loud[i0:i1]
+    if not L.any(): return s, e
+    on = np.where(L)[0]; runs = np.split(on, np.where(np.diff(on) > 20)[0] + 1)   # speech runs split by 0.2 s of silence
+    big = [r_ for r_ in runs if len(r_) >= 8]; r = big[-1] if big else max(runs, key=len)   # the word's own speech: its last run of 80 ms or more
+    return round((i0 + r[0]) / 100, 3), round(min(e, (i0 + on[-1]) / 100 + .06), 3)
 SEC = {"N": "N"}; out = []
 for b in json.load(open(H / "vo_beats.json")):
     t0, t1 = b["t0"], b["t1"]; clip = a16[int(t0*16000):int(t1*16000)]
@@ -27,7 +34,7 @@ for b in json.load(open(H / "vo_beats.json")):
         s = T[p][1] if p is not None else t0 + .05; e = T[n][0] if n is not None else t1 - .05
         gap = [k for k in range(len(T)) if (p is None or k > p) and (n is None or k < n)]; f = gap.index(i)
         T[i] = [s + (e - s) * f / len(gap), s + (e - s) * (f + 1) / len(gap)]
-    W = [[w, round(x[0], 3), round(x[1], 3)] for w, x in zip(sw, T)]
+    W = [[w, *(snap(x[0], x[1]) if i in known else (round(x[0], 3), round(x[1], 3)))] for i, (w, x) in enumerate(zip(sw, T))]
     out.append({"i": b["i"], "sec": b["sp"], **({"speaker": b["sp"]} if b["sp"] != "N" else {}), "text": b["text"], "start": W[0][1], "end": W[-1][2], "words": W,
                 "missing": [sw[i] for i in range(len(sw)) if i not in known]})
 dur = round(len(a) / sr, 2)

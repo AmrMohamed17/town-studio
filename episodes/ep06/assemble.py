@@ -5,7 +5,7 @@ import json, re, sys, difflib, numpy as np, soundfile as sf, pathlib
 from scipy.signal import resample_poly
 from faster_whisper import WhisperModel
 H = pathlib.Path(__file__).parent; N = json.load(open(H / "narration.json")); T = pathlib.Path(sys.argv[1])
-PAUSE, GAP, CHAR_GAP, NAME_HOLD, EDGE = 3.0, .28, .3, .4, .14
+PAUSE, GAP, CHAR_GAP, NAME_HOLD, EDGE, TAIL = 3.0, .28, .3, .4, .14, 2.4   # TAIL: the picture holds after the last word (the story ends, it does not stop)
 m = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=4)
 norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 NUM = {"10": "ten", "11": "eleven", "15": "fifteen", "1110": "1110"}
@@ -58,9 +58,10 @@ for i, b in enumerate(N["beats"]):
     pre = 0 if not i else PAUSE if prev["text"].startswith("Pause the video") else .55 if b["text"].startswith("Pause the video") else .5 if b["text"] == "or the killer." else GAP - 2*EDGE + .12
     pre += CHAR_GAP if (b["sp"] != "N" or (prev and prev["sp"] != "N")) else 0
     pre += NAME_HOLD if b["style"] == "name" or (prev and prev["style"] == "name") else 0
+    pre = b.get("pre", pre)
     out.append(sil(pre)); t += pre
     beats.append({"i": i, "sp": b["sp"], "text": b["text"], "t0": round(t, 3), "t1": round(t + len(x)/sr, 3)})
     out.append(x); t += len(x) / sr
-y = np.concatenate(out + [sil(.4)]); sf.write(sys.argv[2], y, sr)
+y = np.concatenate(out + [sil(TAIL)]); sf.write(sys.argv[2], y, sr)
 json.dump(beats, open(H / "vo_beats.json", "w"), indent=1)
 print(sys.argv[2], round(len(y)/sr, 2), "s"); print("\n".join(report) or "all words present")
