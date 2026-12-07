@@ -2,141 +2,134 @@
  {
   "i": 0,
   "sp": "N",
-  "text": "Solve this one, and you're either a genius...",
+  "text": "Solve this one, and you're either a genius... or the killer.",
   "t0": 0.0,
-  "t1": 1.86
+  "t1": 4.62
  },
  {
   "i": 1,
   "sp": "N",
-  "text": "or the killer.",
-  "t0": 2.36,
-  "t1": 4.42
+  "text": "Rich old Mr. Doyle lost his voice to an illness ten years ago. He could not say one word. Not even a whisper. So he wrote insults to everyone in town, in a little notebook. The whole town knew that notebook.",
+  "t0": 4.74,
+  "t1": 16.82
  },
  {
   "i": 2,
   "sp": "N",
-  "text": "Rich old Mr. Doyle lost his voice to an illness ten years ago. He could not say one word. Not even a whisper. So he wrote insults to everyone in town, in a little notebook. The whole town knew that notebook.",
-  "t0": 4.54,
-  "t1": 16.56
+  "text": "At 11:10 one night, police got a call from his phone. A man whispered:",
+  "t0": 16.94,
+  "t1": 20.86
  },
  {
   "i": 3,
-  "sp": "N",
-  "text": "At 11:10 one night, police got a call from his phone. A man whispered:",
-  "t0": 16.68,
-  "t1": 20.6
+  "sp": "BROTHER",
+  "text": "Help... my nephew is here...",
+  "t0": 21.28,
+  "t1": 24.25
  },
  {
   "i": 4,
-  "sp": "BROTHER",
-  "text": "Help... my nephew is here...",
-  "t0": 21.02,
-  "t1": 23.99
+  "sp": "N",
+  "text": "Then the call ended. Minutes later, police found Doyle dead. There are three suspects.",
+  "t0": 24.67,
+  "t1": 29.87
  },
  {
   "i": 5,
   "sp": "N",
-  "text": "Then the call ended. Minutes later, police found Doyle dead. There are three suspects.",
-  "t0": 24.41,
-  "t1": 29.61
+  "text": "The nephew.",
+  "t0": 30.39,
+  "t1": 31.455
  },
  {
   "i": 6,
   "sp": "N",
-  "text": "The nephew.",
-  "t0": 30.13,
-  "t1": 31.195
+  "text": "He gets everything.",
+  "t0": 31.975,
+  "t1": 33.595
  },
  {
   "i": 7,
-  "sp": "N",
-  "text": "He gets everything.",
-  "t0": 31.715,
-  "t1": 33.335
+  "sp": "NEPHEW",
+  "text": "I was home, asleep!",
+  "t0": 34.015,
+  "t1": 35.315
  },
  {
   "i": 8,
-  "sp": "NEPHEW",
-  "text": "I was home, asleep!",
-  "t0": 33.755,
-  "t1": 35.055
+  "sp": "N",
+  "text": "The nurse, Rose.",
+  "t0": 36.135,
+  "t1": 38.195
  },
  {
   "i": 9,
   "sp": "N",
-  "text": "The nurse, Rose.",
-  "t0": 35.875,
-  "t1": 37.935
+  "text": "She worked for him for ten years. She is in his will.",
+  "t0": 38.715,
+  "t1": 42.535
  },
  {
   "i": 10,
-  "sp": "N",
-  "text": "She worked for him for ten years. She is in his will.",
-  "t0": 38.455,
-  "t1": 42.275
+  "sp": "ROSE",
+  "text": "I left at eleven.",
+  "t0": 42.955,
+  "t1": 44.515
  },
  {
   "i": 11,
-  "sp": "ROSE",
-  "text": "I left at eleven.",
-  "t0": 42.695,
-  "t1": 43.675
+  "sp": "N",
+  "text": "And the brother.",
+  "t0": 45.335,
+  "t1": 47.095
  },
  {
   "i": 12,
   "sp": "N",
-  "text": "And the brother.",
-  "t0": 44.495,
-  "t1": 46.255
+  "text": "He gets the money after the nephew. He worked on ships for fifteen years. They never wrote. Never called. He came home yesterday.",
+  "t0": 47.615,
+  "t1": 55.72
  },
  {
   "i": 13,
-  "sp": "N",
-  "text": "He gets the money after the nephew. He worked on ships for fifteen years. They never wrote. Never called. He came home yesterday.",
-  "t0": 46.775,
-  "t1": 54.88
+  "sp": "BROTHER",
+  "text": "I was going to see him tomorrow. Fifteen years... and I'm one day late.",
+  "t0": 56.14,
+  "t1": 62.705
  },
  {
   "i": 14,
-  "sp": "BROTHER",
-  "text": "I was going to see him tomorrow. Fifteen years... and I'm one day late.",
-  "t0": 55.3,
-  "t1": 61.865
+  "sp": "N",
+  "text": "Only one of them is lying.",
+  "t0": 63.125,
+  "t1": 64.845
  },
  {
   "i": 15,
   "sp": "N",
-  "text": "Only one of them is lying.",
-  "t0": 62.285,
-  "t1": 64.005
+  "text": "Pause the video. Who did it? Comment before the answer.",
+  "t0": 65.395,
+  "t1": 69.38
  },
  {
   "i": 16,
   "sp": "N",
-  "text": "Pause the video. Who did it? Comment before the answer.",
-  "t0": 64.555,
-  "t1": 68.54
+  "text": "Doyle had no voice. So the caller was the killer, faking his voice to blame the nephew. But the nurse knew he had no voice. The nephew knew. The whole town knew. Only the brother, gone before the illness, did not. He killed Doyle before he could write a word. With the nephew in jail, the money is his.",
+  "t0": 72.38,
+  "t1": 94.78
  },
  {
   "i": 17,
   "sp": "N",
-  "text": "Doyle had no voice. So the caller was the killer, faking his voice to blame the nephew. But the nurse knew he had no voice. The nephew knew. The whole town knew. Only the brother, gone before the illness, did not. He killed Doyle before he could write a word. With the nephew in jail, the money is his.",
-  "t0": 71.54,
-  "t1": 93.94
+  "text": "He said he'd see him tomorrow. He saw him tonight. Not one day late... One day early.",
+  "t0": 94.9,
+  "t1": 101.4
  },
  {
   "i": 18,
   "sp": "N",
-  "text": "He said he'd see him tomorrow. He saw him tonight. Not one day late... One day early.",
-  "t0": 94.06,
-  "t1": 100.56
- },
- {
-  "i": 19,
-  "sp": "N",
   "text": "And Rose? Ten years of insults. She earned that money.",
-  "t0": 100.68,
-  "t1": 105.32
+  "t0": 101.52,
+  "t1": 106.16
  }
 ]
