@@ -27,6 +27,9 @@ import TL5v2 from './episodes/ep05v2/timeline.json';
 import TL5x from './episodes/ep05x/timeline.json';
 // @ts-ignore
 import { createFilm as createEp05x } from './episodes/ep05x/film.js';
+import TL6 from './episodes/ep06/timeline.json';
+// @ts-ignore
+import { createFilm as createEp06 } from './episodes/ep06/film.js';
 
 // Current episode: "Film" / "FilmSmall". Older episodes stay renderable under their own ids.
 const KEYWORDS02: Record<string, string> = { sorry: '#ffd23a', sorries: '#ffd23a', milo: '#7fdcff', pocket: '#7fdcff' };
@@ -40,11 +43,15 @@ const Ep05v2 = makeEpisode(createEp05v2, TL5v2, {}, { wordCaptions: true });  //
 // key words in yellow (numbers are always yellow): about one word in seven
 const K5: Record<string, string> = { dies: 'k', death: 'k', zero: 'k', crunch: 'k', alive: 'k', single: 'k', sick: 'k', key: 'k', wrench: 'k', stopped: 'k', winter: 'k', pancakes: 'k' };
 const Ep05x = makeEpisode(createEp05x, TL5x, K5, { blockCaptions: true });  // episode 5, final: viral pacing, Toy Block captions, restaged with motion capture (current; mix public/ep05x_mix.wav)
+const K6: Record<string, string> = { killer: 'k', genius: 'k', voice: 'k', whisper: 'k', notebook: 'k', nephew: 'k', rose: 'k', brother: 'k', lying: 'k', tomorrow: 'k', tonight: 'k', early: 'k', late: 'k', money: 'k' };
+const Ep06 = makeEpisode(createEp06, TL6, K6, { blockCaptions: true });  // episode 6, The Silent Call (the first mystery puzzle; mix public/ep06_mix.wav)
 const d = (tl: any) => Math.ceil(tl.duration * 30);
 export const Root: React.FC = () => (
   <>
     <Composition id="Film" component={Ep05x} width={1080} height={1920} fps={30} durationInFrames={d(TL5x)} defaultProps={{ audio: 'ep05x_mix.wav' }} />
     <Composition id="FilmSmall" component={Ep05x} width={540} height={960} fps={30} durationInFrames={d(TL5x)} defaultProps={{ audio: 'ep05x_mix.wav' }} />
+    <Composition id="Ep06" component={Ep06} width={1080} height={1920} fps={30} durationInFrames={d(TL6)} defaultProps={{ audio: 'ep06_mix.wav' }} />
+    <Composition id="Ep06Small" component={Ep06} width={540} height={960} fps={30} durationInFrames={d(TL6)} defaultProps={{ audio: 'ep06_mix.wav' }} />
     <Composition id="Ep05xSmall" component={Ep05x} width={540} height={960} fps={30} durationInFrames={d(TL5x)} />
     <Composition id="Ep05v2Small" component={Ep05v2} width={540} height={960} fps={30} durationInFrames={d(TL5v2)} />
     <Composition id="Ep05v1Small" component={Ep05} width={540} height={960} fps={30} durationInFrames={d(TL5)} />

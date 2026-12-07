@@ -1,19 +1,19 @@
-// Episode 6 "The Island" -- PICTURE TEST (2026-12-07): the first mystery-puzzle episode, in our blocky look.
-// Five stills to judge the look before any script, voice or shots: the island at night, the dock with the wet footprints,
-// the study (the crime scene), the interview room, the lineup. Timeline: src/episodes/ep06/timeline.json (5 x 3 s, one shot each).
+// Episode 6 "The Silent Call": the first mystery-puzzle episode (script scripts/ours/ep06_silent_call.txt, voice episodes/ep06/).
+// Sets: the house by the harbour at night, Doyle's study, the police interview room, the lineup.
+// Cast: Doyle (mute, old, rich), the nephew, Rose the nurse, the brother (a sailor), a police officer.
 import * as THREE from 'three';
 import { makeKit, GRADES } from '../../engine/kit.js';
 import { mat } from '../../engine/blocky.js';
 import { B, ctex, room, woodFloor, glow, textPlane, floorPatch } from '../../engine/world.js';
 import { pose } from '../../engine/mocap.js';
-import { restyleRoom, picture, curtains, bookshelf, plant, rugs } from '../../engine/roomkit.js';
+import { restyleRoom, picture, curtains, bookshelf, plant } from '../../engine/roomkit.js';
 
 const PI = Math.PI;
 GRADES.warm = [1.1, 1.12, .26, [1.06, 1.0, .9]];      // episode 5's warm grade
 
-// ---------- the island at night: a lake, the island with the house, the dock and the only boat ----------
+// ---------- the house by the harbour at night (episode 6 picture test's island): Doyle's house, the dock where the brother's boat came in, the town's lights across the water ----------
 const ISL = { r: 9, house: [0, -2], dock: { x: 2.4, z0: 8.2, z1: 15.5, w: 1.6 } };
-function makeIsland() {
+function makeManor() {
   const scene = new THREE.Scene();
   scene.background = ctex(4, 256, (g) => { const lg = g.createLinearGradient(0, 0, 0, 256); lg.addColorStop(0, '#0b1438'); lg.addColorStop(.6, '#1e3170'); lg.addColorStop(1, '#4a5a98'); g.fillStyle = lg; g.fillRect(0, 0, 4, 256); });
   scene.fog = new THREE.Fog('#23346e', 40, 140);
@@ -75,14 +75,15 @@ function makeIsland() {
   B(boat, 1.1, .45, 2.8, '#c8503a', 0, .1, 0, { r: .12 }); B(boat, .9, .1, 2.6, '#7a4a2a', 0, .3, 0); B(boat, .96, .1, .25, '#f4efe4', 0, .38, .2); B(boat, .96, .1, .25, '#f4efe4', 0, .38, -.8);
   const bow = new THREE.Mesh(new THREE.ConeGeometry(.55, .9, 4), mat('#c8503a')); bow.rotation.x = PI / 2; bow.rotation.y = PI / 4; bow.scale.set(1, 1, .5); bow.position.set(0, .1, 1.75); boat.add(bow);
   const rope = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, .8, 6), mat('#8a7a5a')); rope.position.set(D.x + 1.1, .62, D.z1 - .5); rope.rotation.set(.6, 0, 1.25); scene.add(rope);
-  // the wet footprints: from the ladder at the end of the dock to the shore (glossy dark prints, a few drips)
-  for (let i = 0; i < 3; i++) B(scene, .5, .05, .06, '#6a4a30', D.x + .5, .4 - i * .3, D.z1 + .06);   // a ladder out of the water
-  const wet = new THREE.MeshStandardMaterial({ color: '#1c2638', roughness: .04, metalness: .6, transparent: true, opacity: .9 });
-  const prints = new THREE.Group(); scene.add(prints);
-  for (let i = 0; i < 10; i++) { const z = D.z1 - .5 - i * .66, side = i % 2 ? -1 : 1; const f = new THREE.Mesh(new THREE.CircleGeometry(.1, 14), wet); f.scale.set(.75, 1.35, 1); f.rotation.x = -PI / 2; f.position.set(D.x + .15 + side * .14, .695, z); prints.add(f);
-    const toe = new THREE.Mesh(new THREE.CircleGeometry(.06, 10), wet); toe.rotation.x = -PI / 2; toe.position.set(f.position.x, .695, z - .17); prints.add(toe); }
-  for (let i = 0; i < 9; i++) { const d = new THREE.Mesh(new THREE.CircleGeometry(.03 + Math.random() * .03, 8), wet); d.rotation.x = -PI / 2; d.position.set(D.x + (Math.random() - .3) * .8, .694, D.z1 - .2 - Math.random() * 6.5); prints.add(d); }
-  return { scene, moon, exp: .95, env: .35, setup: () => { moon.target.position.set(0, 0, 4); moon.target.updateMatrixWorld(); } };
+  // the police car (shown from "police found Doyle dead"): white and blue, red and blue lights on the roof
+  const car = new THREE.Group(); car.position.set(-3.2, .6, 4.6); car.rotation.y = .5; scene.add(car); car.visible = false;
+  B(car, 1.5, .6, 3.0, '#f4f4f0', 0, .45, 0, { r: .12 }); B(car, 1.3, .5, 1.6, '#f4f4f0', 0, .98, -.2, { r: .1 }); B(car, 1.52, .16, 3.02, '#2a4aa8', 0, .55, 0, { cast: false });
+  B(car, 1.32, .34, 1.2, '#22304a', 0, 1.0, -.2, { cast: false }); for (const [x, z] of [[-.7, .95], [.7, .95], [-.7, -.95], [.7, -.95]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(.28, .28, .2, 14), mat('#1a1a1a')); w.rotation.z = PI / 2; w.position.set(x, .2, z); car.add(w); }
+  const red = new THREE.Mesh(new THREE.BoxGeometry(.3, .14, .22), new THREE.MeshBasicMaterial({ color: '#ff3030', toneMapped: false })); red.position.set(-.22, 1.3, -.2); car.add(red);
+  const blue = new THREE.Mesh(new THREE.BoxGeometry(.3, .14, .22), new THREE.MeshBasicMaterial({ color: '#3a6aff', toneMapped: false })); blue.position.set(.22, 1.3, -.2); car.add(blue);
+  const redL = new THREE.PointLight('#ff3030', 0, 12, 1.4); redL.position.set(-.4, 1.6, -.2); car.add(redL); const blueL = new THREE.PointLight('#3a6aff', 0, 12, 1.4); blueL.position.set(.4, 1.6, -.2); car.add(blueL);
+  const siren = (T) => { const on = Math.sin(T * 9) > 0; redL.intensity = on ? 14 : 1; blueL.intensity = on ? 1 : 14; red.material.color.set(on ? '#ff3030' : '#601010'); blue.material.color.set(on ? '#102060' : '#3a6aff'); };
+  return { scene, car, siren, moon, exp: .95, env: .35, setup: () => { moon.target.position.set(0, 0, 4); moon.target.updateMatrixWorld(); } };
 }
 const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -104,9 +105,16 @@ function makeStudy() {
   // the armchair (green leather) by the fire, a side table with the spilled teacup
   const ch = new THREE.Group(); ch.position.set(-.1, 0, -1.4); ch.rotation.y = -.6; scene.add(ch);
   B(ch, 1.0, .45, .9, '#2f5a3a', 0, .32, 0, { r: .1 }); B(ch, 1.0, 1.0, .25, '#2f5a3a', 0, .8, -.4, { r: .1 }); for (const s of [-1, 1]) B(ch, .2, .6, .9, '#2f5a3a', s * .45, .55, 0, { r: .08 });
-  B(scene, .5, .55, .5, '#6a4a30', 1.25, .28, -1.55); const cup = new THREE.Mesh(new THREE.CylinderGeometry(.06, .05, .1, 12), mat('#f4f1ea')); cup.rotation.z = PI / 2; cup.position.set(.95, .05, -1.05); scene.add(cup);
-  floorPatch(scene, .45, -.35, .4, .25, '#5a3a20', .0);
-  { const sp = new THREE.Mesh(new THREE.CircleGeometry(.22, 16), new THREE.MeshStandardMaterial({ color: '#6a3a1a', roughness: .1, transparent: true, opacity: .7 })); sp.rotation.x = -PI / 2; sp.scale.set(1.4, .8, 1); sp.position.set(.85, .03, -1.0); scene.add(sp); }
+  B(scene, .5, .55, .5, '#6a4a30', 1.25, .28, -1.55);   // the side table
+  // the crime scene (shown only after the murder): the teacup on the rug, the spilled tea
+  const crime = new THREE.Group(); scene.add(crime);
+  { const cup = new THREE.Mesh(new THREE.CylinderGeometry(.06, .05, .1, 12), mat('#f4f1ea')); cup.rotation.z = PI / 2; cup.position.set(.95, .05, -1.05); crime.add(cup); }
+  floorPatch(crime, .45, -.35, .4, .25, '#5a3a20', .0);
+  { const sp = new THREE.Mesh(new THREE.CircleGeometry(.22, 16), new THREE.MeshStandardMaterial({ color: '#6a3a1a', roughness: .1, transparent: true, opacity: .7 })); sp.rotation.x = -PI / 2; sp.scale.set(1.4, .8, 1); sp.position.set(.85, .03, -1.0); crime.add(sp); }
+  // before: the teacup on the side table; his phone next to it (its screen lights up for the call)
+  const cupT = new THREE.Mesh(new THREE.CylinderGeometry(.06, .05, .1, 12), mat('#f4f1ea')); cupT.position.set(1.15, .61, -1.45); scene.add(cupT);
+  B(scene, .14, .02, .26, '#1a1a22', 1.38, .565, -1.65, { rot: [0, .3, 0] });
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(.11, .22), new THREE.MeshBasicMaterial({ color: '#0a0a12', toneMapped: false })); screen.rotation.set(-PI / 2, 0, .3); screen.position.set(1.38, .577, -1.65); scene.add(screen);
   // the desk with a green banker's lamp, papers
   B(scene, 1.6, .08, .8, '#6a4228', 1.9, .78, -2.2); for (const [dx, dz] of [[-.7, -.3], [.7, -.3], [-.7, .3], [.7, .3]]) B(scene, .08, .76, .08, '#5a3820', 1.9 + dx, .38, -2.2 + dz);
   B(scene, .06, .3, .06, '#c8a040', 1.7, .95, -2.35); { const sh = new THREE.Mesh(new THREE.CylinderGeometry(.08, .2, .14, 12, 1, true), new THREE.MeshStandardMaterial({ color: '#2f7a4a', side: THREE.DoubleSide })); sh.position.set(1.7, 1.12, -2.3); scene.add(sh); glow(scene, '#ffe0a0', .7, 1.7, 1.02, -2.3, .7); }
@@ -117,7 +125,7 @@ function makeStudy() {
   restyleRoom(scene, { paper: '#5a2a34', paper2: '#d8a85a', wains: '#3a2418', rail: '#e8d8b0', floor: '#7a5034' });
   curtains(scene, -2.95, 1.75, .6, PI / 2, 1.3, 1.7, '#2f5a3a'); { const w = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.3), new THREE.MeshBasicMaterial({ color: '#22346a', toneMapped: false })); w.position.set(-2.88, 1.75, .6); w.rotation.y = PI / 2; scene.add(w); }
   bookshelf(scene, 2.8, .3, -PI / 2, 1.6, 2.4, '#5a3a24', 7); picture(scene, .9, 2.1, -2.88, 0, .7, .5, 4, '#c8a040'); picture(scene, -1.2, 2.25, -2.88, 0, .6, .5, 9, '#c8a040'); plant(scene, -2.5, -2.5, 1.1, '#3a5a8a');
-  return { scene, exp: .9, env: .35 };
+  return { scene, crime, cupT, screen, exp: .9, env: .35 };
 }
 
 // ---------- the interview room: one hanging lamp over a table, dark walls, a rainy window ----------
@@ -137,12 +145,14 @@ function makeInterview() {
   // on the table: a file, a cup, the evidence bag
   B(scene, .32, .02, .42, '#d8b870', -.45, .83, .15, { rot: [0, .2, 0] }); B(scene, .3, .01, .4, '#f4efe4', -.42, .845, .14, { rot: [0, .25, 0] });
   { const c = new THREE.Mesh(new THREE.CylinderGeometry(.05, .045, .11, 12), mat('#f4f1ea')); c.position.set(.55, .88, .1); scene.add(c); }
+  // the desk phone (the police shots): a black body and a handset on its cradle
+  B(scene, .26, .08, .2, '#1a1a1a', .45, .86, -.25, { r: .02 }); const handset = B(scene, .26, .06, .07, '#1a1a1a', .45, .93, -.25, { r: .02 });
   // the back wall: a rainy window, a pinboard
   { const w = new THREE.Mesh(new THREE.PlaneGeometry(.9, 1.1), new THREE.MeshBasicMaterial({ color: '#2a4a8a', toneMapped: false })); w.position.set(1.4, 1.7, -2.38); scene.add(w);
     for (const [ww, hh, dx, dy] of [[1.0, .08, 0, .55], [1.0, .08, 0, -.55], [.08, 1.18, -.46, 0], [.08, 1.18, .46, 0], [.05, 1.1, 0, 0], [.9, .05, 0, 0]]) B(scene, ww, hh, .08, '#2a2a33', 1.4 + dx, 1.7 + dy, -2.36, { cast: false }); glow(scene, '#6a8ad8', 1.2, 1.4, 1.7, -2.2, .25); }
   B(scene, 1.1, .8, .04, '#a87a4a', -1.2, 1.75, -2.38); for (const [x, y, c] of [[-1.45, 1.9, '#f4efe4'], [-1.1, 1.62, '#ffe9a8'], [-.9, 1.95, '#f4efe4'], [-1.4, 1.55, '#f4c8c8']]) B(scene, .22, .26, .01, c, x, y, -2.35, { cast: false, rot: [0, 0, (x * 7) % .3] });
   restyleRoom(scene, { paper: '#3a4462', paper2: '#7a6a4a', wains: '#262a38', rail: '#8a7a5a', floor: '#5a3a28' });
-  return { scene, exp: .95, env: .3 };
+  return { scene, handset, exp: .95, env: .3 };
 }
 
 // ---------- the lineup: a height chart on the back wall, numbers 1 2 3, a hard light from above ----------
@@ -160,47 +170,157 @@ function makeLineup() {
   return { scene, exp: 1.0, env: .3 };
 }
 
+
+// ---------- props held in hands ----------
+function notebook() {   // a small red notebook, open: an insult on the page (faces the camera when shown)
+  const g = new THREE.Group(); B(g, .2, .26, .02, '#7a2a24', 0, 0, -.012, { cast: false });
+  const t = ctex(256, 320, (c) => { c.fillStyle = '#f6f0dc'; c.fillRect(0, 0, 256, 320); c.strokeStyle = 'rgba(80,110,180,.35)'; c.lineWidth = 2; for (let y = 40; y < 320; y += 28) { c.beginPath(); c.moveTo(12, y); c.lineTo(244, y); c.stroke(); }
+    c.fillStyle = '#1a1a2a'; c.font = 'bold 44px Comic Sans MS, Arial'; c.textAlign = 'center'; ['YOUR TEA', 'IS COLD.', 'LIKE YOUR', 'HEART.'].forEach((l, i) => c.fillText(l, 128, 82 + i * 62)); });
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(.19, .24), new THREE.MeshBasicMaterial({ map: t, toneMapped: false })); p.position.z = .001; g.add(p); return g;
+}
+function phone(lit = true) { const g = new THREE.Group(); B(g, .07, .14, .018, '#15151c', 0, 0, 0, { cast: false, r: .008 }); const s = new THREE.Mesh(new THREE.PlaneGeometry(.06, .12), new THREE.MeshBasicMaterial({ color: lit ? '#9fd0ff' : '#0a0a12', toneMapped: false })); s.position.z = .01; g.add(s); return g; }
+
 export function createFilm(canvas, TL, opts = {}) {
   const K = makeKit(canvas, TL, opts, {
     look: { shadowRadius: 1.5, aperture: .0034, dofMax: 14, hemi: .36, sun: 1.3, dayLook: 'warm', nightFace: .78 },
     cast: {
-      // the victim: an old rich man, white hair, a burgundy dressing gown
-      rich: { skin: '#f0c8a8', hair: 'old', hairColor: '#f4f4f4', top: '#7a1f2a', topKind: 'coat', pants: '#2a2a33', shoes: '#3a2a20', height: .8, seed: 6, face: { wrinkles: 1, brow: '#f4f4f4' }, cuff: '#5a141e', hem: '#1a1a22' },
-      // suspect 1, the chef: white jacket, red scarf
-      chef: { skin: '#c98d62', hair: 'short', hairColor: '#2c2320', top: '#f4f4f0', topKind: 'coat', topOpts: { scarf: '#c8302a' }, pants: '#3a3a44', shoes: '#2a2a30', height: .84, seed: 21, belly: 1, face: { brow: '#2c2320' }, cuff: '#d8d8d0' },
-      // suspect 2, the son: blue jacket (the obvious suspect)
-      son: { skin: '#f0c8a8', hair: 'messy', hairColor: '#6a4a2a', top: '#3a6ab8', topKind: 'hoodie', pants: '#2f3550', shoes: '#f1efe9', height: .86, seed: 35, face: { brow: '#6a4a2a' }, cuff: '#2a5a98', hem: '#22284a' },
-      // suspect 3, the family doctor: mustard cardigan, glasses (the killer; friendly on purpose)
-      doc: { skin: '#e9b98f', hair: 'short', hairColor: '#8a8a8a', top: '#d8a030', topKind: 'cardigan', pants: '#3a4a3a', shoes: '#3a2a20', height: .84, seed: 33, face: { glasses: 1, brow: '#8a8a8a' }, cuff: '#b88020' },
+      // Doyle: old, rich, white hair, a burgundy dressing gown, a cream scarf at his throat (the illness)
+      doyle: { skin: '#f0c8a8', hair: 'old', hairColor: '#f4f4f4', top: '#7a1f2a', topKind: 'coat', topOpts: { scarf: '#e8dcc0' }, pants: '#2a2a33', shoes: '#3a2a20', height: .8, seed: 6, face: { wrinkles: 1, brow: '#f4f4f4' }, cuff: '#5a141e', hem: '#1a1a22' },
+      // the nephew: young, messy hair, a blue hoodie (the obvious suspect)
+      nephew: { skin: '#f0c8a8', hair: 'messy', hairColor: '#6a4a2a', top: '#3a6ab8', topKind: 'hoodie', pants: '#2f3550', shoes: '#f1efe9', height: .86, seed: 35, face: { brow: '#6a4a2a' }, cuff: '#2a5a98', hem: '#22284a' },
+      // Rose, the nurse: light blue scrubs, a bun
+      rose: { skin: '#e9b98f', hair: 'bun', hairColor: '#4a2c1c', top: '#7fb8d8', topKind: 'tee', pants: '#6aa4c4', shoes: '#f4f4f0', height: .82, seed: 44, face: { lashes: 1, blush: 1, brow: '#4a2c1c' }, cuff: '#6aa4c4' },
+      // the brother: a sailor, navy peacoat, a dark beanie, grey moustache (the killer)
+      brother: { skin: '#e0a882', hair: 'beanie', hairColor: '#1e2638', beanieBand: '#1e2638', top: '#1f2a44', topKind: 'coat', pants: '#2a2a33', shoes: '#2a2018', height: .84, seed: 52, face: { wrinkles: 1, mustache: '#bdbdbd', brow: '#9a9a9a' }, cuff: '#162036', hem: '#141a2a' },
+      // a police officer: dark blue, a cap
+      cop: { skin: '#c98d62', hair: 'cap', hairColor: '#1a2440', top: '#1f2d52', topKind: 'suit', topOpts: { tie: '#121212' }, pants: '#1a2440', shoes: '#141414', height: .86, seed: 61, face: { brow: '#2c2320' }, cuff: '#1a2440' },
     },
   });
-  const { S, A, cast } = K;
-  const isl = makeIsland(); K.SCN.island = isl;
+  const { S, A, cast, C, grab } = K;
+  const mn = makeManor(); K.SCN.manor = mn;
   const st = makeStudy(); K.SCN.study = st;
   const iv = makeInterview(); K.SCN.interview = iv;
   const lu = makeLineup(); K.SCN.lineup = lu;
-  K.hooks.post.push((s) => { if (s.set === 'island' || s.set === 'study' || s.set === 'interview' || s.set === 'lineup') for (const c of Object.values(cast)) c.faceDim = s.set === 'island' ? .7 : .85; });
+  K.hooks.post.push((s) => { for (const c of Object.values(cast)) c.faceDim = s.set === 'manor' ? .7 : .85; });
   const D = ISL.dock;
+  // props: shown only in the shots that place them
+  const nb = notebook(); st.scene.add(nb); K.extras.nb = nb;
+  const ph = phone(); st.scene.add(ph); K.extras.ph = ph;
+  const hs = new THREE.Group(); B(hs, .07, .24, .07, '#1a1a1a', 0, 0, 0, { cast: false, r: .02 }); iv.scene.add(hs); K.extras.hs = hs;
+  const duf = new THREE.Group(); { const c = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, .6, 12), mat('#4a5a3a', { roughness: 1 })); c.rotation.z = PI / 2; c.castShadow = true; duf.add(c); B(duf, .5, .03, .05, '#2a2a20', 0, .17, 0, { cast: false }); } mn.scene.add(duf); K.extras.duf = duf;
+  const cupR = new THREE.Mesh(new THREE.CylinderGeometry(.05, .04, .09, 12), mat('#f4f1ea')); st.scene.add(cupR); K.extras.cupR = cupR;
+  K.hooks.reset.push((s, T) => { mn.car.visible = false; st.crime.visible = false; st.cupT.visible = true; st.screen.material.color.set('#0a0a12'); iv.handset.visible = true; });
 
-  // 0 the island at night: wide, from the water, the house lit, the dock and the boat
-  S(0, 1, 0, 1, 'island', 'night', ({ k }) => { K.C([9, 4.2, 30], [0, 3.2, 0], [8.2, 3.9, 27.5], [0, 3.2, 0], k, 40); }, { look: 'night' });
-  // 1 the dock: the wet footprints from the ladder to the shore, the boat still tied
-  S(1, 2, 0, 1, 'island', 'night', ({ k }) => { K.C([D.x + 1.6, 2.6, D.z1 + 2.4], [D.x, .6, D.z1 - 3.5], [D.x + 1.3, 2.4, D.z1 + 1.9], [D.x, .6, D.z1 - 3.6], k, 44); }, { look: 'night' });
-  // 2 the study: the body on the rug by the fire, the spilled tea
-  S(2, 3, 0, 1, 'study', 'night', ({ k, T }) => {
-    A.rich({ x: 1.05, y: .02, z: -.45, yaw: PI / 2 + .2, lie: 1, t: T, idle: 0, expr: 'dead', armL: [-.35, .7], armR: [-.3, .5] });
-    K.C([.6, 3.0, 2.3], [.2, .1, -.45], [.55, 2.8, 2.0], [.2, .1, -.5], k, 50);
-  }, { look: 'warm' });
-  // 3 the interview: the son at the table under the lamp, talking
-  S(3, 4, 0, 1, 'interview', 'night', ({ k, T }) => {
-    A.son({ x: 0, y: .2, z: -.95, yaw: 0, t: T, sit: 1, expr: 'angry', talking: true, talkExpr: 'talk', armL: [-1.15, -.25], armR: [-1.15 + Math.max(0, Math.sin(T * 2.2)) * .35, .25] });
-    K.C([.45, 1.45, 2.2], [0, 1.0, -.8], [.38, 1.42, 1.9], [0, 1.02, -.85], k, 44);
-  }, { look: 'warm' });
-  // 4 the lineup: chef, son, doctor in front of the chart
-  S(4, 999, 0, 1, 'lineup', 'night', ({ k, T }) => {
-    const who = ['chef', 'son', 'doc']; who.forEach((n, i) => A[n]({ x: LU.xs[i], y: 0, z: LU.z, yaw: 0, t: T, mo: pose(i === 1 ? 'Idle_FoldArms_Loop' : 'Idle', T + i * .7), expr: ['worried', 'angry', 'smile'][i] }));
-    K.C([0, 1.3, 3.2], [0, 1.2, LU.z], [0, 1.28, 2.7], [0, 1.2, LU.z], k, 50);
-  }, { look: 'warm' });
+  // walking at the clip's own speed (episode 5's stroll), and the default idle / talking mocap for standing actors
+  const SPD = { Walk_Loop: 1.27, Walk_Carry_Loop: 1.1 };
+  const stroll = (a, b, t, clip = 'Walk_Loop', v0 = .66) => { const dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz), v = SPD[clip] * v0; const d = Math.min(L, Math.max(0, t) * v), u = L ? d / L : 0;
+    return { x: a[0] + dx * u, z: a[1] + dz * u, yaw: Math.atan2(dx, dz), mo: d < L ? pose(clip, d / v) : pose('Idle', t), noMo: 1 }; };
+  { const off = {}; Object.keys(A).forEach((n, i) => { off[n] = i * .53; });
+    for (const n of Object.keys(A)) { const f = A[n]; A[n] = (s_) => {
+      if (s_ && !s_.mo && !s_.noMo && !s_.lie && !s_.sit) s_ = { ...s_, mo: pose(s_.talking ? 'Idle_Talking_Loop' : 'Idle', (s_.t || 0) * .9 + off[n]) };
+      return f(s_); }; } }
+  const talk = (T, who) => ({ talking: K.spkBy(T, who), talkExpr: 'talk' });
+
+  // ---------- staging helpers ----------
+  const SEAT = { x: -.13, y: .24, z: -1.36, yaw: -.6 };                      // Doyle's armchair by the fire
+  const doyleSits = (T, o = {}) => A.doyle({ ...SEAT, t: T, sit: 1, armL: [-1.2, -.2], armR: [-1.2, .2], expr: 'smirk', ...o });
+  const holdNb = (who, side = 'R', face = true) => { const g = K.gripOf(who, side); K.put('nb', g.x, g.y + .08, g.z); if (face) nb.lookAt(K.cam.position); };
+  const IVS = { x: 0, y: .2, z: -.95, yaw: 0 };                               // the interview chair
+  const seated = (who, T, o = {}) => A[who]({ ...IVS, t: T, sit: 1, armL: [-1.15, -.25], armR: [-1.15, .25], ...o });
+  const ivCam = (k) => C([.45, 1.45, 2.2], [0, 1.0, -.8], [.38, 1.42, 1.9], [0, 1.02, -.85], k, 44);
+  const SUS = ['nephew', 'rose', 'brother'];
+  const lineup = (T, ex = {}) => SUS.forEach((n, i) => A[n]({ x: LU.xs[i], y: 0, z: LU.z, yaw: 0, t: T, mo: pose(n === 'brother' ? 'Idle_FoldArms_Loop' : 'Idle', T + i * .7), expr: ex[n] || 'blank' }));
+  const luWide = (k, a = 3.4, b = 2.6) => C([0, 1.3, a], [0, 1.2, LU.z], [0, 1.28, b], [0, 1.2, LU.z], k, 50);
+  const luOn = (i, k) => { const x = LU.xs[i]; C([x * .5, 1.3, -.6], [x, 1.18, LU.z], [x * .8, 1.25, -2.4], [x, 1.2, LU.z], k, 40); };
+  const ear = (who) => { const h = cast[who].anchor('head'), y = cast[who].root.rotation.y; return new THREE.Vector3(h.x - Math.cos(y) * .2, h.y - .02, h.z + Math.sin(y) * .2); };
+
+  // ===== 0 HOOK: "Solve this one, and you're either a genius..." the house by the harbour at night, one window lit =====
+  S(0, 1, 0, { w: 8 }, 'manor', 'night', ({ k }) => { C([7, 3.4, 27], [0, 3.6, 0], [3.4, 3.6, 17], [0, 3.9, 0], k, 40); }, { look: 'night' });
+  // "...or the killer." the three suspects in the dark lineup, a slow push
+  S(0, 1, { w: 8 }, 1, 'lineup', 'night', ({ k, T }) => { lineup(T); luWide(k, 3.0, 2.0); }, { look: 'warm' });
+
+  // ===== 1 Doyle =====
+  // "Rich old Mr. Doyle lost his voice to an illness ten years ago." the study, Doyle in his armchair by the fire
+  S(1, 2, 0, { w: 13 }, 'study', 'night', ({ k, T }) => { doyleSits(T); holdNb('doyle', 'R', false); C([1.9, 1.75, 2.5], [-.4, .9, -1.5], [1.55, 1.65, 2.1], [-.4, .9, -1.5], k, 45); }, { look: 'warm' });
+  // "He could not say one word. Not even a whisper." he tries; nothing comes out (hand at his throat)
+  S(1, 2, { w: 13 }, { w: 23 }, 'study', 'night', ({ k, T }) => { doyleSits(T, { expr: k < .5 ? 'gasp' : 'sad' }); C([-1.9, 1.35, .9], [-.13, .78, -1.36], [-1.65, 1.3, .6], [-.13, .8, -1.36], k, 56); }, { look: 'warm' });
+  // "So he wrote insults to everyone in town, in a little notebook." he shows Rose the page; she is not amused
+  S(1, 2, { w: 23 }, { w: 35 }, 'study', 'night', ({ k, T }) => { doyleSits(T, { armR: [-1.9, .15], expr: 'grin' }); holdNb('doyle'); A.rose({ x: .6, y: 0, z: -.75, yaw: -2.1, t: T, expr: 'angry' }); C([-1.2, 1.5, 2.4], [.3, .8, -1.0], [-1.0, 1.45, 2.1], [.3, .82, -1.0], k, 56); }, { look: 'warm' });
+  // "The whole town knew that notebook." high over the harbour: the house, the dock, the town's lights across the water
+  S(1, 2, { w: 35 }, 1, 'manor', 'night', ({ k }) => { C([-14, 8.5, 28], [0, 1.5, -10], [-11.5, 7.5, 24], [0, 1.5, -10], k, 45); }, { look: 'night' });
+
+  // ===== 2-4 the call =====
+  // "At 11:10 one night, police got a call from his phone. A man whispered:" the officer picks up
+  S(2, 3, 0, 1, 'interview', 'night', ({ k, T }) => { seated('cop', T, { expr: 'blank' }); iv.handset.visible = false; grab('cop', [['R', ear('cop')]]); const g = K.gripOf('cop', 'R'); K.put('hs', g.x, g.y, g.z); C([1.55, 1.35, 1.45], [0, 1.0, -.75], [1.35, 1.3, 1.2], [0, 1.02, -.8], k, 44); }, { look: 'warm' });
+  // "Help... my nephew is here..." a dark figure by the window, Doyle's phone at his ear (his back to us)
+  S(3, 4, 0, 1, 'study', 'night', ({ k, T }) => { A.brother({ x: 1.6, y: 0, z: .4, yaw: PI + .45, t: T, mo: pose('Idle_TalkingPhone_Loop', T), noMo: 1, expr: 'blank' }); const g = K.gripOf('brother', 'R'); K.put('ph', g.x, g.y, g.z); st.cupT.visible = true; C([2.4, 1.55, 2.75], [1.2, 1.1, -1.2], [2.3, 1.5, 2.5], [1.2, 1.1, -1.2], k, 54); }, { look: 'night' });
+  // "Then the call ended." the officer, the dead line
+  S(4, 5, 0, { w: 4 }, 'interview', 'night', ({ k, T }) => { seated('cop', T, { expr: 'worried' }); iv.handset.visible = false; grab('cop', [['R', ear('cop')]]); const g = K.gripOf('cop', 'R'); K.put('hs', g.x, g.y, g.z); C([.4, 1.35, 1.6], [0, 1.1, -.9], [.3, 1.3, 1.2], [0, 1.1, -.9], k, 40); }, { look: 'warm' });
+  // "Minutes later, police" the police car at the house, lights flashing
+  S(4, 5, { w: 4 }, { w: 7 }, 'manor', 'night', ({ k, T }) => { mn.car.visible = true; mn.siren(T); C([.8, 2.1, 12.5], [-2.6, 1.2, 3.5], [.2, 1.9, 11], [-2.7, 1.2, 3.5], k, 45); }, { look: 'night' });
+  // "found Doyle dead." the body on the rug, the spilled tea
+  S(4, 5, { w: 7 }, { w: 10 }, 'study', 'night', ({ k, T }) => { st.crime.visible = true; st.cupT.visible = false; A.doyle({ x: 1.05, y: .02, z: -.45, yaw: PI / 2 + .2, lie: 1, t: T, idle: 0, expr: 'dead', armL: [-.35, .7], armR: [-.3, .5] }); C([.6, 3.0, 2.3], [.2, .1, -.45], [.55, 2.8, 2.0], [.2, .1, -.5], k, 50); }, { look: 'warm' });
+  // "There are three suspects."
+  S(4, 5, { w: 10 }, 1, 'lineup', 'night', ({ k, T }) => { lineup(T); luWide(k); }, { look: 'warm' });
+
+  // ===== 5-7 the nephew =====
+  S(5, 6, 0, 1, 'lineup', 'night', ({ k, T }) => { lineup(T, { nephew: 'worried' }); luOn(0, k); }, { look: 'warm' });
+  // "He gets everything." in the study, looking around at what will be his
+  S(6, 7, 0, 1, 'study', 'night', ({ k, T }) => { A.nephew({ x: .4, y: 0, z: .5, yaw: lerp(-.7, .3, k), t: T, expr: 'grin' }); C([-1.6, 1.4, 2.7], [.4, .9, .3], [-1.4, 1.36, 2.4], [.4, .9, .3], k, 58); }, { look: 'warm' });
+  // "I was home, asleep!"
+  S(7, 8, 0, 1, 'interview', 'night', ({ k, T }) => { seated('nephew', T, { expr: 'worried', ...talk(T, 'NEPHEW') }); ivCam(k); }, { look: 'warm' });
+
+  // ===== 8-10 Rose =====
+  S(8, 9, 0, 1, 'lineup', 'night', ({ k, T }) => { lineup(T, { rose: 'blank' }); luOn(1, k); }, { look: 'warm' });
+  // "She worked for him for ten years. She is in his will." she brings his tea; he hands her the notebook
+  S(9, 10, 0, 1, 'study', 'night', ({ k, T }) => { doyleSits(T, { expr: 'smirk' }); st.cupT.visible = false; A.rose({ x: .6, y: 0, z: -.75, yaw: -2.1, t: T, expr: 'closed', armR: [-1.3, .1] }); const g = K.gripOf('rose', 'R'); K.put('cupR', g.x, g.y + .05, g.z); C([-1.3, 1.5, 2.5], [.25, .82, -1.0], [-1.1, 1.45, 2.2], [.25, .84, -1.0], k, 56); }, { look: 'warm' });
+  // "I left at eleven."
+  S(10, 11, 0, 1, 'interview', 'night', ({ k, T }) => { seated('rose', T, { expr: 'angry', ...talk(T, 'ROSE') }); ivCam(k); }, { look: 'warm' });
+
+  // ===== 11-13 the brother =====
+  S(11, 12, 0, 1, 'lineup', 'night', ({ k, T }) => { lineup(T, { brother: 'sad' }); luOn(2, k); }, { look: 'warm' });
+  // "He gets the money after the nephew." the brother and the nephew side by side
+  S(12, 13, 0, { w: 7 }, 'lineup', 'night', ({ k, T }) => { lineup(T, { nephew: 'worried', brother: 'sad' }); C([-1.0, 1.3, -1.4], [-1.45, 1.18, LU.z], [1.0, 1.3, -1.4], [1.45, 1.18, LU.z], k, 44); }, { look: 'warm' });
+  // "He worked on ships for fifteen years. They never wrote. Never called." alone at the end of the dock, looking out at the water
+  S(12, 13, { w: 7 }, { w: 19 }, 'manor', 'night', ({ k, T }) => { A.brother({ x: D.x - .1, y: .69, z: D.z1 - 1.2, yaw: .35, t: T, expr: 'sad' }); C([D.x + 1.9, 1.75, D.z1 + 3.4], [D.x, 1.3, D.z1 - 1.5], [D.x + 1.6, 1.65, D.z1 + 2.6], [D.x, 1.3, D.z1 - 1.5], k, 44); }, { look: 'night' });
+  // "He came home yesterday." walking up the dock with his bag
+  S(12, 13, { w: 19 }, 1, 'manor', 'night', ({ k, T, t0 }) => { const s_ = stroll([D.x, D.z1 - .9], [D.x, D.z0 + .8], k * 2.4, 'Walk_Carry_Loop'); A.brother({ ...s_, y: .69, t: T, expr: 'blank' }); const a = K.gripOf('brother', 'L'), b = K.gripOf('brother', 'R'); K.put('duf', (a.x + b.x) / 2, (a.y + b.y) / 2 - .05, (a.z + b.z) / 2); duf.rotation.y = s_.yaw + PI / 2; C([D.x + 1.1, 1.6, D.z0 - .6], [D.x, 1.2, D.z1 - 2], [D.x + 1.0, 1.55, D.z0 - .2], [D.x, 1.2, D.z1 - 2.6], k, 44); }, { look: 'night' });
+  // "I was going to see him tomorrow. Fifteen years... and I'm one day late."
+  S(13, 14, 0, 1, 'interview', 'night', ({ k, T }) => { seated('brother', T, { expr: 'sad', ...talk(T, 'BROTHER') }); ivCam(k); }, { look: 'warm' });
+
+  // ===== 14-15 the question =====
+  S(14, 15, 0, 1, 'lineup', 'night', ({ k, T }) => { lineup(T, { nephew: 'worried', rose: 'angry', brother: 'sad' }); luWide(k, 3.6, 2.8); }, { look: 'warm' });
+  // "Pause the video. Who did it? Comment before the answer." a slow push on the three
+  S(15, 16, 0, (TL.beats[15].end + .25 - TL.beats[15].start) / (TL.beats[16].start - TL.beats[15].start), 'lineup', 'night', ({ k, T }) => { lineup(T, { nephew: 'worried', rose: 'blank', brother: 'blank' }); luWide(k, 2.4, 1.0); }, { look: 'warm' });
+  // the silence: the empty armchair by the fire
+  S(15, 16, (TL.beats[15].end + .25 - TL.beats[15].start) / (TL.beats[16].start - TL.beats[15].start), 1, 'study', 'night', ({ k }) => { st.crime.visible = true; st.cupT.visible = false; C([-1.9, 1.3, .9], [-.13, .7, -1.4], [-1.6, 1.22, .5], [-.13, .7, -1.4], k, 56); }, { look: 'warm' });
+
+  // ===== 16 the answer =====
+  // "Doyle had no voice."
+  S(16, 17, 0, { w: 4 }, 'study', 'night', ({ k, T }) => { doyleSits(T, { expr: 'sad' }); C([-1.75, 1.3, .7], [-.13, .78, -1.36], [-1.5, 1.25, .4], [-.13, .8, -1.36], k, 54); }, { look: 'warm' });
+  // "So the caller was the killer, faking his voice to blame the nephew." the figure turns: the brother, whispering into Doyle's phone
+  S(16, 17, { w: 4 }, { w: 17 }, 'study', 'night', ({ k, T }) => { A.brother({ x: 1.6, y: 0, z: .4, yaw: lerp(PI + .45, .25, Math.min(1, k * 3)), t: T, mo: pose('Idle_TalkingPhone_Loop', T), noMo: 1, expr: k < .3 ? 'blank' : 'smirk' }); const g = K.gripOf('brother', 'R'); K.put('ph', g.x, g.y, g.z); C([.9, 1.5, 2.75], [1.6, 1.1, .4], [1.05, 1.45, 2.45], [1.6, 1.12, .4], k, 56); }, { look: 'warm' });
+  // "But the nurse knew he had no voice." Rose with the notebook, unimpressed
+  S(16, 17, { w: 17 }, { w: 25 }, 'study', 'night', ({ k, T }) => { A.rose({ x: .4, y: 0, z: .6, yaw: .35, t: T, expr: 'angry' }); C([1.0, 1.45, 2.8], [.3, .95, .5], [.9, 1.42, 2.55], [.3, .95, .5], k, 60); }, { look: 'warm' });
+  // "The nephew knew."
+  S(16, 17, { w: 25 }, { w: 28 }, 'study', 'night', ({ k, T }) => { A.nephew({ x: .4, y: 0, z: .6, yaw: -.3, t: T, expr: 'worried' }); C([-.3, 1.45, 2.8], [.5, .95, .5], [-.2, 1.42, 2.55], [.5, .95, .5], k, 60); }, { look: 'warm' });
+  // "The whole town knew." the house and the town's lights across the water
+  S(16, 17, { w: 28 }, { w: 32 }, 'manor', 'night', ({ k }) => { C([12, 6.5, 26], [0, 2, -6], [10, 6, 22], [0, 2, -6], k, 45); }, { look: 'night' });
+  // "Only the brother, gone before the illness, did not." alone on the dock, far from home
+  S(16, 17, { w: 32 }, { w: 41 }, 'manor', 'night', ({ k, T }) => { A.brother({ x: D.x - .1, y: .69, z: D.z1 - 1.2, yaw: .35, t: T, expr: 'blank' }); C([D.x - 2.5, 2.4, D.z1 + 4.5], [D.x, 1.0, D.z1 - 1.5], [D.x - 2.0, 2.2, D.z1 + 3.6], [D.x, 1.0, D.z1 - 1.5], k, 44); }, { look: 'night' });
+  // "He killed Doyle before he could write a word." behind the armchair; Doyle reaches for his notebook
+  S(16, 17, { w: 41 }, { w: 50 }, 'study', 'night', ({ k, T }) => { doyleSits(T, { expr: k < .6 ? 'blank' : 'scared' }); holdNb('doyle', 'R', false); A.brother({ x: .72, y: 0, z: -1.81, yaw: -.6, t: T, expr: 'smirk' }); C([-2.1, 1.5, .9], [.2, .95, -1.6], [-1.85, 1.45, .6], [.2, .95, -1.6], k, 56); }, { look: 'night' });
+  // "With the nephew in jail, the money is his."
+  S(16, 17, { w: 50 }, 1, 'lineup', 'night', ({ k, T }) => { lineup(T, { nephew: 'scared', rose: 'blank', brother: 'smirk' }); C([1.0, 1.3, -1.0], [1.45, 1.18, LU.z], [1.25, 1.26, -2.4], [1.45, 1.2, LU.z], k, 44); }, { look: 'warm' });
+
+  // ===== 17 the twist =====
+  // "He said he'd see him tomorrow. He saw him tonight."
+  S(17, 18, 0, { w: 10 }, 'interview', 'night', ({ k, T }) => { seated('brother', T, { expr: 'sad' }); ivCam(k); }, { look: 'warm' });
+  // "Not one day late... One day early." a slow push in; the sad face becomes a smirk
+  S(17, 18, { w: 10 }, 1, 'interview', 'night', ({ k, T }) => { seated('brother', T, { expr: k < .55 ? 'sad' : 'smirk' }); C([.28, 1.32, 1.3], [0, 1.05, -.9], [.18, 1.28, .75], [0, 1.08, -.9], k, 40); }, { look: 'warm' });
+
+  // ===== 18 "And Rose? Ten years of insults. She earned that money." Rose in his armchair, feet up, tea =====
+  S(18, 999, 0, 1, 'study', 'night', ({ k, T }) => { A.rose({ ...SEAT, t: T, sit: 1, expr: 'happy', armL: [-1.1, -.2], armR: [-1.5, .1] }); const g = K.gripOf('rose', 'R'); K.put('cupR', g.x, g.y + .05, g.z); holdNb('rose', 'L', false); C([-1.9, 1.35, .9], [-.13, .78, -1.36], [-1.6, 1.3, .55], [-.13, .8, -1.36], k, 54); }, { look: 'warm' });
 
   return K.finish();
 }
