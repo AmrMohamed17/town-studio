@@ -158,7 +158,7 @@ ev=follow(vo,.01,.15); thr=.06; g=np.where(ev>thr,(thr/np.maximum(ev,1e-6))**(1-
 gsh=np.ones(N); gsh[a:b]=1+.35*w
 def lift(t0,t1,gain):   # raise one line after the compressor, with 40 ms ramps
     i0,i1=int(t0*SR),int(t1*SR); m=np.ones(i1-i0); f_=int(.04*SR); m[:f_]=np.linspace(0,1,f_); m[-f_:]=np.linspace(1,0,f_); gsh[i0:i1]=1+(gain-1)*m
-lift(bs(8)-.08,be(8)+.12,1.4)                                                  # the whispered "She's gone." (+3 dB)
+lift(bs(8)-.08,be(8)+.12,1.15)                                                 # the whispered "She's gone." (+1.2 dB: a whisper reads loud in the 1-4 kHz band)
 for b_ in (16,19): lift(bs(b_)-.06,be(b_)+.1,1.18)                             # the maid and the doctor (+1.5 dB)
 vo=vo*gsh                                    # the shout sits above the narration after the compressor
 V=np.stack([vo,vo],1)
