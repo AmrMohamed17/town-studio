@@ -74,3 +74,20 @@ books), pace the voice by context (a second of silence before a name, excitement
 - **Sound:** `audio/mix_ep07.py`, real CC0 recordings (`audio/sfx/ep07/`, credits in `CREDITS.md`, fetched with `tools/fetch_sfx.py`
   through Openverse; candidates ranked with earshot), checked by a Gemini listen; fixes applied (a leaner door-bang under the shout,
   "She's gone" +3 dB, a smaller sub under the reveal).
+
+### Episode 7 v3 (2026-12-08): Zelva pacing
+The user rejected v2's pacing ("sticking to the previous video didn't bring results") and asked for a Zelva-style edit (`notes/ZELVA.md`).
+- **Voice:** a new take with a recreated designed voice in the user's second Gemini account (`voice_pvcj4wcrygxm`, the same description; deeper and huskier,
+  more Northern Irish), at 167 wpm. Per-line tempo, short pauses (.4 before names, .6 before "That shout was mine"), the countdown 3-2-1 in 2.4 s.
+  Character lines were re-used from v2 (`takes3/` = new A, F, E plus v2's B, C, D).
+- **Script:** "Too slow." became "Useless. Hers was still in the lock, inside." (the logic hole the evaluator found: why the spare key failed);
+  "The police had three suspects." became "Three suspects."
+- **Picture:**
+  - the hold-burst-hold camera with tighter framing;
+  - the hook shows her body (the needle mark) and the locked door in one frame;
+  - the butler is visible in the doorway at both kicks (fair play);
+  - "She's gone" plays over the shocked faces;
+  - "locks her door" is filmed side-on;
+  - the needle shot shows his glove and the syringe at the mark;
+  - the hall light at the door is dimmer.
+- **Sound:** a CC0 strings bed (`audio/sfx/ep07/music_strings.mp3`), louder countdown ticks and heartbeat, a heavier first kick, a less loud shout.

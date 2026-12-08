@@ -49,7 +49,7 @@ const K6: Record<string, string> = { killer: 'k', genius: 'k', voice: 'k', whisp
 const Ep06 = makeEpisode(createEp06, TL6, K6, { blockCaptions: true });  // episode 6, The Silent Call (the first mystery puzzle; mix public/ep06_mix.wav)
 
 // episode 7: the 5-second countdown shows as caption numbers 5..1 (appended to the challenge beat's words; beat indices unchanged)
-const TL7 = { ...TL7raw, beats: TL7raw.beats.map((b: any, i: number) => (i === 20 ? { ...b, words: [...b.words, ...[5, 4, 3, 2, 1].map((n, j) => [String(n), 68.95 + j, 69.85 + j])] } : b)) };
+const TL7 = { ...TL7raw, beats: TL7raw.beats.map((b: any, i: number) => (i === 20 ? { ...b, words: [...b.words, ...[3, 2, 1].map((n, j) => [String(n), b.words[b.words.length - 1][2] + .15 + j * .8, b.words[b.words.length - 1][2] + .85 + j * .8])] } : b)) };
 const K7: Record<string, string> = { locked: 'k', murdered: 'k', hundred: 'k', burglar: 'k', jewels: 'k', sheets: 'k', pills: 'k', midnight: 'k', shout: 'k', screaming: 'k', help: 'k', kicked: 'k', gone: 'k', needle: 'k', bleeding: 'k', nephew: 'k', maid: 'k', doctor: 'k', money: 'k', key: 'k', needles: 'k', asleep: 'k', scream: 'k', mine: 'k', nothing: 'k', everything: 'k', butler: 'k' };
 const Ep07 = makeEpisode(createEp07, TL7 as any, K7, { blockCaptions: true });  // episode 7, The Locked Door (mix public/ep07_mix.wav)
 const d = (tl: any) => Math.ceil(tl.duration * 30);

@@ -1,6 +1,6 @@
 """Record The Locked Door by request group: python record2.py A takes2/  (A = narrator first half, E = pause and reveal, B/C/D = characters).
 Each beat is its own chunk with its own style; 'name' and 'base+ ...' expand from narration.json. Writes <out>/<req>.wav."""
-import json, urllib.request, sys, base64, subprocess, pathlib
+import json, urllib.request, urllib.parse, sys, base64, subprocess, pathlib, os
 H = pathlib.Path(__file__).parent; N = json.load(open(H / "narration.json"))
 def style(s):
     if s == "name": return N["base"] + " " + N["name"]
@@ -13,7 +13,8 @@ body = {"model": "gemini-3.8-flash-tts",
                    "annotations": [{"type": "speech_metadata", "style": style(b["style"])}]} for b in bs]}],
         "response_format": {"type": "audio"},
         "generation_config": {"speech_config": [{"voice": N["voices"][bs[0]["sp"]]}]}}
-r = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/interactions", data=json.dumps(body).encode(),
+KF = os.environ.get("KEYFILE")   # optional: a key file outside the repo; its key goes in the URL
+r = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/interactions" + ("?key=" + urllib.parse.quote(open(KF).read().strip()) if KF else ""), data=json.dumps(body).encode(),
                            headers={"x-goog-api-key": "-", "Content-Type": "application/json"})
 try: d = json.loads(urllib.request.urlopen(r, timeout=900).read())
 except urllib.error.HTTPError as e: print(req, "HTTP", e.code, e.read().decode()[:300]); sys.exit(1)

@@ -15,7 +15,8 @@ Three.js scenes rendered by Remotion, Gemini TTS narration (voice Puck), and CC0
 - **Every episode must match the last approved one** in voice, sound and animation (RECIPE section 0b). Since 2026-12-05 episode 3 is no longer the reference (the user: "it's not good enough anyway; you measure it yourself and you decide"): `tools/match_episode.py` against episode 3 is information only; judge quality directly and say what you decided.
 - Ask clarifying questions before acting (the user's standing preference). Give concrete options with a recommendation.
 - "Like episode 1" means reuse episode 1's actual files and settings from this repo: the engine, `tts2.py` with Puck at tempo 1.07, `audio/mix.py`'s chain, CC0 tracks and samples. Never invent a new engine, voice provider or music on your own. Episode 2 was rejected twice for that.
-- Delivered sound is voice plus sound effects, no music (the user removed the music from episode 2).
+- Delivered sound is voice plus sound effects. Story episodes 1-6 had no music (the user removed it from episode 2). Since episode 7 v3 (2026-12-08, Zelva-style, approved by the user) a low CC0 suspense bed runs under the voice: `notes/ZELVA.md`.
+- The user (2026-12-08): rules from earlier episodes may be dropped when a better option for virality exists ("forget about the last video and take only what could help us"). Pacing target: `notes/ZELVA.md` (about 165 wpm, speed changes by context, hold-burst-hold camera).
 - The user's judgement leads. Show a preview, then ask what is wrong before redoing anything.
 - The user's logo (`brand/moose_source.jpg`) is used exactly as given; brand assets stay minimal (white, the logo, dark text).
 

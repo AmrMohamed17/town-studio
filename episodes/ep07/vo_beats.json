@@ -4,188 +4,188 @@
   "sp": "N",
   "text": "Her door was locked from the inside...",
   "t0": 0.0,
-  "t1": 2.34
+  "t1": 2.152
  },
  {
   "i": 1,
   "sp": "N",
   "text": "and she was still murdered.",
-  "t0": 2.59,
-  "t1": 4.865
+  "t0": 2.212,
+  "t1": 3.617
  },
  {
   "i": 2,
   "sp": "N",
   "text": "Only one in a hundred people solve this.",
-  "t0": 5.165,
-  "t1": 7.315
+  "t0": 3.667,
+  "t1": 5.702
  },
  {
   "i": 3,
   "sp": "N",
   "text": "I have run old Mrs. Hale's house for thirty years. Once, a burglar robbed her room while she slept. Her jewels, her TV, even the sheets off her bed... and she never woke up.",
-  "t0": 7.815,
-  "t1": 18.065
+  "t0": 5.852,
+  "t1": 15.998
  },
  {
   "i": 4,
   "sp": "N",
   "text": "Since then, every night: two sleeping pills, and she locks her door.",
-  "t0": 18.185,
-  "t1": 22.81
+  "t0": 16.118,
+  "t1": 20.026
  },
  {
   "i": 5,
   "sp": "N",
   "text": "At midnight, the whole house woke to a shout.",
-  "t0": 23.41,
-  "t1": 26.785
+  "t0": 20.226,
+  "t1": 23.134
  },
  {
   "i": 6,
   "sp": "N",
   "text": "She's screaming! Help!",
-  "t0": 27.335,
-  "t1": 28.915
+  "t0": 23.284,
+  "t1": 25.684
  },
  {
   "i": 7,
   "sp": "N",
-  "text": "Her maid ran for her key. Too slow. The door was kicked in. Her nephew and her maid froze in the doorway.",
-  "t0": 29.315,
-  "t1": 35.88
+  "text": "Her maid ran for the spare key. Useless. Hers was still in the lock, inside. The door was kicked in. Her nephew and her maid froze in the doorway.",
+  "t0": 25.784,
+  "t1": 33.467
  },
  {
   "i": 8,
   "sp": "N",
   "text": "She's gone.",
-  "t0": 36.88,
-  "t1": 37.64
+  "t0": 33.917,
+  "t1": 35.382
  },
  {
   "i": 9,
   "sp": "N",
   "text": "Police found a tiny needle mark on her arm. Still bleeding.",
-  "t0": 38.24,
-  "t1": 43.465
+  "t0": 35.682,
+  "t1": 39.883
  },
  {
   "i": 10,
   "sp": "N",
-  "text": "The police had three suspects.",
-  "t0": 43.965,
-  "t1": 45.625
+  "text": "Three suspects.",
+  "t0": 40.033,
+  "t1": 41.119
  },
  {
   "i": 11,
   "sp": "N",
   "text": "Her nephew",
-  "t0": 46.525,
-  "t1": 47.21
+  "t0": 41.519,
+  "t1": 42.174
  },
  {
   "i": 12,
   "sp": "N",
   "text": "gets all her money.",
-  "t0": 47.56,
-  "t1": 48.865
+  "t0": 42.294,
+  "t1": 43.283
  },
  {
   "i": 13,
   "sp": "NEPHEW",
   "text": "I was asleep! The shouting woke me!",
-  "t0": 49.435,
-  "t1": 52.035
+  "t0": 43.433,
+  "t1": 46.033
  },
  {
   "i": 14,
   "sp": "N",
   "text": "Her maid",
-  "t0": 52.935,
-  "t1": 53.545
+  "t0": 46.433,
+  "t1": 46.988
  },
  {
   "i": 15,
   "sp": "N",
   "text": "has the only other key.",
-  "t0": 53.895,
-  "t1": 55.7
+  "t0": 47.108,
+  "t1": 48.983
  },
  {
   "i": 16,
   "sp": "MAID",
   "text": "I never used it!",
-  "t0": 56.27,
-  "t1": 58.13
+  "t0": 49.133,
+  "t1": 50.993
  },
  {
   "i": 17,
   "sp": "N",
   "text": "Her doctor",
-  "t0": 59.03,
-  "t1": 59.96
+  "t0": 51.393,
+  "t1": 52.183
  },
  {
   "i": 18,
   "sp": "N",
   "text": "carries needles.",
-  "t0": 60.31,
-  "t1": 62.03
+  "t0": 52.303,
+  "t1": 53.429
  },
  {
   "i": 19,
   "sp": "DOCTOR",
   "text": "I only gave her pills!",
-  "t0": 62.6,
-  "t1": 64.66
+  "t0": 53.579,
+  "t1": 55.639
  },
  {
   "i": 20,
   "sp": "N",
   "text": "Who killed her? Comment before the clock runs out.",
-  "t0": 65.66,
-  "t1": 68.98
+  "t0": 55.939,
+  "t1": 58.011
  },
  {
   "i": 21,
   "sp": "N",
   "text": "Nobody got through that door while it was locked. She was alive behind it... asleep.",
-  "t0": 73.98,
-  "t1": 80.08
+  "t0": 60.511,
+  "t1": 64.348
  },
  {
   "i": 22,
   "sp": "N",
   "text": "A woman who slept through a burglar taking her sheets... does not scream.",
-  "t0": 80.58,
-  "t1": 86.08
+  "t0": 64.468,
+  "t1": 68.604
  },
  {
   "i": 23,
   "sp": "N",
   "text": "That shout was mine.",
-  "t0": 87.08,
-  "t1": 89.265
+  "t0": 69.204,
+  "t1": 71.044
  },
  {
   "i": 24,
   "sp": "N",
   "text": "I kicked the door. I reached her first... and with my back to them, I used the needle.",
-  "t0": 89.665,
-  "t1": 95.03
+  "t0": 71.194,
+  "t1": 75.562
  },
  {
   "i": 25,
   "sp": "N",
   "text": "Thirty years, and she left me nothing. So I took everything.",
-  "t0": 95.63,
-  "t1": 101.32
+  "t0": 75.762,
+  "t1": 80.382
  },
  {
   "i": 26,
   "sp": "N",
   "text": "I'm her butler. And yes... it's always the butler.",
-  "t0": 102.12,
-  "t1": 106.25
+  "t0": 80.632,
+  "t1": 84.295
  }
 ]

@@ -5,7 +5,7 @@ import json, re, sys, difflib, numpy as np, soundfile as sf, pathlib
 from scipy.signal import resample_poly
 from faster_whisper import WhisperModel
 H = pathlib.Path(__file__).parent; N = json.load(open(H / "narration.json")); T = pathlib.Path(sys.argv[1])
-PAUSE, GAP, CHAR_GAP, NAME_HOLD, EDGE, TAIL = 5.0, .28, .45, .4, .14, 2.0   # TAIL: the picture holds after the last word (the story ends, it does not stop)
+PAUSE, GAP, CHAR_GAP, NAME_HOLD, EDGE, TAIL = 2.5, .28, .12, .4, .14, 1.6   # TAIL: the picture holds after the last word (the story ends, it does not stop)
 m = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=4)
 norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 NUM = {"30": "thirty", "100": "hundred", "1": "one", "tv": "tv"}
@@ -64,6 +64,11 @@ for i, b in enumerate(N["beats"]):
                 j = k_
             else: j += 1
         x = x[keep]
+    if b.get("tempo", 1) != 1:   # a light speed-up by context (setup and action fast; names, whispers and the confession natural)
+        import subprocess, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            sf.write(d + "/i.wav", x, sr); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", d + "/i.wav", "-af", f"atempo={b['tempo']}", d + "/o.wav"], check=True)
+            x, _ = sf.read(d + "/o.wav"); x = x.astype(np.float32)
     if b["sp"] != "N": x = x * min(2.0, nar / rms(x)) * (.8 if "whisper" in b["style"] else 1)
     prev = N["beats"][i-1] if i else None
     pre = 0 if not i else GAP - 2*EDGE + .12

@@ -120,7 +120,7 @@ function makeBedroom() {
   { const kn = new THREE.Mesh(new THREE.SphereGeometry(.045, 12, 8), gold()); kn.position.set(-.07, 1.0, .85); door.add(kn); B(door, .02, .18, .08, gold(), -.045, 1.02, .85, { cast: false }); }
   const key = new THREE.Group(); key.position.set(-.08, 1.0, .85 + .0); door.add(key); { B(key, .07, .02, .02, gold(), -.035, 0, 0); const r = new THREE.Mesh(new THREE.TorusGeometry(.03, .01, 8, 16), gold()); r.rotation.y = PI / 2; r.position.set(-.09, 0, 0); key.add(r); }
   key.position.y = 1.08; key.position.z = .85;
-  const setDoor = (k) => { door.rotation.y = -k * 1.75; hallL.intensity = 4 * clamp(k * 3); };
+  const setDoor = (k) => { door.rotation.y = -k * 1.75; hallL.intensity = 2 * clamp(k * 3); };
   // dressing: wallpaper, pictures, a rug, curtains, a plant
   const rugT = ctex(256, 256, (g) => { g.fillStyle = '#3a5a8a'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#e8c070'; g.lineWidth = 8; g.strokeRect(14, 14, 228, 228); g.fillStyle = '#e8c070'; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.beginPath(); const x = 60 + i * 45, y = 60 + j * 45; g.moveTo(x, y - 10); g.lineTo(x + 10, y); g.lineTo(x, y + 10); g.lineTo(x - 10, y); g.fill(); } });
   const rug = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.6), new THREE.MeshStandardMaterial({ map: rugT, roughness: 1 })); rug.rotation.x = -PI / 2; rug.position.set(.4, .015, .4); rug.receiveShadow = true; scene.add(rug);
@@ -232,7 +232,18 @@ export function createFilm(canvas, TL, opts = {}) {
       cop: { skin: '#c98d62', hair: 'cap', hairColor: '#1a2440', top: '#1f2d52', topKind: 'suit', topOpts: { tie: '#121212' }, pants: '#1a2440', shoes: '#141414', height: .86, seed: 61, face: { brow: '#2c2320' }, cuff: '#1a2440' },
     },
   });
-  const { S, A, cast, C, grab } = K;
+  const { S: S0, A, cast, C: C0, grab } = K;
+  // Zelva-style camera (notes/ZELVA.md): every shot is a pure hold or "hold, one fast push-in (.42 s), hold", alternating;
+  // framing about 12% tighter (medium shots and close-ups); wide shots (fov >= 48) and the house exterior keep their slow drift.
+  let CUR = { t: 0, d: 1, style: 'drift' }, NSH = 0;
+  const S = (b0, b1, f0, f1, set, mode, fn, meta = {}) => { const style = meta.cam || (set === 'manor' ? 'drift' : NSH % 2 ? 'hold' : 'burst'); NSH++;
+    S0(b0, b1, f0, f1, set, mode, (o) => { CUR = { ...o, style }; fn(o); }, meta); };
+  const C = (p0, l0, p1, l1, k, fov = 40) => { const { t, d, style } = CUR;
+    if (style === 'drift' || fov >= 48) return C0(p0, l0, p1, l1, k, fov);
+    const tight = fov * .88;
+    if (style === 'hold') return C0(p0, l0, p1, l1, .6, tight);
+    const tb = clamp(.3 * d, .25, .9), q = [0, 1, 2].map(j => p1[j] + (l1[j] - p1[j]) * .15);
+    return C0(p0, l0, q, l1, clamp((t - tb) / .42), tight); };
   const BE = TL.beats;
   const mn = makeManor(); K.SCN.manor = mn;
   const br = makeBedroom(); K.SCN.bed = br;
@@ -263,7 +274,8 @@ export function createFilm(canvas, TL, opts = {}) {
       return f(s_); }; } }
   const talk = (T, who) => ({ talking: K.spkBy(T, who), talkExpr: 'talk' });
   const wt = K.wt;
-  const KICK1 = BE[7].words[12][2] + .03, KICK2 = BE[24].words[3][2] + .03;   // the door bursts open in the pause after "kicked in." / "I kicked the door." (slams never on words)
+  const CD = BE[20].words[BE[20].words.length - 1][2] + .15;
+  const KICK1 = BE[7].words[19][2] + .03, KICK2 = BE[24].words[3][2] + .03;   // the door bursts open in the pause after "kicked in." / "I kicked the door." (slams never on words)
   // fractions of a beat (for cuts inside the countdown and other timed moments)
   const fr = (b, t) => ({ t });
 
@@ -274,7 +286,10 @@ export function createFilm(canvas, TL, opts = {}) {
   const IN = { x: 2.45 };                                                       // standing just inside her doorway
   const doorCam = (k, o = {}) => C([.55, 1.4, 2.5], [2.8, 1.05, .65], [.8, 1.35, 2.25], [2.8, 1.05, .65], k, o.fov ?? 44);   // from beside the bed: the door, the key in the lock
   const keyCam = (k) => C([1.65, 1.25, -.3], [2.8, 1.05, .9], [2.05, 1.15, .2], [2.8, 1.05, 1.0], k, 40);
-  const fromDoor = (k) => C([2.35, 1.75, 2.65], [.2, 1.0, -1.1], [2.25, 1.7, 2.45], [.2, 1.0, -1.1], k, 46);     // in the doorway, looking at the bed
+  const fromDoor = (k) => C([1.7, 1.7, 2.6], [.2, 1.0, -1.1], [1.6, 1.66, 2.4], [.2, 1.0, -1.1], k, 46);
+  const kickCam = (k) => C([.2, 1.45, 1.9], [2.55, 1.35, .7], [.35, 1.42, 1.75], [2.55, 1.35, .7], k, 47);   // the door fills the frame; who comes through it
+  const kicked = (T, KT) => { br.setDoor(ease(clamp((T - KT) / .3))); if (T > KT - .05) A.butler({ x: IN.x + .1, y: 0, z: .7, yaw: -PI / 2, t: T, expr: 'determined' }); };
+  const hookCam = (k) => { const f = cast.hale.anchor('face'); const v = new THREE.Vector3(f.x - 2.8, 0, f.z - .7).normalize(); const p = [f.x + v.x * 1.05, f.y + 1.0, f.z + v.z * 1.05]; const tg = [lerp(f.x, 2.8, .42), lerp(f.y, 1.0, .42), lerp(f.z, .7, .42)]; C(p, tg, [p[0] - v.x * .3, p[1] - .08, p[2] - v.z * .3], tg, k, 46); };     // in the doorway, looking at the bed
   const HD = HL.door, CK = HL.clock;
   const clockCam = (k, d = 1.6, fov = 40) => C([CK.x - d, 1.75, CK.z + .5], [CK.x, 1.95, CK.z], [CK.x - d * .7, 1.85, CK.z + .3], [CK.x, 2.0, CK.z], k, fov);
   const banging = (T, st = {}) => { const ph = (T * 2.6) % 1; A.butler({ x: HD.x + .5, y: 0, z: HD.z + .05, yaw: -PI / 2, t: T, mo: pose('Idle', T), noMo: 1, expr: 'yell', armR: [-1.55 + Math.sin(ph * PI * 2) * .25, .05], armL: [-1.55 - Math.sin(ph * PI * 2) * .25, -.05], ...st }); };
@@ -292,7 +307,7 @@ export function createFilm(canvas, TL, opts = {}) {
   const W = { look: 'warm' }, N = { look: 'night' };
 
   // ===== 0 HOOK "Her door was locked from the inside..." the door from inside her room, the key in the lock =====
-  S(0, 1, 0, 1, 'bed', 'night', ({ k, T }) => { dead(T); keyCam(k); }, W);
+  S(0, 1, 0, 1, 'bed', 'night', ({ k, T }) => { dead(T); C([-2.6, 1.9, -2.7], [.14, 1.18, -1.71], [-2.55, 1.88, -2.66], [.14, 1.18, -1.71], k, 55); }, W);   // her body (the needle mark) and the locked door in one frame
   // "...and she was still murdered." Mrs. Hale dead in her bed
   S(1, 2, 0, 1, 'bed', 'night', ({ k, T }) => { dead(T); bedFace(k, { d: 1.35 }); }, W);
   // "Only one in a hundred people solve this." the three suspects, a slow push
@@ -315,7 +330,7 @@ export function createFilm(canvas, TL, opts = {}) {
   // ===== 4 "Since then, every night: two sleeping pills," she shakes two pills from the bottle by the lamp =====
   S(4, 5, 0, { w: 7 }, 'bed', 'night', ({ k, T }) => { br.pills.visible = false; A.hale({ x: 1.0, y: 0, z: -1.85, yaw: .3, t: T, expr: 'blank', armR: [-1.45, .15], armL: [-1.25, -.35] }); holdR('hale', 'pb', .04); C([1.55, 1.35, .7], [.85, 1.0, -1.95], [1.4, 1.3, .35], [.85, 1.02, -1.95], k, 44); }, W);
   // "and she locks her door." the key turns in the lock (over her shoulder: the door is the image)
-  S(4, 5, { w: 7 }, 1, 'bed', 'night', ({ k, T }) => { A.hale({ x: 2.38, y: 0, z: 1.45, yaw: PI / 2 + .35, t: T, expr: 'blank' }); const kw = new THREE.Vector3(); br.key.getWorldPosition(kw); grab('hale', [['R', kw]]); br.key.rotation.x = ease(k * 2) * PI / 2; C([1.55, 1.35, -.45], [2.65, 1.1, 1.15], [1.8, 1.3, -.15], [2.65, 1.1, 1.15], k, 44); }, W);
+  S(4, 5, { w: 7 }, 1, 'bed', 'night', ({ k, T }) => { A.hale({ x: 2.38, y: 0, z: 1.45, yaw: PI / 2 + .35, t: T, expr: 'blank' }); const kw = new THREE.Vector3(); br.key.getWorldPosition(kw); grab('hale', [['R', kw]]); br.key.rotation.x = ease(k * 2) * PI / 2; C([2.4, 1.45, -1.0], [2.5, 1.2, 1.3], [2.42, 1.42, -.75], [2.5, 1.2, 1.3], k, 50); }, W);
 
   // ===== 5 "At midnight," the grandfather clock in the hall strikes twelve =====
   S(5, 6, 0, { w: 2 }, 'hall', 'night', ({ k, T }) => { hl.setTime(0, T); clockCam(k, 1.7); }, W);
@@ -326,23 +341,24 @@ export function createFilm(canvas, TL, opts = {}) {
   S(6, 7, 0, 1, 'hall', 'night', ({ k, T }) => { hl.setTime(30, T); banging(T); C([1.05, 1.8, .95], [HD.x + .1, 1.05, HD.z - .1], [.9, 1.75, .7], [HD.x + .1, 1.05, HD.z - .1], k, 46); }, { look: 'night', allow: ['butler'] });
 
   // ===== 7 "Her maid ran for her key." she runs up the hall with her keys =====
-  S(7, 8, 0, { w: 6 }, 'hall', 'night', ({ k, T, t }) => { hl.setTime(45, T); const s_ = stroll([.2, 4.0], [.2, .2], t, 'Run', .62); A.maid({ ...s_, t: T, expr: 'scared', armR: [-1.0, .2] }); holdR('maid', 'kr', -.03); C([-.3, 1.4, -2.6], [.2, 1.0, 1.6], [-.25, 1.35, -2.3], [.2, 1.0, 1.0], k, 44); }, N);
+  S(7, 8, 0, { w: 7 }, 'hall', 'night', ({ k, T, t }) => { hl.setTime(45, T); const s_ = stroll([.2, 4.0], [.2, .2], t, 'Run', .62); A.maid({ ...s_, t: T, expr: 'scared', armR: [-1.0, .2] }); holdR('maid', 'kr', -.03); C([-.3, 1.4, -2.6], [.2, 1.0, 1.6], [-.25, 1.35, -2.3], [.2, 1.0, 1.0], k, 44); }, N);
   // "Too slow." her hands shake at the lock
-  S(7, 8, { w: 6 }, { w: 8 }, 'hall', 'night', ({ k, T }) => { A.maid({ x: HD.x + .55, y: 0, z: HD.z + .35, yaw: -PI / 2 - .95, t: T, expr: 'scared', armR: [-1.45 + Math.sin(T * 30) * .06, .3] }); holdR('maid', 'kr', -.03); C([-.2, 1.5, -3.6], [HD.x + .4, 1.05, HD.z + .1], [-.25, 1.48, -3.2], [HD.x + .4, 1.05, HD.z + .1], k, 40); }, N);
+  S(7, 8, { w: 7 }, { w: 8 }, 'hall', 'night', ({ k, T }) => { A.maid({ x: HD.x + .55, y: 0, z: HD.z + .35, yaw: -PI / 2 - .95, t: T, expr: 'scared', armR: [-1.45 + Math.sin(T * 30) * .06, .3] }); holdR('maid', 'kr', -.03); C([-.2, 1.5, -3.6], [HD.x + .4, 1.05, HD.z + .1], [-.25, 1.48, -3.2], [HD.x + .4, 1.05, HD.z + .1], k, 40); }, N);
   // "The door was kicked in." inside: the door bursts open, light from the hall
-  S(7, 8, { w: 8 }, { w: 13 }, 'bed', 'night', ({ k, T }) => { dead(T); mark.visible = false; br.setDoor(clamp((T - KICK1) / .16)); doorCam(k); }, W);
+  S(7, 8, { w: 8 }, { w: 15 }, 'bed', 'night', ({ k, T }) => { dead(T); mark.visible = false; br.key.rotation.x = Math.sin(T * 38) * .1; keyCam(k); }, W);   // her own key, still in the lock inside: the spare cannot go in
+  S(7, 8, { w: 15 }, { w: 22 }, 'bed', 'night', ({ k, T }) => { dead(T); mark.visible = false; kicked(T, KICK1); kickCam(k); }, W);   // the butler kicks it in (fair play: he is the one in the doorway)
   // "Her nephew and her maid froze in the doorway."
-  S(7, 8, { w: 13 }, 1, 'bed', 'night', ({ k, T }) => { dead(T); mark.visible = false; br.setDoor(clamp((T - KICK1) / .16)); A.nephew({ x: IN.x + .05, y: 0, z: 1.15, yaw: -PI / 2 - .2, t: T, expr: 'shock' }); A.maid({ x: IN.x - .35, y: 0, z: .2, yaw: -PI / 2 + .2, t: T, expr: 'scared' }); holdR('maid', 'krB', -.03); C([.35, 1.4, -.35], [2.4, 1.1, .65], [.65, 1.36, -.15], [2.4, 1.1, .65], k, 48); }, W);
+  S(7, 8, { w: 22 }, 1, 'bed', 'night', ({ k, T }) => { dead(T); mark.visible = false; br.setDoor(1); A.nephew({ x: IN.x + .05, y: 0, z: 1.15, yaw: -PI / 2 - .2, t: T, expr: 'shock' }); A.maid({ x: IN.x - .35, y: 0, z: .2, yaw: -PI / 2 + .2, t: T, expr: 'scared' }); holdR('maid', 'krB', -.03); C([.35, 1.4, -.35], [2.4, 1.1, .65], [.65, 1.36, -.15], [2.4, 1.1, .65], k, 48); }, W);
 
   // ===== 8 "She's gone." (a whisper) from the doorway: a figure bent over her bed, his back to them =====
-  S(8, 9, 0, 1, 'bed', 'night', ({ k, T }) => { dead(T); mark.visible = false; br.setDoor(1); A.butler({ x: .75, y: 0, z: -1.05, yaw: -PI / 2, t: T, expr: 'blank', armR: [-.6, .1], armL: [-.3, -.1] }); A.nephew({ x: IN.x + .05, y: 0, z: 1.15, yaw: -PI / 2 - .3, t: T, expr: 'shock' }); A.maid({ x: IN.x - .35, y: 0, z: .2, yaw: -PI / 2 + .3, t: T, expr: 'cry' }); fromDoor(k); }, W);
+  S(8, 9, 0, 1, 'bed', 'night', ({ k, T }) => { dead(T); mark.visible = false; br.setDoor(1); A.nephew({ x: IN.x + .05, y: 0, z: 1.15, yaw: -PI / 2 - .3, t: T, expr: 'shock' }); A.maid({ x: IN.x - .35, y: 0, z: .2, yaw: -PI / 2 + .3, t: T, expr: 'cry' }); C([-.2, 1.45, -.3], [2.3, 1.3, .7], [0, 1.42, -.15], [2.3, 1.32, .7], k, 44); }, W);
 
   // ===== 9 "Police found" the police car at the house =====
   S(9, 10, 0, { w: 2 }, 'manor', 'night', ({ k, T }) => { mn.lit(8); mn.car.visible = true; mn.siren(T); C([.8, 2.1, 12.5], [-2.6, 1.2, 3.5], [.2, 1.9, 11], [-2.7, 1.2, 3.5], k, 45); }, N);
   // "a tiny needle mark on her arm." the officer photographs her arm (flash)
   S(9, 10, { w: 2 }, { w: 9 }, 'bed', 'night', ({ k, T }) => { dead(T); br.setDoor(1); A.cop({ x: .75, y: 0, z: -1.0, yaw: -PI / 2 + .35, t: T, expr: 'worried', armR: [-1.45, .15], armL: [-1.45, -.15] }); const a = K.gripOf('cop', 'L'), b = K.gripOf('cop', 'R'); const c = K.put('cam7', (a.x + b.x) / 2, (a.y + b.y) / 2 + .03, (a.z + b.z) / 2); c.rotation.y = -PI / 2 - .2; const fl = (T - wt(9, 4)); br.flash.intensity = fl > 0 && fl < .12 ? 40 : 0; C([-1.1, 1.75, 1.4], [.35, 1.05, -1.0], [-.95, 1.7, 1.15], [.35, 1.05, -1.0], k, 44); }, W);
   // "Still bleeding." close on the mark: one red drop
-  S(9, 10, { w: 9 }, 1, 'bed', 'night', ({ k, T }) => { dead(T); const g = new THREE.Vector3(); mark.getWorldPosition(g); drop.position.y = -U * .25 * ease(k); const tg = [g.x, g.y, g.z - .12]; C([tg[0] + .3, tg[1] + .8, tg[2] + .85], tg, [tg[0] + .26, tg[1] + .7, tg[2] + .72], tg, k, 40); }, W);
+  S(9, 10, { w: 9 }, 1, 'bed', 'night', ({ k, T }) => { dead(T); const g = new THREE.Vector3(); mark.getWorldPosition(g); drop.position.y = -U * .25 * ease(k); const tg = [g.x, g.y, g.z - .12]; C([tg[0] + .3, tg[1] + .8, tg[2] + .85], tg, [tg[0] + .26, tg[1] + .7, tg[2] + .72], tg, k, 40); }, { ...W, cam: 'hold' });
 
   // ===== 10 "The police had three suspects." =====
   S(10, 11, 0, 1, 'lineup', 'night', ({ k, T }) => { lineup(T); luWide(k); }, W);
@@ -365,13 +381,11 @@ export function createFilm(canvas, TL, opts = {}) {
   // ===== 20 "Who killed her?" a slow push on the three =====
   S(20, 21, 0, { w: 3 }, 'lineup', 'night', ({ k, T }) => { lineup(T, { nephew: 'worried', maid: 'scared', doctor: 'blank' }); luWide(k, 2.8, 1.4); }, W);
   // "Comment before the clock runs out." the clock, close
-  S(20, 21, { w: 3 }, { t: 68.95 }, 'hall', 'night', ({ k, T }) => { hl.setTime(55 + (T - wt(20, 3)), T); C([-.9, 1.45, .2], [CK.x, 1.5, CK.z], [-.6, 1.5, .0], [CK.x, 1.55, CK.z], k, 44); }, W);
-  // the countdown, 5 4 3 2 1: the clock's second hand, each suspect's face, the clock
-  S(20, 21, { t: 68.95 }, { t: 69.95 }, 'hall', 'night', ({ k, T }) => { hl.setTime(55 + (T - 68.95), T); clockCam(k, 1.45, 38); }, W);
-  S(20, 21, { t: 69.95 }, { t: 70.95 }, 'lineup', 'night', ({ k, T }) => { lineup(T, { nephew: 'worried' }); luOn(0, k * .3 + .7); }, W);
-  S(20, 21, { t: 70.95 }, { t: 71.95 }, 'lineup', 'night', ({ k, T }) => { lineup(T, { maid: 'scared' }); luOn(1, k * .3 + .7); }, W);
-  S(20, 21, { t: 71.95 }, { t: 72.95 }, 'lineup', 'night', ({ k, T }) => { lineup(T, { doctor: 'blank' }); luOn(2, k * .3 + .7); }, W);
-  S(20, 21, { t: 72.95 }, 1, 'hall', 'night', ({ k, T }) => { hl.setTime(59 + (T - 72.95), T); C([-.7, 1.5, -.3], [CK.x, 1.45, CK.z], [-.4, 1.55, -.5], [CK.x, 1.6, CK.z], k, 44); }, W);
+  S(20, 21, { w: 3 }, { t: CD }, 'hall', 'night', ({ k, T }) => { hl.setTime(57 - (CD - T), T); C([-.9, 1.45, .2], [CK.x, 1.5, CK.z], [-.6, 1.5, .0], [CK.x, 1.55, CK.z], k, 44); }, W);
+  // the countdown, 3 2 1 (.8 s each): the clock's second hand, the three suspects, the clock
+  S(20, 21, { t: CD }, { t: CD + .8 }, 'hall', 'night', ({ k, T }) => { hl.setTime(57 + (T - CD), T); clockCam(k, 1.45, 38); }, W);
+  S(20, 21, { t: CD + .8 }, { t: CD + 1.6 }, 'lineup', 'night', ({ k, T }) => { lineup(T, { nephew: 'worried', maid: 'scared', doctor: 'blank' }); luWide(k, 2.6, 1.6); }, W);
+  S(20, 21, { t: CD + 1.6 }, 1, 'hall', 'night', ({ k, T }) => { hl.setTime(58.6 + (T - CD - 1.6), T); C([-.7, 1.5, -.3], [CK.x, 1.45, CK.z], [-.4, 1.55, -.5], [CK.x, 1.6, CK.z], k, 44); }, W);
 
   // ===== 21 "Nobody got through that door while it was locked." the door from inside, the key in the lock =====
   S(21, 22, 0, { w: 9 }, 'bed', 'night', ({ k, T }) => { inBed(T, { expr: 'closed' }); keyCam(k); }, W);
@@ -384,21 +398,21 @@ export function createFilm(canvas, TL, opts = {}) {
   S(22, 23, { w: 10 }, 1, 'bed', 'night', ({ k, T }) => { inBed(T, { expr: 'closed' }); bedFace(k, { d: 1.1, h: .5, fov: 38 }); }, W);
 
   // ===== 23 "That shout was mine." the gloved figure at her door turns around: the butler =====
-  S(23, 24, 0, 1, 'hall', 'night', ({ k, T }) => { hl.setTime(30, T); const tn = ease(clamp((T - wt(23, 2) + .3) / .6)); if (tn <= 0) banging(T, { expr: 'yell' }); else A.butler({ x: HD.x + .62, y: 0, z: HD.z + .05, yaw: -PI / 2 + tn * (PI - .3), t: T, mo: pose('Idle', T), noMo: 1, expr: tn > .6 ? 'smirk' : 'blank' }); C([.9, 1.55, .4], [HD.x + .5, 1.3, HD.z], [.55, 1.5, .05], [HD.x + .55, 1.35, HD.z], k, 44); }, W);
+  S(23, 24, 0, 1, 'hall', 'night', ({ k, T }) => { hl.setTime(30, T); const tn = ease(clamp((T - wt(23, 2) + .3) / .6)); if (tn <= 0) banging(T, { expr: 'yell' }); else A.butler({ x: HD.x + .62, y: 0, z: HD.z + .05, yaw: -PI / 2 + tn * (PI - .3), t: T, mo: pose('Idle', T), noMo: 1, expr: tn > .6 ? 'smirk' : 'blank' }); C([1.1, 1.55, 1.9], [HD.x + .5, 1.25, HD.z], [.85, 1.52, 1.5], [HD.x + .55, 1.3, HD.z], k, 50); }, W);
 
   // ===== 24 "I kicked the door." inside: the door bursts open, the butler in the doorway =====
-  S(24, 25, 0, { w: 4 }, 'bed', 'night', ({ k, T }) => { inBed(T, { expr: 'closed' }); br.setDoor(clamp((T - KICK2) / .16)); if (T > KICK2) A.butler({ x: IN.x + .1, y: 0, z: .7, yaw: -PI / 2, t: T, expr: 'determined' }); doorCam(k); }, W);
+  S(24, 25, 0, { w: 5 }, 'bed', 'night', ({ k, T }) => { inBed(T, { expr: 'closed' }); kicked(T, KICK2); kickCam(k); }, W);
   // "I reached her first..." he strides to her bed
-  S(24, 25, { w: 4 }, { w: 8 }, 'bed', 'night', ({ k, T, t }) => { inBed(T, { expr: 'closed' }); br.setDoor(1); const s_ = stroll([IN.x, .7], [.65, -.9], t + .4, 'Walk_Loop', .7); A.butler({ ...s_, t: T, expr: 'determined' }); const tg = [s_.x, 1.1, s_.z]; C([-1.7, 1.7, -1.35], tg, [-1.6, 1.68, -1.25], tg, k, 46); }, W);
+  S(24, 25, { w: 5 }, { w: 8 }, 'bed', 'night', ({ k, T, t }) => { inBed(T, { expr: 'closed' }); br.setDoor(1); const s_ = stroll([IN.x, .7], [.65, -.9], t + .4, 'Walk_Loop', .7); A.butler({ ...s_, t: T, expr: 'determined' }); const tg = [s_.x, 1.1, s_.z]; C([-1.7, 1.7, -1.35], tg, [-1.6, 1.68, -1.25], tg, k, 46); }, W);
   // "and with my back to them," the nephew and the maid arrive in the doorway; all they see is his back
   S(24, 25, { w: 8 }, { w: 14 }, 'bed', 'night', ({ k, T }) => { inBed(T, { expr: 'closed' }); br.setDoor(1); A.butler({ x: .65, y: 0, z: -1.05, yaw: -PI / 2, t: T, expr: 'smirk', armR: [-.7, .1], armL: [-.4, -.1] }); A.nephew({ x: IN.x + .05, y: 0, z: 1.15, yaw: -PI / 2 - .3, t: T, expr: 'shock' }); A.maid({ x: IN.x - .35, y: 0, z: .2, yaw: -PI / 2 + .3, t: T, expr: 'scared' }); fromDoor(k); }, W);
   // "I used the needle." from the other side of the bed: the syringe in his white glove, his smile; they see nothing
-  S(24, 25, { w: 14 }, 1, 'bed', 'night', ({ k, T }) => { inBed(T, { expr: 'closed' }); br.setDoor(1); A.butler({ x: .65, y: 0, z: -.9, yaw: -PI / 2 + .25, t: T, expr: 'smirk', armR: [-1.5, .3], armL: [-.5, -.1] }); const o = holdR('butler', 'syr', .02); o.rotation.set(0, 0, PI / 2 + .5); A.nephew({ x: IN.x + .05, y: 0, z: 1.15, yaw: -PI / 2 - .3, t: T, expr: 'shock' }); A.maid({ x: IN.x - .35, y: 0, z: .2, yaw: -PI / 2 + .3, t: T, expr: 'scared' }); C([-1.75, 1.75, -1.25], [.75, 1.05, -.45], [-1.6, 1.7, -1.15], [.7, 1.1, -.5], k, 46); }, W);
+  S(24, 25, { w: 14 }, 1, 'bed', 'night', ({ k, T }) => { inBed(T, { expr: 'closed' }); br.setDoor(1); A.butler({ x: .65, y: 0, z: -.9, yaw: -PI / 2 + .25, t: T, expr: 'smirk', armL: [-.5, -.1] }); mark.visible = T > wt(24, 16); const mw = new THREE.Vector3(); mark.getWorldPosition(mw); grab('butler', [['R', mw.clone().add(new THREE.Vector3(.04, .16, 0))]]); const o = holdR('butler', 'syr', 0); o.rotation.set(0, 0, PI / 2 - .2); A.nephew({ x: IN.x + .05, y: 0, z: 1.15, yaw: -PI / 2 - .3, t: T, expr: 'shock' }); A.maid({ x: IN.x - .35, y: 0, z: .2, yaw: -PI / 2 + .3, t: T, expr: 'scared' }); C([-2.0, 1.75, -2.8], [.35, 1.05, -1.35], [-1.9, 1.72, -2.7], [.35, 1.05, -1.35], k, 58); }, { ...W, touch: [['butler', 'hale']] });   // his glove on her arm
 
   // ===== 25 "Thirty years, and she left me nothing." the butler alone in the hall by the clock =====
   S(25, 26, 0, { w: 7 }, 'hall', 'night', ({ k, T }) => { hl.setTime(3 * 3600, T); A.butler({ x: CK.x - .75, y: 0, z: CK.z + .9, yaw: -.28, t: T, expr: k < .5 ? 'sad' : 'angry' }); C([-.2, 1.45, 2.8], [CK.x - .6, 1.3, CK.z + .5], [-.1, 1.42, 2.4], [CK.x - .6, 1.32, CK.z + .5], k, 44); }, W);
   // "So I took everything." at her dresser, her pearls slide into his pocket
-  S(25, 26, { w: 7 }, 1, 'bed', 'night', ({ k, T }) => { br.setDoor(1); A.butler({ x: -1.9, y: 0, z: .6, yaw: .6, t: T, expr: 'grin', armR: [lerp(-1.4, -.4, ease(k * 1.2)), .2] }); holdR('butler', 'prl', -.02); C([-.85, 1.45, 2.75], [-1.9, 1.05, .55], [-1.0, 1.42, 2.45], [-1.9, 1.1, .55], k, 44); }, W);
+  S(25, 26, { w: 7 }, 1, 'bed', 'night', ({ k, T }) => { br.setDoor(1); A.butler({ x: -1.9, y: 0, z: .6, yaw: .6, t: T, expr: 'grin', armR: [lerp(-1.4, -.4, ease(k * 1.2)), .2] }); holdR('butler', 'prl', -.02); C([-.85, 1.45, 2.75], [-1.9, 1.05, .55], [-1.0, 1.42, 2.45], [-1.9, 1.1, .55], k, 50); }, W);
 
   // ===== 26 "I'm her butler. And yes... it's always the butler." he turns to us in the hall and smiles; the picture fades =====
   S(26, 999, 0, 1, 'hall', 'night', ({ k, T }) => { hl.setTime(3 * 3600 + 30, T); A.butler({ x: 0, y: 0, z: -.4, yaw: lerp(-.6, 0, ease(k * 3)), t: T, expr: k < .45 ? 'smirk' : 'grin' }); C([.05, 1.5, 2.6], [0, 1.3, -.4], [0, 1.45, 1.3], [0, 1.4, -.4], k, 42); }, W);

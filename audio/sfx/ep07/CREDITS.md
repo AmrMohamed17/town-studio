@@ -33,3 +33,4 @@
 | whoosh_1.mp3 | Swipe Whoosh | qubodup | https://freesound.org/people/qubodup/sounds/60007 |
 | whoosh_4.mp3 | Swoosh 15 Windy | qubodup | https://freesound.org/people/qubodup/sounds/60002 |
 | wind_2.mp3 | Strong Winds inside house 02 | khenshom | https://freesound.org/people/khenshom/sounds/623603 |
+| music_strings.mp3 | Suspenseful Strings Music 01 (the music bed, from episode 7 v3) | Magmi.Soundtracks | https://freesound.org/people/Magmi.Soundtracks/sounds/475737 |

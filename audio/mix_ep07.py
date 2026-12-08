@@ -1,4 +1,5 @@
-# Episode 7 "The Locked Door" mix: episode 6's voice chain, levels and ducking; no music (the user's rule).
+# Episode 7 "The Locked Door" mix: episode 6's voice chain, levels and ducking; since v3 (the user, 2026-12-08: Zelva-style) a low
+# suspense music bed runs under the whole video, ducked under the voice and dropped (never silent) in the countdown.
 # Real recorded effects for every named object (audio/sfx/ep07/, CC0, credits in CREDITS.md): the grandfather clock striking midnight,
 # fists on the door under the shout, running feet, keys, the door kicked in, pills, the key turning, snoring, a necklace, the police
 # camera, sirens, rain on the window, wind in the hall, real impacts and stings on the reveals, the clock and a heartbeat through
@@ -71,10 +72,10 @@ place(sfx,hp(R('bang_3',.3,1.6),160),bs(6)-.25,.6,-.15); place(sfx,hp(R('bang_0'
 
 # ===== 7-8: the maid runs, the door is kicked in, the doorway =====
 place(sfx,R('run_0',.1,1.5),bs(7)-.05,.65); place(sfx,R('keys_0',.15,1.3),wt(7,3),.6)   # she runs with her keys
-place(sfx,R('keys_3',.1,1.2),wt(7,6)-.1,.55)                                    # "Too slow." (keys fumbling)
-K1=we(7,12)+.03
-place(sfx,R('doorbreak_0',0,.9),K1,1.0); place(sfx,R('kick_0',0,.9),K1,.6); place(sfx,sub(1.1,55),K1,.4)   # the door bursts open (in the pause)
-place(sfx,R('gasp_1'),we(7,21)+.05,.35,.3)                                     # the maid gasps in the doorway
+place(sfx,R('keys_3',.1,1.2),wt(7,7)-.1,.55); place(sfx,R('keys_3',.3,.9),wt(7,8),.35)   # "Useless." (keys fumbling; the lock rattles inside)
+K1=we(7,19)+.03
+place(sfx,R('doorbreak_0',0,.9),K1,1.0); place(sfx,R('kick_0',0,.9),K1,.95); place(sfx,sub(1.1,55),K1,.7); place(sfx,R('boom_0',0,1.2),K1+.01,.45)   # the door bursts open (in the pause)
+place(sfx,R('gasp_1'),we(7,28)+.05,.35,.3)                                     # the maid gasps in the doorway
 place(sfx,R('heart_2',0,.7),be(7)+.35,.5)                                      # one heartbeat in the silence before "She's gone."
 
 # ===== 9-10: police =====
@@ -91,10 +92,10 @@ place(sfx,R('syringe_0'),wt(18,1)+.05,.5); place(sfx,R('syringe_0'),wt(18,1)+.35
 
 # ===== 20: the challenge and the 5-second countdown: the clock and a heartbeat, louder and faster =====
 place(sfx,R('boom_2',0,3.0,.05),we(20,2)+.03,.55)                              # after "Who killed her?"
-CD0=be(20)+.12; CD1=bs(21)
-for i in range(5):
-    t=CD0+i; place(sfx,R('tick_3',.0,.5),t,.55+.08*i); place(sfx,R('tick_3',1.0,.5),t+.5,.35+.06*i)
-    place(sfx,R('heart_2',0,.7),t+.25,.45+.1*i)
+CD0=be(20)+.15; CD1=bs(21)
+for i in range(3):   # 3 2 1, .8 s each
+    t=CD0+.8*i; place(sfx,R('tick_3',.0,.5),t,.8+.1*i); place(sfx,R('tick_3',1.0,.4),t+.4,.55+.08*i)
+    place(sfx,R('heart_2',0,.6),t+.2,.6+.12*i)
 place(sfx,riser(1.5),CD1-1.5,.3); place(sfx,R('boom_4',0,3.5,.05),CD1-.02,.6)   # the answer begins
 
 # ===== 21-22: the answer =====
@@ -155,7 +156,7 @@ def follow(x,att,rel):
     for i in range(n): v=a_*v+(1-a_)*e[i] if e[i]>v else r_*v+(1-r_)*e[i]; y[i]=v
     return np.interp(np.arange(len(x)),np.arange(n)*hop,y)
 ev=follow(vo,.01,.15); thr=.06; g=np.where(ev>thr,(thr/np.maximum(ev,1e-6))**(1-1/3),1.0); vo=vo*g; vo=vo/np.abs(vo).max()*.8
-gsh=np.ones(N); gsh[a:b]=1+.35*w
+gsh=np.ones(N); gsh[a:b]=1+.2*w
 def lift(t0,t1,gain):   # raise one line after the compressor, with 40 ms ramps
     i0,i1=int(t0*SR),int(t1*SR); m=np.ones(i1-i0); f_=int(.04*SR); m[:f_]=np.linspace(0,1,f_); m[-f_:]=np.linspace(1,0,f_); gsh[i0:i1]=1+(gain-1)*m
 lift(bs(8)-.08,be(8)+.12,1.15)                                                 # the whispered "She's gone." (+1.2 dB: a whisper reads loud in the 1-4 kHz band)
@@ -164,10 +165,18 @@ vo=vo*gsh                                    # the shout sits above the narratio
 V=np.stack([vo,vo],1)
 shv=np.zeros((N,2)); shv[a:b]=np.stack([vo[a:b],vo[a:b]],1); V=V+(reverb(shv,1.0)-shv*.7)*.3   # the shout rings down the hall
 # the ghost of the shout in the silence before "That shout was mine.": "Help!" far away
-hb=int((wt(6,2)-.05)*SR); he=int((we(6,2)+.15)*SR); gh=lp(vo[hb:he],2500)*.5; ghs=np.zeros((N,2)); place(ghs,gh,GAP+.55,1.0); V=V+reverb(ghs,1.0)*.8
 vf=follow(vo,.15,.4)
 sduck=1-.85*np.clip(vf/.03,0,1); sfx=sfx*sduck[:,None]
-out=V+sfx*(.42*.32)
+# the music bed (CC0 strings): high-passed (lean low end), a little presence so phones hear it; ducked under the voice;
+# dropped to half (not silent) through the countdown, back for the answer
+mus,msr=sf.read('audio/sfx/ep07/music_strings.mp3'); mus=mus.mean(1) if mus.ndim>1 else mus; mus=resample_poly(mus,SR,msr) if msr!=SR else mus
+mus=np.resize(mus,N); mus=hp(mus,70); mus=mus+bp(mus,350,3000)*.6; mus=mus/np.sqrt(np.mean(mus**2))
+menv=np.ones(N); c0,c1=int((CD0-.1)*SR),int((CD1-.05)*SR); menv[c0:c1]=.5
+fi=int(.5*SR); menv[:fi]*=np.linspace(.6,1,fi)
+for b_ in (13,16,19): menv[int((bs(b_)-.1)*SR):int((be(b_)+.1)*SR)]*=.8   # the suspects' own voices
+mus=mus*menv*(1-.45*np.clip(vf/.03,0,1))
+vr=np.sqrt(np.mean(vo[np.abs(vo)>.02]**2)); MB=vr*10**(-15/20)   # the bed sits 15 dB under the speech
+out=V+sfx*(.42*.32)+np.stack([mus,mus],1)*MB
 endi=int((D-1.25)*SR); out[endi:]*=np.linspace(1,0,len(out)-endi)[:,None]**2
 out/=max(1e-6,np.abs(out).max())/.96
 sf.write('audio/mix_raw.wav',out.astype(np.float32),SR,subtype='FLOAT')

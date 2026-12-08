@@ -249,7 +249,7 @@ Comment your answer before the clock runs out 👇
 
 **Instagram Reels**
 ```
-Her door was locked from the inside… and she was still murdered. 🔒 Three suspects, one needle mark, five seconds to decide.
+Her door was locked from the inside… and she was still murdered. 🔒 Three suspects, one needle mark, three seconds to decide.
 
 Comment your suspect. Tag the friend who always thinks they solved it 👇
 
