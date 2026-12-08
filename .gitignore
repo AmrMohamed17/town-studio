@@ -18,3 +18,4 @@ __pycache__/
 .claude/skills/sound-ear/venv-audio/
 *.ear/
 audio/music_ep02b.wav
+audio/sfx/ep07_cand/

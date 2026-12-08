@@ -1,0 +1,203 @@
+{
+ "title": "The Locked Door",
+ "voices": {
+  "N": "voice_1fo8uomyzdr8",
+  "NEPHEW": "Fenrir",
+  "MAID": "Sulafat",
+  "DOCTOR": "Gacrux"
+ },
+ "base": "A deep storyteller with a gentle Irish accent, telling his own story in the first person, close to the microphone. Brisk and gripping, about three words per second, minimal pauses.",
+ "name": "Say only these two words slowly, deeply and with weight, much lower than the words around them, like announcing a suspect in a police lineup, with a clear pause before and after.",
+ "beats": [
+  {
+   "req": "A",
+   "sp": "N",
+   "text": "Her door was locked from the inside...",
+   "style": "base+ The hook, the very first words of the video: intimate and intriguing, a low voice close to the ear, as if sharing a secret. Pronounce 'Her door' clearly."
+  },
+  {
+   "req": "A",
+   "sp": "N",
+   "text": "and she was still murdered.",
+   "style": "base+ A dark, chilling drop, quiet and deliberate, with menace.",
+   "pre": 0.25
+  },
+  {
+   "req": "A",
+   "sp": "N",
+   "text": "Only one in a hundred people solve this.",
+   "style": "base+ A playful dare to the listener with a knowing smile, quick and confident.",
+   "pre": 0.3
+  },
+  {
+   "req": "A",
+   "sp": "N",
+   "text": "I have run old Mrs. Hale's house for thirty years. Once, a burglar robbed her room while she slept. Her jewels, her TV, even the sheets off her bed... and she never woke up.",
+   "style": "base+ The story begins: a storyteller by the fire, warm and amused. Speed up with growing amusement through 'her jewels, her TV, even the sheets off her bed', then a little pause, and 'and she never woke up' dry and funny, like a joke about a friend.",
+   "pre": 0.5,
+   "max_gap": 0.45
+  },
+  {
+   "req": "A",
+   "sp": "N",
+   "text": "Since then, every night: two sleeping pills, and she locks her door.",
+   "style": "base+ Calm and matter-of-fact, a routine, a soft click on 'locks her door'.",
+   "max_gap": 0.45
+  },
+  {
+   "req": "A",
+   "sp": "N",
+   "text": "At midnight, the whole house woke to a shout.",
+   "style": "base+ Suddenly tense and low, leaning in, slower on 'a shout'.",
+   "pre": 0.6
+  },
+  {
+   "req": "S",
+   "sp": "N",
+   "text": "She's screaming! Help!",
+   "style": "SHOUTING at the top of his lungs, very loud, panicked and frantic, banging on a door in the middle of the night, a man raising the alarm to wake a whole house. Not a whisper, not narration: a real scream for help. Deep man's voice, gentle Irish accent.",
+   "pre": 0.55
+  },
+  {
+   "req": "A",
+   "sp": "N",
+   "text": "Her maid ran for her key. Too slow. The door was kicked in. Her nephew and her maid froze in the doorway.",
+   "style": "base+ Fast, excited and urgent, the action rushing, short punchy sentences, breathless energy, then slowing down on 'froze in the doorway'.",
+   "pre": 0.4,
+   "max_gap": 0.45
+  },
+  {
+   "req": "A",
+   "sp": "N",
+   "text": "She's gone.",
+   "style": "A quiet, flat, hollow whisper, very soft, almost no voice, a man standing over a bed. Same deep man's voice with a gentle Irish accent.",
+   "pre": 1.0
+  },
+  {
+   "req": "F",
+   "sp": "N",
+   "text": "Police found a tiny needle mark on her arm. Still bleeding.",
+   "style": "base+ Ominous and low, slower, a whisper on 'Still bleeding'.",
+   "pre": 0.6,
+   "max_gap": 0.45
+  },
+  {
+   "req": "F",
+   "sp": "N",
+   "text": "The police had three suspects.",
+   "style": "base+ Serious and deliberate, like a detective laying out the case.",
+   "pre": 0.5
+  },
+  {
+   "req": "F",
+   "sp": "N",
+   "text": "Her nephew",
+   "style": "name",
+   "pre": 0.9
+  },
+  {
+   "req": "F",
+   "sp": "N",
+   "text": "gets all her money.",
+   "style": "base+ Pointed and suspicious.",
+   "pre": 0.35
+  },
+  {
+   "req": "B",
+   "sp": "NEPHEW",
+   "text": "I was asleep! The shouting woke me!",
+   "style": "A young man, defensive and nervous, talking fast, a little whiny, insisting he is innocent."
+  },
+  {
+   "req": "F",
+   "sp": "N",
+   "text": "Her maid",
+   "style": "name",
+   "pre": 0.9
+  },
+  {
+   "req": "F",
+   "sp": "N",
+   "text": "has the only other key.",
+   "style": "base+ Pointed and suspicious.",
+   "pre": 0.35
+  },
+  {
+   "req": "C",
+   "sp": "MAID",
+   "text": "I never used it!",
+   "style": "A young woman, upset and offended, close to tears, a soft feminine voice."
+  },
+  {
+   "req": "F",
+   "sp": "N",
+   "text": "Her doctor",
+   "style": "name",
+   "pre": 0.9
+  },
+  {
+   "req": "F",
+   "sp": "N",
+   "text": "carries needles.",
+   "style": "base+ Heavy and pointed on 'needles'.",
+   "pre": 0.35
+  },
+  {
+   "req": "D",
+   "sp": "DOCTOR",
+   "text": "I only gave her pills!",
+   "style": "An older man, a proud doctor, offended and sharp, raising his voice."
+  },
+  {
+   "req": "Q",
+   "sp": "N",
+   "text": "Who killed her? Comment before the clock runs out.",
+   "style": "Break the fourth wall: stop the story and speak straight to the listener, commanding, urgent and louder, with real impact. 'Who killed her?' slow and heavy, a short pause, then 'Comment before the clock runs out' fast, like a dare. A deep voice with a gentle Irish accent.",
+   "pre": 1.0,
+   "pause_after": 5.0
+  },
+  {
+   "req": "E",
+   "sp": "N",
+   "text": "Nobody got through that door while it was locked. She was alive behind it... asleep.",
+   "style": "A deep storyteller with a gentle Irish accent revealing the answer, mysterious and low, deliberate, a soft whisper on 'asleep'.",
+   "max_gap": 0.45
+  },
+  {
+   "req": "E",
+   "sp": "N",
+   "text": "A woman who slept through a burglar taking her sheets... does not scream.",
+   "style": "Slow and emphatic, building, a long pause before 'does not scream', said low and final. A deep voice with a gentle Irish accent.",
+   "pre": 0.5
+  },
+  {
+   "req": "E",
+   "sp": "N",
+   "text": "That shout was mine.",
+   "style": "A chilling confession, a quiet whisper with a cold little smile, very close to the ear. A deep voice with a gentle Irish accent.",
+   "pre": 1.0
+  },
+  {
+   "req": "E",
+   "sp": "N",
+   "text": "I kicked the door. I reached her first... and with my back to them, I used the needle.",
+   "style": "Quiet menace, slowly building, calm and proud of it, a pause before 'I used the needle', said softly. A deep voice with a gentle Irish accent.",
+   "pre": 0.4,
+   "max_gap": 0.45
+  },
+  {
+   "req": "E",
+   "sp": "N",
+   "text": "Thirty years, and she left me nothing. So I took everything.",
+   "style": "Bitter and cold, slower, 'So I took everything' low and hard. A deep voice with a gentle Irish accent.",
+   "pre": 0.6
+  },
+  {
+   "req": "E",
+   "sp": "N",
+   "text": "I'm her butler. And yes... it's always the butler.",
+   "style": "The last words of the story: amused, a warm knowing smile, a little wink in the voice. 'I'm her butler.' plain, a pause, then 'And yes... it's always the butler.' slower, falling and final, like closing a book. Clearly the end. A deep voice with a gentle Irish accent.",
+   "pre": 0.8
+  }
+ ]
+}

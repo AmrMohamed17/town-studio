@@ -1,0 +1,191 @@
+[
+ {
+  "i": 0,
+  "sp": "N",
+  "text": "Her door was locked from the inside...",
+  "t0": 0.0,
+  "t1": 2.34
+ },
+ {
+  "i": 1,
+  "sp": "N",
+  "text": "and she was still murdered.",
+  "t0": 2.59,
+  "t1": 4.865
+ },
+ {
+  "i": 2,
+  "sp": "N",
+  "text": "Only one in a hundred people solve this.",
+  "t0": 5.165,
+  "t1": 7.315
+ },
+ {
+  "i": 3,
+  "sp": "N",
+  "text": "I have run old Mrs. Hale's house for thirty years. Once, a burglar robbed her room while she slept. Her jewels, her TV, even the sheets off her bed... and she never woke up.",
+  "t0": 7.815,
+  "t1": 18.065
+ },
+ {
+  "i": 4,
+  "sp": "N",
+  "text": "Since then, every night: two sleeping pills, and she locks her door.",
+  "t0": 18.185,
+  "t1": 22.81
+ },
+ {
+  "i": 5,
+  "sp": "N",
+  "text": "At midnight, the whole house woke to a shout.",
+  "t0": 23.41,
+  "t1": 26.785
+ },
+ {
+  "i": 6,
+  "sp": "N",
+  "text": "She's screaming! Help!",
+  "t0": 27.335,
+  "t1": 28.915
+ },
+ {
+  "i": 7,
+  "sp": "N",
+  "text": "Her maid ran for her key. Too slow. The door was kicked in. Her nephew and her maid froze in the doorway.",
+  "t0": 29.315,
+  "t1": 35.88
+ },
+ {
+  "i": 8,
+  "sp": "N",
+  "text": "She's gone.",
+  "t0": 36.88,
+  "t1": 37.64
+ },
+ {
+  "i": 9,
+  "sp": "N",
+  "text": "Police found a tiny needle mark on her arm. Still bleeding.",
+  "t0": 38.24,
+  "t1": 43.465
+ },
+ {
+  "i": 10,
+  "sp": "N",
+  "text": "The police had three suspects.",
+  "t0": 43.965,
+  "t1": 45.625
+ },
+ {
+  "i": 11,
+  "sp": "N",
+  "text": "Her nephew",
+  "t0": 46.525,
+  "t1": 47.21
+ },
+ {
+  "i": 12,
+  "sp": "N",
+  "text": "gets all her money.",
+  "t0": 47.56,
+  "t1": 48.865
+ },
+ {
+  "i": 13,
+  "sp": "NEPHEW",
+  "text": "I was asleep! The shouting woke me!",
+  "t0": 49.435,
+  "t1": 52.035
+ },
+ {
+  "i": 14,
+  "sp": "N",
+  "text": "Her maid",
+  "t0": 52.935,
+  "t1": 53.545
+ },
+ {
+  "i": 15,
+  "sp": "N",
+  "text": "has the only other key.",
+  "t0": 53.895,
+  "t1": 55.7
+ },
+ {
+  "i": 16,
+  "sp": "MAID",
+  "text": "I never used it!",
+  "t0": 56.27,
+  "t1": 58.13
+ },
+ {
+  "i": 17,
+  "sp": "N",
+  "text": "Her doctor",
+  "t0": 59.03,
+  "t1": 59.96
+ },
+ {
+  "i": 18,
+  "sp": "N",
+  "text": "carries needles.",
+  "t0": 60.31,
+  "t1": 62.03
+ },
+ {
+  "i": 19,
+  "sp": "DOCTOR",
+  "text": "I only gave her pills!",
+  "t0": 62.6,
+  "t1": 64.66
+ },
+ {
+  "i": 20,
+  "sp": "N",
+  "text": "Who killed her? Comment before the clock runs out.",
+  "t0": 65.66,
+  "t1": 68.98
+ },
+ {
+  "i": 21,
+  "sp": "N",
+  "text": "Nobody got through that door while it was locked. She was alive behind it... asleep.",
+  "t0": 73.98,
+  "t1": 80.08
+ },
+ {
+  "i": 22,
+  "sp": "N",
+  "text": "A woman who slept through a burglar taking her sheets... does not scream.",
+  "t0": 80.58,
+  "t1": 86.08
+ },
+ {
+  "i": 23,
+  "sp": "N",
+  "text": "That shout was mine.",
+  "t0": 87.08,
+  "t1": 89.265
+ },
+ {
+  "i": 24,
+  "sp": "N",
+  "text": "I kicked the door. I reached her first... and with my back to them, I used the needle.",
+  "t0": 89.665,
+  "t1": 95.03
+ },
+ {
+  "i": 25,
+  "sp": "N",
+  "text": "Thirty years, and she left me nothing. So I took everything.",
+  "t0": 95.63,
+  "t1": 101.32
+ },
+ {
+  "i": 26,
+  "sp": "N",
+  "text": "I'm her butler. And yes... it's always the butler.",
+  "t0": 102.12,
+  "t1": 106.25
+ }
+]
