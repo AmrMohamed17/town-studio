@@ -30,6 +30,8 @@ import { createFilm as createEp05x } from './episodes/ep05x/film.js';
 import TL6 from './episodes/ep06/timeline.json';
 // @ts-ignore
 import { createFilm as createEp06 } from './episodes/ep06/film.js';
+import TL7raw from './episodes/ep07/timeline.json';
+import { createFilm as createEp07 } from './episodes/ep07/film.js';
 
 // Current episode: "Film" / "FilmSmall". Older episodes stay renderable under their own ids.
 const KEYWORDS02: Record<string, string> = { sorry: '#ffd23a', sorries: '#ffd23a', milo: '#7fdcff', pocket: '#7fdcff' };
@@ -45,6 +47,11 @@ const K5: Record<string, string> = { dies: 'k', death: 'k', zero: 'k', crunch: '
 const Ep05x = makeEpisode(createEp05x, TL5x, K5, { blockCaptions: true });  // episode 5, final: viral pacing, Toy Block captions, restaged with motion capture (current; mix public/ep05x_mix.wav)
 const K6: Record<string, string> = { killer: 'k', genius: 'k', voice: 'k', whisper: 'k', notebook: 'k', nephew: 'k', rose: 'k', brother: 'k', lying: 'k', tomorrow: 'k', tonight: 'k', early: 'k', late: 'k', money: 'k' };
 const Ep06 = makeEpisode(createEp06, TL6, K6, { blockCaptions: true });  // episode 6, The Silent Call (the first mystery puzzle; mix public/ep06_mix.wav)
+
+// episode 7: the 5-second countdown shows as caption numbers 5..1 (appended to the challenge beat's words; beat indices unchanged)
+const TL7 = { ...TL7raw, beats: TL7raw.beats.map((b: any, i: number) => (i === 20 ? { ...b, words: [...b.words, ...[5, 4, 3, 2, 1].map((n, j) => [String(n), 68.95 + j, 69.85 + j])] } : b)) };
+const K7: Record<string, string> = { locked: 'k', murdered: 'k', hundred: 'k', burglar: 'k', jewels: 'k', sheets: 'k', pills: 'k', midnight: 'k', shout: 'k', screaming: 'k', help: 'k', kicked: 'k', gone: 'k', needle: 'k', bleeding: 'k', nephew: 'k', maid: 'k', doctor: 'k', money: 'k', key: 'k', needles: 'k', asleep: 'k', scream: 'k', mine: 'k', nothing: 'k', everything: 'k', butler: 'k' };
+const Ep07 = makeEpisode(createEp07, TL7 as any, K7, { blockCaptions: true });  // episode 7, The Locked Door (mix public/ep07_mix.wav)
 const d = (tl: any) => Math.ceil(tl.duration * 30);
 export const Root: React.FC = () => (
   <>
@@ -52,6 +59,8 @@ export const Root: React.FC = () => (
     <Composition id="FilmSmall" component={Ep05x} width={540} height={960} fps={30} durationInFrames={d(TL5x)} defaultProps={{ audio: 'ep05x_mix.wav' }} />
     <Composition id="Ep06" component={Ep06} width={1080} height={1920} fps={30} durationInFrames={d(TL6)} defaultProps={{ audio: 'ep06_mix.wav' }} />
     <Composition id="Ep06Small" component={Ep06} width={540} height={960} fps={30} durationInFrames={d(TL6)} defaultProps={{ audio: 'ep06_mix.wav' }} />
+    <Composition id="Ep07" component={Ep07} width={1080} height={1920} fps={30} durationInFrames={d(TL7)} defaultProps={{ audio: 'ep07_mix.wav' }} />
+    <Composition id="Ep07Small" component={Ep07} width={540} height={960} fps={30} durationInFrames={d(TL7)} defaultProps={{ audio: 'ep07_mix.wav' }} />
     <Composition id="Ep05xSmall" component={Ep05x} width={540} height={960} fps={30} durationInFrames={d(TL5x)} />
     <Composition id="Ep05v2Small" component={Ep05v2} width={540} height={960} fps={30} durationInFrames={d(TL5v2)} />
     <Composition id="Ep05v1Small" component={Ep05} width={540} height={960} fps={30} durationInFrames={d(TL5)} />
