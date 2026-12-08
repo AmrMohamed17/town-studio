@@ -59,6 +59,8 @@ Three.js scenes rendered by Remotion, Gemini TTS narration (voice Puck), and CC0
 | 3 | One Undo (delivered) | `src/episodes/ep03/film.js` and `sets.js`, compositions `Ep03`/`Ep03Small` | `episodes/ep03/` |
 | 4 | The Mirror | `src/episodes/ep04/film.js` and `sets.js`, compositions `Ep04`/`Ep04Small` | `episodes/ep04/` |
 | 5 | The Clock (final build `ep05x`: viral pacing, Toy Block captions, restaged with motion capture) | `src/episodes/ep05x/film.js` (sets from `ep05/sets.js`, rooms dressed with `src/engine/roomkit.js`), compositions `Film`/`FilmSmall` (also `Ep05xSmall`); version 2 is `Ep05v2Small`, version 1 `Ep05v1Small` | `episodes/ep05x/` (narration, vo, shots); mix `audio/mix_ep05x.py` -> `public/ep05x_mix.wav` |
+| 6 | The Silent Call (the first mystery puzzle) | `src/episodes/ep06/film.js`, compositions `Ep06`/`Ep06Small` | `episodes/ep06/`; mix `audio/mix_ep06.py` -> `public/ep06_mix.wav` |
+| 7 | The Locked Door (Christie-style: the narrator is the killer; real CC0 SFX) | `src/episodes/ep07/film.js`, compositions `Ep07`/`Ep07Small` | `episodes/ep07/` (narration, takes, vo, shots); mix `audio/mix_ep07.py` -> `public/ep07_mix.wav`; SFX `audio/sfx/ep07/` |
 
 Rejected builds are kept for reference only: `src/episodes/ep02/` (`Ep02v1Small`) and `src/episodes/ep02b/` (`Ep02bSmall`). Only `ep02b/sets.js` (lobby, vault, school) is reused.
 

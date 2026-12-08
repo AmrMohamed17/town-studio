@@ -263,6 +263,7 @@ export function createFilm(canvas, TL, opts = {}) {
       return f(s_); }; } }
   const talk = (T, who) => ({ talking: K.spkBy(T, who), talkExpr: 'talk' });
   const wt = K.wt;
+  const KICK1 = BE[7].words[12][2] + .03, KICK2 = BE[24].words[3][2] + .03;   // the door bursts open in the pause after "kicked in." / "I kicked the door." (slams never on words)
   // fractions of a beat (for cuts inside the countdown and other timed moments)
   const fr = (b, t) => ({ t });
 
@@ -329,9 +330,9 @@ export function createFilm(canvas, TL, opts = {}) {
   // "Too slow." her hands shake at the lock
   S(7, 8, { w: 6 }, { w: 8 }, 'hall', 'night', ({ k, T }) => { A.maid({ x: HD.x + .55, y: 0, z: HD.z + .35, yaw: -PI / 2 - .95, t: T, expr: 'scared', armR: [-1.45 + Math.sin(T * 30) * .06, .3] }); holdR('maid', 'kr', -.03); C([-.2, 1.5, -3.6], [HD.x + .4, 1.05, HD.z + .1], [-.25, 1.48, -3.2], [HD.x + .4, 1.05, HD.z + .1], k, 40); }, N);
   // "The door was kicked in." inside: the door bursts open, light from the hall
-  S(7, 8, { w: 8 }, { w: 13 }, 'bed', 'night', ({ k, T }) => { dead(T); mark.visible = false; br.setDoor(clamp((T - wt(7, 11)) / .18)); doorCam(k); }, W);
+  S(7, 8, { w: 8 }, { w: 13 }, 'bed', 'night', ({ k, T }) => { dead(T); mark.visible = false; br.setDoor(clamp((T - KICK1) / .16)); doorCam(k); }, W);
   // "Her nephew and her maid froze in the doorway."
-  S(7, 8, { w: 13 }, 1, 'bed', 'night', ({ k, T }) => { dead(T); mark.visible = false; br.setDoor(1); A.nephew({ x: IN.x + .05, y: 0, z: 1.15, yaw: -PI / 2 - .2, t: T, expr: 'shock' }); A.maid({ x: IN.x - .35, y: 0, z: .2, yaw: -PI / 2 + .2, t: T, expr: 'scared' }); holdR('maid', 'krB', -.03); C([.35, 1.4, -.35], [2.4, 1.1, .65], [.65, 1.36, -.15], [2.4, 1.1, .65], k, 48); }, W);
+  S(7, 8, { w: 13 }, 1, 'bed', 'night', ({ k, T }) => { dead(T); mark.visible = false; br.setDoor(clamp((T - KICK1) / .16)); A.nephew({ x: IN.x + .05, y: 0, z: 1.15, yaw: -PI / 2 - .2, t: T, expr: 'shock' }); A.maid({ x: IN.x - .35, y: 0, z: .2, yaw: -PI / 2 + .2, t: T, expr: 'scared' }); holdR('maid', 'krB', -.03); C([.35, 1.4, -.35], [2.4, 1.1, .65], [.65, 1.36, -.15], [2.4, 1.1, .65], k, 48); }, W);
 
   // ===== 8 "She's gone." (a whisper) from the doorway: a figure bent over her bed, his back to them =====
   S(8, 9, 0, 1, 'bed', 'night', ({ k, T }) => { dead(T); mark.visible = false; br.setDoor(1); A.butler({ x: .75, y: 0, z: -1.05, yaw: -PI / 2, t: T, expr: 'blank', armR: [-.6, .1], armL: [-.3, -.1] }); A.nephew({ x: IN.x + .05, y: 0, z: 1.15, yaw: -PI / 2 - .3, t: T, expr: 'shock' }); A.maid({ x: IN.x - .35, y: 0, z: .2, yaw: -PI / 2 + .3, t: T, expr: 'cry' }); fromDoor(k); }, W);
@@ -386,7 +387,7 @@ export function createFilm(canvas, TL, opts = {}) {
   S(23, 24, 0, 1, 'hall', 'night', ({ k, T }) => { hl.setTime(30, T); const tn = ease(clamp((T - wt(23, 2) + .3) / .6)); if (tn <= 0) banging(T, { expr: 'yell' }); else A.butler({ x: HD.x + .62, y: 0, z: HD.z + .05, yaw: -PI / 2 + tn * (PI - .3), t: T, mo: pose('Idle', T), noMo: 1, expr: tn > .6 ? 'smirk' : 'blank' }); C([.9, 1.55, .4], [HD.x + .5, 1.3, HD.z], [.55, 1.5, .05], [HD.x + .55, 1.35, HD.z], k, 44); }, W);
 
   // ===== 24 "I kicked the door." inside: the door bursts open, the butler in the doorway =====
-  S(24, 25, 0, { w: 4 }, 'bed', 'night', ({ k, T }) => { inBed(T, { expr: 'closed' }); br.setDoor(clamp((T - wt(24, 1)) / .18)); if (T > wt(24, 1)) A.butler({ x: IN.x + .1, y: 0, z: .7, yaw: -PI / 2, t: T, expr: 'determined' }); doorCam(k); }, W);
+  S(24, 25, 0, { w: 4 }, 'bed', 'night', ({ k, T }) => { inBed(T, { expr: 'closed' }); br.setDoor(clamp((T - KICK2) / .16)); if (T > KICK2) A.butler({ x: IN.x + .1, y: 0, z: .7, yaw: -PI / 2, t: T, expr: 'determined' }); doorCam(k); }, W);
   // "I reached her first..." he strides to her bed
   S(24, 25, { w: 4 }, { w: 8 }, 'bed', 'night', ({ k, T, t }) => { inBed(T, { expr: 'closed' }); br.setDoor(1); const s_ = stroll([IN.x, .7], [.65, -.9], t + .4, 'Walk_Loop', .7); A.butler({ ...s_, t: T, expr: 'determined' }); const tg = [s_.x, 1.1, s_.z]; C([-1.7, 1.7, -1.35], tg, [-1.6, 1.68, -1.25], tg, k, 46); }, W);
   // "and with my back to them," the nephew and the maid arrive in the doorway; all they see is his back

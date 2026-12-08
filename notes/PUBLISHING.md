@@ -218,3 +218,51 @@ Who did it? Comment before the answer 👇
 
 #mystery #riddle #whodunit #reels
 ```
+
+## Episode 7 "The Locked Door" (captions, 2026-12-08)
+A locked-room murder told by the killer (Agatha Christie's narrator trick). Captions ask for the answer and never hint at it.
+- Don't mention the butler, the narrator, the shout, or "she slept through the burglar".
+- Hashtags: mystery and riddle tags, as in episode 6.
+- Cover: the bedroom door from inside with the key in the lock, or the lineup frame.
+- YouTube playlist: "Who Did It?".
+
+**YouTube Shorts**
+- **Title:** `Her Door Was Locked From the Inside… Who Killed Her?`
+- **Description:**
+  ```
+  Her door was locked from the inside, and she was still murdered. Three suspects: the nephew who gets all her money, the maid with the only other key, the doctor who carries needles.
+
+  Only 1 in 100 people solve this. Comment before the clock runs out 👇
+
+  #shorts #mystery #riddle #whodunit #animation
+  ```
+- **Pinned comment:** `Nephew, maid or doctor? Tell us the clue that gave it away 🔍`
+
+**TikTok**
+```
+A locked door. A needle mark. Three suspects. Only 1 in 100 people get this one 🔒
+
+Comment your answer before the clock runs out 👇
+
+#mystery #riddle #whodunit #animation #fyp
+```
+
+**Instagram Reels**
+```
+Her door was locked from the inside… and she was still murdered. 🔒 Three suspects, one needle mark, five seconds to decide.
+
+Comment your suspect. Tag the friend who always thinks they solved it 👇
+
+#reels #mystery #riddle #whodunit #animation
+```
+
+**Facebook Reels**
+```
+Old Mrs. Hale took two sleeping pills every night and locked her bedroom door. At midnight the whole house woke to a shout. The door was kicked in… and she was dead, with a tiny needle mark on her arm. 🔒
+
+Her nephew gets all her money. Her maid has the only other key. Her doctor carries needles.
+
+Who killed her? Comment before the answer 👇
+
+#mystery #riddle #whodunit #reels
+```

@@ -57,3 +57,20 @@ Same channel; English; our blocky 3D look (test first); solved in the same video
 ## The Silent Call (2026-12-07)
 Script `scripts/ours/ep06_silent_call.txt`, doctor rounds in `scripts/ours/ep06_silent_call_doctor.md`.
 In tests, gut guesses were mostly wrong (the nephew) and careful passes found the brother. Waiting for the user's approval before recording.
+
+## Episode 7 "The Locked Door" (2026-12-08)
+The user (2026-12-08) after episode 6: the twist was good but obvious; make the mystery harder (Agatha Christie and other crime
+books), pace the voice by context (a second of silence before a name, excitement, whispers), add good sound effects; "do as you see fit".
+- **Research:** 12 viral mystery shorts analysed into `notes/MYSTERY_REFS.md` (hooks, pacing, sound).
+- **Puzzle (Christie's narrator trick plus a locked room):** the narrator is the butler and the killer. The fair clue is planted
+  early: she once slept through a burglar taking the sheets off her bed, so she could not have screamed. The butler shouted
+  "She's screaming! Help!" so the door "had" to be kicked in, reached her first, and used the needle with his back to the others.
+  Script and three script-doctor rounds: `scripts/ours/ep07_locked_door.txt`, `scripts/ours/ep07_locked_door_doctor.md`.
+- **Voice:** the designed Irish voice; per-beat styles (a whisper for "She's gone", an excited shout, slow beats with .45 s gaps,
+  .35 s of silence before each suspect's name, a 5 s countdown pause). `episodes/ep07/narration.json`, `assemble.py`.
+- **Picture:** `src/episodes/ep07/film.js`: the bedroom (door with the key in the lock), the upstairs hall with a grandfather clock,
+  episode 6's house, interview room and lineup; sepia `memory` grade for the burglary; the countdown 5..1 as Toy Block captions.
+  New engine option: `gloves` (coloured hands, `src/engine/blocky.js`); the butler's white gloves are the only visible clue in the shout shot.
+- **Sound:** `audio/mix_ep07.py`, real CC0 recordings (`audio/sfx/ep07/`, credits in `CREDITS.md`, fetched with `tools/fetch_sfx.py`
+  through Openverse; candidates ranked with earshot), checked by a Gemini listen; fixes applied (a leaner door-bang under the shout,
+  "She's gone" +3 dB, a smaller sub under the reveal).
